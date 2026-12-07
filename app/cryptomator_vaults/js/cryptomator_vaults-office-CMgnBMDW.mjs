@@ -1,5 +1,5 @@
-import { i as e } from "./cryptomator_vaults-rolldown-runtime-CwxnZyOB.mjs";
-import { t } from "./cryptomator_vaults-zip-Ca_DgTlH.mjs";
+import { i as e } from "./cryptomator_vaults-rolldown-runtime-BIlKYjNY.mjs";
+import { t } from "./cryptomator_vaults-zip-DEm0WMso.mjs";
 import { n, r, t as i } from "./cryptomator_vaults-sandbox-CllzWuqe.mjs";
 // src/office.js
 var a = /* @__PURE__ */ e(t()), o = {
@@ -159,7 +159,7 @@ function M([e, t, n]) {
 	].map((e) => Math.round(e * 255));
 	let r = n < .5 ? n * (1 + t) : n + t - n * t, i = 2 * n - r, a = (e) => {
 		let t = e < 0 ? e + 1 : e > 1 ? e - 1 : e;
-		return t < 1 / 6 ? i + (r - i) * 6 * t : t < 1 / 2 ? r : t < 2 / 3 ? i + (r - i) * (2 / 3 - t) * 6 : i;
+		return t < 1 / 6 ? i + (r - i) * 6 * t : t < .5 ? r : t < 2 / 3 ? i + (r - i) * (2 / 3 - t) * 6 : i;
 	};
 	return [
 		a(e + 1 / 3),
@@ -620,8 +620,6 @@ async function J(e, t, r, i = 1) {
 			case "table-rows":
 			case "section":
 			case "text-box":
-				a.push(await l());
-				break;
 			case "frame":
 				a.push(await l());
 				break;

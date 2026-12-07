@@ -1,5 +1,5 @@
-import { i as e, t } from "./cryptomator_vaults-rolldown-runtime-CwxnZyOB.mjs";
-import { B as n, D as r, E as i, G as a, H as o, L as s, M as c, O as l, R as u, V as d, a as f, d as p, i as m, k as h, n as g, t as _, v as ee, x as te, y as ne } from "./cryptomator_vaults-common-B41zt4nR.mjs";
+import { i as e, t } from "./cryptomator_vaults-rolldown-runtime-BIlKYjNY.mjs";
+import { B as n, D as r, E as i, G as a, H as o, L as s, M as c, O as l, R as u, V as d, a as f, d as p, i as m, k as h, n as g, t as _, v as ee, x as te, y as ne } from "./cryptomator_vaults-common-CJlcZbgF.mjs";
 // src/l10n.js
 var v = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 	(function(e, n) {
@@ -301,13 +301,13 @@ var v = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 		}
 		let ye = Array.from({ length: 256 }, (e, t) => {
 			let n = t;
-			for (let e = 0; e < 8; e++) n = n & 1 ? 3988292384 ^ n >>> 1 : n >>> 1;
+			for (let e = 0; e < 8; e++) n = n & 1 ? 0xedb88320 ^ n >>> 1 : n >>> 1;
 			return n >>> 0;
 		});
 		function be(e) {
-			let t = 4294967295;
+			let t = 0xffffffff;
 			for (let n of e) t = ye[(t ^ n) & 255] ^ t >>> 8;
-			return (t ^ 4294967295) >>> 0;
+			return (t ^ 0xffffffff) >>> 0;
 		}
 		function xe(e, t) {
 			let n = be(e), r = u(e, new Uint8Array([n & 255, n >>> 8 & 255])), i = [];
@@ -809,7 +809,7 @@ var v = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 			}
 			async writeFileStream(e, t, r, a = {}) {
 				this.requireWritable();
-				let { replace: o = !1, onProgress: s, partSize: c = 10485760 } = a, l = (e) => (t, n) => s?.(e, t, n), u = k(t), d = await this.entryPath(e, u), f = await this.existing(d);
+				let { replace: o = !1, onProgress: s, partSize: c = 0xa00000 } = a, l = (e) => (t, n) => s?.(e, t, n), u = k(t), d = await this.entryPath(e, u), f = await this.existing(d);
 				if (f !== null && (f !== "file" || !o)) throw new i(f === "file" ? "exists" : "exists-other", u);
 				let p = this.encryptedSize(r.size), m = d.long ? j(d.path, "contents.c9r") : d.path, h = this.stagingPath(), g = d.long && f === null, _ = g ? j(h, "contents.c9r") : h;
 				try {
@@ -1312,7 +1312,7 @@ function _e(e, t) {
 	C.get(n).frame = i, document.body.append(i), e.size === 0 && setTimeout(() => he(n), 6e4);
 }
 // src/dialogs.js
-var ve = 104857600, ye = 5242880, be = [
+var ve = 0x6400000, ye = 5242880, be = [
 	"video",
 	"audio",
 	"pdf"
@@ -1495,13 +1495,13 @@ function Ae(e) {
 	].includes(t) ? { kind: "sheet" } : { kind: "none" };
 }
 var je = {
-	docx: async (e) => (await import("./cryptomator_vaults-documents-DnZ4HaxO.mjs")).docxPage(e),
-	sheet: async (e) => (await import("./cryptomator_vaults-documents-DnZ4HaxO.mjs")).sheetPage(e),
-	pptx: async (e) => (await import("./cryptomator_vaults-office-DCu7W88h.mjs")).pptxPage(e),
-	odp: async (e) => (await import("./cryptomator_vaults-office-DCu7W88h.mjs")).odpPage(e),
-	odt: async (e) => (await import("./cryptomator_vaults-office-DCu7W88h.mjs")).odtPage(e),
-	markdown: async (e) => (await import("./cryptomator_vaults-previews-DgnMnGV4.mjs")).markdownPage(e),
-	zip: async (e) => (await import("./cryptomator_vaults-previews-DgnMnGV4.mjs")).zipPage(e)
+	docx: async (e) => (await import("./cryptomator_vaults-documents-PfrnLDhm.mjs")).docxPage(e),
+	sheet: async (e) => (await import("./cryptomator_vaults-documents-PfrnLDhm.mjs")).sheetPage(e),
+	pptx: async (e) => (await import("./cryptomator_vaults-office-CMgnBMDW.mjs")).pptxPage(e),
+	odp: async (e) => (await import("./cryptomator_vaults-office-CMgnBMDW.mjs")).odpPage(e),
+	odt: async (e) => (await import("./cryptomator_vaults-office-CMgnBMDW.mjs")).odtPage(e),
+	markdown: async (e) => (await import("./cryptomator_vaults-previews-QPaOG6yr.mjs")).markdownPage(e),
+	zip: async (e) => (await import("./cryptomator_vaults-previews-QPaOG6yr.mjs")).zipPage(e)
 };
 function Me(e) {
 	return e in je || e === "heic";
@@ -1509,7 +1509,7 @@ function Me(e) {
 async function Ne(e, t, n) {
 	return e.kind === "heic" ? D("img", {
 		class: "cryptomator-preview",
-		src: O(await (await import("./cryptomator_vaults-previews-DgnMnGV4.mjs")).heicToPng(t), "image/png"),
+		src: O(await (await import("./cryptomator_vaults-previews-QPaOG6yr.mjs")).heicToPng(t), "image/png"),
 		alt: n
 	}) : D("iframe", {
 		class: "cryptomator-preview cryptomator-preview--frame cryptomator-preview--document",
@@ -1549,7 +1549,7 @@ async function Fe(e, t, n, r, i) {
 	let a = Ae(e);
 	if (i && be.includes(a.kind) && await E()) return Ie(e, t, a, i, r);
 	let o = a.kind !== "none" && t <= (a.kind === "text" ? ye : ve);
-	if (!o && t > 1073741824 && !window.confirm(y("This file is {size}. Your browser holds it twice while decrypting. Continue?", { size: Se(t) }))) return;
+	if (!o && t > 0x40000000 && !window.confirm(y("This file is {size}. Your browser holds it twice while decrypting. Continue?", { size: Se(t) }))) return;
 	let s = D("progress", {
 		max: 1,
 		value: 0
@@ -1976,7 +1976,7 @@ function We(e, { check: t, describe: n, repair: r }) {
 	]), c();
 }
 // src/storage.js
-var { VaultError: P } = v.default, Ge = "DAV:", Ke = "http://owncloud.org/ns", qe = "http://nextcloud.org/ns", Je = "<?xml version=\"1.0\"?><d:propfind xmlns:d=\"DAV:\" xmlns:oc=\"http://owncloud.org/ns\" xmlns:nc=\"http://nextcloud.org/ns\"><d:prop><d:resourcetype/><d:getcontentlength/><d:getlastmodified/><d:getetag/><oc:permissions/><nc:upload_time/></d:prop></d:propfind>", Ye = 20971520, Xe = 10485760;
+var { VaultError: P } = v.default, Ge = "DAV:", Ke = "http://owncloud.org/ns", qe = "http://nextcloud.org/ns", Je = "<?xml version=\"1.0\"?><d:propfind xmlns:d=\"DAV:\" xmlns:oc=\"http://owncloud.org/ns\" xmlns:nc=\"http://nextcloud.org/ns\"><d:prop><d:resourcetype/><d:getcontentlength/><d:getlastmodified/><d:getetag/><oc:permissions/><nc:upload_time/></d:prop></d:propfind>", Ye = 20971520, Xe = 0xa00000;
 function Ze() {
 	return window.OC && window.OC.requestToken || document.head.dataset.requesttoken || "";
 }
@@ -2377,7 +2377,7 @@ function wt() {
 	return Ct ||= (document.head.append(D("link", {
 		rel: "stylesheet",
 		href: s("cryptomator_vaults", "css", "cryptomator_vaults-files.css")
-	})), import("./cryptomator_vaults-dialogs-h85zBqst.mjs").then((e) => e.t)), Ct;
+	})), import("./cryptomator_vaults-dialogs-BgRyHjma.mjs").then((e) => e.t)), Ct;
 }
 function B(e) {
 	wt().then(({ showError: t }) => t(e));
@@ -2720,7 +2720,7 @@ async function Cn(e, t) {
 	} catch (e) {
 		B(W(e));
 	}
-	else if (!(t.size > 1073741824 && !window.confirm(y("This file is {size}. Your browser holds it twice while decrypting. Continue?", { size: Se(t.size) })))) try {
+	else if (!(t.size > 0x40000000 && !window.confirm(y("This file is {size}. Your browser holds it twice while decrypting. Continue?", { size: Se(t.size) })))) try {
 		Ce(t.name, await e.vault.readFile(t));
 	} catch (e) {
 		B(W(e));
@@ -3076,7 +3076,7 @@ async function Bn(e) {
 		n.length && B(n.join("\n"));
 	});
 }
-var Vn = 10485760;
+var Vn = 0xa00000;
 function Q(e) {
 	return [...Tn, ...[...V.values()].map((e) => e.folder)].some((t) => e === t || e.startsWith(t.replace(/\/+$/, "") + "/"));
 }
