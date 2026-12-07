@@ -1,8 +1,9 @@
-import { r as e, t } from "./cryptomator_vaults-rolldown-runtime-CwxnZyOB.mjs";
+import { r as e, t } from "./cryptomator_vaults-rolldown-runtime-BIlKYjNY.mjs";
 // node_modules/jszip/dist/jszip.min.js
 var n = /* @__PURE__ */ t(((t, n) => {
+	var r;
 	(function(e) {
-		typeof t == "object" && n !== void 0 ? n.exports = e() : typeof define == "function" && define.amd ? define([], e) : (typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : this).JSZip = e();
+		typeof t == "object" && n !== void 0 ? n.exports = e() : typeof r == "function" && r.amd ? r([], e) : (typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : this).JSZip = e();
 	})(function() {
 		return function t(n, r, i) {
 			function a(s, c) {
@@ -16,8 +17,7 @@ var n = /* @__PURE__ */ t(((t, n) => {
 					}
 					var d = r[s] = { exports: {} };
 					n[s][0].call(d.exports, function(e) {
-						var t = n[s][1][e];
-						return a(t || e);
+						return a(n[s][1][e] || e);
 					}, d, d.exports, t, n, r, i);
 				}
 				return r[s].exports;
@@ -85,7 +85,7 @@ var n = /* @__PURE__ */ t(((t, n) => {
 				var r = e("./utils"), i = function() {
 					for (var e, t = [], n = 0; n < 256; n++) {
 						e = n;
-						for (var r = 0; r < 8; r++) e = 1 & e ? 3988292384 ^ e >>> 1 : e >>> 1;
+						for (var r = 0; r < 8; r++) e = 1 & e ? 0xedb88320 ^ e >>> 1 : e >>> 1;
 						t[n] = e;
 					}
 					return t;
@@ -1782,7 +1782,7 @@ var n = /* @__PURE__ */ t(((t, n) => {
 				var r = function() {
 					for (var e, t = [], n = 0; n < 256; n++) {
 						e = n;
-						for (var r = 0; r < 8; r++) e = 1 & e ? 3988292384 ^ e >>> 1 : e >>> 1;
+						for (var r = 0; r < 8; r++) e = 1 & e ? 0xedb88320 ^ e >>> 1 : e >>> 1;
 						t[n] = e;
 					}
 					return t;
@@ -1899,7 +1899,7 @@ var n = /* @__PURE__ */ t(((t, n) => {
 					if (t === p && (t = 6), r < 0 ? (s = 0, r = -r) : 15 < r && (s = 2, r -= 16), a < 1 || _ < a || n !== g || r < 8 || 15 < r || t < 0 || 9 < t || o < 0 || m < o) return M(e, f);
 					r === 8 && (r = 9);
 					var c = new W();
-					return (e.state = c).strm = e, c.wrap = s, c.gzhead = null, c.w_bits = r, c.w_size = 1 << c.w_bits, c.w_mask = c.w_size - 1, c.hash_bits = a + 7, c.hash_size = 1 << c.hash_bits, c.hash_mask = c.hash_size - 1, c.hash_shift = ~~((c.hash_bits + C - 1) / C), c.window = new i.Buf8(2 * c.w_size), c.head = new i.Buf16(c.hash_size), c.prev = new i.Buf16(c.w_size), c.lit_bufsize = 1 << a + 6, c.pending_buf_size = 4 * c.lit_bufsize, c.pending_buf = new i.Buf8(c.pending_buf_size), c.d_buf = 1 * c.lit_bufsize, c.l_buf = 3 * c.lit_bufsize, c.level = t, c.strategy = o, c.method = n, K(e);
+					return (e.state = c).strm = e, c.wrap = s, c.gzhead = null, c.w_bits = r, c.w_size = 1 << c.w_bits, c.w_mask = c.w_size - 1, c.hash_bits = a + 7, c.hash_size = 1 << c.hash_bits, c.hash_mask = c.hash_size - 1, c.hash_shift = ~~((c.hash_bits + C - 1) / C), c.window = new i.Buf8(2 * c.w_size), c.head = new i.Buf16(c.hash_size), c.prev = new i.Buf16(c.w_size), c.lit_bufsize = 1 << a + 6, c.pending_buf_size = 4 * c.lit_bufsize, c.pending_buf = new i.Buf8(c.pending_buf_size), c.d_buf = +c.lit_bufsize, c.l_buf = 3 * c.lit_bufsize, c.level = t, c.strategy = o, c.method = n, K(e);
 				}
 				r = [
 					new U(0, 0, 0, 0, function(e, t) {
@@ -2033,15 +2033,14 @@ var n = /* @__PURE__ */ t(((t, n) => {
 				t.exports = function(e, t) {
 					var n = e.state, r = e.next_in, i, a, o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T = e.input, E;
 					i = r + (e.avail_in - 5), a = e.next_out, E = e.output, o = a - (t - e.avail_out), s = a + (e.avail_out - 257), c = n.dmax, l = n.wsize, u = n.whave, d = n.wnext, f = n.window, p = n.hold, m = n.bits, h = n.lencode, g = n.distcode, _ = (1 << n.lenbits) - 1, v = (1 << n.distbits) - 1;
-					e: do {
-						m < 15 && (p += T[r++] << m, m += 8, p += T[r++] << m, m += 8), y = h[p & _];
-						t: for (;;) {
+					e: do
+						for (m < 15 && (p += T[r++] << m, m += 8, p += T[r++] << m, m += 8), y = h[p & _];;) {
 							if (p >>>= b = y >>> 24, m -= b, (b = y >>> 16 & 255) == 0) E[a++] = 65535 & y;
 							else {
 								if (!(16 & b)) {
 									if (!(64 & b)) {
 										y = h[(65535 & y) + (p & (1 << b) - 1)];
-										continue t;
+										continue;
 									}
 									if (32 & b) {
 										n.mode = 12;
@@ -2050,12 +2049,11 @@ var n = /* @__PURE__ */ t(((t, n) => {
 									e.msg = "invalid literal/length code", n.mode = 30;
 									break e;
 								}
-								x = 65535 & y, (b &= 15) && (m < b && (p += T[r++] << m, m += 8), x += p & (1 << b) - 1, p >>>= b, m -= b), m < 15 && (p += T[r++] << m, m += 8, p += T[r++] << m, m += 8), y = g[p & v];
-								r: for (;;) {
+								for (x = 65535 & y, (b &= 15) && (m < b && (p += T[r++] << m, m += 8), x += p & (1 << b) - 1, p >>>= b, m -= b), m < 15 && (p += T[r++] << m, m += 8, p += T[r++] << m, m += 8), y = g[p & v];;) {
 									if (p >>>= b = y >>> 24, m -= b, !(16 & (b = y >>> 16 & 255))) {
 										if (!(64 & b)) {
 											y = g[(65535 & y) + (p & (1 << b) - 1)];
-											continue r;
+											continue;
 										}
 										e.msg = "invalid distance code", n.mode = 30;
 										break e;
@@ -2097,7 +2095,7 @@ var n = /* @__PURE__ */ t(((t, n) => {
 							}
 							break;
 						}
-					} while (r < i && a < s);
+					while (r < i && a < s);
 					r -= x = m >> 3, p &= (1 << (m -= x << 3)) - 1, e.next_in = r, e.next_out = a, e.avail_in = r < i ? i - r + 5 : 5 - (r - i), e.avail_out = a < s ? s - a + 257 : 257 - (a - s), n.hold = p, n.bits = m;
 				};
 			}, {}],
@@ -2928,7 +2926,7 @@ var n = /* @__PURE__ */ t(((t, n) => {
 				}, n._tr_stored_block = Z, n._tr_flush_block = function(e, t, n, r) {
 					var o, s, c = 0;
 					0 < e.level ? (e.strm.data_type === 2 && (e.strm.data_type = function(e) {
-						var t, n = 4093624447;
+						var t, n = 0xf3ffc07f;
 						for (t = 0; t <= 31; t++, n >>>= 1) if (1 & n && e.dyn_ltree[2 * t] !== 0) return i;
 						if (e.dyn_ltree[18] !== 0 || e.dyn_ltree[20] !== 0 || e.dyn_ltree[26] !== 0) return a;
 						for (t = 32; t < l; t++) if (e.dyn_ltree[2 * t] !== 0) return a;

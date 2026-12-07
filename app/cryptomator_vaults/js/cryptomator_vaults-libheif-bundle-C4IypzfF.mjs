@@ -1,4 +1,4 @@
-import { r as e } from "./cryptomator_vaults-rolldown-runtime-CwxnZyOB.mjs";
+import { r as e } from "./cryptomator_vaults-rolldown-runtime-BIlKYjNY.mjs";
 // node_modules/libheif-js/libheif-wasm/libheif-bundle.mjs
 var t = Object.create, n = Object.defineProperty, r = Object.getOwnPropertyDescriptor, i = Object.getOwnPropertyNames, a = Object.getPrototypeOf, o = Object.prototype.hasOwnProperty;
 ((t) => e === void 0 ? typeof Proxy < "u" ? new Proxy(t, { get: (t, n) => (e === void 0 ? t : e)[n] }) : t : e)(function(t) {
@@ -1528,7 +1528,7 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 								b[a >> 1] = f[0], b[a + 2 >> 1] = f[1];
 							}
 							return 0;
-						case 21524: return r.tty ? 0 : -59;
+						case 21524:
 						case 21515: return r.tty ? 0 : -59;
 						default: return -28;
 					}
@@ -1843,11 +1843,7 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 			}
 			var Kt = (e, t, n) => {
 				r.hasOwnProperty(e) || ot("Replacing nonexistent public symbol"), r[e].overloadTable !== void 0 && n !== void 0 ? r[e].overloadTable[n] = t : (r[e] = t, r[e].argCount = n);
-			}, qt = (e, t, n) => {
-				e = e.replace(/p/g, "i");
-				var i = r["dynCall_" + e];
-				return i(t, ...n);
-			}, Jt = [], Yt, Xt = (e) => {
+			}, qt = (e, t, n) => (e = e.replace(/p/g, "i"), (0, r["dynCall_" + e])(t, ...n)), Jt = [], Yt, Xt = (e) => {
 				var t = Jt[e];
 				return t || (e >= Jt.length && (Jt.length = e + 1), Jt[e] = t = Yt.get(e)), t;
 			}, Zt = (e, t, n = []) => e.includes("j") ? qt(e, t, n) : Xt(t)(...n), Qt = (e, t) => (...n) => Zt(e, t, n), J = (e, t) => {
@@ -2059,7 +2055,7 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					default: throw TypeError(`invalid integer width (${t}): ${e}`);
 				}
 			}, wn = (e, t, n, r, i) => {
-				t = z(t), i === -1 && (i = 4294967295);
+				t = z(t), i === -1 && (i = 0xffffffff);
 				var a = (e) => e;
 				if (r === 0) {
 					var o = 32 - 8 * n;
@@ -2148,7 +2144,7 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				}
 				return a;
 			}, An = (e, t, n) => {
-				if (n ??= 2147483647, n < 2) return 0;
+				if (n ??= 0x7fffffff, n < 2) return 0;
 				n -= 2;
 				for (var r = t, i = n < e.length * 2 ? n / 2 : e.length, a = 0; a < i; ++a) {
 					var o = e.charCodeAt(a);
@@ -2166,7 +2162,7 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				}
 				return r;
 			}, Nn = (e, t, n) => {
-				if (n ??= 2147483647, n < 4) return 0;
+				if (n ??= 0x7fffffff, n < 4) return 0;
 				for (var r = t, i = r + n - 4, a = 0; a < e.length; ++a) {
 					var o = e.charCodeAt(a);
 					if (o >= 55296 && o <= 57343) {
@@ -2263,7 +2259,7 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				e = pn(e, "_emval_take_value");
 				var n = e.readValueFromPointer(t);
 				return X.toHandle(n);
-			}, nr = () => 2147483648, rr = (e) => {
+			}, nr = () => 0x80000000, rr = (e) => {
 				var t = (e - ee.buffer.byteLength + 65535) / 65536;
 				try {
 					return ee.grow(t), ie(), 1;
@@ -2275,7 +2271,7 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				if (e > n) return !1;
 				for (var r = (e, t) => e + (t - e % t) % t, i = 1; i <= 4; i *= 2) {
 					var a = t * (1 + .2 / i);
-					if (a = Math.min(a, e + 100663296), rr(Math.min(n, r(Math.max(e, a), 65536)))) return !0;
+					if (a = Math.min(a, e + 0x6000000), rr(Math.min(n, r(Math.max(e, a), 65536)))) return !0;
 				}
 				return !1;
 			}, ar = {}, or = () => l || "./this.program", sr = () => {

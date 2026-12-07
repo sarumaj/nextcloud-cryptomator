@@ -1,4 +1,4 @@
-import { i as e, t } from "./cryptomator_vaults-rolldown-runtime-CwxnZyOB.mjs";
+import { i as e, t } from "./cryptomator_vaults-rolldown-runtime-BIlKYjNY.mjs";
 // node_modules/@nextcloud/files/dist/permissions.mjs
 var n = Object.freeze({
 	NONE: 0,
@@ -36,7 +36,7 @@ var a = window._nc_files_scope.v4_0, o = /* @__PURE__ */ t(((e, t) => {
 		MAX_SAFE_COMPONENT_LENGTH: 16,
 		MAX_SAFE_BUILD_LENGTH: 250,
 		MAX_SAFE_INTEGER: 2 ** 53 - 1 || 
-		/* istanbul ignore next */ 9007199254740991,
+		/* istanbul ignore next */ 0x1fffffffffffff,
 		RELEASE_TYPES: [
 			"major",
 			"premajor",
@@ -2667,10 +2667,9 @@ var Tn = /* @__PURE__ */ t(((e, t) => {
 						for (var s in a.ns) o[s] = a.ns[s];
 						var c = e.tags[e.tags.length - 1] || e;
 						e.opt.xmlns && a.ns !== c.ns && Object.keys(a.ns).forEach(function(t) {
-							var n = a.ns[t];
 							w(e, "onclosenamespace", {
 								prefix: t,
-								uri: n
+								uri: a.ns[t]
 							});
 						});
 					}

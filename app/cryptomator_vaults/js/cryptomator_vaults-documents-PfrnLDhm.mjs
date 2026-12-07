@@ -1,4 +1,4 @@
-import { n as e, r as t, t as n } from "./cryptomator_vaults-office-libraries-DSobXTCo.mjs";
+import { n as e, r as t, t as n } from "./cryptomator_vaults-office-libraries-BSRG7rlI.mjs";
 import { r, t as i } from "./cryptomator_vaults-sandbox-CllzWuqe.mjs";
 // src/documents.js
 async function a(e) {
