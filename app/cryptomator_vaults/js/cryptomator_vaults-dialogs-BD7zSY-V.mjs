@@ -1,5 +1,5 @@
 import { n as e } from "./cryptomator_vaults-rolldown-runtime-BIlKYjNY.mjs";
-import { A as t, C as n, E as r, F as i, G as a, H as o, I as s, M as c, N as l, P as u, R as d, S as f, T as p, U as m, V as h, W as g, _, b as v, c as y, d as b, f as x, g as S, h as C, j as ee, l as te, m as w, o as T, p as ne, r as re, s as ie, u as ae, v as oe, w as se, x as ce, y as le, z as ue } from "./cryptomator_vaults-common-CJlcZbgF.mjs";
+import { A as t, C as n, E as r, F as i, G as a, H as o, I as s, M as c, N as l, P as u, R as d, S as f, T as p, U as m, V as h, W as g, _, b as v, c as y, d as b, f as x, g as S, h as C, j as ee, l as te, m as w, o as T, p as ne, r as re, s as ie, u as ae, v as oe, w as se, x as ce, y as le, z as ue } from "./cryptomator_vaults-common-D1we7tYs.mjs";
 // node_modules/@vue/shared/dist/shared.esm-bundler.js
 // @__NO_SIDE_EFFECTS__
 function de(e) {
@@ -19010,7 +19010,7 @@ function ju(e) {
 function Mu() {
 	if (Au !== void 0) return Au;
 	let e = getComputedStyle(document.documentElement).getPropertyValue(Du).trim(), t = Number.parseFloat(e);
-	return Au = ju(Number.isFinite(t) && t > 0 ? Math.round(t) : Ou), Au;
+	return Au = ju(Number.isFinite(t) && t > 0 ? Math.round(t) : Ou);
 }
 // node_modules/@vueuse/shared/dist/index.js
 function Nu(e, t) {
@@ -21965,7 +21965,7 @@ var dd = /* @__PURE__ */ L({
 }, Md = function(e, t, n) {
 	if (Ad(e)) return [];
 	var r = Array.prototype.slice.apply(e.querySelectorAll(Ed));
-	return t && Od.call(e, Ed) && r.unshift(e), r = r.filter(n), r;
+	return t && Od.call(e, Ed) && r.unshift(e), r = r.filter(n);
 }, Nd = function(e, t, n) {
 	for (var r = [], i = Array.from(e); i.length;) {
 		var a = i.shift();
@@ -23134,7 +23134,7 @@ function Lp(e) {
 	return null;
 }
 function Rp() {
-	return Fp ??= typeof CSS < "u" && CSS.supports && CSS.supports("-webkit-backdrop-filter", "none"), Fp;
+	return Fp ??= typeof CSS < "u" && CSS.supports && CSS.supports("-webkit-backdrop-filter", "none");
 }
 function zp(e) {
 	return /^(html|body|#document)$/.test(Sp(e));
@@ -23606,7 +23606,7 @@ function zm() {
 var Bm = [], Vm = null, Hm = {};
 function Um(e) {
 	let t = Hm[e];
-	return t ||= Hm[e] = [], t;
+	return t ||= Hm[e] = [];
 }
 var Wm = function() {};
 typeof window < "u" && (Wm = window.Element);
@@ -26814,8 +26814,7 @@ function U_(e) {
 }
 var W_ = z_("ArrayBuffer");
 function G_(e) {
-	let t;
-	return t = typeof ArrayBuffer < "u" && ArrayBuffer.isView ? ArrayBuffer.isView(e) : e && e.buffer && W_(e.buffer), t;
+	return typeof ArrayBuffer < "u" && ArrayBuffer.isView ? ArrayBuffer.isView(e) : e && e.buffer && W_(e.buffer);
 }
 var K_ = B_("string"), q_ = B_("function"), J_ = B_("number"), Y_ = (e) => typeof e == "object" && !!e, X_ = (e) => e === !0 || e === !1, Z_ = (e) => {
 	if (!Y_(e)) return !1;
@@ -27236,7 +27235,7 @@ var g0 = class {
 		return this;
 	}
 	get(e, t) {
-		if (e = r0(e), e) {
+		if (e = r0(e)) {
 			let n = Q.findKey(this, e);
 			if (n) {
 				let e = this[n];
@@ -27249,7 +27248,7 @@ var g0 = class {
 		}
 	}
 	has(e, t) {
-		if (e = r0(e), e) {
+		if (e = r0(e)) {
 			let n = Q.findKey(this, e);
 			return !(!n || this[n] === void 0 || t && !p0(this, this[n], n, t));
 		}
@@ -27258,7 +27257,7 @@ var g0 = class {
 	delete(e, t) {
 		let n = this, r = !1;
 		function i(e) {
-			if (e = r0(e), e) {
+			if (e = r0(e)) {
 				let i = Q.findKey(n, e);
 				i && (!t || p0(n, n[i], i, t)) && (delete n[i], r = !0);
 			}
@@ -27558,7 +27557,7 @@ function I0(e, t, n) {
 	if (!t) return e;
 	e ||= "";
 	let r = Q.isFunction(n) ? { serialize: n } : n, i = Q.getSafeProp(r, "encode") || F0, a = Q.getSafeProp(r, "serialize"), o;
-	if (o = a ? a(t, r) : Q.isURLSearchParams(t) ? t.toString() : new N0(t, r).toString(i), o) {
+	if (o = a ? a(t, r) : Q.isURLSearchParams(t) ? t.toString() : new N0(t, r).toString(i)) {
 		let t = e.indexOf("#");
 		t !== -1 && (e = e.slice(0, t)), e += (e.indexOf("?") === -1 ? "?" : "&") + o;
 	}
@@ -29309,30 +29308,30 @@ function j2(e, t = 100, n = {}) {
 	if (typeof e != "function") throw TypeError(`Expected the first parameter to be a function, got \`${typeof e}\`.`);
 	if (t < 0) throw RangeError("`wait` must not be negative.");
 	if (typeof n == "boolean") throw TypeError("The `options` parameter must be an object, not a boolean. Use `{immediate: true}` instead.");
-	let { immediate: r } = n, i, a, o, s, c;
-	function l() {
+	let { immediate: r } = n, i, a, o, s;
+	function c() {
 		let t = i, n = a;
-		return i = void 0, a = void 0, c = e.apply(t, n), c;
+		return i = void 0, a = void 0, e.apply(t, n);
 	}
-	function u() {
+	function l() {
 		let e = Date.now() - s;
-		e < t && e >= 0 ? o = setTimeout(u, t - e) : (o = void 0, r || (c = l()));
+		e < t && e >= 0 ? o = setTimeout(l, t - e) : (o = void 0, r || c());
 	}
-	let d = function(...e) {
+	let u = function(...e) {
 		if (i && this !== i && Object.getPrototypeOf(this) === Object.getPrototypeOf(i)) throw Error("Debounced method called with different contexts of the same prototype.");
 		i = this, a = e, s = Date.now();
 		let n = r && !o;
-		if (o ||= setTimeout(u, t), n) return c = l(), c;
+		if (o ||= setTimeout(l, t), n) return c();
 	};
-	return Object.defineProperty(d, "isPending", { get() {
+	return Object.defineProperty(u, "isPending", { get() {
 		return o !== void 0;
-	} }), d.clear = () => {
+	} }), u.clear = () => {
 		o && (clearTimeout(o), o = void 0, i = void 0, a = void 0);
-	}, d.flush = () => {
-		o && d.trigger();
-	}, d.trigger = () => {
-		c = l(), d.clear();
-	}, d;
+	}, u.flush = () => {
+		o && u.trigger();
+	}, u.trigger = () => {
+		c(), u.clear();
+	}, u;
 }
 // node_modules/@nextcloud/vue/dist/chunks/actionText.mjs
 var M2 = {
@@ -30945,7 +30944,7 @@ var p3 = {
 		computed: {
 			ranges() {
 				let e = [];
-				return !this.search && this.highlight.length === 0 || (e = this.highlight.length > 0 ? this.highlight : f3(this.text, this.search), e.forEach((t, n) => {
+				return !this.search && this.highlight.length === 0 ? e : (e = this.highlight.length > 0 ? this.highlight : f3(this.text, this.search), e.forEach((t, n) => {
 					t.end < t.start && (e[n] = {
 						start: t.end,
 						end: t.start
@@ -30963,7 +30962,7 @@ var p3 = {
 						} : e.push(t);
 					}
 					return e;
-				}, [])), e;
+				}, []));
 			},
 			chunks() {
 				if (this.ranges.length === 0) return [{
