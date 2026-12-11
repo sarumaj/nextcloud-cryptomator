@@ -3,7 +3,7 @@ import { n as t, r as n, t as r } from "./cryptomator_vaults-sandbox-CllzWuqe.mj
 // src/previews.js
 var i = "<style>body{font:14px/1.5 system-ui,sans-serif;margin:12px 16px;color:#222;background:#fff}pre,code{background:#f4f4f4;border-radius:4px}pre{padding:8px;overflow:auto}code{padding:1px 3px}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:3px 8px;text-align:start}img{max-width:100%}blockquote{border-left:3px solid #ccc;margin-left:0;padding-left:12px;color:#555}</style>";
 async function a(e) {
-	let { marked: t } = await import("./cryptomator_vaults-marked.esm-B4wgf3e_.mjs"), a = document.createElement("div");
+	let { marked: t } = await import("./cryptomator_vaults-marked.esm-BIL6t_Aq.mjs"), a = document.createElement("div");
 	return a.innerHTML = await t.parse(new TextDecoder("utf-8").decode(e), {
 		async: !0,
 		gfm: !0
@@ -17,7 +17,7 @@ async function o(r) {
 	}), n(i, "<p>" + c + (c === 1 ? " file, " : " files, ") + l + (l === 1 ? " byte" : " bytes") + " unpacked</p><table><thead><tr><th>Name</th><th>Bytes</th><th>Modified</th></tr></thead><tbody>" + s.join("") + "</tbody></table>");
 }
 async function s(e) {
-	let { default: t } = await import("./cryptomator_vaults-libheif-bundle-C4IypzfF.mjs"), n = new (await (t())).HeifDecoder().decode(e);
+	let { default: t } = await import("./cryptomator_vaults-libheif-bundle-BKb2TjNV.mjs"), n = new (await (t())).HeifDecoder().decode(e);
 	if (!n.length) throw Error("no image in the file");
 	let r = n[0], i = r.get_width(), a = r.get_height(), o = document.createElement("canvas");
 	o.width = i, o.height = a;

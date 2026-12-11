@@ -3761,7 +3761,7 @@ function qn(e, t, n) {
 	}));
 	if (t.match(Vn)) return i = qn(e, "##########", n), "(" + i.substr(0, 3) + ") " + i.substr(3, 3) + "-" + i.substr(6);
 	var u = "";
-	if (a = t.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)) return o = Math.min(a[4].length, 7), s = bn(c, 10 ** o - 1, !1), i = "" + l, u = Qn("n", a[1], s[1]), u.charAt(u.length - 1) == " " && (u = u.substr(0, u.length - 1) + "0"), i += u + a[2] + "/" + a[3], u = ln(s[2], o), u.length < a[4].length && (u = Hn(a[4].substr(a[4].length - u.length)) + u), i += u, i;
+	if (a = t.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)) return o = Math.min(a[4].length, 7), s = bn(c, 10 ** o - 1, !1), i = "" + l, u = Qn("n", a[1], s[1]), u.charAt(u.length - 1) == " " && (u = u.substr(0, u.length - 1) + "0"), i += u + a[2] + "/" + a[3], u = ln(s[2], o), u.length < a[4].length && (u = Hn(a[4].substr(a[4].length - u.length)) + u), i += u;
 	if (a = t.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/)) return o = Math.min(Math.max(a[1].length, a[4].length), 7), s = bn(c, 10 ** o - 1, !0), l + (s[0] || (s[1] ? "" : "0")) + " " + (s[1] ? cn(s[1], o) + a[2] + "/" + a[3] + ln(s[2], o) : K(" ", 2 * o + 1 + a[2].length + a[3].length));
 	if (a = t.match(/^[#0?]+$/)) return i = pn(n, 0), t.length <= i.length ? i : Hn(t.substr(0, t.length - i.length)) + i;
 	if (a = t.match(/^([#0?]+)\.([#0]+)$/)) {
@@ -3836,7 +3836,7 @@ function Zn(e, t, n) {
 	}));
 	if (t.match(Vn)) return i = Zn(e, "##########", n), "(" + i.substr(0, 3) + ") " + i.substr(3, 3) + "-" + i.substr(6);
 	var u = "";
-	if (a = t.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)) return o = Math.min(a[4].length, 7), s = bn(c, 10 ** o - 1, !1), i = "" + l, u = Qn("n", a[1], s[1]), u.charAt(u.length - 1) == " " && (u = u.substr(0, u.length - 1) + "0"), i += u + a[2] + "/" + a[3], u = ln(s[2], o), u.length < a[4].length && (u = Hn(a[4].substr(a[4].length - u.length)) + u), i += u, i;
+	if (a = t.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)) return o = Math.min(a[4].length, 7), s = bn(c, 10 ** o - 1, !1), i = "" + l, u = Qn("n", a[1], s[1]), u.charAt(u.length - 1) == " " && (u = u.substr(0, u.length - 1) + "0"), i += u + a[2] + "/" + a[3], u = ln(s[2], o), u.length < a[4].length && (u = Hn(a[4].substr(a[4].length - u.length)) + u), i += u;
 	if (a = t.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/)) return o = Math.min(Math.max(a[1].length, a[4].length), 7), s = bn(c, 10 ** o - 1, !0), l + (s[0] || (s[1] ? "" : "0")) + " " + (s[1] ? cn(s[1], o) + a[2] + "/" + a[3] + ln(s[2], o) : K(" ", 2 * o + 1 + a[2].length + a[3].length));
 	if (a = t.match(/^[#0?]+$/)) return i = "" + n, t.length <= i.length ? i : Hn(t.substr(0, t.length - i.length)) + i;
 	if (a = t.match(/^([#0]+)\.([#0]+)$/)) {
@@ -4493,7 +4493,7 @@ var hr = /*#__PURE__*/ (function() {
 		var n = 3, r = 512, i = 0, a = 0, o = 0, s = 0, c = 0, l = [], m = e.slice(0, 512);
 		wa(m, 0);
 		var g = u(m);
-		switch (n = g[0], n) {
+		switch (n = g[0]) {
 			case 3:
 				r = 512;
 				break;
@@ -5460,7 +5460,7 @@ var Er = /^(\d+):(\d+)(:\d+)?(\.\d+)?$/, Dr = /^(\d+)-(\d+)-(\d+)$/, Or = /^(\d+
 function kr(e, t) {
 	if (e instanceof Date) return e;
 	var n = e.match(Er);
-	return n ? new Date((t ? Sr : xr) + ((parseInt(n[1], 10) * 60 + parseInt(n[2], 10)) * 60 + (n[3] ? parseInt(n[3].slice(1), 10) : 0)) * 1e3 + (n[4] ? parseInt((n[4] + "000").slice(1, 4), 10) : 0)) : (n = e.match(Dr), n ? new Date(Date.UTC(+n[1], n[2] - 1, +n[3], 0, 0, 0, 0)) : (n = e.match(Or), n ? new Date(Date.UTC(+n[1], n[2] - 1, +n[3], +n[4], +n[5], n[6] && parseInt(n[6].slice(1), 10) || 0, n[7] && parseInt((n[7] + "0000").slice(1, 4), 10) || 0)) : new Date(e)));
+	return n ? new Date((t ? Sr : xr) + ((parseInt(n[1], 10) * 60 + parseInt(n[2], 10)) * 60 + (n[3] ? parseInt(n[3].slice(1), 10) : 0)) * 1e3 + (n[4] ? parseInt((n[4] + "000").slice(1, 4), 10) : 0)) : (n = e.match(Dr)) ? new Date(Date.UTC(+n[1], n[2] - 1, +n[3], 0, 0, 0, 0)) : (n = e.match(Or)) ? new Date(Date.UTC(+n[1], n[2] - 1, +n[3], +n[4], +n[5], n[6] && parseInt(n[6].slice(1), 10) || 0, n[7] && parseInt((n[7] + "0000").slice(1, 4), 10) || 0)) : new Date(e);
 }
 function Ar(e, t) {
 	if (U && Buffer.isBuffer(e)) {
@@ -5570,8 +5570,8 @@ function Br(e) {
 	if (Fr.test(e)) return e.indexOf("Z") == -1 ? Ur(new Date(e)) : new Date(e);
 	var t = e.toLowerCase(), n = t.replace(/\s+/g, " ").trim(), r = n.match(Nr);
 	if (r) return Lr(r);
-	if (r = n.match(Pr), r) return Rr(r);
-	if (r = n.match(Or), r) return new Date(Date.UTC(+r[1], r[2] - 1, +r[3], +r[4], +r[5], r[6] && parseInt(r[6].slice(1), 10) || 0, r[7] && parseInt((r[7] + "0000").slice(1, 4), 10) || 0));
+	if (r = n.match(Pr)) return Rr(r);
+	if (r = n.match(Or)) return new Date(Date.UTC(+r[1], r[2] - 1, +r[3], +r[4], +r[5], r[6] && parseInt(r[6].slice(1), 10) || 0, r[7] && parseInt((r[7] + "0000").slice(1, 4), 10) || 0));
 	var i = new Date(Ir && e.indexOf("UTC") == -1 ? e + " UTC" : e), a = /* @__PURE__ */ new Date(NaN), o = i.getYear();
 	i.getMonth();
 	var s = i.getDate();
@@ -7421,9 +7421,9 @@ function vs(e, t, n) {
 	if (e.l += 2, t !== So && r !== t && jo.indexOf(t) === -1 && ((t & 65534) != 4126 || (r & 65534) != 4126)) throw Error("Expected type " + t + " saw " + r);
 	switch (t === So ? r : t) {
 		case 2: return i = e.read_shift(2, "i"), a.raw || (e.l += 2), i;
-		case 3: return i = e.read_shift(4, "i"), i;
+		case 3: return i = e.read_shift(4, "i");
 		case 11: return e.read_shift(4) !== 0;
-		case 19: return i = e.read_shift(4), i;
+		case 19: return i = e.read_shift(4);
 		case 30:
 		case 31:
 			e.l += 4, val = ls(e, e[e.l - 4]).replace(/(^|[^\u0000])\u0000+$/, "$1");
@@ -7592,12 +7592,11 @@ function Os(e) {
 	return a && (e.l += 4 * s), i && (e.l += c), l.t = d, a || (l.raw = "<t>" + l.t + "</t>", l.r = l.t), kt = t, l;
 }
 function ks(e, t, n) {
-	var r;
 	if (n) {
 		if (n.biff >= 2 && n.biff <= 5) return e.read_shift(t, "cpstr");
 		if (n.biff >= 12) return e.read_shift(t, "dbcs-cont");
 	}
-	return r = e.read_shift(1) === 0 ? e.read_shift(t, "sbcs-cont") : e.read_shift(t, "dbcs-cont"), r;
+	return e.read_shift(1) === 0 ? e.read_shift(t, "sbcs-cont") : e.read_shift(t, "dbcs-cont");
 }
 function As(e, t, n) {
 	var r = e.read_shift(n && n.biff == 2 ? 1 : 2);
@@ -8908,7 +8907,7 @@ var gl = [
 		var r = "C;Y" + (t + 1) + ";X" + (n + 1) + ";A";
 		return r += i(e.map(function(e) {
 			return e.t;
-		}).join("")), r;
+		}).join(""));
 	}
 	function u(e, t) {
 		t.forEach(function(t, n) {
@@ -9161,7 +9160,7 @@ var gl = [
 	function i(e) {
 		for (var t = {}, i = !1, a = 0, o = 0; a < e.length; ++a) (o = e.charCodeAt(a)) == 34 ? i = !i : !i && o in n && (t[o] = (t[o] || 0) + 1);
 		for (a in o = [], t) Object.prototype.hasOwnProperty.call(t, a) && o.push([t[a], a]);
-		if (!o.length) for (a in t = r, t) Object.prototype.hasOwnProperty.call(t, a) && o.push([t[a], a]);
+		if (!o.length) for (a in t = r) Object.prototype.hasOwnProperty.call(t, a) && o.push([t[a], a]);
 		return o.sort(function(e, t) {
 			return e[0] - t[0] || r[e[1]] - r[t[1]];
 		}), n[o.pop()[1]] || 44;
@@ -19049,7 +19048,7 @@ function Zh(e, t) {
 }
 function Z(e) {
 	var t = 0, n = e[t] & 127;
-	return e[t++] < 128 || (n |= (e[t] & 127) << 7, e[t++] < 128) || (n |= (e[t] & 127) << 14, e[t++] < 128) || (n |= (e[t] & 127) << 21, e[t++] < 128) || (n |= (e[t] & 15) << 28), n;
+	return e[t++] < 128 || (n |= (e[t] & 127) << 7, e[t++] < 128) || (n |= (e[t] & 127) << 14, e[t++] < 128) || (n |= (e[t] & 127) << 21, e[t++] < 128) ? n : n |= (e[t] & 15) << 28;
 }
 function Q(e) {
 	for (var t = [], n = { l: 0 }; n.l < e.length;) {
