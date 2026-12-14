@@ -19,7 +19,7 @@ by `npm run notice`.
 | @nextcloud/capabilities    | 1.2.1   | GPL-3.0-or-later          |
 | @nextcloud/dialogs         | 8.0.0   | AGPL-3.0-or-later         |
 | @nextcloud/event-bus       | 3.3.3   | GPL-3.0-or-later          |
-| @nextcloud/files           | 4.1.1   | AGPL-3.0-or-later         |
+| @nextcloud/files           | 4.2.0   | AGPL-3.0-or-later         |
 | @nextcloud/initial-state   | 3.0.0   | GPL-3.0-or-later          |
 | @nextcloud/l10n            | 3.4.1   | GPL-3.0-or-later          |
 | @nextcloud/logger          | 3.0.3   | GPL-3.0-or-later          |
