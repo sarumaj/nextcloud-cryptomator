@@ -1,5 +1,5 @@
 import { i as e, t } from "./cryptomator_vaults-rolldown-runtime-BIlKYjNY.mjs";
-import { A as n, F as r, G as i, N as a, P as o, R as s, S as c, T as l, W as u, _ as d, b as f, c as p, g as m, j as h, l as g, v as _, x as ee, y as v, z as te } from "./cryptomator_vaults-common-QY2qJfG0.mjs";
+import { A as n, F as r, G as i, N as a, P as o, R as s, S as c, T as l, W as u, _ as d, b as f, c as p, g as m, j as h, l as g, v as _, x as ee, y as v, z as te } from "./cryptomator_vaults-common-DqpdOhFU.mjs";
 // src/l10n.js
 var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 	(function(e, n) {
@@ -2377,7 +2377,7 @@ function St() {
 	return xt ||= (document.head.append(D("link", {
 		rel: "stylesheet",
 		href: n("cryptomator_vaults", "css", "cryptomator_vaults-files.css")
-	})), import("./cryptomator_vaults-dialogs-ByGoiw6b.mjs").then((e) => e.t));
+	})), import("./cryptomator_vaults-dialogs-BaZ-d8Xc.mjs").then((e) => e.t));
 }
 function H(e) {
 	St().then(({ showError: t }) => t(e));

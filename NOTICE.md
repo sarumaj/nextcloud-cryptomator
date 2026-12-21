@@ -21,7 +21,7 @@ by `npm run notice`.
 | @nextcloud/event-bus       | 3.3.3   | GPL-3.0-or-later          |
 | @nextcloud/files           | 4.2.0   | AGPL-3.0-or-later         |
 | @nextcloud/initial-state   | 3.0.0   | GPL-3.0-or-later          |
-| @nextcloud/l10n            | 3.4.1   | GPL-3.0-or-later          |
+| @nextcloud/l10n            | 3.5.0   | GPL-3.0-or-later          |
 | @nextcloud/logger          | 3.0.3   | GPL-3.0-or-later          |
 | @nextcloud/paths           | 3.1.0   | GPL-3.0-or-later          |
 | @nextcloud/router          | 3.2.0   | GPL-3.0-or-later          |
@@ -37,7 +37,7 @@ by `npm run notice`.
 | axios                      | 1.21.0  | MIT                       |
 | debounce                   | 3.0.0   | MIT                       |
 | docx-preview               | 0.4.1   | Apache-2.0                |
-| dompurify                  | 3.4.17  | (MPL-2.0 OR Apache-2.0)   |
+| dompurify                  | 3.5.1   | (MPL-2.0 OR Apache-2.0)   |
 | escape-html                | 1.0.3   | MIT                       |
 | floating-vue               | 5.4.0   | MIT                       |
 | focus-trap                 | 8.2.4   | MIT                       |
