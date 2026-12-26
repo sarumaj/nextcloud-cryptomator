@@ -47,10 +47,10 @@
   with this app and `tests/fixtures/vault-gcm` uploaded as `/Vault`. It opens *Vaults*, refuses a
   wrong password, unlocks, browses in Files' list, previews, downloads, creates a folder, uploads
   (a 25 MB file in chunks, a replacement after asking, a file into the new folder), renames, moves a
-  folder into another, deletes a link and a folder, stays in *Vaults* on the browser's Back, checks
-  that only
-  the app's own actions are offered on the vault's entries, opens the vault from the notice and
-  from its `vault.cryptomator`, and locks. It moves the files of two inboxes into the vault (by
+  folder into another, deletes a link and a folder, stays in *Vaults* on the browser's Back (also
+  when the folder left is listed only after the one gone to), checks that only the app's own
+  actions are offered on the vault's entries, opens the vault from the notice and from its
+  `vault.cryptomator`, and locks. It moves the files of two inboxes into the vault (by
   hand, then as it is unlocked: a name kept twice, the plain copies and the folder they emptied
   deleted for good, a file uploaded just before left) and makes an inbox from the vault's menu;
   the inboxes' files must wait 2 minutes after their upload, so the test waits for that where it

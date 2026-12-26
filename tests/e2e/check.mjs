@@ -488,9 +488,64 @@ await openName('sub')
 await openName('a.txt')
 assert.equal(await page.locator('.cryptomator-preview--text').textContent(), MARKER + ' a\n')
 await page.locator('.cryptomator-dialog__close').click()
-await page.goBack()
-await page.goBack()
-await row(RENAMED).waitFor()
+// Back twice, the folder's first request held until the vault's top is shown: Files
+// shows the listing that resolves last, so the one it left (and aborted) must not
+// replace the vault's top once it gets its answer.
+{
+	const DAV = '**/remote.php/dav/files/**'
+	let release
+	const released = new Promise((resolve) => { release = resolve })
+	let seen
+	const holding = new Promise((resolve) => { seen = resolve })
+	let held = false
+	const hold = async (route) => {
+		if (!held && route.request().method() === 'PROPFIND') {
+			held = true
+			seen()
+			await released
+		}
+		await route.continue()
+	}
+	// The vault's requests not yet answered, to know when the folder's listing is done.
+	const pending = new Set()
+	let last = Date.now()
+	const started = (request) => {
+		if (request.url().includes('/remote.php/dav/files/')) {
+			pending.add(request)
+			last = Date.now()
+		}
+	}
+	const ended = (request) => {
+		if (pending.delete(request)) {
+			last = Date.now()
+		}
+	}
+	page.on('request', started)
+	page.on('requestfinished', ended)
+	page.on('requestfailed', ended)
+	await page.route(DAV, hold)
+	await page.goBack()
+	let timer
+	await Promise.race([holding, new Promise((resolve, reject) => {
+		timer = setTimeout(() => reject(new Error('Back to the folder requested no listing')), 30000)
+	})])
+	clearTimeout(timer)
+	await page.goBack()
+	await row(RENAMED).waitFor()
+	release()
+	// Done: no request open for a second (the listing decrypts between its requests).
+	const deadline = Date.now() + 30000
+	while (pending.size > 0 || Date.now() - last < 1000) {
+		assert.ok(Date.now() < deadline, 'the folder\'s listing ends')
+		await page.waitForTimeout(100)
+	}
+	await page.unroute(DAV, hold)
+	page.off('request', started)
+	page.off('requestfinished', ended)
+	page.off('requestfailed', ended)
+	assert.ok(await row(RENAMED).isVisible(), 'the vault\'s top is still shown after the folder left was listed')
+	assert.equal(await row('b.txt').count(), 0, 'the folder left is not shown in its place')
+}
 
 step('office documents are previewed in the browser, in a frame without scripts or network')
 const DOCX_DATA = await makeDocx(MARKER + ' im Bericht')

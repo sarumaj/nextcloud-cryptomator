@@ -1,5 +1,5 @@
 import { i as e } from "./cryptomator_vaults-rolldown-runtime-BIlKYjNY.mjs";
-import { t } from "./cryptomator_vaults-zip-DEm0WMso.mjs";
+import { t } from "./cryptomator_vaults-zip-Cb7zHMXh.mjs";
 import { n, r, t as i } from "./cryptomator_vaults-sandbox-CllzWuqe.mjs";
 // src/office.js
 var a = /* @__PURE__ */ e(t()), o = {
@@ -214,7 +214,6 @@ function ee(e, t, n) {
 				let e = t.theme.colors[t.map[a] ?? a];
 				r = e ? O(e) : null;
 			}
-			break;
 		}
 	}
 	if (!r) return null;

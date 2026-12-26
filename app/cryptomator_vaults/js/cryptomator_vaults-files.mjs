@@ -1,5 +1,5 @@
 import { i as e, t } from "./cryptomator_vaults-rolldown-runtime-BIlKYjNY.mjs";
-import { A as n, F as r, G as i, N as a, P as o, R as s, S as c, T as l, W as u, _ as d, b as f, c as p, g as m, j as h, l as g, v as _, x as ee, y as v, z as te } from "./cryptomator_vaults-common-DqpdOhFU.mjs";
+import { A as n, F as r, G as i, N as a, P as o, R as s, S as c, T as l, W as u, _ as d, b as f, c as p, g as m, j as h, l as g, v as _, x as ee, y as v, z as te } from "./cryptomator_vaults-common-Bh53MebP.mjs";
 // src/l10n.js
 var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 	(function(e, n) {
@@ -136,10 +136,9 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 			}
 		}
 		async function b(e, t, n) {
-			let r = await e.mac(/* @__PURE__ */ new Uint8Array(16));
+			let r = await e.mac(/* @__PURE__ */ new Uint8Array(16)), i;
 			for (let n of t) r = y(te(r), await e.mac(n));
-			let i;
-			if (n.length >= 16) i = n.slice(), i.set(y(i.subarray(i.length - 16), r), i.length - 16);
+			if (n.length >= 16) (i = n.slice()).set(y(i.subarray(i.length - 16), r), i.length - 16);
 			else {
 				let e = /* @__PURE__ */ new Uint8Array(16);
 				e.set(n), e[n.length] = 128, i = y(te(r), e);
@@ -198,22 +197,22 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				for (; r < e.length;) await n(e[r++]);
 			}));
 		}
-		let se = ".cryptomator-vaults-";
-		function T(t) {
+		let T = ".cryptomator-vaults-";
+		function E(t) {
 			return e.getRandomValues(new Uint8Array(t));
 		}
-		function E() {
+		function D() {
 			return e.randomUUID();
 		}
-		async function ce(e) {
+		async function se(e) {
 			return new Uint8Array(await t.digest("SHA-256", e));
 		}
-		let le = {
+		let ce = {
 			HS256: "SHA-256",
 			HS384: "SHA-384",
 			HS512: "SHA-512"
-		}, ue = 2 ** 15, de = "masterkeyfile:";
-		async function fe(e, r, i, a, o) {
+		}, le = 2 ** 15, ue = "masterkeyfile:";
+		async function de(e, r, i, a, o) {
 			let s = await v(n.encode(String(e).normalize("NFC")), r, i, a, 1, 32);
 			try {
 				return await t.importKey("raw", s, "AES-KW", !1, o);
@@ -221,9 +220,9 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				s.fill(0);
 			}
 		}
-		async function pe(e, n) {
+		async function et(e, n) {
 			if (e.version !== 999) throw new i("unsupported-format", "key file version " + e.version);
-			let r = await fe(n, a(e.scryptSalt), e.scryptCostParam, e.scryptBlockSize, ["unwrapKey"]), o;
+			let r = await de(n, a(e.scryptSalt), e.scryptCostParam, e.scryptBlockSize, ["unwrapKey"]), o;
 			try {
 				let n = async (e) => new Uint8Array(await t.exportKey("raw", await t.unwrapKey("raw", a(e), r, "AES-KW", {
 					name: "HMAC",
@@ -236,14 +235,14 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 			} catch {
 				throw new i("wrong-password");
 			}
-			if (!await he(o.macRaw, e)) throw o.encRaw.fill(0), o.macRaw.fill(0), new i("corrupt", "the key file's version does not authenticate");
+			if (!await nt(o.macRaw, e)) throw o.encRaw.fill(0), o.macRaw.fill(0), new i("corrupt", "the key file's version does not authenticate");
 			return o;
 		}
-		function me(e) {
+		function tt(e) {
 			let t = /* @__PURE__ */ new Uint8Array(4);
 			return new DataView(t.buffer).setInt32(0, e), t;
 		}
-		async function he(e, n) {
+		async function nt(e, n) {
 			let r;
 			try {
 				r = a(String(n.versionMac ?? ""));
@@ -254,10 +253,10 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				name: "HMAC",
 				hash: "SHA-256"
 			}, !1, ["verify"]);
-			return t.verify("HMAC", i, r, me(n.version));
+			return t.verify("HMAC", i, r, tt(n.version));
 		}
-		async function ge({ encRaw: e, macRaw: r }, i, a = ue) {
-			let o = T(8), c = await fe(i, o, a, 8, ["wrapKey"]), l = async (e) => new Uint8Array(await t.wrapKey("raw", await t.importKey("raw", e, {
+		async function rt({ encRaw: e, macRaw: r }, i, a = le) {
+			let o = E(8), c = await de(i, o, a, 8, ["wrapKey"]), l = async (e) => new Uint8Array(await t.wrapKey("raw", await t.importKey("raw", e, {
 				name: "HMAC",
 				hash: "SHA-256"
 			}, !0, ["sign"]), c, "AES-KW")), u = await t.importKey("raw", r, {
@@ -270,17 +269,17 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				scryptBlockSize: 8,
 				primaryMasterKey: s(await l(e)),
 				hmacMasterKey: s(await l(r)),
-				versionMac: s(new Uint8Array(await t.sign("HMAC", u, me(999))))
+				versionMac: s(new Uint8Array(await t.sign("HMAC", u, tt(999))))
 			};
 			return n.encode(JSON.stringify(d, null, 2));
 		}
-		async function _e({ encRaw: e, macRaw: r }, i, a) {
+		async function it({ encRaw: e, macRaw: r }, i, a) {
 			let s = (e) => o(n.encode(JSON.stringify(e)), !1), c = s({
 				kid: i,
 				typ: "JWT",
 				alg: "HS256"
 			}) + "." + s({
-				jti: E(),
+				jti: D(),
 				format: 8,
 				cipherCombo: a,
 				shorteningThreshold: 220
@@ -290,8 +289,8 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 			}, !1, ["sign"]);
 			return c + "." + o(new Uint8Array(await t.sign("HMAC", l, n.encode(c))), !1);
 		}
-		async function ve(e, { encRaw: r, macRaw: i }) {
-			let a = Object.hasOwn(le, e.header.alg) ? le[e.header.alg] : null;
+		async function at(e, { encRaw: r, macRaw: i }) {
+			let a = Object.hasOwn(ce, e.header.alg) ? ce[e.header.alg] : null;
 			if (a === null) return !1;
 			let o = await t.importKey("raw", u(r, i), {
 				name: "HMAC",
@@ -299,22 +298,22 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 			}, !1, ["verify"]);
 			return t.verify("HMAC", o, e.signature, n.encode(e.signed));
 		}
-		let ye = Array.from({ length: 256 }, (e, t) => {
+		let ot = Array.from({ length: 256 }, (e, t) => {
 			let n = t;
 			for (let e = 0; e < 8; e++) n = n & 1 ? 0xedb88320 ^ n >>> 1 : n >>> 1;
 			return n >>> 0;
 		});
-		function be(e) {
+		function st(e) {
 			let t = 0xffffffff;
-			for (let n of e) t = ye[(t ^ n) & 255] ^ t >>> 8;
+			for (let n of e) t = ot[(t ^ n) & 255] ^ t >>> 8;
 			return (t ^ 0xffffffff) >>> 0;
 		}
-		function xe(e, t) {
-			let n = be(e), r = u(e, new Uint8Array([n & 255, n >>> 8 & 255])), i = [];
+		function O(e, t) {
+			let n = st(e), r = u(e, new Uint8Array([n & 255, n >>> 8 & 255])), i = [];
 			for (let e = 0; e < r.length; e += 3) i.push(t[r[e] << 4 | r[e + 1] >> 4], t[(r[e + 1] & 15) << 8 | r[e + 2]]);
 			return r.fill(0), i.join(" ");
 		}
-		function D(e, t) {
+		function k(e, t) {
 			let n = new Map(t.map((e, t) => [e, t])), r = String(e).trim().toLowerCase().split(/\s+/).filter(Boolean);
 			if (r.length !== 44) throw new i("invalid-recovery-key", r.length + " words, not 44");
 			let a = r.find((e) => !n.has(e));
@@ -328,27 +327,27 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 					i & 255
 				], e / 2 * 3);
 			}
-			let s = o.slice(0, 64), c = be(s);
+			let s = o.slice(0, 64), c = st(s);
 			if (o[64] !== (c & 255) || o[65] !== (c >>> 8 & 255)) throw new i("invalid-recovery-key", "its check sum does not match");
 			return s;
 		}
-		async function O(e, t) {
-			let n = await ce(t);
+		async function A(e, t) {
+			let n = await se(t);
 			return e + "." + [...n.slice(0, 4)].map((e) => e.toString(16).padStart(2, "0").toUpperCase()).join("") + ".bkup";
 		}
-		async function k(e) {
+		async function ct(e) {
 			let t;
 			try {
-				t = M(r.decode(await e.read(j)));
+				t = N(r.decode(await e.read(M)));
 			} catch (e) {
 				throw e instanceof i ? e : new i("unsupported-format", "vault.cryptomator unreadable: " + e.message);
 			}
 			let { header: n, payload: a } = t;
 			if (a.format !== 8) throw new i("unsupported-format", "vault format " + a.format);
 			if (!(a.cipherCombo in S)) throw new i("unsupported-format", "cipher combination " + a.cipherCombo);
-			if (!Object.hasOwn(le, n.alg)) throw new i("unsupported-format", "signature " + n.alg);
+			if (!Object.hasOwn(ce, n.alg)) throw new i("unsupported-format", "signature " + n.alg);
 			let o = String(n.kid || "");
-			if (!o.startsWith(de)) throw new i("unsupported-key", o);
+			if (!o.startsWith(ue)) throw new i("unsupported-key", o);
 			let s = o.slice(14);
 			if (!/^[^/\\]+$/.test(s)) throw new i("unsupported-key", o);
 			return {
@@ -356,13 +355,13 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				name: s
 			};
 		}
-		function A(e) {
+		function j(e) {
 			let t = String(e).normalize("NFC");
 			if (t === "" || t === "." || t === ".." || /[/\\\u0000-\u001f\u007f]/.test(t) || t.length > 255) throw new i("invalid-name", t);
 			return t;
 		}
-		let j = "vault.cryptomator";
-		function M(e) {
+		let M = "vault.cryptomator";
+		function N(e) {
 			let t = e.trim().split(".");
 			if (t.length !== 3) throw new i("unsupported-format", "vault.cryptomator is not a JWT");
 			let n = (e) => JSON.parse(r.decode(a(e)));
@@ -373,15 +372,15 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				signature: a(t[2])
 			};
 		}
-		function N(...e) {
+		function P(...e) {
 			return e.filter((e) => e !== "").join("/");
 		}
-		class P {
+		class F {
 			constructor(e, t, n) {
 				this.storage = e, this.config = t, this.masterkeyFile = n, this.keys = null;
 			}
 			static async open(e) {
-				let { config: t, name: n } = await k(e), i = JSON.parse(r.decode(await e.read(n))), a = new P(e, t, i);
+				let { config: t, name: n } = await ct(e), i = JSON.parse(r.decode(await e.read(n))), a = new F(e, t, i);
 				return a.masterkeyName = n, a;
 			}
 			get scheme() {
@@ -391,7 +390,7 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				return this.keys !== null;
 			}
 			async unlock(e) {
-				let t = await pe(this.masterkeyFile, e);
+				let t = await et(this.masterkeyFile, e);
 				try {
 					await this.useKeys(t);
 				} finally {
@@ -399,7 +398,7 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				}
 			}
 			async useKeys({ encRaw: e, macRaw: n }) {
-				if (!await ve(this.config, {
+				if (!await at(this.config, {
 					encRaw: e,
 					macRaw: n
 				})) throw new i("corrupt", "vault.cryptomator is not signed with this key");
@@ -418,71 +417,71 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				if (!(r in S)) throw new i("unsupported-format", "cipher combination " + r);
 				let a = "masterkey.cryptomator";
 				for (let t of [
-					j,
+					M,
 					a,
 					"d"
 				]) if (await e.stat(t)) throw new i("exists-other", t);
 				let o = {
-					encRaw: T(32),
-					macRaw: T(32)
+					encRaw: E(32),
+					macRaw: E(32)
 				};
 				try {
-					await e.write(a, await ge(o, t), { create: !0 }), await e.write(j, n.encode(await _e(o, de + a, r)), { create: !0 });
-					let i = await P.open(e);
+					await e.write(a, await rt(o, t), { create: !0 }), await e.write(M, n.encode(await it(o, ue + a, r)), { create: !0 });
+					let i = await F.open(e);
 					await i.useKeys(o);
 					let s = await i.dirPath("");
-					await e.mkdir("d", { existsOk: !0 }), await e.mkdir(s.split("/").slice(0, 2).join("/"), { existsOk: !0 }), await e.mkdir(s, { existsOk: !0 }), await e.write(N(s, "dirid.c9r"), await i.encryptContents(/* @__PURE__ */ new Uint8Array()), { create: !0 });
+					await e.mkdir("d", { existsOk: !0 }), await e.mkdir(s.split("/").slice(0, 2).join("/"), { existsOk: !0 }), await e.mkdir(s, { existsOk: !0 }), await e.write(P(s, "dirid.c9r"), await i.encryptContents(/* @__PURE__ */ new Uint8Array()), { create: !0 });
 				} finally {
 					o.encRaw.fill(0), o.macRaw.fill(0);
 				}
-				let s = await P.open(e);
+				let s = await F.open(e);
 				return await s.unlock(t), s;
 			}
 			async changePassword(e, t) {
 				if (typeof this.storage.write != "function") throw new i("read-only");
-				let n = this.masterkeyName, a = await this.storage.read(n), o = JSON.parse(r.decode(a)), s = await pe(o, e);
+				let n = this.masterkeyName, a = await this.storage.read(n), o = JSON.parse(r.decode(a)), s = await et(o, e);
 				try {
-					await this.replaceKeyFile(n, a, await ge(s, t, o.scryptCostParam), s, t);
+					await this.replaceKeyFile(n, a, await rt(s, t, o.scryptCostParam), s, t);
 				} finally {
 					s.encRaw.fill(0), s.macRaw.fill(0);
 				}
 			}
 			async replaceKeyFile(e, t, n, a, o) {
-				t && await this.storage.write(await O(e, t), t), await this.storage.write(e, n, { create: !t });
+				t && await this.storage.write(await A(e, t), t), await this.storage.write(e, n, { create: !t });
 				let s = JSON.parse(r.decode(await this.storage.read(e))), c = null;
 				try {
-					c = await pe(s, o);
+					c = await et(s, o);
 				} catch {}
 				let l = c !== null && f(c.encRaw, a.encRaw) && f(c.macRaw, a.macRaw);
 				if (c?.encRaw.fill(0), c?.macRaw.fill(0), !l) throw t && await this.storage.write(e, t), new i("corrupt", "the new key file does not read back");
 				this.masterkeyFile = s;
 			}
 			async recoveryKey(e, t) {
-				let n = await pe(JSON.parse(r.decode(await this.storage.read(this.masterkeyName))), e), i = u(n.encRaw, n.macRaw);
+				let n = await et(JSON.parse(r.decode(await this.storage.read(this.masterkeyName))), e), i = u(n.encRaw, n.macRaw);
 				try {
-					return xe(i, t);
+					return O(i, t);
 				} finally {
 					i.fill(0), n.encRaw.fill(0), n.macRaw.fill(0);
 				}
 			}
 			static async resetPassword(e, t, n, r) {
 				if (typeof e.write != "function") throw new i("read-only");
-				let { config: a, name: o } = await k(e), s = D(t, r), c = {
+				let { config: a, name: o } = await ct(e), s = k(t, r), c = {
 					encRaw: s.slice(0, 32),
 					macRaw: s.slice(32)
 				};
 				s.fill(0);
 				try {
-					if (!await ve(a, c)) throw new i("invalid-recovery-key", "it is not this vault's");
+					if (!await at(a, c)) throw new i("invalid-recovery-key", "it is not this vault's");
 					let t = await e.read(o).catch((e) => {
 						if (e?.code === "not-found") return null;
 						throw e;
-					}), r = new P(e, a, null);
-					r.masterkeyName = o, await r.replaceKeyFile(o, t, await ge(c, n), c, n);
+					}), r = new F(e, a, null);
+					r.masterkeyName = o, await r.replaceKeyFile(o, t, await rt(c, n), c, n);
 				} finally {
 					c.encRaw.fill(0), c.macRaw.fill(0);
 				}
-				let l = await P.open(e);
+				let l = await F.open(e);
 				return await l.unlock(n), l;
 			}
 			lock() {
@@ -494,7 +493,7 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 			async dirPath(e) {
 				if (this.requireKeys(), !this.dirPaths.has(e)) {
 					let r = await this.siv.encrypt(n.encode(e), []), i = l(new Uint8Array(await t.digest("SHA-1", r)));
-					this.dirPaths.set(e, N("d", i.slice(0, 2), i.slice(2)));
+					this.dirPaths.set(e, P("d", i.slice(0, 2), i.slice(2)));
 				}
 				return this.dirPaths.get(e);
 			}
@@ -535,7 +534,7 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 			}
 			async resolveConflict(e, t, n) {
 				if (typeof this.storage.move != "function") return null;
-				let r = n.found.extracted + ".c9r", i = N(e, r);
+				let r = n.found.extracted + ".c9r", i = P(e, r);
 				try {
 					try {
 						return await this.storage.move(n.path, i), this.describe(e, {
@@ -562,7 +561,7 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				return await this.storage.remove(e), null;
 			}
 			async compareTypeFile(e, t, n, r, i) {
-				let a = (e) => this.storage.read(N(e, n)).then((e) => e.subarray(0, r), (e) => {
+				let a = (e) => this.storage.read(P(e, n)).then((e) => e.subarray(0, r), (e) => {
 					if (e?.code === "not-found") return /* @__PURE__ */ new Uint8Array();
 					throw e;
 				}), [o, s] = await Promise.all([a(e), a(t)]), c = i ? r : 1, l = o.length >= c, u = s.length >= c;
@@ -577,7 +576,7 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				let i = r.found.name, a = i.lastIndexOf("."), s = a > 0 ? i.slice(a) : "", c = a > 0 ? i.slice(0, a) : i, l = r.entry.name, u = l.indexOf(r.found.extracted) + r.found.extracted.length, d = l.slice(u, l.length - 4), f = this.config.payload.shorteningThreshold ?? 220, p = Math.trunc((f - 4) / 4) * 3 - 16 - s.length, m = d.slice(0, Math.min(d.length, Math.trunc(p / 2))), h = c.slice(0, Math.max(0, Math.min(c.length, p - Math.max(4, m.length)))), g = [h + m + s];
 				for (let e = 1; e < 10; e++) g.push(h + " (" + e + ")" + s);
 				for (let i of g) {
-					let a = o(await this.siv.encrypt(n.encode(i), [n.encode(t)]), !0) + ".c9r", s = N(e, a);
+					let a = o(await this.siv.encrypt(n.encode(i), [n.encode(t)]), !0) + ".c9r", s = P(e, a);
 					if (await this.storage.stat(s) === null) return await this.storage.move(r.path, s), this.describe(e, {
 						...r.entry,
 						name: a
@@ -586,18 +585,18 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				return null;
 			}
 			async describe(e, t, n) {
-				let r = N(e, t.name), i = await this.describeEntry(e, t, n, r);
+				let r = P(e, t.name), i = await this.describeEntry(e, t, n, r);
 				return i !== null && t.mtime && !i.mtime && (i.mtime = t.mtime), i;
 			}
 			async describeEntry(e, t, n, i) {
 				try {
 					if (t.name.endsWith(".c9s") && t.isDir) {
-						let e = await this.decryptName(r.decode(await this.storage.read(N(i, "name.c9s"))).trim(), n), t = await this.storage.list(i), a = t.find((e) => e.name === "contents.c9r");
+						let e = await this.decryptName(r.decode(await this.storage.read(P(i, "name.c9s"))).trim(), n), t = await this.storage.list(i), a = t.find((e) => e.name === "contents.c9r");
 						return a ? {
 							name: e,
 							type: "file",
 							size: C(this.scheme, a.size),
-							path: N(i, "contents.c9r"),
+							path: P(i, "contents.c9r"),
 							mtime: a.mtime
 						} : this.describeNode(e, i, t.map((e) => e.name));
 					}
@@ -630,7 +629,7 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				let a = async (e) => {
 					if (n !== null && !n.includes(e)) return null;
 					try {
-						return await this.storage.read(N(t, e));
+						return await this.storage.read(P(t, e));
 					} catch (e) {
 						if (e instanceof i && e.code === "not-found") return null;
 						throw e;
@@ -716,12 +715,12 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				let i = await this.dirPath(e), a = o(await this.siv.encrypt(n.encode(r), [n.encode(e)]), !0) + ".c9r", s = this.config.payload.shorteningThreshold ?? 220;
 				return a.length > s ? {
 					folder: i,
-					path: N(i, o(new Uint8Array(await t.digest("SHA-1", n.encode(a))), !0) + ".c9s"),
+					path: P(i, o(new Uint8Array(await t.digest("SHA-1", n.encode(a))), !0) + ".c9s"),
 					long: !0,
 					fullName: a
 				} : {
 					folder: i,
-					path: N(i, a),
+					path: P(i, a),
 					long: !1,
 					fullName: a
 				};
@@ -735,7 +734,7 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 			}
 			async startEncryption() {
 				this.requireKeys();
-				let e = S[this.scheme], n = this.scheme === "SIV_GCM", r = T(e.nonce), i = T(32), a = u((/* @__PURE__ */ new Uint8Array(8)).fill(255), i), o;
+				let e = S[this.scheme], n = this.scheme === "SIV_GCM", r = E(e.nonce), i = E(32), a = u((/* @__PURE__ */ new Uint8Array(8)).fill(255), i), o;
 				if (n) o = u(r, new Uint8Array(await t.encrypt({
 					name: "AES-GCM",
 					iv: r
@@ -754,7 +753,7 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				return {
 					header: o,
 					async encryptChunk(i, a) {
-						let o = T(e.nonce);
+						let o = E(e.nonce);
 						if (n) return u(o, new Uint8Array(await t.encrypt({
 							name: "AES-GCM",
 							iv: o,
@@ -788,7 +787,7 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 					let l = await e.read(s, Math.min(s + i, e.size));
 					for (let e = 0; e < l.length; e += x, c++) {
 						let n = await r.encryptChunk(c, l.subarray(e, Math.min(e + x, l.length)));
-						a.push(n), o += n.length, o >= t && (yield u(...a), a = [], o = 0);
+						a.push(n), (o += n.length) >= t && (yield u(...a), a = [], o = 0);
 					}
 					n?.(Math.min(s + i, e.size), e.size);
 				}
@@ -809,11 +808,11 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 			}
 			async writeFileStream(e, t, r, a = {}) {
 				this.requireWritable();
-				let { replace: o = !1, onProgress: s, partSize: c = 0xa00000 } = a, l = (e) => (t, n) => s?.(e, t, n), u = A(t), d = await this.entryPath(e, u), f = await this.existing(d);
+				let { replace: o = !1, onProgress: s, partSize: c = 0xa00000 } = a, l = (e) => (t, n) => s?.(e, t, n), u = j(t), d = await this.entryPath(e, u), f = await this.existing(d);
 				if (f !== null && (f !== "file" || !o)) throw new i(f === "file" ? "exists" : "exists-other", u);
-				let p = this.encryptedSize(r.size), m = d.long ? N(d.path, "contents.c9r") : d.path, h = this.stagingPath(), g = d.long && f === null, _ = g ? N(h, "contents.c9r") : h;
+				let p = this.encryptedSize(r.size), m = d.long ? P(d.path, "contents.c9r") : d.path, h = this.stagingPath(), g = d.long && f === null, _ = g ? P(h, "contents.c9r") : h;
 				try {
-					g && (await this.storage.mkdir(h), await this.storage.write(N(h, "name.c9s"), n.encode(d.fullName), { create: !0 })), await this.storage.writeParts(_, p, this.encryptedParts(r, c, l("upload")), { create: !0 }), await this.checkStoredStream(_, r, l("verify")), g ? await this.storage.move(h, d.path) : await this.storage.move(h, m, { overwrite: f !== null });
+					g && (await this.storage.mkdir(h), await this.storage.write(P(h, "name.c9s"), n.encode(d.fullName), { create: !0 })), await this.storage.writeParts(_, p, this.encryptedParts(r, c, l("upload")), { create: !0 }), await this.checkStoredStream(_, r, l("verify")), g ? await this.storage.move(h, d.path) : await this.storage.move(h, m, { overwrite: f !== null });
 				} catch (e) {
 					throw await this.storage.remove(h).catch(() => {}), e;
 				}
@@ -848,19 +847,19 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				if (n.size > 0 && n.size < t.header) throw new i("corrupt", "file header too short");
 				let r = C(this.scheme, n.size), a = x + t.overhead, o = /* @__PURE__ */ new Map(), s = (e, t) => {
 					o.delete(e), o.set(e, t);
-				}, c = null, l = () => (c ??= this.storage.readRange(e.path, 0, t.header).then(async (e) => {
+				}, c = null, l = () => ((c ??= this.storage.readRange(e.path, 0, t.header).then(async (e) => {
 					let n = e.subarray(0, t.nonce);
 					return {
 						nonce: n,
 						contentKey: await this.decryptHeader(e, n)
 					};
-				}), c.catch(() => {
+				})).catch(() => {
 					c = null;
 				}), c);
 				return {
 					size: r,
 					read: async (i, c) => {
-						if (i = Math.max(0, i), c = Math.min(c, r), c <= i) return /* @__PURE__ */ new Uint8Array();
+						if (i = Math.max(0, i), (c = Math.min(c, r)) <= i) return /* @__PURE__ */ new Uint8Array();
 						let u = Math.floor(i / x), d = Math.ceil(c / x), f = u;
 						for (; f < d && o.has(f);) s(f, o.get(f)), f++;
 						if (f < d) {
@@ -881,19 +880,19 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				};
 			}
 			stagingPath() {
-				return se + E() + ".tmp";
+				return T + D() + ".tmp";
 			}
 			async removeLeftovers({ olderThan: e = 864e5, now: t = Date.now() } = {}) {
 				if (this.requireKeys(), typeof this.storage.write != "function") return [];
 				let n = [];
-				for (let r of await this.storage.list("")) r.name.startsWith(se) && r.name.endsWith(".tmp") && r.mtime && t - r.mtime.getTime() >= e && (await this.storage.remove(r.name), n.push(r.name));
+				for (let r of await this.storage.list("")) r.name.startsWith(T) && r.name.endsWith(".tmp") && r.mtime && t - r.mtime.getTime() >= e && (await this.storage.remove(r.name), n.push(r.name));
 				return n;
 			}
 			async stageAndMove(e, t, n) {
 				let r = this.stagingPath();
 				await this.storage.mkdir(r);
 				try {
-					for (let [e, n] of Object.entries(t)) await this.storage.write(N(r, e), n, { create: !0 });
+					for (let [e, n] of Object.entries(t)) await this.storage.write(P(r, e), n, { create: !0 });
 					n && await n(r), await this.storage.move(r, e.path);
 				} catch (e) {
 					throw await this.storage.remove(r).catch(() => {}), e;
@@ -906,19 +905,19 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				} catch (e) {
 					throw new i("corrupt", "the stored file does not decrypt: " + e.message);
 				}
-				if (!f(await ce(a), t)) throw new i("corrupt", "the stored file differs from the one written");
+				if (!f(await se(a), t)) throw new i("corrupt", "the stored file differs from the one written");
 			}
 			async writeFile(e, t, r, a = {}) {
 				this.requireWritable();
-				let { replace: o = !1, onProgress: s } = a, c = (e) => (t, n) => s?.(e, t, n), l = A(t), u = await this.entryPath(e, l), d = await this.existing(u);
+				let { replace: o = !1, onProgress: s } = a, c = (e) => (t, n) => s?.(e, t, n), l = j(t), u = await this.entryPath(e, l), d = await this.existing(u);
 				if (d !== null && (d !== "file" || !o)) throw new i(d === "file" ? "exists" : "exists-other", l);
-				let p = await ce(r), m = await this.encryptContents(r, c("encrypt"));
-				if (!f(await ce(await this.decryptContents(m)), p)) throw new i("corrupt", "the encryption does not read back");
-				let h = u.long ? N(u.path, "contents.c9r") : u.path;
+				let p = await se(r), m = await this.encryptContents(r, c("encrypt"));
+				if (!f(await se(await this.decryptContents(m)), p)) throw new i("corrupt", "the encryption does not read back");
+				let h = u.long ? P(u.path, "contents.c9r") : u.path;
 				if (u.long && d === null) return await this.stageAndMove(u, {
 					"name.c9s": n.encode(u.fullName),
 					"contents.c9r": m
-				}, (e) => this.checkStored(N(e, "contents.c9r"), p, c("verify"))), {
+				}, (e) => this.checkStored(P(e, "contents.c9r"), p, c("verify"))), {
 					name: l,
 					path: h,
 					size: r.length
@@ -940,12 +939,12 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 			}
 			async createDirectory(e, t) {
 				this.requireWritable();
-				let r = A(t), a = await this.entryPath(e, r);
+				let r = j(t), a = await this.entryPath(e, r);
 				if (await this.existing(a) !== null) throw new i("exists-other", r);
-				let o = E(), s = await this.dirPath(o);
+				let o = D(), s = await this.dirPath(o);
 				await this.storage.mkdir(s.split("/").slice(0, 2).join("/"), { existsOk: !0 }), await this.storage.mkdir(s);
 				try {
-					await this.storage.write(N(s, "dirid.c9r"), await this.encryptContents(n.encode(o)), { create: !0 });
+					await this.storage.write(P(s, "dirid.c9r"), await this.encryptContents(n.encode(o)), { create: !0 });
 					let e = { "dir.c9r": n.encode(o) };
 					a.long && (e["name.c9s"] = n.encode(a.fullName)), await this.stageAndMove(a, e);
 				} catch (e) {
@@ -973,7 +972,7 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				};
 			}
 			async findEntry(e, t) {
-				let n = A(t), r = await this.entryPath(e, n), a = await this.existing(r);
+				let n = j(t), r = await this.entryPath(e, n), a = await this.existing(r);
 				if (a === null) return null;
 				if (a === "unknown") throw new i("corrupt", "the entry of " + n + " is neither file, folder nor link");
 				return {
@@ -983,13 +982,13 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				};
 			}
 			async entryDirId(e) {
-				return r.decode(await this.storage.read(N(e.path, "dir.c9r"))).trim();
+				return r.decode(await this.storage.read(P(e.path, "dir.c9r"))).trim();
 			}
 			async moveEntry(e, t, n, r, a = {}) {
 				this.requireWritable();
 				let o = await this.findEntry(e, t);
 				if (o === null) throw new i("not-found", String(t));
-				let s = A(r ?? o.name);
+				let s = j(r ?? o.name);
 				if (e === n && s === o.name) return { name: s };
 				if (o.kind === "dir" && e !== n) {
 					let e = a.ancestors;
@@ -1006,9 +1005,9 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 					file: "contents.c9r",
 					dir: "dir.c9r",
 					link: "symlink.c9r"
-				}[e.kind], s = e.long || e.kind !== "file" ? N(e.path, o) : e.path, c = t.long || e.kind !== "file" ? N(a, o) : a;
+				}[e.kind], s = e.long || e.kind !== "file" ? P(e.path, o) : e.path, c = t.long || e.kind !== "file" ? P(a, o) : a;
 				try {
-					if (c !== a && await this.storage.mkdir(a), await this.storage.copy(s, c), t.long && await this.storage.write(N(a, "name.c9s"), n.encode(t.fullName), { create: !0 }), e.kind !== "dir") await this.decryptContents(await this.storage.read(c));
+					if (c !== a && await this.storage.mkdir(a), await this.storage.copy(s, c), t.long && await this.storage.write(P(a, "name.c9s"), n.encode(t.fullName), { create: !0 }), e.kind !== "dir") await this.decryptContents(await this.storage.read(c));
 					else if (r.decode(await this.storage.read(c)).trim() !== await this.entryDirId(e)) throw new i("corrupt", "the copied folder entry differs");
 					await this.storage.move(a, t.path);
 				} catch (e) {
@@ -1019,7 +1018,7 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				let t = [e];
 				for (let n of await this.list(e)) if (n.type === "dir") t.push(...await this.subtree(n.dirId));
 				else if (n.type === "broken" && n.path.endsWith(".c9r")) {
-					let e = await this.storage.read(N(n.path, "dir.c9r")).then((e) => r.decode(e).trim(), () => null);
+					let e = await this.storage.read(P(n.path, "dir.c9r")).then((e) => r.decode(e).trim(), () => null);
 					e !== null && t.push(...await this.subtree(e));
 				}
 				return t;
@@ -1057,15 +1056,15 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 					}
 				}, a = /* @__PURE__ */ new Map([["", null]]), o = /* @__PURE__ */ new Map(), s = [];
 				for (let e of (await i("d")).filter((e) => e.isDir)) for (let t of (await i("d/" + e.name)).filter((e) => e.isDir)) {
-					let r = N("d", e.name, t.name), a = await i(r);
+					let r = P("d", e.name, t.name), a = await i(r);
 					o.set(r, a.some((e) => !e.isDir && e.name === "dirid.c9r"));
-					for (let e of a) e.isDir ? s.push(N(r, e.name)) : e.name === "dir.c9r" && n("LooseDirFile", "INFO", N(r, e.name), { fixable: !0 });
+					for (let e of a) e.isDir ? s.push(P(r, e.name)) : e.name === "dir.c9r" && n("LooseDirFile", "INFO", P(r, e.name), { fixable: !0 });
 				}
 				let c = 0;
 				await oe(s, 8, async (t) => {
 					let o = t.split("/").pop(), l = o.endsWith(".c9r"), u = o.endsWith(".c9s"), d = await i(t), f = (e) => d.find((t) => !t.isDir && t.name === e), p = f("dir.c9r");
 					if (p) {
-						let e = N(t, "dir.c9r");
+						let e = P(t, "dir.c9r");
 						if (!l && !u) n("LooseDirFile", "INFO", e, { fixable: !0 });
 						else if (p.size > 36) n("ObeseDirFile", "CRITICAL", e);
 						else if (p.size === 0) n("EmptyDirFile", "CRITICAL", e, { fixable: !0 });
@@ -1106,7 +1105,7 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				return t.sort((e, t) => l[e.severity] - l[t.severity] || e.kind.localeCompare(t.kind) || e.path.localeCompare(t.path));
 			}
 			async checkShortened(e, i, a) {
-				let s = N(e, "name.c9s");
+				let s = P(e, "name.c9s");
 				if (!i) {
 					a("MissingLongName", "CRITICAL", e);
 					return;
@@ -1146,11 +1145,11 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 					case "MissingContentDir":
 					case "MissingDirIdBackup": {
 						let r = await this.dirPath(e.dirId);
-						await this.storage.mkdir(t(r), { existsOk: !0 }), await this.storage.mkdir(r, { existsOk: !0 }), await this.storage.write(N(r, "dirid.c9r"), await this.encryptContents(n.encode(e.dirId)), { create: !0 });
+						await this.storage.mkdir(t(r), { existsOk: !0 }), await this.storage.mkdir(r, { existsOk: !0 }), await this.storage.write(P(r, "dirid.c9r"), await this.encryptContents(n.encode(e.dirId)), { create: !0 });
 						return;
 					}
 					case "LongShortNamesMismatch":
-						await this.storage.move(e.path, N(t(e.path), e.expected));
+						await this.storage.move(e.path, P(t(e.path), e.expected));
 						return;
 					case "TrailingBytesInNameFile":
 						await this.storage.write(e.path, n.encode(e.longName.slice(0, e.longName.indexOf(".c9r") + 4)));
@@ -1165,17 +1164,17 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				}
 			}
 			async adoptOrphan(e) {
-				let a = N(await this.dirPath(""), await this.encryptedName("LOST+FOUND", "")), s = N(a, "dir.c9r");
+				let a = P(await this.dirPath(""), await this.encryptedName("LOST+FOUND", "")), s = P(a, "dir.c9r");
 				if (await this.storage.stat(s)) {
 					if (r.decode(await this.storage.read(s)) !== w) throw new i("exists-other", "/LOST+FOUND");
 				} else await this.storage.mkdir(a, { existsOk: !0 }), await this.storage.write(s, n.encode(w), { create: !0 });
 				let c = await this.ensureContentDir(w);
 				if (c === e) return;
-				let l = N(c, await this.encryptedName(e.split("/").slice(1).join(""), w)), u = N(l, "dir.c9r"), d;
-				await this.storage.stat(u) ? d = r.decode(await this.storage.read(u)) : (d = E(), await this.storage.mkdir(l, { existsOk: !0 }), await this.storage.write(u, n.encode(d), { create: !0 }));
+				let l = P(c, await this.encryptedName(e.split("/").slice(1).join(""), w)), u = P(l, "dir.c9r"), d;
+				await this.storage.stat(u) ? d = r.decode(await this.storage.read(u)) : (d = D(), await this.storage.mkdir(l, { existsOk: !0 }), await this.storage.write(u, n.encode(d), { create: !0 }));
 				let f = await this.ensureContentDir(d), p = null;
 				try {
-					p = r.decode(await this.decryptContents(await this.storage.read(N(e, "dirid.c9r"))));
+					p = r.decode(await this.decryptContents(await this.storage.read(P(e, "dirid.c9r"))));
 				} catch {}
 				let m = Math.floor(Math.random() * 65536).toString(32), h = {
 					file: 0,
@@ -1184,9 +1183,9 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 				}, g = "_withVeryLongName".repeat(11), _ = await this.storage.list(e);
 				for (let i of _) {
 					if (i.name.length < 28 || !(i.name.endsWith(".c9r") || i.name.endsWith(".c9s"))) continue;
-					let a = i.name.endsWith(".c9s"), s = N(e, i.name), c = null;
+					let a = i.name.endsWith(".c9s"), s = P(e, i.name), c = null;
 					if (p !== null) try {
-						let e = a ? r.decode(await this.storage.read(N(s, "name.c9s"))) : i.name;
+						let e = a ? r.decode(await this.storage.read(P(s, "name.c9s"))) : i.name;
 						c = await this.decryptName(e, p);
 					} catch {}
 					if (c === null) {
@@ -1196,11 +1195,11 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 					let l = await this.encryptedName(c, d);
 					if (a) {
 						let e = o(new Uint8Array(await t.digest("SHA-1", n.encode(l))), !0) + ".c9s";
-						await this.storage.move(s, N(f, e)), await this.storage.write(N(f, e, "name.c9s"), n.encode(l));
-					} else await this.storage.move(s, N(f, l));
+						await this.storage.move(s, P(f, e)), await this.storage.write(P(f, e, "name.c9s"), n.encode(l));
+					} else await this.storage.move(s, P(f, l));
 				}
-				await this.storage.remove(N(e, "dirid.c9r"));
-				for (let t of await this.storage.list(e)) await this.storage.move(N(e, t.name), N(f, t.name));
+				await this.storage.remove(P(e, "dirid.c9r"));
+				for (let t of await this.storage.list(e)) await this.storage.move(P(e, t.name), P(f, t.name));
 				await this.storage.remove(e);
 			}
 			async encryptedName(e, t) {
@@ -1208,24 +1207,24 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 			}
 			async ensureContentDir(e) {
 				let t = await this.dirPath(e);
-				return await this.storage.mkdir(t.split("/").slice(0, 2).join("/"), { existsOk: !0 }), await this.storage.mkdir(t, { existsOk: !0 }), await this.storage.stat(N(t, "dirid.c9r")) || await this.storage.write(N(t, "dirid.c9r"), await this.encryptContents(n.encode(e)), { create: !0 }), t;
+				return await this.storage.mkdir(t.split("/").slice(0, 2).join("/"), { existsOk: !0 }), await this.storage.mkdir(t, { existsOk: !0 }), await this.storage.stat(P(t, "dirid.c9r")) || await this.storage.write(P(t, "dirid.c9r"), await this.encryptContents(n.encode(e)), { create: !0 }), t;
 			}
 		}
 		return {
-			Vault: P,
+			Vault: F,
 			VaultError: i,
 			cleartextSize: C,
-			checkName: A,
+			checkName: j,
 			scrypt: v,
 			Siv: ie,
 			Cmac: ne,
 			base32Encode: l,
 			base64UrlEncode: o,
 			base64Decode: a,
-			encodeRecoveryKey: xe,
-			decodeRecoveryKey: D,
-			VAULT_CONFIG: j,
-			STAGING_PREFIX: se
+			encodeRecoveryKey: O,
+			decodeRecoveryKey: k,
+			VAULT_CONFIG: M,
+			STAGING_PREFIX: T
 		};
 	});
 })))()), ne = "cryptomator_vaults";
@@ -1236,15 +1235,15 @@ function re(e, t, n, r) {
 	return g(ne, e, t, n, r, { escape: !1 });
 }
 // src/stream.js
-var ie = new URL(n("cryptomator_vaults", "js", "stream-worker.js"), window.location.href).href, x = new URL("stream/", ie).href, S = 1e4, C = 1e4, ae = 18e5, w = /* @__PURE__ */ new Map(), oe = null, se = null, T = null;
-function E() {
-	return oe ??= ce().catch(() => !1);
+var ie = new URL(n("cryptomator_vaults", "js", "stream-worker.js"), window.location.href).href, x = new URL("stream/", ie).href, S = 1e4, C = 1e4, ae = 18e5, w = /* @__PURE__ */ new Map(), oe = null, T = null, E = null;
+function D() {
+	return oe ??= se().catch(() => !1);
 }
-async function ce() {
-	return !window.isSecureContext || !("serviceWorker" in navigator) ? !1 : (navigator.serviceWorker.addEventListener("message", pe), navigator.serviceWorker.startMessages(), se = await navigator.serviceWorker.register(ie, { scope: x }), await le(ue(se), S), le(de(), S));
+async function se() {
+	return !window.isSecureContext || !("serviceWorker" in navigator) ? !1 : (navigator.serviceWorker.addEventListener("message", et), navigator.serviceWorker.startMessages(), T = await navigator.serviceWorker.register(ie, { scope: x }), await ce(le(T), S), ce(ue(), S));
 }
-var le = (e, t) => Promise.race([e, new Promise((e, n) => setTimeout(() => n(/* @__PURE__ */ Error("timeout")), t))]);
-function ue(e) {
+var ce = (e, t) => Promise.race([e, new Promise((e, n) => setTimeout(() => n(/* @__PURE__ */ Error("timeout")), t))]);
+function le(e) {
 	if (e.active) return Promise.resolve();
 	let t = e.installing || e.waiting;
 	return new Promise((e, n) => {
@@ -1253,9 +1252,9 @@ function ue(e) {
 		});
 	});
 }
-function de() {
+function ue() {
 	return new Promise((e) => {
-		let t = fe(x + "probe");
+		let t = de(x + "probe");
 		t.addEventListener("load", () => {
 			let n = !1;
 			try {
@@ -1265,11 +1264,11 @@ function de() {
 		}), document.body.append(t);
 	});
 }
-function fe(e) {
+function de(e) {
 	let t = document.createElement("iframe");
 	return t.hidden = !0, t.setAttribute("aria-hidden", "true"), t.src = e, t;
 }
-function pe(e) {
+function et(e) {
 	let t = e.ports?.[0];
 	if (e.data?.type !== "cryptomator-stream" || !t || e.source?.scriptURL !== ie) return;
 	let n = w.get(e.data.id);
@@ -1279,10 +1278,10 @@ function pe(e) {
 		name: n.name,
 		kind: n.kind
 	}) : e.data.op === "read" && (n.read = Date.now(), n.file.read(e.data.start, e.data.end).then((r) => {
-		t.postMessage({ bytes: r }, [r.buffer]), n.kind === "download" && e.data.end >= n.file.size && setTimeout(() => he(e.data.id), 6e4);
+		t.postMessage({ bytes: r }, [r.buffer]), n.kind === "download" && e.data.end >= n.file.size && setTimeout(() => nt(e.data.id), 6e4);
 	}, (e) => t.postMessage({ error: e?.message || String(e) }))) : t.postMessage({ unknown: !0 });
 }
-function me(e, t, n, r) {
+function tt(e, t, n, r) {
 	let i = Array.from(crypto.getRandomValues(/* @__PURE__ */ new Uint8Array(16)), (e) => e.toString(16).padStart(2, "0")).join("");
 	return w.set(i, {
 		file: e,
@@ -1290,40 +1289,37 @@ function me(e, t, n, r) {
 		type: n,
 		kind: r,
 		read: Date.now()
-	}), T ??= setInterval(() => {
+	}), E ??= setInterval(() => {
 		let e = Date.now();
-		for (let [t, n] of w) n.kind === "download" && e - n.read > ae && he(t);
-		se?.active?.postMessage({ type: "cryptomator-keepalive" });
+		for (let [t, n] of w) n.kind === "download" && e - n.read > ae && nt(t);
+		T?.active?.postMessage({ type: "cryptomator-keepalive" });
 	}, C), {
 		id: i,
 		frame: x + i + "/frame",
 		url: x + i + "/file"
 	};
 }
-function he(e) {
+function nt(e) {
 	let t = w.get(e);
-	w.delete(e), t?.frame?.remove(), w.size === 0 && T && (clearInterval(T), T = null);
+	w.delete(e), t?.frame?.remove(), w.size === 0 && E && (clearInterval(E), E = null);
 }
-function ge() {
-	for (let e of [...w.keys()]) he(e);
-}
-function _e(e, t) {
-	let { id: n, url: r } = me(e, t, "application/octet-stream", "download"), i = fe(r + "?download");
-	w.get(n).frame = i, document.body.append(i), e.size === 0 && setTimeout(() => he(n), 6e4);
+function rt(e, t) {
+	let { id: n, url: r } = tt(e, t, "application/octet-stream", "download"), i = de(r + "?download");
+	w.get(n).frame = i, document.body.append(i), e.size === 0 && setTimeout(() => nt(n), 6e4);
 }
 // src/dialogs.js
-var ve = 0x6400000, ye = 5242880, be = [
+var it = 0x6400000, at = 5242880, ot = [
 	"video",
 	"audio",
 	"pdf"
-], xe = /* @__PURE__ */ new Set();
-function D(e, t, n) {
+], st = /* @__PURE__ */ new Set();
+function O(e, t, n) {
 	let r = document.createElement(e);
 	for (let [e, n] of Object.entries(t || {})) n != null && n !== !1 && (e === "class" ? r.className = n : e.startsWith("on") ? r.addEventListener(e.slice(2), n) : r.setAttribute(e, n === !0 ? "" : n));
 	for (let e of [].concat(n ?? [])) e != null && e !== !1 && r.append(e instanceof Node ? e : document.createTextNode(String(e)));
 	return r;
 }
-function O(e) {
+function k(e) {
 	if (window.OC?.Util?.humanFileSize) return window.OC.Util.humanFileSize(e);
 	let t = [
 		"B",
@@ -1335,17 +1331,19 @@ function O(e) {
 	for (; n >= 1024 && r < t.length - 1;) n /= 1024, r++;
 	return (r === 0 ? n : n.toFixed(1)) + " " + t[r];
 }
-function k(e, t) {
+function A(e, t) {
 	let n = URL.createObjectURL(new Blob([e], { type: t }));
-	return xe.add(n), n;
+	return st.add(n), n;
 }
-function A() {
-	for (let e of xe) URL.revokeObjectURL(e);
-	xe.clear(), N(), ge();
+function ct() {
+	for (let e of st) URL.revokeObjectURL(e);
+	st.clear(), N(), function() {
+		for (let e of [...w.keys()]) nt(e);
+	}();
 }
 function j(e, t) {
-	let n = D("a", {
-		href: k(t, "application/octet-stream"),
+	let n = O("a", {
+		href: A(t, "application/octet-stream"),
 		download: e
 	});
 	document.body.append(n), n.click(), n.remove();
@@ -1359,7 +1357,7 @@ function N() {
 }
 function P(e, t, n) {
 	N();
-	let r = D("div", {
+	let r = O("div", {
 		class: "cryptomator-dialog",
 		role: "dialog",
 		"aria-modal": "true",
@@ -1370,21 +1368,21 @@ function P(e, t, n) {
 		onclick: (e) => {
 			e.target === r && N();
 		}
-	}, D("div", { class: "cryptomator-dialog__panel" }, t));
+	}, O("div", { class: "cryptomator-dialog__panel" }, t));
 	return M = {
 		dialog: r,
 		onClose: n
 	}, document.body.append(r), r;
 }
 function F(e, t) {
-	return D("p", {
+	return O("p", {
 		class: "cryptomator-notice" + (t ? " cryptomator-notice--" + t : ""),
 		role: t === "error" ? "alert" : null
 	}, e);
 }
-function Se(e, t, n) {
+function lt(e, t, n) {
 	return new Promise((r) => {
-		let i = !1, a = D("input", {
+		let i = !1, a = O("input", {
 			type: "text",
 			name: "username",
 			autocomplete: "username",
@@ -1393,20 +1391,20 @@ function Se(e, t, n) {
 			"aria-label": b("Vault")
 		});
 		a.value = n;
-		let o = D("input", {
+		let o = O("input", {
 			type: "password",
 			name: "password",
 			autocomplete: "current-password",
 			required: !0,
 			"aria-label": b("Password")
-		}), s = D("div", { "aria-live": "polite" }), c = D("button", {
+		}), s = O("div", { "aria-live": "polite" }), c = O("button", {
 			type: "submit",
 			class: "primary"
 		}, b("Unlock"));
 		P(e, [
-			D("h2", {}, b("Unlock {vault}", { vault: e })),
+			O("h2", {}, b("Unlock {vault}", { vault: e })),
 			F(b("The password and the vault's keys stay in this browser tab: the server only sends the encrypted files.")),
-			D("form", {
+			O("form", {
 				class: "cryptomator-unlock",
 				name: "cryptomator-unlock",
 				method: "post",
@@ -1421,10 +1419,10 @@ function Se(e, t, n) {
 					}
 				}
 			}, [
-				D("label", {}, [b("Vault"), a]),
-				D("label", {}, [b("Password"), o]),
+				O("label", {}, [b("Vault"), a]),
+				O("label", {}, [b("Password"), o]),
 				c,
-				D("button", {
+				O("button", {
 					type: "button",
 					onclick: N
 				}, b("Cancel"))
@@ -1435,7 +1433,7 @@ function Se(e, t, n) {
 		}), o.focus();
 	});
 }
-var Ce = [
+var ut = [
 	"png",
 	"jpg",
 	"jpeg",
@@ -1444,7 +1442,7 @@ var Ce = [
 	"avif",
 	"bmp",
 	"svg"
-], we = {
+], dt = {
 	mp4: "video/mp4",
 	m4v: "video/mp4",
 	webm: "video/webm",
@@ -1452,7 +1450,7 @@ var Ce = [
 	ogv: "video/ogg",
 	mkv: "video/x-matroska",
 	"3gp": "video/3gpp"
-}, Te = {
+}, en = {
 	mp3: "audio/mpeg",
 	m4a: "audio/mp4",
 	m4b: "audio/mp4",
@@ -1463,25 +1461,22 @@ var Ce = [
 	weba: "audio/webm",
 	wav: "audio/wav",
 	flac: "audio/flac"
-}, Ee = /* @__PURE__ */ "txt.csv.tsv.json.log.xml.yml.yaml.ini.conf.cfg.toml.js.ts.py.sh.php.java.go.rs.c.h.css.html.htm.vcf.ics.tex".split(".");
-function De(e) {
-	return Oe(e).kind !== "none";
-}
-function Oe(e) {
+}, tn = /* @__PURE__ */ "txt.csv.tsv.json.log.xml.yml.yaml.ini.conf.cfg.toml.js.ts.py.sh.php.java.go.rs.c.h.css.html.htm.vcf.ics.tex".split(".");
+function nn(e) {
 	let t = (/\.([^.]+)$/.exec(e)?.[1] ?? "").toLowerCase();
-	return Ce.includes(t) ? {
+	return ut.includes(t) ? {
 		kind: "image",
 		type: t === "svg" ? "image/svg+xml" : "image/" + (t === "jpg" ? "jpeg" : t)
 	} : t === "pdf" ? {
 		kind: "pdf",
 		type: "application/pdf"
-	} : t in we ? {
+	} : t in dt ? {
 		kind: "video",
-		type: we[t]
-	} : t in Te ? {
+		type: dt[t]
+	} : t in en ? {
 		kind: "audio",
-		type: Te[t]
-	} : Ee.includes(t) ? {
+		type: en[t]
+	} : tn.includes(t) ? {
 		kind: "text",
 		type: "text/plain"
 	} : t === "docx" ? { kind: "docx" } : [
@@ -1494,73 +1489,73 @@ function Oe(e) {
 		"ods"
 	].includes(t) ? { kind: "sheet" } : { kind: "none" };
 }
-var ke = {
-	docx: async (e) => (await import("./cryptomator_vaults-documents-B9IFXtrz.mjs")).docxPage(e),
-	sheet: async (e) => (await import("./cryptomator_vaults-documents-B9IFXtrz.mjs")).sheetPage(e),
-	pptx: async (e) => (await import("./cryptomator_vaults-office-CMgnBMDW.mjs")).pptxPage(e),
-	odp: async (e) => (await import("./cryptomator_vaults-office-CMgnBMDW.mjs")).odpPage(e),
-	odt: async (e) => (await import("./cryptomator_vaults-office-CMgnBMDW.mjs")).odtPage(e),
-	markdown: async (e) => (await import("./cryptomator_vaults-previews-yRlw9hnH.mjs")).markdownPage(e),
-	zip: async (e) => (await import("./cryptomator_vaults-previews-yRlw9hnH.mjs")).zipPage(e)
+var rn = {
+	docx: async (e) => (await import("./cryptomator_vaults-documents-DiF8AjRl.mjs")).docxPage(e),
+	sheet: async (e) => (await import("./cryptomator_vaults-documents-DiF8AjRl.mjs")).sheetPage(e),
+	pptx: async (e) => (await import("./cryptomator_vaults-office-CgVKaSsL.mjs")).pptxPage(e),
+	odp: async (e) => (await import("./cryptomator_vaults-office-CgVKaSsL.mjs")).odpPage(e),
+	odt: async (e) => (await import("./cryptomator_vaults-office-CgVKaSsL.mjs")).odtPage(e),
+	markdown: async (e) => (await import("./cryptomator_vaults-previews-BdpXLxZ4.mjs")).markdownPage(e),
+	zip: async (e) => (await import("./cryptomator_vaults-previews-BdpXLxZ4.mjs")).zipPage(e)
 };
-function Ae(e) {
-	return e in ke || e === "heic";
+function an(e) {
+	return e in rn || e === "heic";
 }
-async function je(e, t, n) {
-	return e.kind === "heic" ? D("img", {
+async function on(e, t, n) {
+	return e.kind === "heic" ? O("img", {
 		class: "cryptomator-preview",
-		src: k(await (await import("./cryptomator_vaults-previews-yRlw9hnH.mjs")).heicToPng(t), "image/png"),
+		src: A(await (await import("./cryptomator_vaults-previews-BdpXLxZ4.mjs")).heicToPng(t), "image/png"),
 		alt: n
-	}) : D("iframe", {
+	}) : O("iframe", {
 		class: "cryptomator-preview cryptomator-preview--frame cryptomator-preview--document",
 		sandbox: "",
 		referrerpolicy: "no-referrer",
 		title: n,
-		srcdoc: await ke[e.kind](t)
+		srcdoc: await rn[e.kind](t)
 	});
 }
-function Me(e, t, n) {
+function sn(e, t, n) {
 	switch (e.kind) {
-		case "image": return D("img", {
+		case "image": return O("img", {
 			class: "cryptomator-preview",
-			src: k(t, e.type),
+			src: A(t, e.type),
 			alt: n
 		});
-		case "pdf": return D("iframe", {
+		case "pdf": return O("iframe", {
 			class: "cryptomator-preview cryptomator-preview--frame",
-			src: k(t, e.type),
+			src: A(t, e.type),
 			title: n
 		});
-		case "video": return D("video", {
+		case "video": return O("video", {
 			class: "cryptomator-preview",
-			src: k(t, e.type),
+			src: A(t, e.type),
 			controls: !0
 		});
-		case "audio": return D("audio", {
+		case "audio": return O("audio", {
 			class: "cryptomator-preview",
-			src: k(t, e.type),
+			src: A(t, e.type),
 			controls: !0
 		});
-		case "text": return D("pre", { class: "cryptomator-preview cryptomator-preview--text" }, new TextDecoder("utf-8").decode(t));
+		case "text": return O("pre", { class: "cryptomator-preview cryptomator-preview--text" }, new TextDecoder("utf-8").decode(t));
 		default: return F(b("No preview for this file. Download it to open it."));
 	}
 }
-async function Ne(e, t, n, r, i) {
-	let a = Oe(e);
-	if (i && be.includes(a.kind) && await E()) return Pe(e, t, a, i, r);
-	let o = a.kind !== "none" && t <= (a.kind === "text" ? ye : ve);
-	if (!o && t > 0x40000000 && !window.confirm(b("This file is {size}. Your browser holds it twice while decrypting. Continue?", { size: O(t) }))) return;
-	let s = D("progress", {
+async function cn(e, t, n, r, i) {
+	let a = nn(e);
+	if (i && ot.includes(a.kind) && await D()) return ln(e, t, a, i, r);
+	let o = a.kind !== "none" && t <= (a.kind === "text" ? at : it);
+	if (!o && t > 0x40000000 && !window.confirm(b("This file is {size}. Your browser holds it twice while decrypting. Continue?", { size: k(t) }))) return;
+	let s = O("progress", {
 		max: 1,
 		value: 0
-	}), c = D("div", { class: "cryptomator-dialog__body" }, [F(b("Decrypting …")), s]), l = D("button", {
+	}), c = O("div", { class: "cryptomator-dialog__body" }, [F(b("Decrypting …")), s]), l = O("button", {
 		type: "button",
 		disabled: !0
-	}, b("Download")), u = P(e, [D("div", { class: "cryptomator-dialog__head" }, [
-		D("h2", {}, e),
-		D("span", { class: "cryptomator-dialog__meta" }, O(t)),
+	}, b("Download")), u = P(e, [O("div", { class: "cryptomator-dialog__head" }, [
+		O("h2", {}, e),
+		O("span", { class: "cryptomator-dialog__meta" }, k(t)),
 		l,
-		D("button", {
+		O("button", {
 			type: "button",
 			class: "cryptomator-dialog__close",
 			onclick: N
@@ -1575,59 +1570,59 @@ async function Ne(e, t, n, r, i) {
 		});
 		if (M?.dialog !== u) return;
 		if (l.disabled = !1, l.addEventListener("click", () => j(e, t)), !o) c.replaceChildren(F(b("No preview for this file. Download it to open it.")));
-		else if (Ae(a.kind)) {
+		else if (an(a.kind)) {
 			c.replaceChildren(F(b("Preparing the preview …")));
 			try {
-				let n = await je(a, t, e);
+				let n = await on(a, t, e);
 				M?.dialog === u && c.replaceChildren(n);
 			} catch (e) {
 				M?.dialog === u && c.replaceChildren(F(b("This document cannot be previewed: {detail}. Download it to open it.", { detail: e.message }), "error"));
 			}
-		} else c.replaceChildren(Me(a, t, e));
+		} else c.replaceChildren(sn(a, t, e));
 	} catch (e) {
 		M?.dialog === u && c.replaceChildren(F(r(e), "error"));
 	}
 }
-async function Pe(e, t, n, r, i) {
-	let a = null, o = D("div", { class: "cryptomator-dialog__body" }, F(b("Decrypting …"))), s = D("button", {
+async function ln(e, t, n, r, i) {
+	let a = null, o = O("div", { class: "cryptomator-dialog__body" }, F(b("Decrypting …"))), s = O("button", {
 		type: "button",
 		disabled: !0
-	}, b("Download")), c = P(e, [D("div", { class: "cryptomator-dialog__head" }, [
-		D("h2", {}, e),
-		D("span", { class: "cryptomator-dialog__meta" }, O(t)),
+	}, b("Download")), c = P(e, [O("div", { class: "cryptomator-dialog__head" }, [
+		O("h2", {}, e),
+		O("span", { class: "cryptomator-dialog__meta" }, k(t)),
 		s,
-		D("button", {
+		O("button", {
 			type: "button",
 			class: "cryptomator-dialog__close",
 			onclick: N
 		}, b("Close"))
-	]), o], () => a && he(a.id));
+	]), o], () => a && nt(a.id));
 	c.querySelector(".cryptomator-dialog__close").focus();
 	try {
 		let t = await r();
 		if (M?.dialog !== c) return;
-		if (a = me(t, e, n.type, n.kind), s.disabled = !1, s.addEventListener("click", () => _e(t, e)), n.kind === "pdf") {
-			o.replaceChildren(D("iframe", {
+		if (a = tt(t, e, n.type, n.kind), s.disabled = !1, s.addEventListener("click", () => rt(t, e)), n.kind === "pdf") {
+			o.replaceChildren(O("iframe", {
 				class: "cryptomator-preview cryptomator-preview--frame",
 				src: a.url,
 				title: e
 			}));
 			return;
 		}
-		let i = D("div", { "aria-live": "polite" }), l = D("iframe", {
+		let i = O("div", { "aria-live": "polite" }), l = O("iframe", {
 			class: "cryptomator-preview cryptomator-preview--frame cryptomator-preview--stream cryptomator-preview--" + n.kind,
 			src: a.frame,
 			title: e,
 			allow: "autoplay; fullscreen",
 			allowfullscreen: !0,
-			onload: () => Fe(l, n.kind, i)
+			onload: () => un(l, n.kind, i)
 		});
 		o.replaceChildren(i, l);
 	} catch (e) {
 		M?.dialog === c && o.replaceChildren(F(i(e), "error"));
 	}
 }
-function Fe(e, t, n) {
+function un(e, t, n) {
 	let r = e.contentDocument?.querySelector(t);
 	if (!r) return;
 	let i = () => n.replaceChildren(F(b("Your browser cannot play this file. Download it to open it."), "error"));
@@ -1638,19 +1633,19 @@ function Fe(e, t, n) {
 		r.readyState >= 1 ? e() : r.addEventListener("loadedmetadata", e, { once: !0 });
 	}
 }
-function Ie(e, t, n, { initial: r = "", action: i = b("Create") } = {}) {
+function dn(e, t, n, { initial: r = "", action: i = b("Create") } = {}) {
 	return new Promise((a) => {
-		let o = !1, s = D("input", {
+		let o = !1, s = O("input", {
 			type: "text",
 			required: !0,
 			"aria-label": t,
 			autocomplete: "off"
 		});
 		s.value = r;
-		let c = D("div", { "aria-live": "polite" });
+		let c = O("div", { "aria-live": "polite" });
 		P(e, [
-			D("h2", {}, e),
-			D("form", {
+			O("h2", {}, e),
+			O("form", {
 				class: "cryptomator-unlock",
 				onsubmit: (e) => {
 					e.preventDefault();
@@ -1664,12 +1659,12 @@ function Ie(e, t, n, { initial: r = "", action: i = b("Create") } = {}) {
 					N(), a(r);
 				}
 			}, [
-				D("label", {}, [t, s]),
-				D("button", {
+				O("label", {}, [t, s]),
+				O("button", {
 					type: "submit",
 					class: "primary"
 				}, i),
-				D("button", {
+				O("button", {
 					type: "button",
 					onclick: N
 				}, b("Cancel"))
@@ -1682,31 +1677,31 @@ function Ie(e, t, n, { initial: r = "", action: i = b("Create") } = {}) {
 		s.setSelectionRange(0, l > 0 ? l : r.length);
 	});
 }
-function Le(e, t, n) {
+function er(e, t, n) {
 	return new Promise((r) => {
 		let i = !1;
 		P(e, [
-			D("h2", {}, e),
+			O("h2", {}, e),
 			F(t),
-			D("div", { class: "cryptomator-choices" }, [D("button", {
+			O("div", { class: "cryptomator-choices" }, [O("button", {
 				type: "button",
 				class: "error primary",
 				onclick: () => {
 					i = !0, N();
 				}
-			}, n), D("button", {
+			}, n), O("button", {
 				type: "button",
 				onclick: N
 			}, b("Cancel"))])
 		], () => r(i)), document.querySelector(".cryptomator-dialog button:last-child")?.focus();
 	});
 }
-function Re(e, t, n, r, i) {
+function tr(e, t, n, r, i) {
 	return new Promise((a) => {
 		let o = null, s = [{
 			name: t,
 			dirId: ""
-		}], c = D("ol", { class: "cryptomator-crumbs" }), l = D("ul", { class: "cryptomator-folders" }), u = D("button", {
+		}], c = O("ol", { class: "cryptomator-crumbs" }), l = O("ul", { class: "cryptomator-folders" }), u = O("button", {
 			type: "button",
 			class: "primary",
 			onclick: () => {
@@ -1716,7 +1711,7 @@ function Re(e, t, n, r, i) {
 				}, N();
 			}
 		}, i), d = async () => {
-			c.replaceChildren(...s.map((e, t) => D("li", {}, t === s.length - 1 ? D("span", { "aria-current": "page" }, e.name) : D("button", {
+			c.replaceChildren(...s.map((e, t) => O("li", {}, t === s.length - 1 ? O("span", { "aria-current": "page" }, e.name) : O("button", {
 				type: "button",
 				onclick: () => {
 					s = s.slice(0, t + 1), d();
@@ -1724,7 +1719,7 @@ function Re(e, t, n, r, i) {
 			}, e.name)))), l.replaceChildren(F(b("Loading …")));
 			try {
 				let e = (await n(s[s.length - 1].dirId)).sort((e, t) => e.name.localeCompare(t.name));
-				l.replaceChildren(...e.length ? e.map((e) => D("li", {}, D("button", {
+				l.replaceChildren(...e.length ? e.map((e) => O("li", {}, O("button", {
 					type: "button",
 					class: "cryptomator-folders__item",
 					disabled: r.has(e.dirId),
@@ -1737,55 +1732,55 @@ function Re(e, t, n, r, i) {
 			}
 		};
 		P(e, [
-			D("h2", {}, e),
-			D("nav", {}, c),
-			D("div", { class: "cryptomator-dialog__body" }, l),
-			D("div", { class: "cryptomator-choices" }, [u, D("button", {
+			O("h2", {}, e),
+			O("nav", {}, c),
+			O("div", { class: "cryptomator-dialog__body" }, l),
+			O("div", { class: "cryptomator-choices" }, [u, O("button", {
 				type: "button",
 				onclick: N
 			}, b("Cancel"))])
 		], () => a(o)), d();
 	});
 }
-function ze(e) {
-	let t = D("ul", { class: "cryptomator-uploads" }), n = D("progress", {
+function nr(e) {
+	let t = O("ul", { class: "cryptomator-uploads" }), n = O("progress", {
 		max: 1,
 		value: 0
-	}), r = D("div", { "aria-live": "polite" }), i = D("div", {
+	}), r = O("div", { "aria-live": "polite" }), i = O("div", {
 		class: "cryptomator-question",
 		hidden: !0
-	}), a = !1, o = D("button", {
+	}), a = !1, o = O("button", {
 		type: "button",
 		onclick: () => {
 			a = !0, o.disabled = !0, o.textContent = b("Stopping after this file …");
 		}
-	}, b("Stop")), s = D("button", {
+	}, b("Stop")), s = O("button", {
 		type: "button",
 		class: "primary",
 		hidden: !0,
 		onclick: N
 	}, b("Close"));
 	return P(e, [
-		D("div", { class: "cryptomator-dialog__head" }, [
-			D("h2", {}, e),
+		O("div", { class: "cryptomator-dialog__head" }, [
+			O("h2", {}, e),
 			o,
 			s
 		]),
 		n,
 		i,
-		D("div", { class: "cryptomator-dialog__body" }, t),
+		O("div", { class: "cryptomator-dialog__body" }, t),
 		r
 	]), {
 		get stopped() {
 			return a;
 		},
 		file(e) {
-			let n = D("span", { class: "cryptomator-dialog__meta" }, b("Waiting")), r = D("progress", {
+			let n = O("span", { class: "cryptomator-dialog__meta" }, b("Waiting")), r = O("progress", {
 				max: 1,
 				value: 0
 			});
-			return t.append(D("li", {}, [
-				D("span", { class: "cryptomator-uploads__name" }, e),
+			return t.append(O("li", {}, [
+				O("span", { class: "cryptomator-uploads__name" }, e),
 				n,
 				r
 			])), {
@@ -1802,25 +1797,25 @@ function ze(e) {
 				let o = (e) => () => {
 					i.hidden = !0, i.replaceChildren(), a(e);
 				};
-				i.replaceChildren(D("h3", {}, b("“{name}” already exists", { name: e })), F(n || b("Replace the file in the vault with the one you chose? The vault keeps no copy of the old one; Nextcloud's versions keep its encrypted file.")), D("div", { class: "cryptomator-choices" }, [
-					D("button", {
+				i.replaceChildren(O("h3", {}, b("“{name}” already exists", { name: e })), F(n || b("Replace the file in the vault with the one you chose? The vault keeps no copy of the old one; Nextcloud's versions keep its encrypted file.")), O("div", { class: "cryptomator-choices" }, [
+					O("button", {
 						type: "button",
 						class: "primary",
 						onclick: o("replace")
 					}, b("Replace")),
-					D("button", {
+					O("button", {
 						type: "button",
 						onclick: o("skip")
 					}, b("Skip")),
-					t > 1 ? D("button", {
+					t > 1 ? O("button", {
 						type: "button",
 						onclick: o("replace-all")
 					}, b("Replace all")) : null,
-					t > 1 ? D("button", {
+					t > 1 ? O("button", {
 						type: "button",
 						onclick: o("skip-all")
 					}, b("Skip all")) : null,
-					D("button", {
+					O("button", {
 						type: "button",
 						onclick: o("cancel")
 					}, r || b("Cancel upload"))
@@ -1835,20 +1830,20 @@ function ze(e) {
 		}
 	};
 }
-function Be({ title: e, intro: t, fields: n, action: r, working: i, run: a }) {
+function rr({ title: e, intro: t, fields: n, action: r, working: i, run: a }) {
 	return new Promise((o) => {
-		let s = null, c = {}, l = D("div", { "aria-live": "polite" }), u = D("button", {
+		let s = null, c = {}, l = O("div", { "aria-live": "polite" }), u = O("button", {
 			type: "submit",
 			class: "primary"
 		}, r), d = n.map((e) => {
-			let t = e.type === "textarea" ? D("textarea", {
+			let t = e.type === "textarea" ? O("textarea", {
 				name: e.name,
 				rows: 4,
 				required: !0,
 				spellcheck: "false",
 				autocomplete: "off",
 				class: "cryptomator-form__words"
-			}) : D("input", {
+			}) : O("input", {
 				type: e.type ?? "text",
 				name: e.name,
 				autocomplete: e.autocomplete ?? "off",
@@ -1856,12 +1851,12 @@ function Be({ title: e, intro: t, fields: n, action: r, working: i, run: a }) {
 				readonly: e.readonly || null,
 				class: e.account ? "cryptomator-unlock__account" : null
 			});
-			return t.value = e.value ?? "", c[e.name] = t, D("label", {}, [e.label, t]);
+			return t.value = e.value ?? "", c[e.name] = t, O("label", {}, [e.label, t]);
 		});
 		P(e, [
-			D("h2", {}, e),
+			O("h2", {}, e),
 			...t ? [].concat(t).map((e) => F(e)) : [],
-			D("form", {
+			O("form", {
 				class: "cryptomator-unlock cryptomator-form",
 				method: "post",
 				action: "#",
@@ -1874,7 +1869,7 @@ function Be({ title: e, intro: t, fields: n, action: r, working: i, run: a }) {
 						u.disabled = !1, l.replaceChildren(F(e.message, "error"));
 					}
 				}
-			}, [...d, D("div", { class: "cryptomator-choices" }, [u, D("button", {
+			}, [...d, O("div", { class: "cryptomator-choices" }, [u, O("button", {
 				type: "button",
 				onclick: N
 			}, b("Cancel"))])]),
@@ -1885,21 +1880,21 @@ function Be({ title: e, intro: t, fields: n, action: r, working: i, run: a }) {
 		}), Object.values(c).find((e) => !e.readOnly)?.focus();
 	});
 }
-function Ve(e, t, { created: n = !1 } = {}) {
+function ir(e, t, { created: n = !1 } = {}) {
 	return new Promise((r) => {
-		let i = D("div", {
+		let i = O("div", {
 			class: "cryptomator-recovery-key",
 			tabindex: "0"
-		}, t), a = D("span", {
+		}, t), a = O("span", {
 			class: "cryptomator-dialog__meta",
 			"aria-live": "polite"
 		});
 		P(b("Recovery key"), [
-			D("h2", {}, b(n ? "{vault} is ready" : "Recovery key of {vault}", { vault: e })),
+			O("h2", {}, b(n ? "{vault} is ready" : "Recovery key of {vault}", { vault: e })),
 			F(b("With this recovery key you can set a new password if you forget the one you have, here or in Cryptomator. Anyone who has it can open the vault: keep it on paper or in your password manager, not in this cloud.")),
 			i,
-			D("div", { class: "cryptomator-choices" }, [
-				D("button", {
+			O("div", { class: "cryptomator-choices" }, [
+				O("button", {
 					type: "button",
 					onclick: async () => {
 						try {
@@ -1910,7 +1905,7 @@ function Ve(e, t, { created: n = !1 } = {}) {
 					}
 				}, b("Copy")),
 				a,
-				D("button", {
+				O("button", {
 					type: "button",
 					class: "primary",
 					onclick: N
@@ -1921,8 +1916,8 @@ function Ve(e, t, { created: n = !1 } = {}) {
 		}), i.focus();
 	});
 }
-function He(e, { check: t, describe: n, repair: r }) {
-	let i = D("div", { class: "cryptomator-dialog__body" }), a = D("div", { "aria-live": "polite" }), o = D("progress", {
+function ar(e, { check: t, describe: n, repair: r }) {
+	let i = O("div", { class: "cryptomator-dialog__body" }), a = O("div", { "aria-live": "polite" }), o = O("progress", {
 		max: 1,
 		value: 0
 	}), s = {
@@ -1944,13 +1939,13 @@ function He(e, { check: t, describe: n, repair: r }) {
 			a.replaceChildren(F(b("The vault is healthy: the check found nothing to repair.")));
 			return;
 		}
-		i.append(D("ul", { class: "cryptomator-findings" }, e.map((e) => D("li", {}, [
-			D("span", { class: "cryptomator-findings__severity cryptomator-findings__severity--" + e.severity.toLowerCase() }, s[e.severity]),
-			D("span", {}, n(e)),
-			D("code", { class: "cryptomator-dialog__meta" }, e.path)
+		i.append(O("ul", { class: "cryptomator-findings" }, e.map((e) => O("li", {}, [
+			O("span", { class: "cryptomator-findings__severity cryptomator-findings__severity--" + e.severity.toLowerCase() }, s[e.severity]),
+			O("span", {}, n(e)),
+			O("code", { class: "cryptomator-dialog__meta" }, e.path)
 		]))));
 		let l = e.filter((e) => e.fixable), u = [];
-		l.length && u.push(D("button", {
+		l.length && u.push(O("button", {
 			type: "button",
 			class: "primary",
 			onclick: async (e) => {
@@ -1963,10 +1958,10 @@ function He(e, { check: t, describe: n, repair: r }) {
 				}
 				await c();
 			}
-		}, b("Repair {count}", { count: l.length }))), a.replaceChildren(F(l.length === e.length ? b("Each of these can be repaired, as Cryptomator's health check repairs it.") : b("{count} of these can be repaired, as Cryptomator's health check repairs them; the others need Cryptomator or a backup.", { count: l.length })), D("div", { class: "cryptomator-choices" }, u));
+		}, b("Repair {count}", { count: l.length }))), a.replaceChildren(F(l.length === e.length ? b("Each of these can be repaired, as Cryptomator's health check repairs it.") : b("{count} of these can be repaired, as Cryptomator's health check repairs them; the others need Cryptomator or a backup.", { count: l.length })), O("div", { class: "cryptomator-choices" }, u));
 	};
 	P(b("Health check"), [
-		D("div", { class: "cryptomator-dialog__head" }, [D("h2", {}, b("Health check of {vault}", { vault: e })), D("button", {
+		O("div", { class: "cryptomator-dialog__head" }, [O("h2", {}, b("Health check of {vault}", { vault: e })), O("button", {
 			type: "button",
 			onclick: N
 		}, b("Close"))]),
@@ -1976,13 +1971,10 @@ function He(e, { check: t, describe: n, repair: r }) {
 	]), c();
 }
 // src/storage.js
-var { VaultError: I } = y.default, Ue = "DAV:", We = "http://owncloud.org/ns", Ge = "http://nextcloud.org/ns", Ke = "<?xml version=\"1.0\"?><d:propfind xmlns:d=\"DAV:\" xmlns:oc=\"http://owncloud.org/ns\" xmlns:nc=\"http://nextcloud.org/ns\"><d:prop><d:resourcetype/><d:getcontentlength/><d:getlastmodified/><d:getetag/><oc:permissions/><nc:upload_time/></d:prop></d:propfind>", qe = 20971520, Je = 0xa00000;
-function Ye() {
-	return window.OC && window.OC.requestToken || document.head.dataset.requesttoken || "";
-}
+var { VaultError: I } = y.default, or = "DAV:", sr = "http://owncloud.org/ns", cr = "http://nextcloud.org/ns", lr = "<?xml version=\"1.0\"?><d:propfind xmlns:d=\"DAV:\" xmlns:oc=\"http://owncloud.org/ns\" xmlns:nc=\"http://nextcloud.org/ns\"><d:prop><d:resourcetype/><d:getcontentlength/><d:getlastmodified/><d:getetag/><oc:permissions/><nc:upload_time/></d:prop></d:propfind>", ur = 20971520, dr = 0xa00000;
 function L(e) {
 	return {
-		requesttoken: Ye(),
+		requesttoken: window.OC && window.OC.requestToken || document.head.dataset.requesttoken || "",
 		"X-Requested-With": "XMLHttpRequest",
 		...e || {}
 	};
@@ -1990,41 +1982,33 @@ function L(e) {
 function R() {
 	return l()?.uid ?? "";
 }
-function Xe(e) {
+function ei(e) {
 	return e.split("/").filter((e) => e !== "").map(encodeURIComponent).join("/");
 }
-function Ze(e) {
-	let t = Xe(e);
-	return h("dav") + "/files/" + encodeURIComponent(R()) + "/" + (t ? t + "/" : "");
-}
-function Qe(e) {
+function ti(e) {
 	let t = new DOMParser().parseFromString(e, "application/xml");
-	return Array.from(t.getElementsByTagNameNS(Ue, "response")).map((e) => {
-		let t = (t, n = Ue) => e.getElementsByTagNameNS(n, t)[0], n = t("getcontentlength"), r = t("getlastmodified"), i = Number(t("upload_time", Ge)?.textContent) || 0;
+	return Array.from(t.getElementsByTagNameNS(or, "response")).map((e) => {
+		let t = (t, n = or) => e.getElementsByTagNameNS(n, t)[0], n = t("getcontentlength"), r = t("getlastmodified"), i = Number(t("upload_time", cr)?.textContent) || 0;
 		return {
 			href: t("href").textContent,
-			isDir: e.getElementsByTagNameNS(Ue, "collection").length > 0,
+			isDir: e.getElementsByTagNameNS(or, "collection").length > 0,
 			size: n ? Number(n.textContent) : 0,
 			mtime: r ? new Date(r.textContent) : void 0,
 			uploadTime: i ? /* @__PURE__ */ new Date(i * 1e3) : void 0,
 			etag: t("getetag")?.textContent || void 0,
-			permissions: t("permissions", We)?.textContent ?? "",
-			originalLocation: t("trashbin-original-location", Ge)?.textContent,
-			deletionTime: Number(t("trashbin-deletion-time", Ge)?.textContent) || 0
+			permissions: t("permissions", sr)?.textContent ?? "",
+			originalLocation: t("trashbin-original-location", cr)?.textContent,
+			deletionTime: Number(t("trashbin-deletion-time", cr)?.textContent) || 0
 		};
 	});
-}
-function $e(e) {
-	let t = e.replace(/\/+$/, "").split("/");
-	return decodeURIComponent(t[t.length - 1]);
 }
 function z(e, t, n) {
 	return e === 0 ? new I("network", (n ? n + ": " : "") + "redirected (signed out?)") : e === 404 ? new I("not-found", t) : e === 412 || e === 405 ? new I("exists", t) : e === 507 ? new I("quota", t) : new I("network", (n ? n + ": " : "") + "HTTP " + e);
 }
-function et(e, t) {
+function ni(e, t) {
 	return e >= 200 && e < 300 && !t;
 }
-function tt(e, t, n, r, i) {
+function ri(e, t, n, r, i) {
 	return new Promise((a, o) => {
 		let s = new XMLHttpRequest();
 		s.open(e, t);
@@ -2032,28 +2016,31 @@ function tt(e, t, n, r, i) {
 		i && s.upload.addEventListener("progress", (e) => i(e.loaded, e.total)), s.addEventListener("load", () => a(new URL(s.responseURL, t).href === new URL(t, window.location.href).href ? s.status : 0)), s.addEventListener("error", () => o(new I("network", e + " failed"))), s.addEventListener("abort", () => o(new I("network", e + " aborted"))), s.send(r ?? null);
 	});
 }
-async function nt(e, t, n, r, i = []) {
+async function ii(e, t, n, r, i = []) {
 	let a = await fetch(t, {
 		method: e,
 		headers: L(n),
 		credentials: "same-origin"
 	});
-	if (!et(a.status, a.redirected) && !i.includes(a.status)) throw z(a.redirected ? 0 : a.status, r, e);
+	if (!ni(a.status, a.redirected) && !i.includes(a.status)) throw z(a.redirected ? 0 : a.status, r, e);
 	return a;
 }
 function B(e) {
-	let t = Ze(e), n = (e) => t + Xe(e);
+	let t = function(e) {
+		let t = ei(e);
+		return h("dav") + "/files/" + encodeURIComponent(R()) + "/" + (t ? t + "/" : "");
+	}(e), n = (e) => t + ei(e);
 	async function r(e, t, r, i, a) {
 		let o = h("dav") + "/uploads/" + encodeURIComponent(R()) + "/cryptomator-vaults-" + crypto.randomUUID(), s = new URL(n(e), window.location.href).href, c = {
 			Destination: s,
 			"OC-Total-Length": String(t)
 		};
-		await nt("MKCOL", o, { Destination: s }, e);
+		await ii("MKCOL", o, { Destination: s }, e);
 		try {
 			let n = 0, s = 1;
 			for await (let i of r) {
-				let r = await tt("PUT", o + "/" + String(s).padStart(5, "0"), c, i, (e) => a?.(n + e, t));
-				if (!et(r, !1)) throw z(r, e, "PUT (part " + s + ")");
+				let r = await ri("PUT", o + "/" + String(s).padStart(5, "0"), c, i, (e) => a?.(n + e, t));
+				if (!ni(r, !1)) throw z(r, e, "PUT (part " + s + ")");
 				n += i.length, s++;
 			}
 			let l = await fetch(o + "/.file", {
@@ -2064,7 +2051,7 @@ function B(e) {
 				}),
 				credentials: "same-origin"
 			});
-			if (!et(l.status, l.redirected)) throw z(l.redirected ? 0 : l.status, e, "MOVE (assembling the parts)");
+			if (!ni(l.status, l.redirected)) throw z(l.redirected ? 0 : l.status, e, "MOVE (assembling the parts)");
 		} catch (e) {
 			throw await fetch(o, {
 				method: "DELETE",
@@ -2074,11 +2061,11 @@ function B(e) {
 		}
 	}
 	function* i(e) {
-		for (let t = 0; t < e.length; t += Je) yield e.subarray(t, Math.min(t + Je, e.length));
+		for (let t = 0; t < e.length; t += dr) yield e.subarray(t, Math.min(t + dr, e.length));
 	}
 	return {
 		async read(e, n) {
-			let r = await fetch(t + Xe(e), {
+			let r = await fetch(t + ei(e), {
 				headers: L(),
 				credentials: "same-origin"
 			});
@@ -2102,11 +2089,11 @@ function B(e) {
 					"Content-Type": "application/xml; charset=utf-8"
 				}),
 				credentials: "same-origin",
-				body: Ke
+				body: lr
 			});
 			if (t.status === 404) return null;
 			if (t.status !== 207) throw z(t.status, e, "PROPFIND");
-			let [r] = Qe(await t.text());
+			let [r] = ti(await t.text());
 			return {
 				isDir: r.isDir,
 				size: r.size,
@@ -2115,9 +2102,9 @@ function B(e) {
 			};
 		},
 		async write(e, t, { create: a = !1, onProgress: o } = {}) {
-			if (t.length >= qe) return r(e, t.length, i(t), a, o);
-			let s = await tt("PUT", n(e), a ? { "If-None-Match": "*" } : {}, t, o);
-			if (!et(s, !1)) throw z(s, e, "PUT");
+			if (t.length >= ur) return r(e, t.length, i(t), a, o);
+			let s = await ri("PUT", n(e), a ? { "If-None-Match": "*" } : {}, t, o);
+			if (!ni(s, !1)) throw z(s, e, "PUT");
 		},
 		async writeParts(e, t, n, { create: i = !1, onProgress: a } = {}) {
 			return r(e, t, n, i, a);
@@ -2139,22 +2126,22 @@ function B(e) {
 				headers: L(),
 				credentials: "same-origin"
 			});
-			if (!(et(r.status, r.redirected) || r.status === 405 && t)) throw z(r.status, e, "MKCOL");
+			if (!(ni(r.status, r.redirected) || r.status === 405 && t)) throw z(r.status, e, "MKCOL");
 		},
 		async move(e, t, { overwrite: r = !1 } = {}) {
-			await nt("MOVE", n(e), {
+			await ii("MOVE", n(e), {
 				Destination: new URL(n(t), window.location.href).href,
 				Overwrite: r ? "T" : "F"
 			}, t);
 		},
 		async copy(e, t) {
-			await nt("COPY", n(e), {
+			await ii("COPY", n(e), {
 				Destination: new URL(n(t), window.location.href).href,
 				Overwrite: "F"
 			}, t);
 		},
 		async remove(e) {
-			await nt("DELETE", n(e), {}, e, [404]);
+			await ii("DELETE", n(e), {}, e, [404]);
 		},
 		async removeUnchanged(e, t, { isDir: r = !1 } = {}) {
 			if (r) {
@@ -2168,22 +2155,25 @@ function B(e) {
 				credentials: "same-origin"
 			});
 			if (i.status === 412) throw new I("changed", e);
-			if (!et(i.status, i.redirected)) throw z(i.redirected ? 0 : i.status, e, "DELETE");
+			if (!ni(i.status, i.redirected)) throw z(i.redirected ? 0 : i.status, e, "DELETE");
 		},
 		async list(e) {
-			let n = await fetch(t + (e ? Xe(e) + "/" : ""), {
+			let n = await fetch(t + (e ? ei(e) + "/" : ""), {
 				method: "PROPFIND",
 				headers: L({
 					Depth: "1",
 					"Content-Type": "application/xml; charset=utf-8"
 				}),
 				credentials: "same-origin",
-				body: Ke
+				body: lr
 			});
 			if (n.status === 404) throw new I("not-found", e);
 			if (!n.ok) throw new I("network", "PROPFIND: HTTP " + n.status);
-			return Qe(await n.text()).slice(1).map((e) => ({
-				name: $e(e.href),
+			return ti(await n.text()).slice(1).map((e) => ({
+				name: function(e) {
+					let t = e.replace(/\/+$/, "").split("/");
+					return decodeURIComponent(t[t.length - 1]);
+				}(e.href),
 				isDir: e.isDir,
 				size: e.size,
 				mtime: e.mtime,
@@ -2194,7 +2184,7 @@ function B(e) {
 		}
 	};
 }
-async function rt(e) {
+async function ai(e) {
 	let t = R(), n = (e) => e.replace(/&/g, "&amp;").replace(/</g, "&lt;"), r = await fetch(h("dav") + "/", {
 		method: "SEARCH",
 		headers: L({ "Content-Type": "text/xml; charset=utf-8" }),
@@ -2203,15 +2193,15 @@ async function rt(e) {
 	});
 	if (!r.ok) throw Error("HTTP " + r.status);
 	let i = "/files/" + t + "/";
-	return Qe(await r.text()).map((e) => decodeURIComponent(e.href)).filter((t) => t.endsWith("/" + e) && t.includes(i)).map((t) => "/" + t.slice(t.indexOf(i) + i.length, -("/" + e).length)).map((e) => e.replace(/\/+$/, "") || "/").sort((e, t) => e.localeCompare(t));
+	return ti(await r.text()).map((e) => decodeURIComponent(e.href)).filter((t) => t.endsWith("/" + e) && t.includes(i)).map((t) => "/" + t.slice(t.indexOf(i) + i.length, -("/" + e).length)).map((e) => e.replace(/\/+$/, "") || "/").sort((e, t) => e.localeCompare(t));
 }
-function it() {
-	return rt("vault.cryptomator");
+function oi() {
+	return ai("vault.cryptomator");
 }
-function at(e) {
-	return rt(e);
+function si(e) {
+	return ai(e);
 }
-async function ot(e, t) {
+async function ci(e, t) {
 	let n = [];
 	for (let r of t) {
 		let t = r.replace(/^\/+|\/+$/g, ""), i = t.split("/").pop(), a = await e.stat(t);
@@ -2254,10 +2244,10 @@ async function ot(e, t) {
 	}
 	return n;
 }
-async function st(e) {
-	return (await ct([e])).has(e.replace(/^\/+|\/+$/g, ""));
+async function li(e) {
+	return (await ui([e])).has(e.replace(/^\/+|\/+$/g, ""));
 }
-async function ct(e, { onlyEmpty: t = !1 } = {}) {
+async function ui(e, { onlyEmpty: t = !1 } = {}) {
 	let n = e.map((e) => e.replace(/^\/+|\/+$/g, "")), r = h("dav") + "/trashbin/" + encodeURIComponent(R()) + "/trash/", i = (e) => fetch(e, {
 		method: "PROPFIND",
 		headers: L({
@@ -2269,33 +2259,33 @@ async function ct(e, { onlyEmpty: t = !1 } = {}) {
 	}), a = await i(r);
 	if (a.status === 404 || a.status === 405) return new Set(n);
 	if (a.status !== 207) throw z(a.status, n[0] ?? "", "PROPFIND (deleted files)");
-	let o = Qe(await a.text()).slice(1), s = /* @__PURE__ */ new Set();
+	let o = ti(await a.text()).slice(1), s = /* @__PURE__ */ new Set();
 	for (let e of n) {
 		let [n] = o.filter((t) => t.originalLocation === e).sort((e, t) => t.deletionTime - e.deletionTime);
 		if (!n) continue;
 		let r = new URL(n.href, window.location.href).href;
 		if (t && n.isDir) {
 			let e = await i(r);
-			if (e.status !== 207 || Qe(await e.text()).length > 1) continue;
+			if (e.status !== 207 || ti(await e.text()).length > 1) continue;
 		}
-		await nt("DELETE", r, {}, e, [404]), s.add(e);
+		await ii("DELETE", r, {}, e, [404]), s.add(e);
 	}
 	return s;
 }
 // src/inbox.mjs
-var lt = ".cryptomator-inbox.json", ut = 12e4;
+var di = ".cryptomator-inbox.json", ea = 12e4;
 function V(e) {
 	if (typeof e != "string") return null;
 	let t = e.normalize("NFC").split("/").filter((e) => e !== "");
 	return t.some((e) => e === "." || e === "..") ? null : "/" + t.join("/");
 }
-function dt(e) {
+function ta(e) {
 	return e.split("/").filter(Boolean);
 }
-function ft(e, t) {
+function na(e, t) {
 	return e === t || t === "/" || e.startsWith(t + "/");
 }
-function pt(e, t) {
+function ra(e, t) {
 	let n;
 	try {
 		n = JSON.parse(e);
@@ -2313,7 +2303,7 @@ function pt(e, t) {
 		folder: t
 	};
 	let a = n.target === void 0 ? "/" : V(n.target);
-	return i === null || a === null || n.from !== void 0 && typeof n.from != "string" ? { problem: "invalid" } : ft(t, i) || ft(i, t) ? {
+	return i === null || a === null || n.from !== void 0 && typeof n.from != "string" ? { problem: "invalid" } : na(t, i) || na(i, t) ? {
 		problem: "loop",
 		vault: i,
 		folder: t
@@ -2324,7 +2314,7 @@ function pt(e, t) {
 		from: (n.from ?? "").trim()
 	} };
 }
-function mt({ vault: e, target: t, from: n }) {
+function ia({ vault: e, target: t, from: n }) {
 	let r = {
 		version: 1,
 		vault: e,
@@ -2332,17 +2322,17 @@ function mt({ vault: e, target: t, from: n }) {
 	};
 	return n && (r.from = n), JSON.stringify(r, null, "	") + "\n";
 }
-function ht(e, t = Date.now()) {
+function aa(e, t = Date.now()) {
 	let n = [e.mtime, e.uploadTime].filter((e) => e instanceof Date && !Number.isNaN(e.getTime()));
-	return n.length !== 0 && t - Math.max(...n.map((e) => e.getTime())) >= ut;
+	return n.length !== 0 && t - Math.max(...n.map((e) => e.getTime())) >= ea;
 }
-function gt(e, t) {
+function oa(e, t) {
 	if (t < 2) return e;
 	let n = e.lastIndexOf(".");
 	return n > 0 ? e.slice(0, n) + " (" + t + ")" + e.slice(n) : e + " (" + t + ")";
 }
-async function _t(e, t, n = Date.now()) {
-	let r = e.folder.replace(/^\/+/, ""), i = dt(e.target), a = {
+async function sa(e, t, n = Date.now()) {
+	let r = e.folder.replace(/^\/+/, ""), i = ta(e.target), a = {
 		ready: [],
 		recent: [],
 		skipped: [],
@@ -2352,9 +2342,7 @@ async function _t(e, t, n = Date.now()) {
 		if (e.length > 0 && c.some((e) => !e.isDir && (e.name === ".cryptomator-inbox.json" || e.name === "vault.cryptomator"))) return a.skipped.push(e), !1;
 		for (let t of c) {
 			let r = s ? s + "/" + t.name : t.name;
-			if (t.isDir) await o([...e, t.name]) && a.folders.push([...e, t.name]);
-			else if (e.length === 0 && t.name === ".cryptomator-inbox.json") continue;
-			else ht(t, n) ? a.ready.push({
+			t.isDir ? await o([...e, t.name]) && a.folders.push([...e, t.name]) : e.length === 0 && t.name === ".cryptomator-inbox.json" || (aa(t, n) ? a.ready.push({
 				path: r,
 				name: t.name,
 				size: t.size,
@@ -2365,79 +2353,76 @@ async function _t(e, t, n = Date.now()) {
 			}) : a.recent.push({
 				path: r,
 				name: t.name
-			});
+			}));
 		}
 		return !0;
 	};
 	return await o([]), a;
 }
 // src/files.js
-var { Vault: vt, VaultError: yt, checkName: bt } = y.default, xt = null;
-function St() {
-	return xt ||= (document.head.append(D("link", {
+var { Vault: ca, VaultError: la, checkName: ua } = y.default, da = null;
+function eo() {
+	return da ||= (document.head.append(O("link", {
 		rel: "stylesheet",
 		href: n("cryptomator_vaults", "css", "cryptomator_vaults-files.css")
-	})), import("./cryptomator_vaults-dialogs-BaZ-d8Xc.mjs").then((e) => e.t));
+	})), import("./cryptomator_vaults-dialogs-BKTF57qD.mjs").then((e) => e.t));
 }
 function H(e) {
-	St().then(({ showError: t }) => t(e));
+	eo().then(({ showError: t }) => t(e));
 }
-function Ct(e) {
-	St().then(({ showInfo: t }) => t(e));
+function to(e) {
+	eo().then(({ showInfo: t }) => t(e));
 }
-var wt = "cryptomator-vaults", Tt = "/cryptomator-vaults", Et = window.location.origin + "/apps/cryptomator_vaults/cryptomator-vaults", Dt = a("cryptomator_vaults", "file.svg"), Ot = 15, kt = "cryptomator_vaults.added", At = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M4 3h16a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-1v1h-3v-1H8v1H5v-1H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v13h16V5zm8 2.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.5 8h1.5v7H5.5z\"/></svg>", jt = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 8a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5z\"/></svg>", Mt = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z\"/></svg>", Nt = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6-9h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9V6zm9 14H6V10h12v10z\"/></svg>", Pt = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z\"/></svg>", Ft = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-1 8h-3v3h-2v-3h-3v-2h3V9h2v3h3v2z\"/></svg>", It = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z\"/></svg>", Lt = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-6 12v-3h-4v-4h4V8l5 5-5 5z\"/></svg>", Rt = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z\"/></svg>", zt = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6-9h-1V6a5 5 0 0 0-9.9-1l1.95.45A3 3 0 0 1 15 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm0 12H6V10h12v10z\"/></svg>", Bt = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4h-2v4H6V4h7v5h5v1h2V8l-6-6H6zm12 10v3h-4v2h4v3l4-4-4-4z\"/></svg>", Vt = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M14 2H6a2 2 0 0 0-2 2v6h2V4h7v5h5v11H6v-4H4v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM10 11v3H2v2h8v3l4-4-4-4z\"/></svg>", Ht = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2zm5 9h-2v2h-2v-2H9v-2h2V9h2v2h2v2z\"/></svg>", U = /* @__PURE__ */ new Map(), Ut = null, Wt = null, W = { kind: "vaults" };
-async function Gt(e, t) {
+var no = "cryptomator-vaults", ro = "/cryptomator-vaults", io = window.location.origin + "/apps/cryptomator_vaults/cryptomator-vaults", ao = a("cryptomator_vaults", "file.svg"), oo = 15, so = "cryptomator_vaults.added", co = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M4 3h16a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-1v1h-3v-1H8v1H5v-1H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v13h16V5zm8 2.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.5 8h1.5v7H5.5z\"/></svg>", lo = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 8a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5z\"/></svg>", uo = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z\"/></svg>", es = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6-9h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9V6zm9 14H6V10h12v10z\"/></svg>", ts = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z\"/></svg>", ns = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-1 8h-3v3h-2v-3h-3v-2h3V9h2v3h3v2z\"/></svg>", rs = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z\"/></svg>", is = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-6 12v-3h-4v-4h4V8l5 5-5 5z\"/></svg>", as = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z\"/></svg>", os = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6-9h-1V6a5 5 0 0 0-9.9-1l1.95.45A3 3 0 0 1 15 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm0 12H6V10h12v10z\"/></svg>", ss = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4h-2v4H6V4h7v5h5v1h2V8l-6-6H6zm12 10v3h-4v2h4v3l4-4-4-4z\"/></svg>", cs = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M14 2H6a2 2 0 0 0-2 2v6h2V4h7v5h5v11H6v-4H4v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM10 11v3H2v2h8v3l4-4-4-4z\"/></svg>", ls = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2zm5 9h-2v2h-2v-2H9v-2h2V9h2v2h2v2z\"/></svg>", U = /* @__PURE__ */ new Map(), us = null, ds = null, W = { kind: "vaults" };
+async function ec(e, t) {
 	let n = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(e)));
 	return Array.from(n, (e) => e.toString(16).padStart(2, "0")).join("").slice(0, t);
 }
-var Kt = "r000000000001", qt = 2 ** 52;
-function Jt(e) {
-	return qt + parseInt(e.slice(1, 13), 16);
+var tc = "r000000000001", nc = 2 ** 52;
+function rc(e) {
+	return nc + parseInt(e.slice(1, 13), 16);
 }
-function Yt() {
+function ic() {
 	try {
-		let e = JSON.parse(window.localStorage.getItem(kt) || "[]");
+		let e = JSON.parse(window.localStorage.getItem(so) || "[]");
 		return Array.isArray(e) ? e.filter((e) => typeof e == "string") : [];
 	} catch {
 		return [];
 	}
 }
-function Xt(e) {
+function ac(e) {
 	try {
-		window.localStorage.setItem(kt, JSON.stringify([.../* @__PURE__ */ new Set([e, ...Yt()])]));
+		window.localStorage.setItem(so, JSON.stringify([.../* @__PURE__ */ new Set([e, ...ic()])]));
 	} catch {}
 }
-function Zt(e) {
-	return e.split("/").filter(Boolean).pop() || b("All files");
-}
-async function Qt(e) {
-	let t = "v" + await Gt("vault:" + e, 12);
+async function oc(e) {
+	let t = "v" + await ec("vault:" + e, 12);
 	return U.has(t) || U.set(t, {
 		seg: t,
 		folder: e,
-		name: Zt(e),
+		name: e.split("/").filter(Boolean).pop() || b("All files"),
 		vault: null,
 		dirs: /* @__PURE__ */ new Map(),
 		entries: /* @__PURE__ */ new Map(),
 		nodes: /* @__PURE__ */ new Set()
 	}), U.get(t);
 }
-function $t() {
-	return Ut ||= (async () => {
+function sc() {
+	return us ||= (async () => {
 		let e = [];
 		try {
-			e = await it();
+			e = await oi();
 		} catch (e) {
 			H(b("The search for vaults failed: {detail}", { detail: e.message }));
 		}
-		for (let t of [.../* @__PURE__ */ new Set([...e, ...Yt()])]) await Qt(t);
+		for (let t of [.../* @__PURE__ */ new Set([...e, ...ic()])]) await oc(t);
 	})();
 }
 function G(e, t, n, r, i = !0) {
-	let a = e.split("/").filter(Boolean).pop() || Kt, o = new s({
-		id: Jt(a),
-		source: Et + e,
-		root: Tt,
+	let a = e.split("/").filter(Boolean).pop() || tc, o = new s({
+		id: rc(a),
+		source: io + e,
+		root: ro,
 		owner: R(),
 		displayname: t,
 		permissions: u.READ,
@@ -2449,11 +2434,11 @@ function G(e, t, n, r, i = !0) {
 	});
 	return i && n?.nodes.add(o), o;
 }
-function en(e, t, n) {
+function cc(e, t, n) {
 	let r = e.split("/").pop(), i = new te({
-		id: Jt(r),
-		source: Et + e,
-		root: Tt,
+		id: rc(r),
+		source: io + e,
+		root: ro,
 		owner: R(),
 		displayname: t.name,
 		mime: "application/octet-stream",
@@ -2462,7 +2447,7 @@ function en(e, t, n) {
 		permissions: u.READ,
 		attributes: {
 			"has-preview": !0,
-			previewUrl: Dt,
+			previewUrl: ao,
 			cryptomatorVault: n.seg,
 			cryptomatorType: t.type
 		}
@@ -2489,29 +2474,30 @@ function K(e) {
 		default: return b("Something went wrong: {detail}", { detail: e?.message || String(e) });
 	}
 }
-function tn(e) {
-	window.OCP.Files.Router.goToRoute(null, { view: wt }, { dir: e });
+function lc(e) {
+	window.OCP.Files.Router.goToRoute(null, { view: no }, { dir: e });
 }
-function nn() {
+function uc() {
 	return window.OCP?.Files?.Router?.query?.dir || "/";
 }
-async function rn(e) {
+async function dc(e, t) {
 	if (e.vault?.unlocked) return !0;
 	try {
-		e.vault = e.vault || await vt.open(B(e.folder));
+		e.vault = e.vault || await ca.open(B(e.folder));
 	} catch (e) {
-		return H(K(e)), !1;
+		return t?.throwIfAborted(), H(K(e)), !1;
 	}
-	let t = await Se(e.name, async (t) => {
+	t?.throwIfAborted();
+	let n = await lt(e.name, async (t) => {
 		try {
 			await e.vault.unlock(t);
 		} catch (e) {
 			throw Error(K(e));
 		}
 	}, e.folder);
-	return t && (fn(), E(), e.vault.removeLeftovers().catch(() => {}), sr(e)), t;
+	return n && (al(), D(), e.vault.removeLeftovers().catch(() => {}), rp(e)), n;
 }
-async function an() {
+async function el() {
 	return W = { kind: "vaults" }, {
 		folder: G("/", b("Vaults"), null),
 		contents: [...U.values()].sort((e, t) => e.name.localeCompare(t.name)).map((e) => G("/" + e.seg, e.name, e, { attributes: {
@@ -2520,120 +2506,48 @@ async function an() {
 		} }, !1))
 	};
 }
-var on = window.isSecureContext && !!window.crypto?.subtle;
-async function sn(e) {
-	if (yn(), !on) return W = { kind: "insecure" }, {
-		folder: new s({
-			id: qt + 1,
-			source: Et + "/",
-			root: Tt,
-			owner: R(),
-			permissions: u.READ
-		}),
-		contents: []
-	};
-	await $t();
-	let t = e.split("/").filter(Boolean);
-	if (t.length === 0) return an();
-	let n = U.get(t[0]);
-	if (!n) return tn("/"), an();
-	if (!n.vault?.unlocked && !await rn(n)) return W = {
-		kind: "locked",
-		vault: n
-	}, {
-		folder: G(e, n.name, n, { attributes: { cryptomatorVaultRoot: t.length === 1 } }, !1),
-		contents: []
-	};
-	let r = "", i = n.name;
-	if (t.length > 1) {
-		let a = n.dirs.get(t[t.length - 1]);
-		if (!a) return tn("/" + n.seg), {
-			folder: G(e, n.name, n),
-			contents: []
-		};
-		r = a.dirId, i = a.name;
-	}
-	let a = await n.vault.list(r), o = [];
-	for (let t of a) if (t.type === "dir") {
-		let r = "d" + await Gt(n.seg + ":dir:" + t.dirId, 12);
-		n.dirs.set(r, {
-			dirId: t.dirId,
-			name: t.name
-		}), o.push(G(e + "/" + r, t.name, n, { mtime: t.mtime }));
-	} else {
-		let r = "f" + await Gt(n.seg + ":file:" + t.path, 12);
-		n.entries.set(r, t), o.push(en(e + "/" + r, t, n));
-	}
-	return W = {
-		kind: "folder",
-		vault: n,
-		dirId: r,
-		path: e
-	}, {
-		folder: G(e, i, n, void 0, t.length > 1),
-		contents: o
-	};
+var tl = window.isSecureContext && !!window.crypto?.subtle;
+function nl(e) {
+	o("files:node:updated", G(uc(), e, null));
 }
-function cn(e) {
-	if (e) {
-		if (e.replaceChildren(), e.classList.add("cryptomator-empty"), W.kind === "insecure") e.append(F(b("Vaults can only be opened over HTTPS: the browser provides its encryption only there."), "error"));
-		else if (W.kind === "locked") {
-			let t = W.vault;
-			e.append(D("h2", {}, b("{vault} is locked", { vault: t.name })), F(b("Its files are decrypted in this browser tab once you enter its password.")), D("button", {
-				type: "button",
-				class: "primary",
-				onclick: async () => {
-					await rn(t) && ln(t.name);
-				}
-			}, b("Unlock")));
-		} else W.kind === "folder" ? e.append(D("h2", {}, b("This folder is empty."))) : e.append(D("h2", {}, b("No vaults found")), F(b("Vaults in your files appear here. Open a vault's folder to add one.")), D("button", {
-			type: "button",
-			class: "primary",
-			onclick: hn
-		}, b("Open a vault folder …")));
-	}
-}
-function ln(e) {
-	o("files:node:updated", G(nn(), e, null));
-}
-function un(e) {
+function rl(e) {
 	if (e.vault?.unlocked) {
 		if (Q && W.vault === e) {
-			Ct(b("The vault locks when the change being made has finished."));
+			to(b("The vault locks when the change being made has finished."));
 			let t = setInterval(() => {
-				Q || (clearInterval(t), un(e));
+				Q || (clearInterval(t), rl(e));
 			}, 500);
 		} else {
 			e.vault.lock();
 			for (let t of e.nodes) o("files:node:deleted", t);
-			e.nodes.clear(), e.dirs.clear(), e.entries.clear(), e.inbox = null, A(), X(Y?.folder), nn().startsWith("/" + e.seg) && tn("/"), [...U.values()].some((e) => e.vault?.unlocked) || (clearTimeout(Wt), Wt = null);
+			e.nodes.clear(), e.dirs.clear(), e.entries.clear(), e.inbox = null, ct(), X(Y?.folder), uc().startsWith("/" + e.seg) && lc("/"), [...U.values()].some((e) => e.vault?.unlocked) || (clearTimeout(ds), ds = null);
 		}
 	}
 }
-function dn(e) {
+function il(e) {
 	let t = !1;
-	for (let e of U.values()) e.vault?.unlocked && (un(e), t = !0);
-	t && e && Ct(e);
+	for (let e of U.values()) e.vault?.unlocked && (rl(e), t = !0);
+	t && e && to(e);
 }
-function fn() {
-	clearTimeout(Wt), Wt = setTimeout(() => dn(b("Locked after {minutes} minutes without use.", { minutes: Ot })), 9e5);
+function al() {
+	clearTimeout(ds), ds = setTimeout(() => il(b("Locked after {minutes} minutes without use.", { minutes: oo })), 9e5);
 }
-function pn() {
-	Wt !== null && fn();
+function ol() {
+	ds !== null && al();
 }
-async function mn(e) {
+async function sl(e) {
 	try {
-		await vt.open(B(e));
+		await ca.open(B(e));
 	} catch (e) {
 		H(K(e));
 		return;
 	}
-	Xt(e), await $t(), tn("/" + (await Qt(e)).seg);
+	ac(e), await sc(), lc("/" + (await oc(e)).seg);
 }
-async function hn() {
+async function cl() {
 	let e;
 	try {
-		let { getFilePickerBuilder: t } = await St();
+		let { getFilePickerBuilder: t } = await eo();
 		e = await t(b("Choose a vault")).startAt("/").setMultiSelect(!1).allowDirectories(!0).setFilter((e) => e.type === i.Folder || e.basename === "vault.cryptomator").addButton({
 			label: b("Open vault"),
 			variant: "primary",
@@ -2643,12 +2557,12 @@ async function hn() {
 		return;
 	}
 	let t = "/" + String(e).replace(/^\/+|\/+$/g, "");
-	await mn(t.endsWith("/vault.cryptomator") ? t.slice(0, -18) || "/" : t);
+	await sl(t.endsWith("/vault.cryptomator") ? t.slice(0, -18) || "/" : t);
 }
 function q(e) {
-	return e?.id === wt;
+	return e?.id === no;
 }
-var gn = /* @__PURE__ */ new Set([
+var ll = /* @__PURE__ */ new Set([
 	"cryptomator-vaults-open",
 	"cryptomator-vaults-download",
 	"cryptomator-vaults-lock",
@@ -2662,26 +2576,26 @@ var gn = /* @__PURE__ */ new Set([
 	"cryptomator-vaults-reset-password",
 	"cryptomator-vaults-health",
 	"cryptomator-vaults-make-inbox"
-]), _n = /* @__PURE__ */ new WeakSet(), vn = 0;
-function yn() {
+]), ul = /* @__PURE__ */ new WeakSet(), dl = 0;
+function eu() {
 	let e = ee();
-	if (e.length !== vn) {
-		vn = e.length;
+	if (e.length !== dl) {
+		dl = e.length;
 		for (let t of e) {
-			if (gn.has(t.id) || _n.has(t)) continue;
+			if (ll.has(t.id) || ul.has(t)) continue;
 			let e = t.enabled;
 			try {
 				Object.defineProperty(t, "enabled", {
 					configurable: !0,
 					enumerable: !0,
 					writable: !0,
-					value: (n) => !q(n?.view) && !(n?.nodes ?? []).some((e) => e?.root === Tt) && (!e || e.call(t, n))
-				}), _n.add(t);
+					value: (n) => !q(n?.view) && !(n?.nodes ?? []).some((e) => e?.root === ro) && (!e || e.call(t, n))
+				}), ul.add(t);
 			} catch {}
 		}
 	}
 }
-function bn(e) {
+function tu(e) {
 	let t = U.get(e.attributes?.cryptomatorVault);
 	return {
 		vault: t,
@@ -2691,19 +2605,21 @@ function bn(e) {
 c({
 	id: "cryptomator-vaults-open",
 	displayName: ({ nodes: e }) => e[0]?.type === i.Folder ? b("Open") : b("View"),
-	iconSvgInline: () => jt,
-	enabled: ({ nodes: e, view: t }) => (yn(), q(t) && e.length === 1),
+	iconSvgInline: () => lo,
+	enabled: ({ nodes: e, view: t }) => (eu(), q(t) && e.length === 1),
 	async exec({ nodes: e }) {
 		let t = e[0];
-		if (t.type === i.Folder) return tn(t.path), null;
-		let { vault: n, entry: r } = bn(t);
-		return !n?.vault?.unlocked || !r ? (H(b("The vault is locked.")), null) : (r.type === "link" ? Ct(b("A link to {target}", { target: r.target })) : r.type === "broken" ? H(b("This entry cannot be read: {detail}", { detail: r.error })) : r.size >= En && !De(r.name) ? await xn(n, r) : await Ne(r.name, r.size, (e, t) => n.vault.readFile(r, e, t), K, () => n.vault.openFile(r)), null);
+		if (t.type === i.Folder) return lc(t.path), null;
+		let { vault: n, entry: r } = tu(t);
+		return !n?.vault?.unlocked || !r ? (H(b("The vault is locked.")), null) : (r.type === "link" ? to(b("A link to {target}", { target: r.target })) : r.type === "broken" ? H(b("This entry cannot be read: {detail}", { detail: r.error })) : r.size >= ou && !function(e) {
+			return nn(e).kind !== "none";
+		}(r.name) ? await nu(n, r) : await cn(r.name, r.size, (e, t) => n.vault.readFile(r, e, t), K, () => n.vault.openFile(r)), null);
 	},
 	default: f.DEFAULT,
 	order: -1e3
 });
-async function xn(e, t) {
-	if (t.size >= En && typeof window.showSaveFilePicker == "function") {
+async function nu(e, t) {
+	if (t.size >= ou && typeof window.showSaveFilePicker == "function") {
 		let n;
 		try {
 			n = await (await window.showSaveFilePicker({ suggestedName: t.name })).createWritable();
@@ -2715,105 +2631,104 @@ async function xn(e, t) {
 		} catch (e) {
 			await n.abort().catch(() => {}), H(K(e));
 		}
-	} else if (t.size >= En && await E()) try {
-		_e(await e.vault.openFile(t), t.name);
+	} else if (t.size >= ou && await D()) try {
+		rt(await e.vault.openFile(t), t.name);
 	} catch (e) {
 		H(K(e));
 	}
-	else if (!(t.size > 0x40000000 && !window.confirm(b("This file is {size}. Your browser holds it twice while decrypting. Continue?", { size: O(t.size) })))) try {
+	else if (!(t.size > 0x40000000 && !window.confirm(b("This file is {size}. Your browser holds it twice while decrypting. Continue?", { size: k(t.size) })))) try {
 		j(t.name, await e.vault.readFile(t));
 	} catch (e) {
 		H(K(e));
 	}
 }
-async function Sn(e) {
-	let { vault: t, entry: n } = bn(e);
-	return !t?.vault?.unlocked || !n ? (H(b("The vault is locked.")), null) : (await xn(t, n), null);
+async function ru(e) {
+	let { vault: t, entry: n } = tu(e);
+	return !t?.vault?.unlocked || !n ? (H(b("The vault is locked.")), null) : (await nu(t, n), null);
 }
 c({
 	id: "cryptomator-vaults-download",
 	displayName: () => b("Download"),
-	iconSvgInline: () => Mt,
+	iconSvgInline: () => uo,
 	enabled: ({ nodes: e, view: t }) => q(t) && e.length > 0 && e.every((e) => e.type === i.File && e.attributes?.cryptomatorType === "file"),
-	exec: ({ nodes: e }) => Sn(e[0]),
+	exec: ({ nodes: e }) => ru(e[0]),
 	async execBatch({ nodes: e }) {
 		let t = [];
-		for (let n of e) t.push(await Sn(n));
+		for (let n of e) t.push(await ru(n));
 		return t;
 	},
 	order: -900
 }), c({
 	id: "cryptomator-vaults-lock",
 	displayName: () => b("Lock"),
-	iconSvgInline: () => Nt,
+	iconSvgInline: () => es,
 	enabled: ({ nodes: e, view: t }) => q(t) && e.length === 1 && e[0].attributes?.cryptomatorVaultRoot === !0 && U.get(e[0].attributes.cryptomatorVault)?.vault?.unlocked === !0,
 	async exec({ nodes: e }) {
-		return un(U.get(e[0].attributes.cryptomatorVault)), null;
+		return rl(U.get(e[0].attributes.cryptomatorVault)), null;
 	},
 	order: -800
 }), c({
 	id: "cryptomator-vaults-open-vault",
 	displayName: () => b("Open vault"),
-	iconSvgInline: () => At,
+	iconSvgInline: () => co,
 	enabled: ({ nodes: e, view: t }) => t?.id === "files" && e.length === 1 && e[0].root?.startsWith("/files/") && (e[0].basename === "vault.cryptomator" || e[0].type === i.Folder && [...U.values()].some((t) => t.folder === e[0].path)),
 	async exec({ nodes: e }) {
 		let t = e[0];
-		return await mn(t.type === i.Folder ? t.path : t.dirname), null;
+		return await sl(t.type === i.Folder ? t.path : t.dirname), null;
 	},
 	order: 50
 });
-var Cn = /* @__PURE__ */ new Set(), J = null;
-function wn(e) {
-	return Cn.has(e) || [...U.values()].some((t) => t.folder === e);
-}
-function Tn(e) {
+var iu = /* @__PURE__ */ new Set(), J = null;
+function au(e) {
 	if (!J) return;
 	J.folder = e;
 	let t = e?.path;
-	!t || !wn(t) ? J.el.replaceChildren() : (J.el.replaceChildren(D("div", {
+	!t || !function(e) {
+		return iu.has(e) || [...U.values()].some((t) => t.folder === e);
+	}(t) ? J.el.replaceChildren() : (J.el.replaceChildren(O("div", {
 		class: "cryptomator-banner",
 		role: "note"
 	}, [
-		D("span", {
+		O("span", {
 			class: "cryptomator-banner__icon",
 			"aria-hidden": "true"
 		}),
-		D("span", { class: "cryptomator-banner__text" }, b("This folder is a Cryptomator vault: its files are encrypted. Open it to see them, decrypted in this browser.")),
-		D("button", {
+		O("span", { class: "cryptomator-banner__text" }, b("This folder is a Cryptomator vault: its files are encrypted. Open it to see them, decrypted in this browser.")),
+		O("button", {
 			type: "button",
 			class: "primary",
-			onclick: () => mn(t)
+			onclick: () => sl(t)
 		}, b("Open vault"))
-	])), J.el.querySelector(".cryptomator-banner__icon").innerHTML = At);
+	])), J.el.querySelector(".cryptomator-banner__icon").innerHTML = co);
 }
 var Y = null;
 function X(e) {
 	if (!Y) return;
 	Y.folder = e;
 	let t = U.get(e?.attributes?.cryptomatorVault);
-	t?.vault?.unlocked ? (Y.el.replaceChildren(D("div", {
+	t?.vault?.unlocked ? (Y.el.replaceChildren(O("div", {
 		class: "cryptomator-banner cryptomator-banner--unlocked",
 		role: "status"
 	}, [
-		D("span", {
+		O("span", {
 			class: "cryptomator-banner__icon",
 			"aria-hidden": "true"
 		}),
-		D("span", { class: "cryptomator-banner__text" }, b("{vault} is unlocked in this browser. It locks after {minutes} minutes without use.", {
+		O("span", { class: "cryptomator-banner__text" }, b("{vault} is unlocked in this browser. It locks after {minutes} minutes without use.", {
 			vault: t.name,
-			minutes: Ot
+			minutes: oo
 		})),
-		D("button", {
+		O("button", {
 			type: "button",
 			class: "cryptomator-banner__lock",
-			onclick: () => un(t)
+			onclick: () => rl(t)
 		}, b("Lock"))
-	]), ...or(t)), Y.el.querySelector(".cryptomator-banner__icon").innerHTML = zt) : Y.el.replaceChildren();
+	]), ...np(t)), Y.el.querySelector(".cryptomator-banner__icon").innerHTML = os) : Y.el.replaceChildren();
 }
 _({
 	id: "cryptomator-vaults-unlocked",
 	order: 4,
-	enabled: (e, t) => on && q(t),
+	enabled: (e, t) => tl && q(t),
 	render(e, t) {
 		Y = {
 			el: e,
@@ -2826,25 +2741,25 @@ _({
 }), _({
 	id: "cryptomator-vaults-banner",
 	order: 5,
-	enabled: (e, t) => on && t?.id === "files",
+	enabled: (e, t) => tl && t?.id === "files",
 	render(e, t) {
 		J = {
 			el: e,
 			folder: t
-		}, Tn(t);
+		}, au(t);
 	},
 	updated(e) {
-		Tn(e);
+		au(e);
 	}
 }), r("files:list:updated", ({ view: e, folder: t, contents: n }) => {
-	e?.id === "files" && t?.path && ((n || []).some((e) => e.type === i.File && e.basename === "vault.cryptomator") && Cn.add(t.path), Tn(t));
+	e?.id === "files" && t?.path && ((n || []).some((e) => e.type === i.File && e.basename === "vault.cryptomator") && iu.add(t.path), au(t));
 });
 function Z() {
 	let e = W.kind === "folder" ? W : null;
-	return e?.vault?.vault?.unlocked && nn() === e.path ? e : null;
+	return e?.vault?.vault?.unlocked && uc() === e.path ? e : null;
 }
-var Q = !1, En = 16777216, Dn = 1e3;
-function On(e, t) {
+var Q = !1, ou = 16777216, su = 1e3;
+function cu(e, t) {
 	let n = {
 		size: e.size,
 		read: async (t, n) => new Uint8Array(await e.slice(t, n).arrayBuffer()),
@@ -2857,7 +2772,7 @@ function On(e, t) {
 		source: n
 	};
 }
-function kn(e, t) {
+function lu(e, t) {
 	let n = {
 		size: t.size,
 		read: (n, r) => e.readRange(t.path, n, r),
@@ -2872,7 +2787,7 @@ function kn(e, t) {
 		origin: t
 	};
 }
-async function An(e, t = [], n = {}) {
+async function uu(e, t = [], n = {}) {
 	let r = n.into ?? Z();
 	if (!r || e.length === 0 && t.length === 0) return;
 	if (Q) {
@@ -2880,7 +2795,7 @@ async function An(e, t = [], n = {}) {
 		return;
 	}
 	Q = !0;
-	let { vault: i } = r.vault, a = ze(n.title || b("Uploading to {vault}", { vault: r.vault.name })), o = null, s = 0, c = [], l = [], u = "", d = /* @__PURE__ */ new Map([["", r.dirId]]), f = async (e) => {
+	let { vault: i } = r.vault, a = nr(n.title || b("Uploading to {vault}", { vault: r.vault.name })), o = null, s = 0, c = [], l = [], u = "", d = /* @__PURE__ */ new Map([["", r.dirId]]), f = async (e) => {
 		let t = "";
 		for (let n of e) {
 			let e = t ? t + "/" + n : n;
@@ -2905,7 +2820,7 @@ async function An(e, t = [], n = {}) {
 					encrypt: b("Encrypting"),
 					upload: b("Uploading"),
 					verify: b("Checking")
-				}, a = r.size >= En, o = a ? {
+				}, a = r.size >= ou, o = a ? {
 					upload: [0, .7],
 					verify: [.7, .3]
 				} : {
@@ -2918,7 +2833,7 @@ async function An(e, t = [], n = {}) {
 				}, c = null;
 				a || (r.source.remote && p.phase(b("Reading"), 0), c = await r.source.all());
 				for (let t = 1;; t++) {
-					h = n.keepBoth ? gt(r.name, t) : r.name;
+					h = n.keepBoth ? oa(r.name, t) : r.name;
 					try {
 						a ? await i.writeFileStream(e, h, r.source, {
 							replace: m,
@@ -2929,7 +2844,7 @@ async function An(e, t = [], n = {}) {
 						});
 						break;
 					} catch (e) {
-						if (!n.keepBoth || !["exists", "exists-other"].includes(e?.code) || t >= Dn) throw e;
+						if (!n.keepBoth || !["exists", "exists-other"].includes(e?.code) || t >= su) throw e;
 					}
 				}
 				await n.check?.(r);
@@ -2961,24 +2876,24 @@ async function An(e, t = [], n = {}) {
 		Q = !1, a.finish((l.length ? b("{written} uploaded, {failed} failed. The vault is unchanged where an upload failed.", {
 			written: s,
 			failed: l.length
-		}) : b("{written} uploaded and checked.", { written: s })) + (u ? " " + u : ""), l.length > 0), ln(r.vault.name);
+		}) : b("{written} uploaded and checked.", { written: s })) + (u ? " " + u : ""), l.length > 0), nl(r.vault.name);
 	}
 }
-function jn(e = !1) {
-	let t = D("input", {
+function du(e = !1) {
+	let t = O("input", {
 		type: "file",
 		multiple: !0,
 		hidden: !0,
 		webkitdirectory: e || null
 	});
 	t.addEventListener("change", () => {
-		let e = [...t.files].map((e) => On(e, (e.webkitRelativePath || e.name).split("/").slice(0, -1)));
-		t.remove(), An(e);
+		let e = [...t.files].map((e) => cu(e, (e.webkitRelativePath || e.name).split("/").slice(0, -1)));
+		t.remove(), uu(e);
 	}), document.body.append(t), t.click();
 }
-async function Mn(e) {
+async function ed(e) {
 	let t = [], n = [], r = async (e, i) => {
-		if (e.isFile) t.push(On(await new Promise((t, n) => e.file(t, n)), i));
+		if (e.isFile) t.push(cu(await new Promise((t, n) => e.file(t, n)), i));
 		else if (e.isDirectory) {
 			let t = [...i, e.name];
 			n.push(t);
@@ -2996,44 +2911,44 @@ async function Mn(e) {
 		folders: n
 	};
 }
-async function Nn() {
+async function td() {
 	let e = Z();
 	if (!e) return;
-	let t = await Ie(b("New folder"), b("Folder name"), (e) => {
+	let t = await dn(b("New folder"), b("Folder name"), (e) => {
 		try {
-			return bt(e), null;
+			return ua(e), null;
 		} catch (e) {
 			return K(e);
 		}
 	});
 	if (t !== null) try {
-		await e.vault.vault.createDirectory(e.dirId, t), ln(e.vault.name);
+		await e.vault.vault.createDirectory(e.dirId, t), nl(e.vault.name);
 	} catch (e) {
 		H(K(e));
 	}
 }
-async function Pn(e, t) {
+async function nd(e, t) {
 	if (Q) H(b("Another change to the vault is still running."));
 	else {
 		Q = !0;
 		try {
 			await t();
 		} finally {
-			Q = !1, ln(e.vault.name);
+			Q = !1, nl(e.vault.name);
 		}
 	}
 }
-function Fn(e, t) {
+function rd(e, t) {
 	return e?.code === "not-found" ? b("“{name}” is no longer there.", { name: t }) : K(e);
 }
-function In(e, t) {
+function id(e, t) {
 	let n = q(t) ? Z() : null;
 	return n !== null && e.length > 0 && e.every((e) => e.attributes?.cryptomatorVault === n.vault.seg);
 }
-async function Ln(e) {
-	let t = Z(), n = e.displayname, r = await Ie(b("Rename"), b("New name"), (e) => {
+async function ad(e) {
+	let t = Z(), n = e.displayname, r = await dn(b("Rename"), b("New name"), (e) => {
 		try {
-			return bt(e), null;
+			return ua(e), null;
 		} catch (e) {
 			return K(e);
 		}
@@ -3041,65 +2956,65 @@ async function Ln(e) {
 		initial: n,
 		action: b("Rename")
 	});
-	r !== null && r.normalize("NFC") !== n && await Pn(t, async () => {
+	r !== null && r.normalize("NFC") !== n && await nd(t, async () => {
 		try {
 			await t.vault.vault.moveEntry(t.dirId, n, t.dirId, r);
 		} catch (e) {
-			H(Fn(e, n));
+			H(rd(e, n));
 		}
 	});
 }
-async function Rn(e) {
-	let t = Z(), { vault: n } = t.vault, r = new Set(e.filter((e) => e.type === i.Folder).map((e) => t.vault.dirs.get(e.basename)?.dirId).filter(Boolean)), a = await Re(e.length === 1 ? b("Move “{name}” to …", { name: e[0].displayname }) : b("Move {count} items to …", { count: e.length }), t.vault.name, async (e) => (await n.list(e)).filter((e) => e.type === "dir").map((e) => ({
+async function od(e) {
+	let t = Z(), { vault: n } = t.vault, r = new Set(e.filter((e) => e.type === i.Folder).map((e) => t.vault.dirs.get(e.basename)?.dirId).filter(Boolean)), a = await tr(e.length === 1 ? b("Move “{name}” to …", { name: e[0].displayname }) : b("Move {count} items to …", { count: e.length }), t.vault.name, async (e) => (await n.list(e)).filter((e) => e.type === "dir").map((e) => ({
 		name: e.name,
 		dirId: e.dirId
 	})), r, b("Move here"));
-	a !== null && a.dirId !== t.dirId && await Pn(t, async () => {
+	a !== null && a.dirId !== t.dirId && await nd(t, async () => {
 		let r = [];
 		for (let i of e) try {
 			await n.moveEntry(t.dirId, i.displayname, a.dirId, void 0, { ancestors: a.ancestors });
 		} catch (e) {
-			r.push(i.displayname + ": " + Fn(e, i.displayname));
+			r.push(i.displayname + ": " + rd(e, i.displayname));
 		}
 		r.length && H(r.join("\n"));
 	});
 }
-async function zn(e) {
+async function sd(e) {
 	let t = Z(), n = e.filter((e) => e.type === i.Folder).length;
-	await Le(e.length === 1 ? b("Delete “{name}”?", { name: e[0].displayname }) : b("Delete {count} items?", { count: e.length }), (n ? b("Folders are deleted with everything in them.") + " " : "") + b("The encrypted files go to Nextcloud's deleted files."), b("Delete")) && await Pn(t, async () => {
+	await er(e.length === 1 ? b("Delete “{name}”?", { name: e[0].displayname }) : b("Delete {count} items?", { count: e.length }), (n ? b("Folders are deleted with everything in them.") + " " : "") + b("The encrypted files go to Nextcloud's deleted files."), b("Delete")) && await nd(t, async () => {
 		let n = [];
 		for (let r of e) try {
 			await t.vault.vault.removeEntry(t.dirId, r.displayname);
 		} catch (e) {
-			n.push(r.displayname + ": " + Fn(e, r.displayname));
+			n.push(r.displayname + ": " + rd(e, r.displayname));
 		}
 		n.length && H(n.join("\n"));
 	});
 }
-var Bn = 0xa00000;
+var cd = 0xa00000;
 function $(e) {
-	return [...Cn, ...[...U.values()].map((e) => e.folder)].some((t) => e === t || e.startsWith(t.replace(/\/+$/, "") + "/"));
+	return [...iu, ...[...U.values()].map((e) => e.folder)].some((t) => e === t || e.startsWith(t.replace(/\/+$/, "") + "/"));
 }
-function Vn(e) {
+function ld(e) {
 	let t = new Uint8Array(e.reduce((e, t) => e + t.length, 0)), n = 0;
 	for (let r of e) t.set(r, n), n += r.length;
 	return t;
 }
-async function* Hn(e, t) {
+async function* ud(e, t) {
 	let n = [], r = 0;
 	for await (let i of e) for (n.push(i), r += i.length; r >= t;) {
-		let e = Vn(n);
+		let e = ld(n);
 		yield e.subarray(0, t), n = r > t ? [e.subarray(t)] : [], r -= t;
 	}
-	r > 0 && (yield Vn(n));
+	r > 0 && (yield ld(n));
 }
-async function Un(e) {
+async function dd(e) {
 	return new Uint8Array(await crypto.subtle.digest("SHA-256", e));
 }
-function Wn(e, t) {
+function ef(e, t) {
 	return e.length === t.length && e.every((e, n) => e === t[n]);
 }
-function Gn(e) {
+function tf(e) {
 	let t = U.get(e.attributes?.cryptomatorVault);
 	if (e.type === i.Folder) {
 		let n = t?.dirs.get(e.basename);
@@ -3111,12 +3026,12 @@ function Gn(e) {
 	}
 	return t?.entries.get(e.basename) ?? null;
 }
-async function Kn() {
+async function nf() {
 	let e = Z();
 	if (!e) return;
 	let t = null, n;
 	try {
-		let { getFilePickerBuilder: e } = await St();
+		let { getFilePickerBuilder: e } = await eo();
 		n = await e(b("Copy or move into the vault")).setMultiSelect(!0).allowDirectories(!0).setFilter((e) => !$(e.path)).setButtonFactory((e) => [{
 			label: b("Copy into the vault"),
 			variant: "secondary",
@@ -3138,64 +3053,63 @@ async function Kn() {
 	if (n = [].concat(n || []), t === null || n.length === 0) return;
 	let r = B(""), i;
 	try {
-		i = await ot(r, n);
+		i = await ci(r, n);
 	} catch (e) {
 		H(K(e));
 		return;
 	}
-	await An(i.flatMap((e) => e.files.map((e) => kn(r, e))), i.flatMap((e) => e.folders), {
+	await uu(i.flatMap((e) => e.files.map((e) => lu(r, e))), i.flatMap((e) => e.folders), {
 		title: b(t === "move" ? "Moving into {vault}" : "Copying into {vault}", { vault: e.vault.name }),
 		written: b("Encrypted and checked"),
 		async check(e) {
-			if ((await r.stat(e.origin.path))?.etag !== e.origin.etag) throw new yt("changed", e.origin.path);
+			if ((await r.stat(e.origin.path))?.etag !== e.origin.etag) throw new la("changed", e.origin.path);
 		},
-		after: t === "move" ? (e, t) => qn(r, i, e, t) : void 0
+		after: t === "move" ? (e, t) => rf(r, i, e, t) : void 0
 	});
 }
-async function qn(e, t, n, r) {
+async function rf(e, t, n, r) {
 	let i = new Set(n.map((e) => e.origin)), a = 0;
 	for (let n of t) {
 		let t = r.file(n.isDir ? n.name + "/" : n.name);
 		if (!n.files.every((e) => i.has(e))) t.done(b("Original kept: not all of it is in the vault"), !0);
 		else if (!n.permissions.includes("D") || n.permissions.includes("S")) t.done(b("Original kept: it is shared with you"), !0);
 		else try {
-			await e.removeUnchanged(n.path, n.etag, { isDir: n.isDir }), a++, t.done(await st(n.path) ? b("Original deleted for good") : b("Original deleted; it may still be in the deleted files"));
+			await e.removeUnchanged(n.path, n.etag, { isDir: n.isDir }), a++, t.done(await li(n.path) ? b("Original deleted for good") : b("Original deleted; it may still be in the deleted files"));
 		} catch (e) {
 			t.done(K(e), !0);
 		}
 	}
 	return a ? b("Originals deleted for good: {removed}.", { removed: a }) : "";
 }
-async function Jn(e, t, n, r, i, a) {
-	if (n.size < En) {
+async function af(e, t, n, r, i, a) {
+	if (n.size < ou) {
 		a("decrypt", 0, 1);
 		let o = await e.readFile(n);
 		if (await t.write(r, o, {
 			create: !i,
 			onProgress: (e, t) => a("upload", e, t)
-		}), a("verify", 0, 1), !Wn(await Un(await t.read(r)), await Un(o))) throw new yt("network", "the stored copy differs from the decrypted file");
+		}), a("verify", 0, 1), !ef(await dd(await t.read(r)), await dd(o))) throw new la("network", "the stored copy differs from the decrypted file");
 		return;
 	}
 	let o = [];
-	async function* s(e) {
-		for await (let t of e) o.push(await Un(t)), yield t;
-	}
-	if (await t.writeParts(r, n.size, s(Hn(e.decryptedPieces(n), Bn)), {
+	if (await t.writeParts(r, n.size, async function* (e) {
+		for await (let t of e) o.push(await dd(t)), yield t;
+	}(ud(e.decryptedPieces(n), cd)), {
 		create: !i,
 		onProgress: (e, t) => a("upload", e, t)
-	}), (await t.stat(r))?.size !== n.size) throw new yt("network", "the stored copy has another size than the decrypted file");
+	}), (await t.stat(r))?.size !== n.size) throw new la("network", "the stored copy has another size than the decrypted file");
 	for (let [e, i] of o.entries()) {
-		let s = e * Bn;
-		if (!Wn(await Un(await t.readRange(r, s, Math.min(s + Bn, n.size))), i)) throw new yt("network", "the stored copy differs from the decrypted file");
+		let s = e * cd;
+		if (!ef(await dd(await t.readRange(r, s, Math.min(s + cd, n.size))), i)) throw new la("network", "the stored copy differs from the decrypted file");
 		a("verify", e + 1, o.length);
 	}
 }
-async function Yn(e) {
+async function of(e) {
 	let t = Z();
 	if (!t) return;
 	let n = null, r = null;
 	try {
-		let { getFilePickerBuilder: t } = await St();
+		let { getFilePickerBuilder: t } = await eo();
 		await t(e.length === 1 ? b("Export “{name}” decrypted to …", { name: e[0].displayname }) : b("Export {count} items decrypted to …", { count: e.length })).setMultiSelect(!1).allowDirectories(!0).setMimeTypeFilter(["httpd/unix-directory"]).setFilter((e) => e.type === i.Folder && !$(e.path)).setButtonFactory((e, t) => [{
 			label: b("Copy here"),
 			variant: "secondary",
@@ -3220,14 +3134,14 @@ async function Yn(e) {
 		return;
 	}
 	Q = !0;
-	let { vault: a } = t.vault, o = B(""), s = (...e) => [r.replace(/^\/+|\/+$/g, ""), ...e].filter(Boolean).join("/"), c = ze(b(n === "move" ? "Moving out of {vault}" : "Exporting from {vault}", { vault: t.vault.name })), l = {
+	let { vault: a } = t.vault, o = B(""), s = (...e) => [r.replace(/^\/+|\/+$/g, ""), ...e].filter(Boolean).join("/"), c = nr(b(n === "move" ? "Moving out of {vault}" : "Exporting from {vault}", { vault: t.vault.name })), l = {
 		text: b("Replace the file in your files with the one from the vault? Nextcloud keeps the old one among its versions."),
 		cancel: b("Cancel")
 	}, u = null, d = 0, f = 0, p = !1, m = [];
 	try {
 		let r = [];
 		for (let t of e) {
-			let e = Gn(t), n = {
+			let e = tf(t), n = {
 				name: t.displayname,
 				files: [],
 				folders: [],
@@ -3259,7 +3173,7 @@ async function Yn(e) {
 				}
 				let g = {
 					decrypt: b("Decrypting"),
-					upload: t.size >= En ? b("Decrypting and uploading") : b("Uploading"),
+					upload: t.size >= ou ? b("Decrypting and uploading") : b("Uploading"),
 					verify: b("Checking")
 				}, _ = {
 					decrypt: [0, .2],
@@ -3268,13 +3182,13 @@ async function Yn(e) {
 				}, ee = (e, t, n) => f.phase(g[e], _[e][0] + _[e][1] * (n ? t / n : 1)), v = u === "replace-all";
 				try {
 					try {
-						await Jn(a, o, t, s(...n, t.name), v, ee);
+						await af(a, o, t, s(...n, t.name), v, ee);
 					} catch (e) {
 						if (e?.code !== "exists" || u === "skip-all") throw e;
 						let d = u === "replace-all" ? "replace" : await c.ask(r, i, l);
 						if (d === "cancel") throw p = !0, Object.assign(/* @__PURE__ */ Error("cancelled"), { cancelled: !0 });
 						if (d.endsWith("-all") && (u = d), d.startsWith("skip")) throw Object.assign(/* @__PURE__ */ Error("skipped"), { skipped: !0 });
-						v = !0, await Jn(a, o, t, s(...n, t.name), v, ee);
+						v = !0, await af(a, o, t, s(...n, t.name), v, ee);
 					}
 					d++, f.done(b("Exported and checked"));
 				} catch (t) {
@@ -3295,7 +3209,7 @@ async function Yn(e) {
 				try {
 					await a.removeEntry(t.dirId, e.name), f++, n.done(b("Removed from the vault"));
 				} catch (t) {
-					n.done(Fn(t, e.name), !0);
+					n.done(rd(t, e.name), !0);
 				}
 			}
 		}
@@ -3307,141 +3221,132 @@ async function Yn(e) {
 			written: d,
 			failed: m.length
 		}) : b("{written} exported and checked.", { written: d });
-		c.finish(e + (f ? " " + b("{removed} removed from the vault.", { removed: f }) : ""), m.length > 0), ln(t.vault.name);
+		c.finish(e + (f ? " " + b("{removed} removed from the vault.", { removed: f }) : ""), m.length > 0), nl(t.vault.name);
 	}
 }
 c({
 	id: "cryptomator-vaults-rename",
 	displayName: () => b("Rename"),
-	iconSvgInline: () => It,
-	enabled: ({ nodes: e, view: t }) => In(e, t) && e.length === 1,
+	iconSvgInline: () => rs,
+	enabled: ({ nodes: e, view: t }) => id(e, t) && e.length === 1,
 	async exec({ nodes: e }) {
-		return await Ln(e[0]), null;
+		return await ad(e[0]), null;
 	},
 	order: -700
 }), c({
 	id: "cryptomator-vaults-move",
 	displayName: () => b("Move …"),
-	iconSvgInline: () => Lt,
-	enabled: ({ nodes: e, view: t }) => In(e, t),
+	iconSvgInline: () => is,
+	enabled: ({ nodes: e, view: t }) => id(e, t),
 	async exec({ nodes: e }) {
-		return await Rn(e), null;
+		return await od(e), null;
 	},
 	async execBatch({ nodes: e }) {
-		return await Rn(e), e.map(() => null);
+		return await od(e), e.map(() => null);
 	},
 	order: -690
 }), c({
 	id: "cryptomator-vaults-export",
 	displayName: () => b("Export to your files …"),
-	iconSvgInline: () => Bt,
-	enabled: ({ nodes: e, view: t }) => In(e, t),
+	iconSvgInline: () => ss,
+	enabled: ({ nodes: e, view: t }) => id(e, t),
 	async exec({ nodes: e }) {
-		return await Yn(e), null;
+		return await of(e), null;
 	},
 	async execBatch({ nodes: e }) {
-		return await Yn(e), e.map(() => null);
+		return await of(e), e.map(() => null);
 	},
 	order: -680
 }), c({
 	id: "cryptomator-vaults-delete",
 	displayName: () => b("Delete"),
-	iconSvgInline: () => Rt,
-	enabled: ({ nodes: e, view: t }) => In(e, t),
+	iconSvgInline: () => as,
+	enabled: ({ nodes: e, view: t }) => id(e, t),
 	async exec({ nodes: e }) {
-		return await zn(e), null;
+		return await sd(e), null;
 	},
 	async execBatch({ nodes: e }) {
-		return await zn(e), e.map(() => null);
+		return await sd(e), e.map(() => null);
 	},
 	destructive: !0,
 	order: 100
 }), v({
 	id: "cryptomator-vaults-upload",
 	displayName: () => b("Upload files …"),
-	iconSvgInline: () => Pt,
+	iconSvgInline: () => ts,
 	order: -2,
 	enabled: ({ view: e }) => q(e) && Z() !== null,
-	exec: async () => (jn(), null)
+	exec: async () => (du(), null)
 }), v({
 	id: "cryptomator-vaults-upload-folder",
 	displayName: () => b("Upload folder …"),
-	iconSvgInline: () => Pt,
+	iconSvgInline: () => ts,
 	order: -1.5,
 	enabled: ({ view: e }) => q(e) && Z() !== null,
-	exec: async () => (jn(!0), null)
+	exec: async () => (du(!0), null)
 }), v({
 	id: "cryptomator-vaults-import",
 	displayName: () => b("Add from your files …"),
-	iconSvgInline: () => Vt,
+	iconSvgInline: () => cs,
 	order: -1.2,
 	enabled: ({ view: e }) => q(e) && Z() !== null,
-	exec: async () => (await Kn(), null)
+	exec: async () => (await nf(), null)
 }), v({
 	id: "cryptomator-vaults-new-folder",
 	displayName: () => b("New folder …"),
-	iconSvgInline: () => Ft,
+	iconSvgInline: () => ns,
 	order: -1,
 	enabled: ({ view: e }) => q(e) && Z() !== null,
-	exec: async () => (await Nn(), null)
-});
-function Xn(e) {
+	exec: async () => (await td(), null)
+}), window.addEventListener("dragover", function(e) {
 	Z() && e.dataTransfer?.types?.includes("Files") && (e.preventDefault(), e.stopPropagation(), e.dataTransfer.dropEffect = "copy");
-}
-function Zn(e) {
+}, !0), window.addEventListener("drop", function(e) {
 	if (!Z() || !e.dataTransfer?.files?.length) return;
 	e.preventDefault(), e.stopPropagation();
 	let t = [...e.dataTransfer.items || []].map((e) => e.webkitGetAsEntry?.()).filter(Boolean);
-	t.length === 0 ? An([...e.dataTransfer.files].map((e) => On(e, []))) : Mn(t).then(({ files: e, folders: t }) => An(e, t), (e) => H(K(e)));
-}
-window.addEventListener("dragover", Xn, !0), window.addEventListener("drop", Zn, !0);
-var Qn = 6e5, $n = null;
-function er(e = !1) {
-	if (e || !$n || Date.now() - $n.at > Qn) {
+	t.length === 0 ? uu([...e.dataTransfer.files].map((e) => cu(e, []))) : ed(t).then(({ files: e, folders: t }) => uu(e, t), (e) => H(K(e)));
+}, !0);
+var sf = 6e5, cf = null;
+function lf(e = !1) {
+	if (e || !cf || Date.now() - cf.at > sf) {
 		let e = (async () => {
 			let e = B(""), t = [];
-			for (let n of (await at(lt)).map(V)) try {
-				let r = await e.read(n.slice(1) + "/" + lt);
+			for (let n of (await si(di)).map(V)) try {
+				let r = await e.read(n.slice(1) + "/" + di);
 				t.push({
 					folder: n,
-					...r.length > 65536 ? { problem: "invalid" } : pt(new TextDecoder().decode(r), n)
+					...r.length > 65536 ? { problem: "invalid" } : ra(new TextDecoder().decode(r), n)
 				});
 			} catch {}
 			return t;
 		})();
-		$n = {
+		cf = {
 			at: Date.now(),
 			promise: e
 		}, e.catch(() => {
-			$n?.promise === e && ($n = null);
+			cf?.promise === e && (cf = null);
 		});
 	}
-	return $n.promise;
+	return cf.promise;
 }
-function tr() {
+function uf() {
 	return "cryptomator_vaults.inbox-auto." + R();
 }
-function nr() {
+function df() {
 	try {
-		let e = JSON.parse(window.localStorage.getItem(tr()) || "[]");
+		let e = JSON.parse(window.localStorage.getItem(uf()) || "[]");
 		return Array.isArray(e) ? e.filter((e) => typeof e == "string") : [];
 	} catch {
 		return [];
 	}
 }
-function rr(e) {
-	return nr().includes(e.folder);
+function ep(e) {
+	return df().includes(e.folder);
 }
-function ir(e, t) {
-	try {
-		let n = nr().filter((t) => t !== e.folder);
-		window.localStorage.setItem(tr(), JSON.stringify(t ? [...n, e.folder] : n));
-	} catch {}
-}
-async function ar(e) {
+async function tp(e) {
 	let t = [], n = [], r = B(""), i = V(e.folder), a;
 	try {
-		a = (await er()).filter((e) => (e.inbox?.vault ?? e.vault) === i);
+		a = (await lf()).filter((e) => (e.inbox?.vault ?? e.vault) === i);
 	} catch (n) {
 		return e.inbox = {
 			items: t,
@@ -3470,7 +3375,7 @@ async function ar(e) {
 			}
 			t.push({
 				inbox: e.inbox,
-				plan: await _t(e.inbox, (e) => r.list(e))
+				plan: await sa(e.inbox, (e) => r.list(e))
 			});
 		} catch (e) {
 			n.push(b("The inbox “{inbox}” cannot be read: {detail}", {
@@ -3484,61 +3389,66 @@ async function ar(e) {
 		problems: n
 	}, e.inbox;
 }
-function or(e) {
-	let t = (e.inbox?.items ?? []).filter((e) => e.plan.ready.length > 0), n = (e.inbox?.problems ?? []).map((e) => D("div", {
+function np(e) {
+	let t = (e.inbox?.items ?? []).filter((e) => e.plan.ready.length > 0), n = (e.inbox?.problems ?? []).map((e) => O("div", {
 		class: "cryptomator-banner cryptomator-banner--inbox",
 		role: "note"
-	}, D("span", { class: "cryptomator-banner__text cryptomator-notice--error" }, e)));
+	}, O("span", { class: "cryptomator-banner__text cryptomator-notice--error" }, e)));
 	for (let r of t) {
 		let { inbox: t, plan: i } = r, a = i.ready.length, o = {
 			from: t.from,
 			inbox: t.folder,
-			size: O(i.ready.reduce((e, t) => e + t.size, 0))
+			size: k(i.ready.reduce((e, t) => e + t.size, 0))
 		}, s = (t.from ? re("%n file from {from} is waiting in “{inbox}” ({size}).", "%n files from {from} are waiting in “{inbox}” ({size}).", a, o) : re("%n file is waiting in “{inbox}” ({size}).", "%n files are waiting in “{inbox}” ({size}).", a, o)) + (i.recent.length ? " " + re("%n more is still being written and comes next time.", "%n more are still being written and come next time.", i.recent.length) : "");
-		n.push(D("div", {
+		n.push(O("div", {
 			class: "cryptomator-banner cryptomator-banner--inbox",
 			role: "status"
 		}, [
-			D("span", {
+			O("span", {
 				class: "cryptomator-banner__icon",
 				"aria-hidden": "true"
 			}),
-			D("span", { class: "cryptomator-banner__text" }, s),
-			D("button", {
+			O("span", { class: "cryptomator-banner__text" }, s),
+			O("button", {
 				type: "button",
 				class: "primary",
-				onclick: () => cr(e, [r])
+				onclick: () => ip(e, [r])
 			}, b("Move into the vault"))
-		])), n[n.length - 1].querySelector(".cryptomator-banner__icon").innerHTML = Vt;
+		])), n[n.length - 1].querySelector(".cryptomator-banner__icon").innerHTML = cs;
 	}
 	if (t.length > 0) {
-		let t = D("input", {
+		let t = O("input", {
 			type: "checkbox",
-			checked: rr(e),
-			onchange: () => ir(e, t.checked)
+			checked: ep(e),
+			onchange: () => function(e, t) {
+				try {
+					let n = df().filter((t) => t !== e.folder);
+					window.localStorage.setItem(uf(), JSON.stringify(t ? [...n, e.folder] : n));
+				} catch {}
+			}(e, t.checked)
 		});
-		n.push(D("label", { class: "cryptomator-inbox-auto" }, [t, b("Move files from inboxes automatically when I unlock")]));
+		n.push(O("label", { class: "cryptomator-inbox-auto" }, [t, b("Move files from inboxes automatically when I unlock")]));
 	}
 	return n;
 }
-async function sr(e) {
+async function rp(e) {
 	try {
-		await ar(e);
+		await tp(e);
 	} catch {
 		return;
 	}
-	X(Y?.folder), rr(e) && e.inbox.items.some((e) => e.plan.ready.length > 0) && await cr(e, e.inbox.items);
+	X(Y?.folder), ep(e) && e.inbox.items.some((e) => e.plan.ready.length > 0) && await ip(e, e.inbox.items);
 }
-async function cr(e, t) {
+async function ip(e, t) {
 	if (!e.vault?.unlocked) return;
 	if (Q) {
 		H(b("Another change to the vault is still running."));
 		return;
 	}
-	let n = new Set(t.map((e) => e.inbox.folder)), r = (await ar(e)).items.filter((e) => n.has(e.inbox.folder) && e.plan.ready.length > 0);
+	let n = new Set(t.map((e) => e.inbox.folder)), r = (await tp(e)).items.filter((e) => n.has(e.inbox.folder) && e.plan.ready.length > 0);
 	if (X(Y?.folder), r.length === 0) return;
 	let i = B("");
-	await An(r.flatMap((e) => e.plan.ready.map((e) => kn(i, e))), [], {
+	await uu(r.flatMap((e) => e.plan.ready.map((e) => lu(i, e))), [], {
 		into: {
 			vault: e,
 			dirId: ""
@@ -3547,12 +3457,12 @@ async function cr(e, t) {
 		title: b("Moving from inboxes into {vault}", { vault: e.name }),
 		written: b("Encrypted and checked"),
 		async check(e) {
-			if ((await i.stat(e.origin.path))?.etag !== e.origin.etag) throw new yt("changed", e.origin.path);
+			if ((await i.stat(e.origin.path))?.etag !== e.origin.etag) throw new la("changed", e.origin.path);
 		},
-		after: (e, t) => lr(i, r, e, t)
-	}), await ar(e).catch(() => {}), X(Y?.folder);
+		after: (e, t) => ap(i, r, e, t)
+	}), await tp(e).catch(() => {}), X(Y?.folder);
 }
-async function lr(e, t, n, r) {
+async function ap(e, t, n, r) {
 	let i = [];
 	for (let t of n.map((e) => e.origin)) if (!t.permissions.includes("D")) r.file(t.path).done(b("Plain copy kept: you cannot delete it"), !0);
 	else try {
@@ -3569,17 +3479,17 @@ async function lr(e, t, n, r) {
 	}
 	let o = /* @__PURE__ */ new Set();
 	try {
-		o = await ct(i), await ct(a, { onlyEmpty: !0 });
+		o = await ui(i), await ui(a, { onlyEmpty: !0 });
 	} catch (e) {
 		r.file(b("Deleted files")).done(K(e), !0);
 	}
 	let s = i.length - o.size;
 	return (i.length ? b("Plain copies deleted for good: {removed}.", { removed: o.size }) : "") + (s ? " " + b("{count} of them may still be in the deleted files.", { count: s }) : "");
 }
-async function ur(e) {
-	let t = V(e.folder), n = dt(t).slice(0, -1), r = await Be({
+async function op(e) {
+	let t = V(e.folder), n = ta(t).slice(0, -1), r = await rr({
 		title: b("Make an inbox for {vault}", { vault: e.name }),
-		intro: [b("Files put into an inbox, by you or by an app such as Harvester, are offered for the vault when you unlock it, and moved into it encrypted. Until then they are ordinary files on the server."), b("The folder in the vault the files go to is written unencrypted into the inbox's marker file, {marker}.", { marker: lt })],
+		intro: [b("Files put into an inbox, by you or by an app such as Harvester, are offered for the vault when you unlock it, and moved into it encrypted. Until then they are ordinary files on the server."), b("The folder in the vault the files go to is written unencrypted into the inbox's marker file, {marker}.", { marker: di })],
 		fields: [
 			{
 				name: "folder",
@@ -3604,12 +3514,12 @@ async function ur(e) {
 			let i = V(e), a = V(n);
 			if (i === null || i === "/") throw Error(b("“{name}” cannot be a folder's name.", { name: e }));
 			if (a === null) throw Error(b("“{name}” cannot be a name in a vault.", { name: n }));
-			for (let e of dt(a)) try {
-				bt(e);
+			for (let e of ta(a)) try {
+				ua(e);
 			} catch (e) {
 				throw Error(K(e));
 			}
-			if (ft(i, t) || ft(t, i) || $(i)) throw Error(b("An inbox cannot be a vault's folder, inside one or hold one."));
+			if (na(i, t) || na(t, i) || $(i)) throw Error(b("An inbox cannot be a vault's folder, inside one or hold one."));
 			let o = B(""), s = await o.stat(i.slice(1));
 			if (s === null) try {
 				await o.mkdir(i.slice(1));
@@ -3621,7 +3531,7 @@ async function ur(e) {
 			}
 			else if (!s.isDir) throw Error(b("“{folder}” is a file.", { folder: i }));
 			try {
-				await o.write(i.slice(1) + "/" + lt, new TextEncoder().encode(mt({
+				await o.write(i.slice(1) + "/" + di, new TextEncoder().encode(ia({
 					vault: t,
 					target: a,
 					from: r.trim()
@@ -3632,20 +3542,20 @@ async function ur(e) {
 			return i;
 		}
 	});
-	r && (await er(!0).catch(() => {}), e.vault?.unlocked && (await ar(e).catch(() => {}), X(Y?.folder)), Ct(b("“{folder}” is an inbox of {vault} now.", {
+	r && (await lf(!0).catch(() => {}), e.vault?.unlocked && (await tp(e).catch(() => {}), X(Y?.folder)), to(b("“{folder}” is an inbox of {vault} now.", {
 		folder: r,
 		vault: e.name
 	})));
 }
-var dr = 8, fr = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm5.65-4A6 6 0 1 0 12.65 14H17v4h4v-4h2v-4H12.65z\"/></svg>", pr = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5A5.5 5.5 0 0 1 7.5 3c1.74 0 3.41.81 4.5 2.09A6 6 0 0 1 16.5 3 5.5 5.5 0 0 1 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35zM11 7v3H8v2h3v3h2v-3h3v-2h-3V7h-2z\"/></svg>";
-function mr() {
+var sp = 8, cp = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm5.65-4A6 6 0 1 0 12.65 14H17v4h4v-4h2v-4H12.65z\"/></svg>";
+function lp() {
 	return import("./cryptomator_vaults-recovery-words-DqCVkwRb.mjs").then((e) => e.default.split("\n"));
 }
-function hr(e, t) {
-	if (e.length < dr) throw Error(b("The password needs at least {count} characters.", { count: dr }));
+function up(e, t) {
+	if (e.length < sp) throw Error(b("The password needs at least {count} characters.", { count: sp }));
 	if (e !== t) throw Error(b("The two passwords differ."));
 }
-function gr(e) {
+function dp(e) {
 	switch (e.kind) {
 		case "MissingDirIdBackup": return b("A folder's spare copy of its ID is missing. Repairing writes it.");
 		case "MissingContentDir": return b("A folder's contents are missing; it cannot be opened. Repairing creates it anew, empty.");
@@ -3664,10 +3574,10 @@ function gr(e) {
 		default: return e.kind;
 	}
 }
-async function _r() {
+async function em() {
 	let e = null;
 	try {
-		let { getFilePickerBuilder: t } = await St();
+		let { getFilePickerBuilder: t } = await eo();
 		await t(b("Where should the new vault go?")).startAt("/").setMultiSelect(!1).allowDirectories(!0).setMimeTypeFilter(["httpd/unix-directory"]).setFilter((e) => e.type === i.Folder && !$(e.path)).setButtonFactory((t, n) => [{
 			label: b("Create the vault here"),
 			variant: "primary",
@@ -3681,7 +3591,7 @@ async function _r() {
 		H(b("A vault cannot be inside a vault."));
 		return;
 	}
-	let t = B(""), n = await Be({
+	let t = B(""), n = await rr({
 		title: b("New vault"),
 		intro: [b("The vault is a folder of encrypted files, which Cryptomator opens too. Its password cannot be recovered without the recovery key shown next.")],
 		fields: [
@@ -3714,36 +3624,35 @@ async function _r() {
 		async run({ name: n, password: r, repeated: i }) {
 			let a = n.trim();
 			if (!a || a === "." || a === ".." || /[/\\]/.test(a)) throw Error(b("“{name}” cannot be a folder's name.", { name: a }));
-			hr(r, i);
-			let o = (e.replace(/\/+$/, "") + "/" + a).replace(/^\/*/, "/");
+			up(r, i);
+			let o = (e.replace(/\/+$/, "") + "/" + a).replace(/^\/*/, "/"), s;
 			try {
 				await t.mkdir(o.slice(1));
 			} catch (e) {
 				throw Error(e?.code === "exists" ? b("A folder “{name}” is there already.", { name: a }) : K(e));
 			}
-			let s;
 			try {
-				s = await vt.create(B(o), r);
+				s = await ca.create(B(o), r);
 			} catch (e) {
 				throw await t.remove(o.slice(1)).catch(() => {}), Error(K(e));
 			}
 			return {
 				folder: o,
 				vault: s,
-				key: await s.recoveryKey(r, await mr())
+				key: await s.recoveryKey(r, await lp())
 			};
 		}
 	});
 	if (!n) return;
-	Xt(n.folder), Cn.add(n.folder), await $t();
-	let r = await Qt(n.folder);
-	r.vault = n.vault, fn(), await Ve(r.name, n.key, { created: !0 }), tn("/" + r.seg);
+	ac(n.folder), iu.add(n.folder), await sc();
+	let r = await oc(n.folder);
+	r.vault = n.vault, al(), await ir(r.name, n.key, { created: !0 }), lc("/" + r.seg);
 }
-async function vr(e) {
-	return e.vault ?? await vt.open(B(e.folder));
+async function tm(e) {
+	return e.vault ?? await ca.open(B(e.folder));
 }
-async function yr(e) {
-	await Be({
+async function nm(e) {
+	await rr({
 		title: b("Change the password of {vault}", { vault: e.name }),
 		intro: [b("The files stay as they are; only the vault's key file gets the new password. Cryptomator on your other devices then needs the new one, too.")],
 		fields: [
@@ -3777,19 +3686,19 @@ async function yr(e) {
 		action: b("Change password"),
 		working: b("Changing the password …"),
 		async run({ old: t, password: n, repeated: r }) {
-			hr(n, r);
+			up(n, r);
 			try {
-				let r = await vr(e);
+				let r = await tm(e);
 				await r.changePassword(t, n), e.vault = r;
 			} catch (e) {
 				throw Error(K(e));
 			}
 			return !0;
 		}
-	}) && Ct(b("The password of {vault} is changed.", { vault: e.name }));
+	}) && to(b("The password of {vault} is changed.", { vault: e.name }));
 }
-async function br(e) {
-	let t = await Be({
+async function rm(e) {
+	let t = await rr({
 		title: b("Recovery key of {vault}", { vault: e.name }),
 		intro: [b("Enter the vault's password to see its recovery key.")],
 		fields: [{
@@ -3809,16 +3718,16 @@ async function br(e) {
 		working: b("Unlocking …"),
 		async run({ password: t }) {
 			try {
-				return await (await vr(e)).recoveryKey(t, await mr());
+				return await (await tm(e)).recoveryKey(t, await lp());
 			} catch (e) {
 				throw Error(K(e));
 			}
 		}
 	});
-	t && await Ve(e.name, t);
+	t && await ir(e.name, t);
 }
-async function xr(e) {
-	let t = await Be({
+async function im(e) {
+	let t = await rr({
 		title: b("Reset the password of {vault}", { vault: e.name }),
 		intro: [b("With the vault's recovery key (the words from Cryptomator or from this app) it gets a new password. The files stay as they are.")],
 		fields: [
@@ -3851,20 +3760,20 @@ async function xr(e) {
 		action: b("Set the new password"),
 		working: b("Setting the new password …"),
 		async run({ key: t, password: n, repeated: r }) {
-			hr(n, r);
+			up(n, r);
 			try {
-				return await vt.resetPassword(B(e.folder), t, n, await mr());
+				return await ca.resetPassword(B(e.folder), t, n, await lp());
 			} catch (e) {
 				throw Error(K(e));
 			}
 		}
 	});
-	t && (e.vault = t, fn(), Ct(b("{vault} has a new password and is unlocked.", { vault: e.name })));
+	t && (e.vault = t, al(), to(b("{vault} has a new password and is unlocked.", { vault: e.name })));
 }
-async function Sr(e) {
-	(e.vault?.unlocked || await rn(e)) && He(e.name, {
+async function am(e) {
+	(e.vault?.unlocked || await dc(e)) && ar(e.name, {
 		check: (t) => e.vault.checkHealth(t),
-		describe: gr,
+		describe: dp,
 		async repair(t) {
 			if (Q) throw Error(b("Another change to the vault is still running."));
 			Q = !0;
@@ -3873,97 +3782,170 @@ async function Sr(e) {
 			} catch (e) {
 				throw Error(K(e));
 			} finally {
-				Q = !1, ln(e.name);
+				Q = !1, nl(e.name);
 			}
 		}
 	});
 }
-var Cr = (e) => U.get(e[0].attributes.cryptomatorVault), wr = ({ nodes: e, view: t }) => on && q(t) && e.length === 1 && e[0].attributes?.cryptomatorVaultRoot === !0;
+var om = (e) => U.get(e[0].attributes.cryptomatorVault), sm = ({ nodes: e, view: t }) => tl && q(t) && e.length === 1 && e[0].attributes?.cryptomatorVaultRoot === !0;
 for (let [e, t, n, r, i] of [
 	[
 		"cryptomator-vaults-change-password",
 		() => b("Change password …"),
-		fr,
-		yr,
+		cp,
+		nm,
 		-790
 	],
 	[
 		"cryptomator-vaults-recovery-key",
 		() => b("Show recovery key …"),
-		fr,
-		br,
+		cp,
+		rm,
 		-780
 	],
 	[
 		"cryptomator-vaults-reset-password",
 		() => b("Reset password with recovery key …"),
-		fr,
-		xr,
+		cp,
+		im,
 		-770
 	],
 	[
 		"cryptomator-vaults-health",
 		() => b("Check health …"),
-		pr,
-		Sr,
+		"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5A5.5 5.5 0 0 1 7.5 3c1.74 0 3.41.81 4.5 2.09A6 6 0 0 1 16.5 3 5.5 5.5 0 0 1 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35zM11 7v3H8v2h3v3h2v-3h3v-2h-3V7h-2z\"/></svg>",
+		am,
 		-760
 	],
 	[
 		"cryptomator-vaults-make-inbox",
 		() => b("Make an inbox for this vault …"),
-		Vt,
-		ur,
+		cs,
+		op,
 		-750
 	]
 ]) c({
 	id: e,
 	displayName: t,
 	iconSvgInline: () => n,
-	enabled: wr,
+	enabled: sm,
 	async exec({ nodes: e }) {
-		return await r(Cr(e)), null;
+		return await r(om(e)), null;
 	},
 	order: i
 });
 v({
 	id: "cryptomator-vaults-new",
 	displayName: () => b("New vault …"),
-	iconSvgInline: () => Ft,
+	iconSvgInline: () => ns,
 	order: -.5,
-	enabled: ({ view: e }) => on && q(e) && W.kind === "vaults",
-	exec: async () => (await _r(), null)
+	enabled: ({ view: e }) => tl && q(e) && W.kind === "vaults",
+	exec: async () => (await em(), null)
 }), v({
 	id: "cryptomator-vaults-add",
 	displayName: () => b("Open a vault folder …"),
-	iconSvgInline: () => Ht,
+	iconSvgInline: () => ls,
 	order: 0,
 	enabled: ({ view: e }) => q(e),
-	exec: async () => (await hn(), null)
+	exec: async () => (await cl(), null)
 }), v({
 	id: "cryptomator-vaults-lock-all",
 	displayName: () => b("Lock all vaults"),
-	iconSvgInline: () => Nt,
+	iconSvgInline: () => es,
 	order: 1,
 	enabled: ({ view: e }) => q(e) && [...U.values()].some((e) => e.vault?.unlocked),
-	exec: async () => (dn(), null)
+	exec: async () => (il(), null)
 }), m().register(new d({
-	id: wt,
+	id: no,
 	name: b("Vaults"),
 	caption: b("Cryptomator vaults, unlocked in this browser"),
 	emptyTitle: b("No vaults found"),
 	emptyCaption: b("Vaults in your files appear here. Open a vault's folder to add one."),
-	emptyView: cn,
-	icon: At,
+	emptyView: function(e) {
+		if (e) {
+			if (e.replaceChildren(), e.classList.add("cryptomator-empty"), W.kind === "insecure") e.append(F(b("Vaults can only be opened over HTTPS: the browser provides its encryption only there."), "error"));
+			else if (W.kind === "locked") {
+				let t = W.vault;
+				e.append(O("h2", {}, b("{vault} is locked", { vault: t.name })), F(b("Its files are decrypted in this browser tab once you enter its password.")), O("button", {
+					type: "button",
+					class: "primary",
+					onclick: async () => {
+						await dc(t) && nl(t.name);
+					}
+				}, b("Unlock")));
+			} else W.kind === "folder" ? e.append(O("h2", {}, b("This folder is empty."))) : e.append(O("h2", {}, b("No vaults found")), F(b("Vaults in your files appear here. Open a vault's folder to add one.")), O("button", {
+				type: "button",
+				class: "primary",
+				onclick: cl
+			}, b("Open a vault folder …")));
+		}
+	},
+	icon: co,
 	order: 90,
-	getContents: sn
-})), yn();
+	getContents: async function(e, { signal: t } = {}) {
+		if (eu(), !tl) return W = { kind: "insecure" }, {
+			folder: new s({
+				id: nc + 1,
+				source: io + "/",
+				root: ro,
+				owner: R(),
+				permissions: u.READ
+			}),
+			contents: []
+		};
+		await sc(), t?.throwIfAborted();
+		let n = e.split("/").filter(Boolean);
+		if (n.length === 0) return el();
+		let r = U.get(n[0]);
+		if (!r) return lc("/"), el();
+		let i = r.vault?.unlocked || await dc(r, t);
+		if (t?.throwIfAborted(), !i) return W = {
+			kind: "locked",
+			vault: r
+		}, {
+			folder: G(e, r.name, r, { attributes: { cryptomatorVaultRoot: n.length === 1 } }, !1),
+			contents: []
+		};
+		let a = "", o = r.name;
+		if (n.length > 1) {
+			let t = r.dirs.get(n[n.length - 1]);
+			if (!t) return lc("/" + r.seg), {
+				folder: G(e, r.name, r),
+				contents: []
+			};
+			a = t.dirId, o = t.name;
+		}
+		let c = await r.vault.list(a).catch((e) => {
+			throw t?.throwIfAborted(), e;
+		}), l = [];
+		for (let n of c) if (n.type === "dir") {
+			let i = "d" + await ec(r.seg + ":dir:" + n.dirId, 12);
+			t?.throwIfAborted(), r.dirs.set(i, {
+				dirId: n.dirId,
+				name: n.name
+			}), l.push(G(e + "/" + i, n.name, r, { mtime: n.mtime }));
+		} else {
+			let i = "f" + await ec(r.seg + ":file:" + n.path, 12);
+			t?.throwIfAborted(), r.entries.set(i, n), l.push(cc(e + "/" + i, n, r));
+		}
+		return t?.throwIfAborted(), W = {
+			kind: "folder",
+			vault: r,
+			dirId: a,
+			path: e
+		}, {
+			folder: G(e, o, r, void 0, n.length > 1),
+			contents: l
+		};
+	}
+})), eu();
 for (let e of [
 	"pointerdown",
 	"keydown",
 	"wheel",
 	"touchstart"
-]) document.addEventListener(e, pn, { passive: !0 });
+]) document.addEventListener(e, ol, { passive: !0 });
 window.addEventListener("pagehide", () => {
-	N(), dn();
-}), on && $t().then(() => Tn(J?.folder));
-export { wt as VIEW_ID };
+	N(), il();
+}), tl && sc().then(() => au(J?.folder));
+export { no as VIEW_ID };
