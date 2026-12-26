@@ -199,9 +199,7 @@ var n = /* @__PURE__ */ t(((t, n) => {
 					this.accumulate = !1;
 					var t = this.streamFiles && !e.file.dir, n = i(e, t, !0, this.currentSourceOffset, this.zipPlatform, this.encodeFileName);
 					if (this.dirRecords.push(n.dirRecord), t) this.push({
-						data: function(e) {
-							return l.DATA_DESCRIPTOR + r(e.crc32, 4) + r(e.compressedSize, 4) + r(e.uncompressedSize, 4);
-						}(e),
+						data: l.DATA_DESCRIPTOR + r(e.crc32, 4) + r(e.compressedSize, 4) + r(e.uncompressedSize, 4),
 						meta: { percent: 100 }
 					});
 					else for (this.push({
@@ -485,7 +483,7 @@ var n = /* @__PURE__ */ t(((t, n) => {
 					remove: function(e) {
 						e = this.root + e;
 						var t = this.files[e];
-						if (t ||= (e.slice(-1) !== "/" && (e += "/"), this.files[e]), t && !t.dir) delete this.files[e];
+						if ((t ||= (e.slice(-1) !== "/" && (e += "/"), this.files[e])) && !t.dir) delete this.files[e];
 						else for (var n = this.filter(function(t, n) {
 							return n.name.slice(0, e.length) === e;
 						}), r = 0; r < n.length; r++) delete this.files[n[r].name];
@@ -1161,10 +1159,8 @@ var n = /* @__PURE__ */ t(((t, n) => {
 							}, r.readAsArrayBuffer(t);
 						}) : o.Promise.reject(/* @__PURE__ */ Error(e + " is a Blob, but we have no way of reading it.")) : t.arrayBuffer() : t;
 					}).then(function(t) {
-						var u = n.getTypeOf(t);
-						return u ? (u === "arraybuffer" ? t = n.transformTo("uint8array", t) : u === "string" && (l ? t = i.decode(t) : a && !0 !== s && (t = function(e) {
-							return c(e, r.uint8array ? new Uint8Array(e.length) : Array(e.length));
-						}(t))), t) : o.Promise.reject(/* @__PURE__ */ Error("Can't read the data of '" + e + "'. Is it in a supported JavaScript type (String, Blob, ArrayBuffer, etc) ?"));
+						var u, d = n.getTypeOf(t);
+						return d ? (d === "arraybuffer" ? t = n.transformTo("uint8array", t) : d === "string" && (l ? t = i.decode(t) : a && !0 !== s && (t = (u = t, c(u, r.uint8array ? new Uint8Array(u.length) : Array(u.length))))), t) : o.Promise.reject(/* @__PURE__ */ Error("Can't read the data of '" + e + "'. Is it in a supported JavaScript type (String, Blob, ArrayBuffer, etc) ?"));
 					});
 				};
 			}, {

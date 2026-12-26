@@ -1,5 +1,4 @@
 import { r as e } from "./cryptomator_vaults-rolldown-runtime-BIlKYjNY.mjs";
-// node_modules/libheif-js/libheif-wasm/libheif-bundle.mjs
 var t = Object.create, n = Object.defineProperty, r = Object.getOwnPropertyDescriptor, i = Object.getOwnPropertyNames, a = Object.getPrototypeOf, o = Object.prototype.hasOwnProperty;
 ((t) => e === void 0 ? typeof Proxy < "u" ? new Proxy(t, { get: (t, n) => (e === void 0 ? t : e)[n] }) : t : e)(function(t) {
 	if (e !== void 0) return e.apply(this, arguments);
@@ -27,114 +26,80 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 	var n = (() => {
 		var e = typeof document < "u" ? document.currentScript?.src : void 0;
 		return typeof __filename < "u" && (e ||= __filename), function(t = {}) {
-			var n, r = t, i, a;
+			var n = t, r, i;
 			new Promise((e, t) => {
-				i = e, a = t;
+				r = e, i = t;
 			});
-			var o = typeof window == "object", s = typeof importScripts == "function", c = Object.assign({}, r), l = "./this.program", u = "";
-			function d(e) {
-				return r.locateFile ? r.locateFile(e, u) : u + e;
-			}
-			var f, p, m;
-			(o || s) && (s ? u = self.location.href : typeof document < "u" && document.currentScript && (u = document.currentScript.src), e && (u = e), u = u.startsWith("blob:") ? "" : u.substr(0, u.replace(/[?#].*/, "").lastIndexOf("/") + 1), f = (e) => {
+			var a = typeof window == "object", o = typeof importScripts == "function", s = Object.assign({}, n), c = "./this.program", l = "", u, d, f;
+			(a || o) && (o ? l = self.location.href : typeof document < "u" && document.currentScript && (l = document.currentScript.src), e && (l = e), l = l.startsWith("blob:") ? "" : l.substr(0, l.replace(/[?#].*/, "").lastIndexOf("/") + 1), u = (e) => {
 				var t = new XMLHttpRequest();
 				return t.open("GET", e, !1), t.send(null), t.responseText;
-			}, s && (m = (e) => {
+			}, o && (f = (e) => {
 				var t = new XMLHttpRequest();
 				return t.open("GET", e, !1), t.responseType = "arraybuffer", t.send(null), new Uint8Array(t.response);
-			}), p = (e, t, n) => {
-				if (be(e)) {
+			}), d = (e, t, n) => {
+				if (at(e)) {
 					var r = new XMLHttpRequest();
 					r.open("GET", e, !0), r.responseType = "arraybuffer", r.onload = () => {
 						r.status == 200 || r.status == 0 && r.response ? t(r.response) : n();
 					}, r.onerror = n, r.send(null);
 				} else fetch(e, { credentials: "same-origin" }).then((e) => e.ok ? e.arrayBuffer() : Promise.reject(/* @__PURE__ */ Error(e.status + " : " + e.url))).then(t, n);
 			});
-			var h = r.print || console.log.bind(console), g = r.printErr || console.error.bind(console);
-			Object.assign(r, c), c = null, r.arguments && r.arguments, r.thisProgram && (l = r.thisProgram), r.quit && r.quit;
-			var _;
-			r.wasmBinary && (_ = r.wasmBinary);
-			var ee, te = !1, v, y, b, x, S, C, ne, re;
-			function ie() {
-				var e = ee.buffer;
-				r.HEAP8 = v = new Int8Array(e), r.HEAP16 = b = new Int16Array(e), r.HEAPU8 = y = new Uint8Array(e), r.HEAPU16 = x = new Uint16Array(e), r.HEAP32 = S = new Int32Array(e), r.HEAPU32 = C = new Uint32Array(e), r.HEAPF32 = ne = new Float32Array(e), r.HEAPF64 = re = new Float64Array(e);
+			var p = n.print || console.log.bind(console), m = n.printErr || console.error.bind(console);
+			Object.assign(n, s), s = null, n.arguments && n.arguments, n.thisProgram && (c = n.thisProgram), n.quit && n.quit;
+			var h;
+			n.wasmBinary && (h = n.wasmBinary);
+			var g, _ = !1, v, y, b, ee, x, S, te, ne;
+			function re() {
+				var e = g.buffer;
+				n.HEAP8 = v = new Int8Array(e), n.HEAP16 = b = new Int16Array(e), n.HEAPU8 = y = new Uint8Array(e), n.HEAPU16 = ee = new Uint16Array(e), n.HEAP32 = x = new Int32Array(e), n.HEAPU32 = S = new Uint32Array(e), n.HEAPF32 = te = new Float32Array(e), n.HEAPF64 = ne = new Float64Array(e);
 			}
-			var ae = [], oe = [], se = [];
+			var ie = [], ae = [], oe = [];
+			function se() {
+				if (n.preRun) for (typeof n.preRun == "function" && (n.preRun = [n.preRun]); n.preRun.length;) le(n.preRun.shift());
+				ct(ie);
+			}
 			function ce() {
-				if (r.preRun) for (typeof r.preRun == "function" && (r.preRun = [r.preRun]); r.preRun.length;) de(r.preRun.shift());
-				De(ae);
+				if (n.postRun) for (typeof n.postRun == "function" && (n.postRun = [n.postRun]); n.postRun.length;) ue(n.postRun.shift());
+				ct(oe);
 			}
-			function le() {
-				!r.noFSInit && !F.init.initialized && F.init(), F.ignorePermissions = !1, N.init(), De(oe);
+			function le(e) {
+				ie.unshift(e);
 			}
-			function ue() {
-				if (r.postRun) for (typeof r.postRun == "function" && (r.postRun = [r.postRun]); r.postRun.length;) pe(r.postRun.shift());
-				De(se);
-			}
-			function de(e) {
-				ae.unshift(e);
-			}
-			function fe(e) {
+			function ue(e) {
 				oe.unshift(e);
 			}
-			function pe(e) {
-				se.unshift(e);
-			}
-			var w = 0, me = null, he = null;
-			function ge(e) {
+			var C = 0, de = null, w = null;
+			function et(e) {
 				var t;
-				w++, (t = r.monitorRunDependencies) == null || t.call(r, w);
+				C++, (t = n.monitorRunDependencies) == null || t.call(n, C);
 			}
-			function _e(e) {
+			function tt(e) {
 				var t;
-				if (w--, (t = r.monitorRunDependencies) == null || t.call(r, w), w == 0 && (me !== null && (clearInterval(me), me = null), he)) {
-					var n = he;
-					he = null, n();
+				if (C--, (t = n.monitorRunDependencies) == null || t.call(n, C), C == 0 && (de !== null && (clearInterval(de), de = null), w)) {
+					var r = w;
+					w = null, r();
 				}
 			}
-			function T(e) {
+			function nt(e) {
 				var t;
-				(t = r.onAbort) == null || t.call(r, e), e = "Aborted(" + e + ")", g(e), te = !0, e += ". Build with -sASSERTIONS for more info.";
-				var n = new WebAssembly.RuntimeError(e);
-				throw a(n), n;
+				(t = n.onAbort) == null || t.call(n, e), e = "Aborted(" + e + ")", m(e), _ = !0, e += ". Build with -sASSERTIONS for more info.";
+				var r = new WebAssembly.RuntimeError(e);
+				throw i(r), r;
 			}
-			var ve = "data:application/octet-stream;base64,", ye = (e) => e.startsWith(ve), be = (e) => e.startsWith("file://");
-			function xe() {
-				var e = "libheif.wasm";
-				return ye(e) ? e : d(e);
-			}
-			var Se;
-			function Ce(e) {
-				if (e == Se && _) return new Uint8Array(_);
-				if (m) return m(e);
+			var rt = "data:application/octet-stream;base64,", it = (e) => e.startsWith(rt), at = (e) => e.startsWith("file://"), ot;
+			function st(e) {
+				if (e == ot && h) return new Uint8Array(h);
+				if (f) return f(e);
 				throw "sync fetching of the wasm failed: you can preload it to Module[\"wasmBinary\"] manually, or emcc.py will do that for you when generating HTML (but not JS)";
 			}
-			function we(e, t) {
-				var n, r = Ce(e);
-				return n = new WebAssembly.Module(r), [new WebAssembly.Instance(n, t), n];
-			}
-			function Te() {
-				return { a: Er };
-			}
-			function Ee() {
-				var e = Te();
-				function t(e, t) {
-					return Z = e.exports, ee = Z.Q, ie(), Yt = Z.T, fe(Z.R), _e("wasm-instantiate"), Z;
-				}
-				if (ge("wasm-instantiate"), r.instantiateWasm) try {
-					return r.instantiateWasm(e, t);
-				} catch (e) {
-					g(`Module.instantiateWasm callback failed with error: ${e}`), a(e);
-				}
-				return Se ||= xe(), t(we(Se, e)[0]);
-			}
-			var E, D, De = (e) => {
-				for (; e.length > 0;) e.shift()(r);
+			var T, E, ct = (e) => {
+				for (; e.length > 0;) e.shift()(n);
 			};
-			r.noExitRuntime;
-			var Oe = typeof TextDecoder < "u" ? new TextDecoder("utf8") : void 0, O = (e, t, n) => {
+			n.noExitRuntime;
+			var lt = typeof TextDecoder < "u" ? new TextDecoder("utf8") : void 0, D = (e, t, n) => {
 				for (var r = t + n, i = t; e[i] && !(i >= r);) ++i;
-				if (i - t > 16 && e.buffer && Oe) return Oe.decode(e.subarray(t, i));
+				if (i - t > 16 && e.buffer && lt) return lt.decode(e.subarray(t, i));
 				for (var a = ""; t < i;) {
 					var o = e[t++];
 					if (!(o & 128)) a += String.fromCharCode(o);
@@ -143,7 +108,7 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						if ((o & 224) == 192) a += String.fromCharCode((o & 31) << 6 | s);
 						else {
 							var c = e[t++] & 63;
-							if (o = (o & 240) == 224 ? (o & 15) << 12 | s << 6 | c : (o & 7) << 18 | s << 12 | c << 6 | e[t++] & 63, o < 65536) a += String.fromCharCode(o);
+							if ((o = (o & 240) == 224 ? (o & 15) << 12 | s << 6 | c : (o & 7) << 18 | s << 12 | c << 6 | e[t++] & 63) < 65536) a += String.fromCharCode(o);
 							else {
 								var l = o - 65536;
 								a += String.fromCharCode(55296 | l >> 10, 56320 | l & 1023);
@@ -152,28 +117,28 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					}
 				}
 				return a;
-			}, k = (e, t) => e ? O(y, e, t) : "", ke = (e, t, n, r) => {
-				T(`Assertion failed: ${k(e)}, at: ` + [
-					t ? k(t) : "unknown filename",
+			}, O = (e, t) => e ? D(y, e, t) : "", ut = (e, t, n, r) => {
+				nt(`Assertion failed: ${O(e)}, at: ` + [
+					t ? O(t) : "unknown filename",
 					n,
-					r ? k(r) : "unknown function"
+					r ? O(r) : "unknown function"
 				]);
 			};
-			class Ae {
+			class dt {
 				constructor(e) {
 					this.excPtr = e, this.ptr = e - 24;
 				}
 				set_type(e) {
-					C[this.ptr + 4 >> 2] = e;
+					S[this.ptr + 4 >> 2] = e;
 				}
 				get_type() {
-					return C[this.ptr + 4 >> 2];
+					return S[this.ptr + 4 >> 2];
 				}
 				set_destructor(e) {
-					C[this.ptr + 8 >> 2] = e;
+					S[this.ptr + 8 >> 2] = e;
 				}
 				get_destructor() {
-					return C[this.ptr + 8 >> 2];
+					return S[this.ptr + 8 >> 2];
 				}
 				set_caught(e) {
 					e = +!!e, v[this.ptr + 12] = e;
@@ -191,25 +156,25 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					this.set_adjusted_ptr(0), this.set_type(e), this.set_destructor(t);
 				}
 				set_adjusted_ptr(e) {
-					C[this.ptr + 16 >> 2] = e;
+					S[this.ptr + 16 >> 2] = e;
 				}
 				get_adjusted_ptr() {
-					return C[this.ptr + 16 >> 2];
+					return S[this.ptr + 16 >> 2];
 				}
 				get_exception_ptr() {
-					if (kr(this.get_type())) return C[this.excPtr >> 2];
+					if (lm(this.get_type())) return S[this.excPtr >> 2];
 					var e = this.get_adjusted_ptr();
 					return e === 0 ? this.excPtr : e;
 				}
 			}
-			var je = 0, Me = 0, Ne = (e, t, n) => {
-				throw new Ae(e).init(t, n), je = e, Me++, je;
+			var en = 0, tn = 0, nn = (e, t, n) => {
+				throw new dt(e).init(t, n), en = e, tn++, en;
 			};
-			function Pe() {
-				var e = S[I.varargs >> 2];
-				return I.varargs += 4, e;
+			function rn() {
+				var e = x[F.varargs >> 2];
+				return F.varargs += 4, e;
 			}
-			var A = Pe, j = {
+			var k = rn, A = {
 				isAbs: (e) => e.charAt(0) === "/",
 				splitPath: (e) => /^(\/?|)([\s\S]*?)((?:\.{1,2}|[^\/]+?|)(\.[^.\/]*|))(?:[\/]*)$/.exec(e).slice(1),
 				normalizeArray: (e, t) => {
@@ -221,36 +186,36 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					return e;
 				},
 				normalize: (e) => {
-					var t = j.isAbs(e), n = e.substr(-1) === "/";
-					return e = j.normalizeArray(e.split("/").filter((e) => !!e), !t).join("/"), !e && !t && (e = "."), e && n && (e += "/"), (t ? "/" : "") + e;
+					var t = A.isAbs(e), n = e.substr(-1) === "/";
+					return !(e = A.normalizeArray(e.split("/").filter((e) => !!e), !t).join("/")) && !t && (e = "."), e && n && (e += "/"), (t ? "/" : "") + e;
 				},
 				dirname: (e) => {
-					var t = j.splitPath(e), n = t[0], r = t[1];
+					var t = A.splitPath(e), n = t[0], r = t[1];
 					return !n && !r ? "." : (r &&= r.substr(0, r.length - 1), n + r);
 				},
 				basename: (e) => {
 					if (e === "/") return "/";
-					e = j.normalize(e), e = e.replace(/\/$/, "");
+					e = A.normalize(e), e = e.replace(/\/$/, "");
 					var t = e.lastIndexOf("/");
 					return t === -1 ? e : e.substr(t + 1);
 				},
-				join: (...e) => j.normalize(e.join("/")),
-				join2: (e, t) => j.normalize(e + "/" + t)
-			}, Fe = () => {
+				join: (...e) => A.normalize(e.join("/")),
+				join2: (e, t) => A.normalize(e + "/" + t)
+			}, an = () => {
 				if (typeof crypto == "object" && typeof crypto.getRandomValues == "function") return (e) => crypto.getRandomValues(e);
-				T("initRandomDevice");
-			}, Ie = (e) => (Ie = Fe())(e), M = {
+				nt("initRandomDevice");
+			}, on = (e) => (on = an())(e), j = {
 				resolve: (...e) => {
 					for (var t = "", n = !1, r = e.length - 1; r >= -1 && !n; r--) {
-						var i = r >= 0 ? e[r] : F.cwd();
+						var i = r >= 0 ? e[r] : P.cwd();
 						if (typeof i != "string") throw TypeError("Arguments to path.resolve must be strings");
 						if (!i) return "";
-						t = i + "/" + t, n = j.isAbs(i);
+						t = i + "/" + t, n = A.isAbs(i);
 					}
-					return t = j.normalizeArray(t.split("/").filter((e) => !!e), !n).join("/"), (n ? "/" : "") + t || ".";
+					return t = A.normalizeArray(t.split("/").filter((e) => !!e), !n).join("/"), (n ? "/" : "") + t || ".";
 				},
 				relative: (e, t) => {
-					e = M.resolve(e).substr(1), t = M.resolve(t).substr(1);
+					e = j.resolve(e).substr(1), t = j.resolve(t).substr(1);
 					function n(e) {
 						for (var t = 0; t < e.length && e[t] === ""; t++);
 						for (var n = e.length - 1; n >= 0 && e[n] === ""; n--);
@@ -261,15 +226,15 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						break;
 					}
 					for (var c = [], s = o; s < r.length; s++) c.push("..");
-					return c = c.concat(i.slice(o)), c.join("/");
+					return (c = c.concat(i.slice(o))).join("/");
 				}
-			}, Le = [], Re = (e) => {
+			}, sn = [], cn = (e) => {
 				for (var t = 0, n = 0; n < e.length; ++n) {
 					var r = e.charCodeAt(n);
 					r <= 127 ? t++ : r <= 2047 ? t += 2 : r >= 55296 && r <= 57343 ? (t += 4, ++n) : t += 3;
 				}
 				return t;
-			}, ze = (e, t, n, r) => {
+			}, ln = (e, t, n, r) => {
 				if (!(r > 0)) return 0;
 				for (var i = n, a = n + r - 1, o = 0; o < e.length; ++o) {
 					var s = e.charCodeAt(o);
@@ -293,32 +258,32 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				}
 				return t[n] = 0, n - i;
 			};
-			function Be(e, t, n) {
-				var r = n > 0 ? n : Re(e) + 1, i = Array(r), a = ze(e, i, 0, i.length);
+			function un(e, t, n) {
+				var r = n > 0 ? n : cn(e) + 1, i = Array(r), a = ln(e, i, 0, i.length);
 				return t && (i.length = a), i;
 			}
-			var Ve = () => {
-				if (!Le.length) {
+			var dn = () => {
+				if (!sn.length) {
 					var e = null;
-					if (typeof window < "u" && typeof window.prompt == "function" && (e = window.prompt("Input: "), e !== null && (e += "\n")), !e) return null;
-					Le = Be(e, !0);
+					if (typeof window < "u" && typeof window.prompt == "function" && (e = window.prompt("Input: ")) !== null && (e += "\n"), !e) return null;
+					sn = un(e, !0);
 				}
-				return Le.shift();
-			}, N = {
+				return sn.shift();
+			}, M = {
 				ttys: [],
 				init() {},
 				shutdown() {},
 				register(e, t) {
-					N.ttys[e] = {
+					M.ttys[e] = {
 						input: [],
 						output: [],
 						ops: t
-					}, F.registerDevice(e, N.stream_ops);
+					}, P.registerDevice(e, M.stream_ops);
 				},
 				stream_ops: {
 					open(e) {
-						var t = N.ttys[e.node.rdev];
-						if (!t) throw new F.ErrnoError(43);
+						var t = M.ttys[e.node.rdev];
+						if (!t) throw new P.ErrnoError(43);
 						e.tty = t, e.seekable = !1;
 					},
 					close(e) {
@@ -328,39 +293,39 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						e.tty.ops.fsync(e.tty);
 					},
 					read(e, t, n, r, i) {
-						if (!e.tty || !e.tty.ops.get_char) throw new F.ErrnoError(60);
+						if (!e.tty || !e.tty.ops.get_char) throw new P.ErrnoError(60);
 						for (var a = 0, o = 0; o < r; o++) {
 							var s;
 							try {
 								s = e.tty.ops.get_char(e.tty);
 							} catch {
-								throw new F.ErrnoError(29);
+								throw new P.ErrnoError(29);
 							}
-							if (s === void 0 && a === 0) throw new F.ErrnoError(6);
+							if (s === void 0 && a === 0) throw new P.ErrnoError(6);
 							if (s == null) break;
 							a++, t[n + o] = s;
 						}
 						return a && (e.node.timestamp = Date.now()), a;
 					},
 					write(e, t, n, r, i) {
-						if (!e.tty || !e.tty.ops.put_char) throw new F.ErrnoError(60);
+						if (!e.tty || !e.tty.ops.put_char) throw new P.ErrnoError(60);
 						try {
 							for (var a = 0; a < r; a++) e.tty.ops.put_char(e.tty, t[n + a]);
 						} catch {
-							throw new F.ErrnoError(29);
+							throw new P.ErrnoError(29);
 						}
 						return r && (e.node.timestamp = Date.now()), a;
 					}
 				},
 				default_tty_ops: {
 					get_char(e) {
-						return Ve();
+						return dn();
 					},
 					put_char(e, t) {
-						t === null || t === 10 ? (h(O(e.output, 0)), e.output = []) : t != 0 && e.output.push(t);
+						t === null || t === 10 ? (p(D(e.output, 0)), e.output = []) : t != 0 && e.output.push(t);
 					},
 					fsync(e) {
-						e.output && e.output.length > 0 && (h(O(e.output, 0)), e.output = []);
+						e.output && e.output.length > 0 && (p(D(e.output, 0)), e.output = []);
 					},
 					ioctl_tcgets(e) {
 						return {
@@ -413,68 +378,68 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				},
 				default_tty1_ops: {
 					put_char(e, t) {
-						t === null || t === 10 ? (g(O(e.output, 0)), e.output = []) : t != 0 && e.output.push(t);
+						t === null || t === 10 ? (m(D(e.output, 0)), e.output = []) : t != 0 && e.output.push(t);
 					},
 					fsync(e) {
-						e.output && e.output.length > 0 && (g(O(e.output, 0)), e.output = []);
+						e.output && e.output.length > 0 && (m(D(e.output, 0)), e.output = []);
 					}
 				}
-			}, He = (e) => {
-				T();
-			}, P = {
+			}, er = (e) => {
+				nt();
+			}, N = {
 				ops_table: null,
 				mount(e) {
-					return P.createNode(null, "/", 16895, 0);
+					return N.createNode(null, "/", 16895, 0);
 				},
 				createNode(e, t, n, r) {
-					if (F.isBlkdev(n) || F.isFIFO(n)) throw new F.ErrnoError(63);
-					P.ops_table ||= {
+					if (P.isBlkdev(n) || P.isFIFO(n)) throw new P.ErrnoError(63);
+					N.ops_table ||= {
 						dir: {
 							node: {
-								getattr: P.node_ops.getattr,
-								setattr: P.node_ops.setattr,
-								lookup: P.node_ops.lookup,
-								mknod: P.node_ops.mknod,
-								rename: P.node_ops.rename,
-								unlink: P.node_ops.unlink,
-								rmdir: P.node_ops.rmdir,
-								readdir: P.node_ops.readdir,
-								symlink: P.node_ops.symlink
+								getattr: N.node_ops.getattr,
+								setattr: N.node_ops.setattr,
+								lookup: N.node_ops.lookup,
+								mknod: N.node_ops.mknod,
+								rename: N.node_ops.rename,
+								unlink: N.node_ops.unlink,
+								rmdir: N.node_ops.rmdir,
+								readdir: N.node_ops.readdir,
+								symlink: N.node_ops.symlink
 							},
-							stream: { llseek: P.stream_ops.llseek }
+							stream: { llseek: N.stream_ops.llseek }
 						},
 						file: {
 							node: {
-								getattr: P.node_ops.getattr,
-								setattr: P.node_ops.setattr
+								getattr: N.node_ops.getattr,
+								setattr: N.node_ops.setattr
 							},
 							stream: {
-								llseek: P.stream_ops.llseek,
-								read: P.stream_ops.read,
-								write: P.stream_ops.write,
-								allocate: P.stream_ops.allocate,
-								mmap: P.stream_ops.mmap,
-								msync: P.stream_ops.msync
+								llseek: N.stream_ops.llseek,
+								read: N.stream_ops.read,
+								write: N.stream_ops.write,
+								allocate: N.stream_ops.allocate,
+								mmap: N.stream_ops.mmap,
+								msync: N.stream_ops.msync
 							}
 						},
 						link: {
 							node: {
-								getattr: P.node_ops.getattr,
-								setattr: P.node_ops.setattr,
-								readlink: P.node_ops.readlink
+								getattr: N.node_ops.getattr,
+								setattr: N.node_ops.setattr,
+								readlink: N.node_ops.readlink
 							},
 							stream: {}
 						},
 						chrdev: {
 							node: {
-								getattr: P.node_ops.getattr,
-								setattr: P.node_ops.setattr
+								getattr: N.node_ops.getattr,
+								setattr: N.node_ops.setattr
 							},
-							stream: F.chrdev_stream_ops
+							stream: P.chrdev_stream_ops
 						}
 					};
-					var i = F.createNode(e, t, n, r);
-					return F.isDir(i.mode) ? (i.node_ops = P.ops_table.dir.node, i.stream_ops = P.ops_table.dir.stream, i.contents = {}) : F.isFile(i.mode) ? (i.node_ops = P.ops_table.file.node, i.stream_ops = P.ops_table.file.stream, i.usedBytes = 0, i.contents = null) : F.isLink(i.mode) ? (i.node_ops = P.ops_table.link.node, i.stream_ops = P.ops_table.link.stream) : F.isChrdev(i.mode) && (i.node_ops = P.ops_table.chrdev.node, i.stream_ops = P.ops_table.chrdev.stream), i.timestamp = Date.now(), e && (e.contents[t] = i, e.timestamp = i.timestamp), i;
+					var i = P.createNode(e, t, n, r);
+					return P.isDir(i.mode) ? (i.node_ops = N.ops_table.dir.node, i.stream_ops = N.ops_table.dir.stream, i.contents = {}) : P.isFile(i.mode) ? (i.node_ops = N.ops_table.file.node, i.stream_ops = N.ops_table.file.stream, i.usedBytes = 0, i.contents = null) : P.isLink(i.mode) ? (i.node_ops = N.ops_table.link.node, i.stream_ops = N.ops_table.link.stream) : P.isChrdev(i.mode) && (i.node_ops = N.ops_table.chrdev.node, i.stream_ops = N.ops_table.chrdev.stream), i.timestamp = Date.now(), e && (e.contents[t] = i, e.timestamp = i.timestamp), i;
 				},
 				getFileDataAsTypedArray(e) {
 					return e.contents ? e.contents.subarray ? e.contents.subarray(0, e.usedBytes) : new Uint8Array(e.contents) : /* @__PURE__ */ new Uint8Array();
@@ -499,24 +464,24 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				node_ops: {
 					getattr(e) {
 						var t = {};
-						return t.dev = F.isChrdev(e.mode) ? e.id : 1, t.ino = e.id, t.mode = e.mode, t.nlink = 1, t.uid = 0, t.gid = 0, t.rdev = e.rdev, t.size = F.isDir(e.mode) ? 4096 : F.isFile(e.mode) ? e.usedBytes : F.isLink(e.mode) ? e.link.length : 0, t.atime = new Date(e.timestamp), t.mtime = new Date(e.timestamp), t.ctime = new Date(e.timestamp), t.blksize = 4096, t.blocks = Math.ceil(t.size / t.blksize), t;
+						return t.dev = P.isChrdev(e.mode) ? e.id : 1, t.ino = e.id, t.mode = e.mode, t.nlink = 1, t.uid = 0, t.gid = 0, t.rdev = e.rdev, t.size = P.isDir(e.mode) ? 4096 : P.isFile(e.mode) ? e.usedBytes : P.isLink(e.mode) ? e.link.length : 0, t.atime = new Date(e.timestamp), t.mtime = new Date(e.timestamp), t.ctime = new Date(e.timestamp), t.blksize = 4096, t.blocks = Math.ceil(t.size / t.blksize), t;
 					},
 					setattr(e, t) {
-						t.mode !== void 0 && (e.mode = t.mode), t.timestamp !== void 0 && (e.timestamp = t.timestamp), t.size !== void 0 && P.resizeFileStorage(e, t.size);
+						t.mode !== void 0 && (e.mode = t.mode), t.timestamp !== void 0 && (e.timestamp = t.timestamp), t.size !== void 0 && N.resizeFileStorage(e, t.size);
 					},
 					lookup(e, t) {
-						throw F.genericErrors[44];
+						throw P.genericErrors[44];
 					},
 					mknod(e, t, n, r) {
-						return P.createNode(e, t, n, r);
+						return N.createNode(e, t, n, r);
 					},
 					rename(e, t, n) {
-						if (F.isDir(e.mode)) {
+						if (P.isDir(e.mode)) {
 							var r;
 							try {
-								r = F.lookupNode(t, n);
+								r = P.lookupNode(t, n);
 							} catch {}
-							if (r) for (var i in r.contents) throw new F.ErrnoError(55);
+							if (r) for (var i in r.contents) throw new P.ErrnoError(55);
 						}
 						delete e.parent.contents[e.name], e.parent.timestamp = Date.now(), e.name = n, t.contents[n] = e, t.timestamp = e.parent.timestamp;
 					},
@@ -524,7 +489,7 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						delete e.contents[t], e.timestamp = Date.now();
 					},
 					rmdir(e, t) {
-						for (var n in F.lookupNode(e, t).contents) throw new F.ErrnoError(55);
+						for (var n in P.lookupNode(e, t).contents) throw new P.ErrnoError(55);
 						delete e.contents[t], e.timestamp = Date.now();
 					},
 					readdir(e) {
@@ -533,11 +498,11 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						return t;
 					},
 					symlink(e, t, n) {
-						var r = P.createNode(e, t, 41471, 0);
+						var r = N.createNode(e, t, 41471, 0);
 						return r.link = n, r;
 					},
 					readlink(e) {
-						if (!F.isLink(e.mode)) throw new F.ErrnoError(28);
+						if (!P.isLink(e.mode)) throw new P.ErrnoError(28);
 						return e.link;
 					}
 				},
@@ -558,24 +523,24 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 							if (o.usedBytes === 0 && i === 0) return o.contents = t.slice(n, n + r), o.usedBytes = r, r;
 							if (i + r <= o.usedBytes) return o.contents.set(t.subarray(n, n + r), i), r;
 						}
-						if (P.expandFileStorage(o, i + r), o.contents.subarray && t.subarray) o.contents.set(t.subarray(n, n + r), i);
+						if (N.expandFileStorage(o, i + r), o.contents.subarray && t.subarray) o.contents.set(t.subarray(n, n + r), i);
 						else for (var s = 0; s < r; s++) o.contents[i + s] = t[n + s];
 						return o.usedBytes = Math.max(o.usedBytes, i + r), r;
 					},
 					llseek(e, t, n) {
 						var r = t;
-						if (n === 1 ? r += e.position : n === 2 && F.isFile(e.node.mode) && (r += e.node.usedBytes), r < 0) throw new F.ErrnoError(28);
+						if (n === 1 ? r += e.position : n === 2 && P.isFile(e.node.mode) && (r += e.node.usedBytes), r < 0) throw new P.ErrnoError(28);
 						return r;
 					},
 					allocate(e, t, n) {
-						P.expandFileStorage(e.node, t + n), e.node.usedBytes = Math.max(e.node.usedBytes, t + n);
+						N.expandFileStorage(e.node, t + n), e.node.usedBytes = Math.max(e.node.usedBytes, t + n);
 					},
 					mmap(e, t, n, r, i) {
-						if (!F.isFile(e.node.mode)) throw new F.ErrnoError(43);
+						if (!P.isFile(e.node.mode)) throw new P.ErrnoError(43);
 						var a, o, s = e.node.contents;
 						if (!(i & 2) && s.buffer === v.buffer) o = !1, a = s.byteOffset;
 						else {
-							if ((n > 0 || n + t < s.length) && (s = s.subarray ? s.subarray(n, n + t) : Array.prototype.slice.call(s, n, n + t)), o = !0, a = He(t), !a) throw new F.ErrnoError(48);
+							if ((n > 0 || n + t < s.length) && (s = s.subarray ? s.subarray(n, n + t) : Array.prototype.slice.call(s, n, n + t)), o = !0, !(a = er(t))) throw new P.ErrnoError(48);
 							v.set(s, a);
 						}
 						return {
@@ -584,37 +549,37 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						};
 					},
 					msync(e, t, n, r, i) {
-						return P.stream_ops.write(e, t, 0, r, n, !1), 0;
+						return N.stream_ops.write(e, t, 0, r, n, !1), 0;
 					}
 				}
-			}, Ue = (e, t, n, r) => {
+			}, tr = (e, t, n, r) => {
 				var i = r ? "" : `al ${e}`;
-				p(e, (e) => {
-					t(new Uint8Array(e)), i && _e(i);
+				d(e, (e) => {
+					t(new Uint8Array(e)), i && tt(i);
 				}, (t) => {
 					if (n) n();
 					else throw `Loading data file "${e}" failed.`;
-				}), i && ge(i);
-			}, We = (e, t, n, r, i, a) => {
-				F.createDataFile(e, t, n, r, i, a);
-			}, Ge = r.preloadPlugins || [], Ke = (e, t, n, r) => {
+				}), i && et(i);
+			}, nr = (e, t, n, r, i, a) => {
+				P.createDataFile(e, t, n, r, i, a);
+			}, rr = n.preloadPlugins || [], ir = (e, t, n, r) => {
 				typeof Browser < "u" && Browser.init();
 				var i = !1;
-				return Ge.forEach((a) => {
+				return rr.forEach((a) => {
 					i || a.canHandle(t) && (a.handle(e, t, n, r), i = !0);
 				}), i;
-			}, qe = (e, t, n, r, i, a, o, s, c, l) => {
-				var u = t ? M.resolve(j.join2(e, t)) : e, d = `cp ${u}`;
+			}, ar = (e, t, n, r, i, a, o, s, c, l) => {
+				var u = t ? j.resolve(A.join2(e, t)) : e, d = `cp ${u}`;
 				function f(n) {
 					function f(n) {
-						l?.(), s || We(e, t, n, r, i, c), a?.(), _e(d);
+						l?.(), s || nr(e, t, n, r, i, c), a?.(), tt(d);
 					}
-					Ke(n, u, f, () => {
-						o?.(), _e(d);
+					ir(n, u, f, () => {
+						o?.(), tt(d);
 					}) || f(n);
 				}
-				ge(d), typeof n == "string" ? Ue(n, f, o) : f(n);
-			}, Je = (e) => {
+				et(d), typeof n == "string" ? tr(n, f, o) : f(n);
+			}, or = (e) => {
 				var t = {
 					r: 0,
 					"r+": 2,
@@ -625,10 +590,10 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				}[e];
 				if (t === void 0) throw Error(`Unknown file open mode: ${e}`);
 				return t;
-			}, Ye = (e, t) => {
+			}, sr = (e, t) => {
 				var n = 0;
 				return e && (n |= 365), t && (n |= 146), n;
-			}, F = {
+			}, P = {
 				root: null,
 				mounts: [],
 				devices: {},
@@ -680,7 +645,7 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				},
 				FSNode: class {
 					constructor(e, t, n, r) {
-						e ||= this, this.parent = e, this.mount = e.mount, this.mounted = null, this.id = F.nextInode++, this.name = t, this.mode = n, this.node_ops = {}, this.stream_ops = {}, this.rdev = r, this.readMode = 365, this.writeMode = 146;
+						e ||= this, this.parent = e, this.mount = e.mount, this.mounted = null, this.id = P.nextInode++, this.name = t, this.mode = n, this.node_ops = {}, this.stream_ops = {}, this.rdev = r, this.readMode = 365, this.writeMode = 146;
 					}
 					get read() {
 						return (this.mode & this.readMode) === this.readMode;
@@ -695,27 +660,27 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						e ? this.mode |= this.writeMode : this.mode &= ~this.writeMode;
 					}
 					get isFolder() {
-						return F.isDir(this.mode);
+						return P.isDir(this.mode);
 					}
 					get isDevice() {
-						return F.isChrdev(this.mode);
+						return P.isChrdev(this.mode);
 					}
 				},
 				lookupPath(e, t = {}) {
-					if (e = M.resolve(e), !e) return {
+					if (!(e = j.resolve(e))) return {
 						path: "",
 						node: null
 					};
-					if (t = Object.assign({
+					if ((t = Object.assign({
 						follow_mount: !0,
 						recurse_count: 0
-					}, t), t.recurse_count > 8) throw new F.ErrnoError(32);
-					for (var n = e.split("/").filter((e) => !!e), r = F.root, i = "/", a = 0; a < n.length; a++) {
+					}, t)).recurse_count > 8) throw new P.ErrnoError(32);
+					for (var n = e.split("/").filter((e) => !!e), r = P.root, i = "/", a = 0; a < n.length; a++) {
 						var o = a === n.length - 1;
 						if (o && t.parent) break;
-						if (r = F.lookupNode(r, n[a]), i = j.join2(i, n[a]), F.isMountpoint(r) && (!o || o && t.follow_mount) && (r = r.mounted.root), !o || t.follow) for (var s = 0; F.isLink(r.mode);) {
-							var c = F.readlink(i);
-							if (i = M.resolve(j.dirname(i), c), r = F.lookupPath(i, { recurse_count: t.recurse_count + 1 }).node, s++ > 40) throw new F.ErrnoError(32);
+						if (r = P.lookupNode(r, n[a]), i = A.join2(i, n[a]), P.isMountpoint(r) && (!o || o && t.follow_mount) && (r = r.mounted.root), !o || t.follow) for (var s = 0; P.isLink(r.mode);) {
+							var c = P.readlink(i);
+							if (i = j.resolve(A.dirname(i), c), r = P.lookupPath(i, { recurse_count: t.recurse_count + 1 }).node, s++ > 40) throw new P.ErrnoError(32);
 						}
 					}
 					return {
@@ -725,7 +690,7 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				},
 				getPath(e) {
 					for (var t;;) {
-						if (F.isRoot(e)) {
+						if (P.isRoot(e)) {
 							var n = e.mount.mountpoint;
 							return t ? n[n.length - 1] === "/" ? n + t : `${n}/${t}` : n;
 						}
@@ -734,16 +699,16 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				},
 				hashName(e, t) {
 					for (var n = 0, r = 0; r < t.length; r++) n = (n << 5) - n + t.charCodeAt(r) | 0;
-					return (e + n >>> 0) % F.nameTable.length;
+					return (e + n >>> 0) % P.nameTable.length;
 				},
 				hashAddNode(e) {
-					var t = F.hashName(e.parent.id, e.name);
-					e.name_next = F.nameTable[t], F.nameTable[t] = e;
+					var t = P.hashName(e.parent.id, e.name);
+					e.name_next = P.nameTable[t], P.nameTable[t] = e;
 				},
 				hashRemoveNode(e) {
-					var t = F.hashName(e.parent.id, e.name);
-					if (F.nameTable[t] === e) F.nameTable[t] = e.name_next;
-					else for (var n = F.nameTable[t]; n;) {
+					var t = P.hashName(e.parent.id, e.name);
+					if (P.nameTable[t] === e) P.nameTable[t] = e.name_next;
+					else for (var n = P.nameTable[t]; n;) {
 						if (n.name_next === e) {
 							n.name_next = e.name_next;
 							break;
@@ -752,20 +717,20 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					}
 				},
 				lookupNode(e, t) {
-					var n = F.mayLookup(e);
-					if (n) throw new F.ErrnoError(n);
-					for (var r = F.hashName(e.id, t), i = F.nameTable[r]; i; i = i.name_next) {
+					var n = P.mayLookup(e);
+					if (n) throw new P.ErrnoError(n);
+					for (var r = P.hashName(e.id, t), i = P.nameTable[r]; i; i = i.name_next) {
 						var a = i.name;
 						if (i.parent.id === e.id && a === t) return i;
 					}
-					return F.lookup(e, t);
+					return P.lookup(e, t);
 				},
 				createNode(e, t, n, r) {
-					var i = new F.FSNode(e, t, n, r);
-					return F.hashAddNode(i), i;
+					var i = new P.FSNode(e, t, n, r);
+					return P.hashAddNode(i), i;
 				},
 				destroyNode(e) {
-					F.hashRemoveNode(e);
+					P.hashRemoveNode(e);
 				},
 				isRoot(e) {
 					return e === e.parent;
@@ -803,72 +768,72 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					return e & 512 && (t += "w"), t;
 				},
 				nodePermissions(e, t) {
-					return F.ignorePermissions ? 0 : t.includes("r") && !(e.mode & 292) || t.includes("w") && !(e.mode & 146) || t.includes("x") && !(e.mode & 73) ? 2 : 0;
+					return P.ignorePermissions ? 0 : t.includes("r") && !(e.mode & 292) || t.includes("w") && !(e.mode & 146) || t.includes("x") && !(e.mode & 73) ? 2 : 0;
 				},
 				mayLookup(e) {
-					return F.isDir(e.mode) ? F.nodePermissions(e, "x") || (e.node_ops.lookup ? 0 : 2) : 54;
+					return P.isDir(e.mode) ? P.nodePermissions(e, "x") || (e.node_ops.lookup ? 0 : 2) : 54;
 				},
 				mayCreate(e, t) {
 					try {
-						return F.lookupNode(e, t), 20;
+						return P.lookupNode(e, t), 20;
 					} catch {}
-					return F.nodePermissions(e, "wx");
+					return P.nodePermissions(e, "wx");
 				},
 				mayDelete(e, t, n) {
 					var r;
 					try {
-						r = F.lookupNode(e, t);
+						r = P.lookupNode(e, t);
 					} catch (e) {
 						return e.errno;
 					}
-					var i = F.nodePermissions(e, "wx");
+					var i = P.nodePermissions(e, "wx");
 					if (i) return i;
 					if (n) {
-						if (!F.isDir(r.mode)) return 54;
-						if (F.isRoot(r) || F.getPath(r) === F.cwd()) return 10;
-					} else if (F.isDir(r.mode)) return 31;
+						if (!P.isDir(r.mode)) return 54;
+						if (P.isRoot(r) || P.getPath(r) === P.cwd()) return 10;
+					} else if (P.isDir(r.mode)) return 31;
 					return 0;
 				},
 				mayOpen(e, t) {
-					return e ? F.isLink(e.mode) ? 32 : F.isDir(e.mode) && (F.flagsToPermissionString(t) !== "r" || t & 512) ? 31 : F.nodePermissions(e, F.flagsToPermissionString(t)) : 44;
+					return e ? P.isLink(e.mode) ? 32 : P.isDir(e.mode) && (P.flagsToPermissionString(t) !== "r" || t & 512) ? 31 : P.nodePermissions(e, P.flagsToPermissionString(t)) : 44;
 				},
 				MAX_OPEN_FDS: 4096,
 				nextfd() {
-					for (var e = 0; e <= F.MAX_OPEN_FDS; e++) if (!F.streams[e]) return e;
-					throw new F.ErrnoError(33);
+					for (var e = 0; e <= P.MAX_OPEN_FDS; e++) if (!P.streams[e]) return e;
+					throw new P.ErrnoError(33);
 				},
 				getStreamChecked(e) {
-					var t = F.getStream(e);
-					if (!t) throw new F.ErrnoError(8);
+					var t = P.getStream(e);
+					if (!t) throw new P.ErrnoError(8);
 					return t;
 				},
-				getStream: (e) => F.streams[e],
+				getStream: (e) => P.streams[e],
 				createStream(e, t = -1) {
-					return e = Object.assign(new F.FSStream(), e), t == -1 && (t = F.nextfd()), e.fd = t, F.streams[t] = e, e;
+					return e = Object.assign(new P.FSStream(), e), t == -1 && (t = P.nextfd()), e.fd = t, P.streams[t] = e, e;
 				},
 				closeStream(e) {
-					F.streams[e] = null;
+					P.streams[e] = null;
 				},
 				dupStream(e, t = -1) {
-					var n, r, i = F.createStream(e, t);
+					var n, r, i = P.createStream(e, t);
 					return (r = (n = i.stream_ops)?.dup) == null || r.call(n, i), i;
 				},
 				chrdev_stream_ops: {
 					open(e) {
 						var t, n;
-						e.stream_ops = F.getDevice(e.node.rdev).stream_ops, (n = (t = e.stream_ops).open) == null || n.call(t, e);
+						e.stream_ops = P.getDevice(e.node.rdev).stream_ops, (n = (t = e.stream_ops).open) == null || n.call(t, e);
 					},
 					llseek() {
-						throw new F.ErrnoError(70);
+						throw new P.ErrnoError(70);
 					}
 				},
 				major: (e) => e >> 8,
 				minor: (e) => e & 255,
 				makedev: (e, t) => e << 8 | t,
 				registerDevice(e, t) {
-					F.devices[e] = { stream_ops: t };
+					P.devices[e] = { stream_ops: t };
 				},
-				getDevice: (e) => F.devices[e],
+				getDevice: (e) => P.devices[e],
 				getMounts(e) {
 					for (var t = [], n = [e]; n.length;) {
 						var r = n.pop();
@@ -877,10 +842,10 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					return t;
 				},
 				syncfs(e, t) {
-					typeof e == "function" && (t = e, e = !1), F.syncFSRequests++, F.syncFSRequests > 1 && g(`warning: ${F.syncFSRequests} FS.syncfs operations in flight at once, probably just doing extra work`);
-					var n = F.getMounts(F.root.mount), r = 0;
+					typeof e == "function" && (t = e, e = !1), P.syncFSRequests++, P.syncFSRequests > 1 && m(`warning: ${P.syncFSRequests} FS.syncfs operations in flight at once, probably just doing extra work`);
+					var n = P.getMounts(P.root.mount), r = 0;
 					function i(e) {
-						return F.syncFSRequests--, t(e);
+						return P.syncFSRequests--, t(e);
 					}
 					function a(e) {
 						if (e) return a.errored ? void 0 : (a.errored = !0, i(e));
@@ -893,11 +858,11 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				},
 				mount(e, t, n) {
 					var r = n === "/", i = !n, a;
-					if (r && F.root) throw new F.ErrnoError(10);
+					if (r && P.root) throw new P.ErrnoError(10);
 					if (!r && !i) {
-						var o = F.lookupPath(n, { follow_mount: !1 });
-						if (n = o.path, a = o.node, F.isMountpoint(a)) throw new F.ErrnoError(10);
-						if (!F.isDir(a.mode)) throw new F.ErrnoError(54);
+						var o = P.lookupPath(n, { follow_mount: !1 });
+						if (n = o.path, a = o.node, P.isMountpoint(a)) throw new P.ErrnoError(10);
+						if (!P.isDir(a.mode)) throw new P.ErrnoError(54);
 					}
 					var s = {
 						type: e,
@@ -905,16 +870,16 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						mountpoint: n,
 						mounts: []
 					}, c = e.mount(s);
-					return c.mount = s, s.root = c, r ? F.root = c : a && (a.mounted = s, a.mount && a.mount.mounts.push(s)), c;
+					return c.mount = s, s.root = c, r ? P.root = c : a && (a.mounted = s, a.mount && a.mount.mounts.push(s)), c;
 				},
 				unmount(e) {
-					var t = F.lookupPath(e, { follow_mount: !1 });
-					if (!F.isMountpoint(t.node)) throw new F.ErrnoError(28);
-					var n = t.node, r = n.mounted, i = F.getMounts(r);
-					Object.keys(F.nameTable).forEach((e) => {
-						for (var t = F.nameTable[e]; t;) {
+					var t = P.lookupPath(e, { follow_mount: !1 });
+					if (!P.isMountpoint(t.node)) throw new P.ErrnoError(28);
+					var n = t.node, r = n.mounted, i = P.getMounts(r);
+					Object.keys(P.nameTable).forEach((e) => {
+						for (var t = P.nameTable[e]; t;) {
 							var n = t.name_next;
-							i.includes(t.mount) && F.destroyNode(t), t = n;
+							i.includes(t.mount) && P.destroyNode(t), t = n;
 						}
 					}), n.mounted = null;
 					var a = n.mount.mounts.indexOf(r);
@@ -924,180 +889,180 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					return e.node_ops.lookup(e, t);
 				},
 				mknod(e, t, n) {
-					var r = F.lookupPath(e, { parent: !0 }).node, i = j.basename(e);
-					if (!i || i === "." || i === "..") throw new F.ErrnoError(28);
-					var a = F.mayCreate(r, i);
-					if (a) throw new F.ErrnoError(a);
-					if (!r.node_ops.mknod) throw new F.ErrnoError(63);
+					var r = P.lookupPath(e, { parent: !0 }).node, i = A.basename(e);
+					if (!i || i === "." || i === "..") throw new P.ErrnoError(28);
+					var a = P.mayCreate(r, i);
+					if (a) throw new P.ErrnoError(a);
+					if (!r.node_ops.mknod) throw new P.ErrnoError(63);
 					return r.node_ops.mknod(r, i, t, n);
 				},
 				create(e, t) {
-					return t = t === void 0 ? 438 : t, t &= 4095, t |= 32768, F.mknod(e, t, 0);
+					return t = t === void 0 ? 438 : t, t &= 4095, t |= 32768, P.mknod(e, t, 0);
 				},
 				mkdir(e, t) {
-					return t = t === void 0 ? 511 : t, t &= 1023, t |= 16384, F.mknod(e, t, 0);
+					return t = t === void 0 ? 511 : t, t &= 1023, t |= 16384, P.mknod(e, t, 0);
 				},
 				mkdirTree(e, t) {
 					for (var n = e.split("/"), r = "", i = 0; i < n.length; ++i) if (n[i]) {
 						r += "/" + n[i];
 						try {
-							F.mkdir(r, t);
+							P.mkdir(r, t);
 						} catch (e) {
 							if (e.errno != 20) throw e;
 						}
 					}
 				},
 				mkdev(e, t, n) {
-					return n === void 0 && (n = t, t = 438), t |= 8192, F.mknod(e, t, n);
+					return n === void 0 && (n = t, t = 438), t |= 8192, P.mknod(e, t, n);
 				},
 				symlink(e, t) {
-					if (!M.resolve(e)) throw new F.ErrnoError(44);
-					var n = F.lookupPath(t, { parent: !0 }).node;
-					if (!n) throw new F.ErrnoError(44);
-					var r = j.basename(t), i = F.mayCreate(n, r);
-					if (i) throw new F.ErrnoError(i);
-					if (!n.node_ops.symlink) throw new F.ErrnoError(63);
+					if (!j.resolve(e)) throw new P.ErrnoError(44);
+					var n = P.lookupPath(t, { parent: !0 }).node;
+					if (!n) throw new P.ErrnoError(44);
+					var r = A.basename(t), i = P.mayCreate(n, r);
+					if (i) throw new P.ErrnoError(i);
+					if (!n.node_ops.symlink) throw new P.ErrnoError(63);
 					return n.node_ops.symlink(n, r, e);
 				},
 				rename(e, t) {
-					var n = j.dirname(e), r = j.dirname(t), i = j.basename(e), a = j.basename(t), o = F.lookupPath(e, { parent: !0 }), s = o.node, c;
-					if (o = F.lookupPath(t, { parent: !0 }), c = o.node, !s || !c) throw new F.ErrnoError(44);
-					if (s.mount !== c.mount) throw new F.ErrnoError(75);
-					var l = F.lookupNode(s, i), u = M.relative(e, r);
-					if (u.charAt(0) !== ".") throw new F.ErrnoError(28);
-					if (u = M.relative(t, n), u.charAt(0) !== ".") throw new F.ErrnoError(55);
+					var n = A.dirname(e), r = A.dirname(t), i = A.basename(e), a = A.basename(t), o = P.lookupPath(e, { parent: !0 }), s = o.node, c;
+					if (o = P.lookupPath(t, { parent: !0 }), c = o.node, !s || !c) throw new P.ErrnoError(44);
+					if (s.mount !== c.mount) throw new P.ErrnoError(75);
+					var l = P.lookupNode(s, i), u = j.relative(e, r);
+					if (u.charAt(0) !== ".") throw new P.ErrnoError(28);
+					if ((u = j.relative(t, n)).charAt(0) !== ".") throw new P.ErrnoError(55);
 					var d;
 					try {
-						d = F.lookupNode(c, a);
+						d = P.lookupNode(c, a);
 					} catch {}
 					if (l !== d) {
-						var f = F.isDir(l.mode), p = F.mayDelete(s, i, f);
-						if (p || (p = d ? F.mayDelete(c, a, f) : F.mayCreate(c, a), p)) throw new F.ErrnoError(p);
-						if (!s.node_ops.rename) throw new F.ErrnoError(63);
-						if (F.isMountpoint(l) || d && F.isMountpoint(d)) throw new F.ErrnoError(10);
-						if (c !== s && (p = F.nodePermissions(s, "w"), p)) throw new F.ErrnoError(p);
-						F.hashRemoveNode(l);
+						var f = P.isDir(l.mode), p = P.mayDelete(s, i, f);
+						if (p ||= d ? P.mayDelete(c, a, f) : P.mayCreate(c, a)) throw new P.ErrnoError(p);
+						if (!s.node_ops.rename) throw new P.ErrnoError(63);
+						if (P.isMountpoint(l) || d && P.isMountpoint(d)) throw new P.ErrnoError(10);
+						if (c !== s && (p = P.nodePermissions(s, "w"))) throw new P.ErrnoError(p);
+						P.hashRemoveNode(l);
 						try {
 							s.node_ops.rename(l, c, a), l.parent = c;
 						} catch (e) {
 							throw e;
 						} finally {
-							F.hashAddNode(l);
+							P.hashAddNode(l);
 						}
 					}
 				},
 				rmdir(e) {
-					var t = F.lookupPath(e, { parent: !0 }).node, n = j.basename(e), r = F.lookupNode(t, n), i = F.mayDelete(t, n, !0);
-					if (i) throw new F.ErrnoError(i);
-					if (!t.node_ops.rmdir) throw new F.ErrnoError(63);
-					if (F.isMountpoint(r)) throw new F.ErrnoError(10);
-					t.node_ops.rmdir(t, n), F.destroyNode(r);
+					var t = P.lookupPath(e, { parent: !0 }).node, n = A.basename(e), r = P.lookupNode(t, n), i = P.mayDelete(t, n, !0);
+					if (i) throw new P.ErrnoError(i);
+					if (!t.node_ops.rmdir) throw new P.ErrnoError(63);
+					if (P.isMountpoint(r)) throw new P.ErrnoError(10);
+					t.node_ops.rmdir(t, n), P.destroyNode(r);
 				},
 				readdir(e) {
-					var t = F.lookupPath(e, { follow: !0 }).node;
-					if (!t.node_ops.readdir) throw new F.ErrnoError(54);
+					var t = P.lookupPath(e, { follow: !0 }).node;
+					if (!t.node_ops.readdir) throw new P.ErrnoError(54);
 					return t.node_ops.readdir(t);
 				},
 				unlink(e) {
-					var t = F.lookupPath(e, { parent: !0 }).node;
-					if (!t) throw new F.ErrnoError(44);
-					var n = j.basename(e), r = F.lookupNode(t, n), i = F.mayDelete(t, n, !1);
-					if (i) throw new F.ErrnoError(i);
-					if (!t.node_ops.unlink) throw new F.ErrnoError(63);
-					if (F.isMountpoint(r)) throw new F.ErrnoError(10);
-					t.node_ops.unlink(t, n), F.destroyNode(r);
+					var t = P.lookupPath(e, { parent: !0 }).node;
+					if (!t) throw new P.ErrnoError(44);
+					var n = A.basename(e), r = P.lookupNode(t, n), i = P.mayDelete(t, n, !1);
+					if (i) throw new P.ErrnoError(i);
+					if (!t.node_ops.unlink) throw new P.ErrnoError(63);
+					if (P.isMountpoint(r)) throw new P.ErrnoError(10);
+					t.node_ops.unlink(t, n), P.destroyNode(r);
 				},
 				readlink(e) {
-					var t = F.lookupPath(e).node;
-					if (!t) throw new F.ErrnoError(44);
-					if (!t.node_ops.readlink) throw new F.ErrnoError(28);
-					return M.resolve(F.getPath(t.parent), t.node_ops.readlink(t));
+					var t = P.lookupPath(e).node;
+					if (!t) throw new P.ErrnoError(44);
+					if (!t.node_ops.readlink) throw new P.ErrnoError(28);
+					return j.resolve(P.getPath(t.parent), t.node_ops.readlink(t));
 				},
 				stat(e, t) {
-					var n = F.lookupPath(e, { follow: !t }).node;
-					if (!n) throw new F.ErrnoError(44);
-					if (!n.node_ops.getattr) throw new F.ErrnoError(63);
+					var n = P.lookupPath(e, { follow: !t }).node;
+					if (!n) throw new P.ErrnoError(44);
+					if (!n.node_ops.getattr) throw new P.ErrnoError(63);
 					return n.node_ops.getattr(n);
 				},
 				lstat(e) {
-					return F.stat(e, !0);
+					return P.stat(e, !0);
 				},
 				chmod(e, t, n) {
-					var r = typeof e == "string" ? F.lookupPath(e, { follow: !n }).node : e;
-					if (!r.node_ops.setattr) throw new F.ErrnoError(63);
+					var r = typeof e == "string" ? P.lookupPath(e, { follow: !n }).node : e;
+					if (!r.node_ops.setattr) throw new P.ErrnoError(63);
 					r.node_ops.setattr(r, {
 						mode: t & 4095 | r.mode & -4096,
 						timestamp: Date.now()
 					});
 				},
 				lchmod(e, t) {
-					F.chmod(e, t, !0);
+					P.chmod(e, t, !0);
 				},
 				fchmod(e, t) {
-					var n = F.getStreamChecked(e);
-					F.chmod(n.node, t);
+					var n = P.getStreamChecked(e);
+					P.chmod(n.node, t);
 				},
 				chown(e, t, n, r) {
-					var i = typeof e == "string" ? F.lookupPath(e, { follow: !r }).node : e;
-					if (!i.node_ops.setattr) throw new F.ErrnoError(63);
+					var i = typeof e == "string" ? P.lookupPath(e, { follow: !r }).node : e;
+					if (!i.node_ops.setattr) throw new P.ErrnoError(63);
 					i.node_ops.setattr(i, { timestamp: Date.now() });
 				},
 				lchown(e, t, n) {
-					F.chown(e, t, n, !0);
+					P.chown(e, t, n, !0);
 				},
 				fchown(e, t, n) {
-					var r = F.getStreamChecked(e);
-					F.chown(r.node, t, n);
+					var r = P.getStreamChecked(e);
+					P.chown(r.node, t, n);
 				},
 				truncate(e, t) {
-					if (t < 0) throw new F.ErrnoError(28);
-					var n = typeof e == "string" ? F.lookupPath(e, { follow: !0 }).node : e;
-					if (!n.node_ops.setattr) throw new F.ErrnoError(63);
-					if (F.isDir(n.mode)) throw new F.ErrnoError(31);
-					if (!F.isFile(n.mode)) throw new F.ErrnoError(28);
-					var r = F.nodePermissions(n, "w");
-					if (r) throw new F.ErrnoError(r);
+					if (t < 0) throw new P.ErrnoError(28);
+					var n = typeof e == "string" ? P.lookupPath(e, { follow: !0 }).node : e;
+					if (!n.node_ops.setattr) throw new P.ErrnoError(63);
+					if (P.isDir(n.mode)) throw new P.ErrnoError(31);
+					if (!P.isFile(n.mode)) throw new P.ErrnoError(28);
+					var r = P.nodePermissions(n, "w");
+					if (r) throw new P.ErrnoError(r);
 					n.node_ops.setattr(n, {
 						size: t,
 						timestamp: Date.now()
 					});
 				},
 				ftruncate(e, t) {
-					var n = F.getStreamChecked(e);
-					if (!(n.flags & 2097155)) throw new F.ErrnoError(28);
-					F.truncate(n.node, t);
+					var n = P.getStreamChecked(e);
+					if (!(n.flags & 2097155)) throw new P.ErrnoError(28);
+					P.truncate(n.node, t);
 				},
 				utime(e, t, n) {
-					var r = F.lookupPath(e, { follow: !0 }).node;
+					var r = P.lookupPath(e, { follow: !0 }).node;
 					r.node_ops.setattr(r, { timestamp: Math.max(t, n) });
 				},
-				open(e, t, n) {
-					if (e === "") throw new F.ErrnoError(44);
-					t = typeof t == "string" ? Je(t) : t, t & 64 ? (n = n === void 0 ? 438 : n, n = n & 4095 | 32768) : n = 0;
+				open(e, t, r) {
+					if (e === "") throw new P.ErrnoError(44);
+					(t = typeof t == "string" ? or(t) : t) & 64 ? (r = r === void 0 ? 438 : r, r = r & 4095 | 32768) : r = 0;
 					var i;
 					if (typeof e == "object") i = e;
 					else {
-						e = j.normalize(e);
+						e = A.normalize(e);
 						try {
-							i = F.lookupPath(e, { follow: !(t & 131072) }).node;
+							i = P.lookupPath(e, { follow: !(t & 131072) }).node;
 						} catch {}
 					}
 					var a = !1;
 					if (t & 64) {
 						if (i) {
-							if (t & 128) throw new F.ErrnoError(20);
-						} else i = F.mknod(e, n, 0), a = !0;
+							if (t & 128) throw new P.ErrnoError(20);
+						} else i = P.mknod(e, r, 0), a = !0;
 					}
-					if (!i) throw new F.ErrnoError(44);
-					if (F.isChrdev(i.mode) && (t &= -513), t & 65536 && !F.isDir(i.mode)) throw new F.ErrnoError(54);
+					if (!i) throw new P.ErrnoError(44);
+					if (P.isChrdev(i.mode) && (t &= -513), t & 65536 && !P.isDir(i.mode)) throw new P.ErrnoError(54);
 					if (!a) {
-						var o = F.mayOpen(i, t);
-						if (o) throw new F.ErrnoError(o);
+						var o = P.mayOpen(i, t);
+						if (o) throw new P.ErrnoError(o);
 					}
-					t & 512 && !a && F.truncate(i, 0), t &= -131713;
-					var s = F.createStream({
+					t & 512 && !a && P.truncate(i, 0), t &= -131713;
+					var s = P.createStream({
 						node: i,
-						path: F.getPath(i),
+						path: P.getPath(i),
 						flags: t,
 						seekable: !0,
 						position: 0,
@@ -1105,17 +1070,17 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						ungotten: [],
 						error: !1
 					});
-					return s.stream_ops.open && s.stream_ops.open(s), r.logReadFiles && !(t & 1) && (F.readFiles ||= {}, e in F.readFiles || (F.readFiles[e] = 1)), s;
+					return s.stream_ops.open && s.stream_ops.open(s), n.logReadFiles && !(t & 1) && (P.readFiles ||= {}, e in P.readFiles || (P.readFiles[e] = 1)), s;
 				},
 				close(e) {
-					if (F.isClosed(e)) throw new F.ErrnoError(8);
+					if (P.isClosed(e)) throw new P.ErrnoError(8);
 					e.getdents &&= null;
 					try {
 						e.stream_ops.close && e.stream_ops.close(e);
 					} catch (e) {
 						throw e;
 					} finally {
-						F.closeStream(e.fd);
+						P.closeStream(e.fd);
 					}
 					e.fd = null;
 				},
@@ -1123,96 +1088,96 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					return e.fd === null;
 				},
 				llseek(e, t, n) {
-					if (F.isClosed(e)) throw new F.ErrnoError(8);
-					if (!e.seekable || !e.stream_ops.llseek) throw new F.ErrnoError(70);
-					if (n != 0 && n != 1 && n != 2) throw new F.ErrnoError(28);
+					if (P.isClosed(e)) throw new P.ErrnoError(8);
+					if (!e.seekable || !e.stream_ops.llseek) throw new P.ErrnoError(70);
+					if (n != 0 && n != 1 && n != 2) throw new P.ErrnoError(28);
 					return e.position = e.stream_ops.llseek(e, t, n), e.ungotten = [], e.position;
 				},
 				read(e, t, n, r, i) {
-					if (r < 0 || i < 0) throw new F.ErrnoError(28);
-					if (F.isClosed(e) || (e.flags & 2097155) == 1) throw new F.ErrnoError(8);
-					if (F.isDir(e.node.mode)) throw new F.ErrnoError(31);
-					if (!e.stream_ops.read) throw new F.ErrnoError(28);
+					if (r < 0 || i < 0) throw new P.ErrnoError(28);
+					if (P.isClosed(e) || (e.flags & 2097155) == 1) throw new P.ErrnoError(8);
+					if (P.isDir(e.node.mode)) throw new P.ErrnoError(31);
+					if (!e.stream_ops.read) throw new P.ErrnoError(28);
 					var a = i !== void 0;
 					if (!a) i = e.position;
-					else if (!e.seekable) throw new F.ErrnoError(70);
+					else if (!e.seekable) throw new P.ErrnoError(70);
 					var o = e.stream_ops.read(e, t, n, r, i);
 					return a || (e.position += o), o;
 				},
 				write(e, t, n, r, i, a) {
-					if (r < 0 || i < 0) throw new F.ErrnoError(28);
-					if (F.isClosed(e) || !(e.flags & 2097155)) throw new F.ErrnoError(8);
-					if (F.isDir(e.node.mode)) throw new F.ErrnoError(31);
-					if (!e.stream_ops.write) throw new F.ErrnoError(28);
-					e.seekable && e.flags & 1024 && F.llseek(e, 0, 2);
+					if (r < 0 || i < 0) throw new P.ErrnoError(28);
+					if (P.isClosed(e) || !(e.flags & 2097155)) throw new P.ErrnoError(8);
+					if (P.isDir(e.node.mode)) throw new P.ErrnoError(31);
+					if (!e.stream_ops.write) throw new P.ErrnoError(28);
+					e.seekable && e.flags & 1024 && P.llseek(e, 0, 2);
 					var o = i !== void 0;
 					if (!o) i = e.position;
-					else if (!e.seekable) throw new F.ErrnoError(70);
+					else if (!e.seekable) throw new P.ErrnoError(70);
 					var s = e.stream_ops.write(e, t, n, r, i, a);
 					return o || (e.position += s), s;
 				},
 				allocate(e, t, n) {
-					if (F.isClosed(e)) throw new F.ErrnoError(8);
-					if (t < 0 || n <= 0) throw new F.ErrnoError(28);
-					if (!(e.flags & 2097155)) throw new F.ErrnoError(8);
-					if (!F.isFile(e.node.mode) && !F.isDir(e.node.mode)) throw new F.ErrnoError(43);
-					if (!e.stream_ops.allocate) throw new F.ErrnoError(138);
+					if (P.isClosed(e)) throw new P.ErrnoError(8);
+					if (t < 0 || n <= 0) throw new P.ErrnoError(28);
+					if (!(e.flags & 2097155)) throw new P.ErrnoError(8);
+					if (!P.isFile(e.node.mode) && !P.isDir(e.node.mode)) throw new P.ErrnoError(43);
+					if (!e.stream_ops.allocate) throw new P.ErrnoError(138);
 					e.stream_ops.allocate(e, t, n);
 				},
 				mmap(e, t, n, r, i) {
-					if (r & 2 && !(i & 2) && (e.flags & 2097155) != 2 || (e.flags & 2097155) == 1) throw new F.ErrnoError(2);
-					if (!e.stream_ops.mmap) throw new F.ErrnoError(43);
+					if (r & 2 && !(i & 2) && (e.flags & 2097155) != 2 || (e.flags & 2097155) == 1) throw new P.ErrnoError(2);
+					if (!e.stream_ops.mmap) throw new P.ErrnoError(43);
 					return e.stream_ops.mmap(e, t, n, r, i);
 				},
 				msync(e, t, n, r, i) {
 					return e.stream_ops.msync ? e.stream_ops.msync(e, t, n, r, i) : 0;
 				},
 				ioctl(e, t, n) {
-					if (!e.stream_ops.ioctl) throw new F.ErrnoError(59);
+					if (!e.stream_ops.ioctl) throw new P.ErrnoError(59);
 					return e.stream_ops.ioctl(e, t, n);
 				},
 				readFile(e, t = {}) {
 					if (t.flags = t.flags || 0, t.encoding = t.encoding || "binary", t.encoding !== "utf8" && t.encoding !== "binary") throw Error(`Invalid encoding type "${t.encoding}"`);
-					var n, r = F.open(e, t.flags), i = F.stat(e).size, a = new Uint8Array(i);
-					return F.read(r, a, 0, i, 0), t.encoding === "utf8" ? n = O(a, 0) : t.encoding === "binary" && (n = a), F.close(r), n;
+					var n, r = P.open(e, t.flags), i = P.stat(e).size, a = new Uint8Array(i);
+					return P.read(r, a, 0, i, 0), t.encoding === "utf8" ? n = D(a, 0) : t.encoding === "binary" && (n = a), P.close(r), n;
 				},
 				writeFile(e, t, n = {}) {
 					n.flags = n.flags || 577;
-					var r = F.open(e, n.flags, n.mode);
+					var r = P.open(e, n.flags, n.mode);
 					if (typeof t == "string") {
-						var i = new Uint8Array(Re(t) + 1), a = ze(t, i, 0, i.length);
-						F.write(r, i, 0, a, void 0, n.canOwn);
-					} else if (ArrayBuffer.isView(t)) F.write(r, t, 0, t.byteLength, void 0, n.canOwn);
+						var i = new Uint8Array(cn(t) + 1), a = ln(t, i, 0, i.length);
+						P.write(r, i, 0, a, void 0, n.canOwn);
+					} else if (ArrayBuffer.isView(t)) P.write(r, t, 0, t.byteLength, void 0, n.canOwn);
 					else throw Error("Unsupported data type");
-					F.close(r);
+					P.close(r);
 				},
-				cwd: () => F.currentPath,
+				cwd: () => P.currentPath,
 				chdir(e) {
-					var t = F.lookupPath(e, { follow: !0 });
-					if (t.node === null) throw new F.ErrnoError(44);
-					if (!F.isDir(t.node.mode)) throw new F.ErrnoError(54);
-					var n = F.nodePermissions(t.node, "x");
-					if (n) throw new F.ErrnoError(n);
-					F.currentPath = t.path;
+					var t = P.lookupPath(e, { follow: !0 });
+					if (t.node === null) throw new P.ErrnoError(44);
+					if (!P.isDir(t.node.mode)) throw new P.ErrnoError(54);
+					var n = P.nodePermissions(t.node, "x");
+					if (n) throw new P.ErrnoError(n);
+					P.currentPath = t.path;
 				},
 				createDefaultDirectories() {
-					F.mkdir("/tmp"), F.mkdir("/home"), F.mkdir("/home/web_user");
+					P.mkdir("/tmp"), P.mkdir("/home"), P.mkdir("/home/web_user");
 				},
 				createDefaultDevices() {
-					F.mkdir("/dev"), F.registerDevice(F.makedev(1, 3), {
+					P.mkdir("/dev"), P.registerDevice(P.makedev(1, 3), {
 						read: () => 0,
 						write: (e, t, n, r, i) => r
-					}), F.mkdev("/dev/null", F.makedev(1, 3)), N.register(F.makedev(5, 0), N.default_tty_ops), N.register(F.makedev(6, 0), N.default_tty1_ops), F.mkdev("/dev/tty", F.makedev(5, 0)), F.mkdev("/dev/tty1", F.makedev(6, 0));
-					var e = /* @__PURE__ */ new Uint8Array(1024), t = 0, n = () => (t === 0 && (t = Ie(e).byteLength), e[--t]);
-					F.createDevice("/dev", "random", n), F.createDevice("/dev", "urandom", n), F.mkdir("/dev/shm"), F.mkdir("/dev/shm/tmp");
+					}), P.mkdev("/dev/null", P.makedev(1, 3)), M.register(P.makedev(5, 0), M.default_tty_ops), M.register(P.makedev(6, 0), M.default_tty1_ops), P.mkdev("/dev/tty", P.makedev(5, 0)), P.mkdev("/dev/tty1", P.makedev(6, 0));
+					var e = /* @__PURE__ */ new Uint8Array(1024), t = 0, n = () => (t === 0 && (t = on(e).byteLength), e[--t]);
+					P.createDevice("/dev", "random", n), P.createDevice("/dev", "urandom", n), P.mkdir("/dev/shm"), P.mkdir("/dev/shm/tmp");
 				},
 				createSpecialDirectories() {
-					F.mkdir("/proc");
-					var e = F.mkdir("/proc/self");
-					F.mkdir("/proc/self/fd"), F.mount({ mount() {
-						var t = F.createNode(e, "fd", 16895, 73);
+					P.mkdir("/proc");
+					var e = P.mkdir("/proc/self");
+					P.mkdir("/proc/self/fd"), P.mount({ mount() {
+						var t = P.createNode(e, "fd", 16895, 73);
 						return t.node_ops = { lookup(e, t) {
-							var n = +t, r = F.getStreamChecked(n), i = {
+							var n = +t, r = P.getStreamChecked(n), i = {
 								parent: null,
 								mount: { mountpoint: "fake" },
 								node_ops: { readlink: () => r.path }
@@ -1222,30 +1187,30 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					} }, {}, "/proc/self/fd");
 				},
 				createStandardStreams() {
-					r.stdin ? F.createDevice("/dev", "stdin", r.stdin) : F.symlink("/dev/tty", "/dev/stdin"), r.stdout ? F.createDevice("/dev", "stdout", null, r.stdout) : F.symlink("/dev/tty", "/dev/stdout"), r.stderr ? F.createDevice("/dev", "stderr", null, r.stderr) : F.symlink("/dev/tty1", "/dev/stderr"), F.open("/dev/stdin", 0), F.open("/dev/stdout", 1), F.open("/dev/stderr", 1);
+					n.stdin ? P.createDevice("/dev", "stdin", n.stdin) : P.symlink("/dev/tty", "/dev/stdin"), n.stdout ? P.createDevice("/dev", "stdout", null, n.stdout) : P.symlink("/dev/tty", "/dev/stdout"), n.stderr ? P.createDevice("/dev", "stderr", null, n.stderr) : P.symlink("/dev/tty1", "/dev/stderr"), P.open("/dev/stdin", 0), P.open("/dev/stdout", 1), P.open("/dev/stderr", 1);
 				},
 				staticInit() {
 					[44].forEach((e) => {
-						F.genericErrors[e] = new F.ErrnoError(e), F.genericErrors[e].stack = "<generic error, no stack>";
-					}), F.nameTable = Array(4096), F.mount(P, {}, "/"), F.createDefaultDirectories(), F.createDefaultDevices(), F.createSpecialDirectories(), F.filesystems = { MEMFS: P };
+						P.genericErrors[e] = new P.ErrnoError(e), P.genericErrors[e].stack = "<generic error, no stack>";
+					}), P.nameTable = Array(4096), P.mount(N, {}, "/"), P.createDefaultDirectories(), P.createDefaultDevices(), P.createSpecialDirectories(), P.filesystems = { MEMFS: N };
 				},
-				init(e, t, n) {
-					F.init.initialized = !0, r.stdin = e || r.stdin, r.stdout = t || r.stdout, r.stderr = n || r.stderr, F.createStandardStreams();
+				init(e, t, r) {
+					P.init.initialized = !0, n.stdin = e || n.stdin, n.stdout = t || n.stdout, n.stderr = r || n.stderr, P.createStandardStreams();
 				},
 				quit() {
-					F.init.initialized = !1;
-					for (var e = 0; e < F.streams.length; e++) {
-						var t = F.streams[e];
-						t && F.close(t);
+					P.init.initialized = !1;
+					for (var e = 0; e < P.streams.length; e++) {
+						var t = P.streams[e];
+						t && P.close(t);
 					}
 				},
 				findObject(e, t) {
-					var n = F.analyzePath(e, t);
+					var n = P.analyzePath(e, t);
 					return n.exists ? n.object : null;
 				},
 				analyzePath(e, t) {
 					try {
-						var n = F.lookupPath(e, { follow: !t });
+						var n = P.lookupPath(e, { follow: !t });
 						e = n.path;
 					} catch {}
 					var r = {
@@ -1260,21 +1225,21 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						parentObject: null
 					};
 					try {
-						var n = F.lookupPath(e, { parent: !0 });
-						r.parentExists = !0, r.parentPath = n.path, r.parentObject = n.node, r.name = j.basename(e), n = F.lookupPath(e, { follow: !t }), r.exists = !0, r.path = n.path, r.object = n.node, r.name = n.node.name, r.isRoot = n.path === "/";
+						var n = P.lookupPath(e, { parent: !0 });
+						r.parentExists = !0, r.parentPath = n.path, r.parentObject = n.node, r.name = A.basename(e), n = P.lookupPath(e, { follow: !t }), r.exists = !0, r.path = n.path, r.object = n.node, r.name = n.node.name, r.isRoot = n.path === "/";
 					} catch (e) {
 						r.error = e.errno;
 					}
 					return r;
 				},
 				createPath(e, t, n, r) {
-					e = typeof e == "string" ? e : F.getPath(e);
+					e = typeof e == "string" ? e : P.getPath(e);
 					for (var i = t.split("/").reverse(); i.length;) {
 						var a = i.pop();
 						if (a) {
-							var o = j.join2(e, a);
+							var o = A.join2(e, a);
 							try {
-								F.mkdir(o);
+								P.mkdir(o);
 							} catch {}
 							e = o;
 						}
@@ -1282,28 +1247,28 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					return o;
 				},
 				createFile(e, t, n, r, i) {
-					var a = j.join2(typeof e == "string" ? e : F.getPath(e), t), o = Ye(r, i);
-					return F.create(a, o);
+					var a = A.join2(typeof e == "string" ? e : P.getPath(e), t), o = sr(r, i);
+					return P.create(a, o);
 				},
 				createDataFile(e, t, n, r, i, a) {
 					var o = t;
-					e && (e = typeof e == "string" ? e : F.getPath(e), o = t ? j.join2(e, t) : e);
-					var s = Ye(r, i), c = F.create(o, s);
+					e && (e = typeof e == "string" ? e : P.getPath(e), o = t ? A.join2(e, t) : e);
+					var s = sr(r, i), c = P.create(o, s);
 					if (n) {
 						if (typeof n == "string") {
 							for (var l = Array(n.length), u = 0, d = n.length; u < d; ++u) l[u] = n.charCodeAt(u);
 							n = l;
 						}
-						F.chmod(c, s | 146);
-						var f = F.open(c, 577);
-						F.write(f, n, 0, n.length, 0, a), F.close(f), F.chmod(c, s);
+						P.chmod(c, s | 146);
+						var f = P.open(c, 577);
+						P.write(f, n, 0, n.length, 0, a), P.close(f), P.chmod(c, s);
 					}
 				},
 				createDevice(e, t, n, r) {
-					var i = j.join2(typeof e == "string" ? e : F.getPath(e), t), a = Ye(!!n, !!r);
-					F.createDevice.major || (F.createDevice.major = 64);
-					var o = F.makedev(F.createDevice.major++, 0);
-					return F.registerDevice(o, {
+					var i = A.join2(typeof e == "string" ? e : P.getPath(e), t), a = sr(!!n, !!r);
+					P.createDevice.major || (P.createDevice.major = 64);
+					var o = P.makedev(P.createDevice.major++, 0);
+					return P.registerDevice(o, {
 						open(e) {
 							e.seekable = !1;
 						},
@@ -1317,9 +1282,9 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 								try {
 									c = n();
 								} catch {
-									throw new F.ErrnoError(29);
+									throw new P.ErrnoError(29);
 								}
-								if (c === void 0 && o === 0) throw new F.ErrnoError(6);
+								if (c === void 0 && o === 0) throw new P.ErrnoError(6);
 								if (c == null) break;
 								o++, t[r + s] = c;
 							}
@@ -1329,19 +1294,19 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 							for (var o = 0; o < i; o++) try {
 								r(t[n + o]);
 							} catch {
-								throw new F.ErrnoError(29);
+								throw new P.ErrnoError(29);
 							}
 							return i && (e.node.timestamp = Date.now()), o;
 						}
-					}), F.mkdev(i, a, o);
+					}), P.mkdev(i, a, o);
 				},
 				forceLoadFile(e) {
 					if (e.isDevice || e.isFolder || e.link || e.contents) return !0;
 					if (typeof XMLHttpRequest < "u") throw Error("Lazy loading should have been performed (contents set) in createLazyFile, but it was not. Lazy loading only works in web workers. Use --embed-file or --preload-file in emcc on the main thread.");
-					if (f) try {
-						e.contents = Be(f(e.url), !0), e.usedBytes = e.contents.length;
+					if (u) try {
+						e.contents = un(u(e.url), !0), e.usedBytes = e.contents.length;
 					} catch {
-						throw new F.ErrnoError(29);
+						throw new P.ErrnoError(29);
 					}
 					else throw Error("Cannot load without read() or XMLHttpRequest.");
 				},
@@ -1369,13 +1334,13 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 								if (r > t - 1) throw Error("only " + t + " bytes available! programmer error!");
 								var i = new XMLHttpRequest();
 								if (i.open("GET", n, !1), t !== o && i.setRequestHeader("Range", "bytes=" + e + "-" + r), i.responseType = "arraybuffer", i.overrideMimeType && i.overrideMimeType("text/plain; charset=x-user-defined"), i.send(null), !(i.status >= 200 && i.status < 300 || i.status === 304)) throw Error("Couldn't load " + n + ". Status: " + i.status);
-								return i.response === void 0 ? Be(i.responseText || "", !0) : new Uint8Array(i.response || []);
+								return i.response === void 0 ? un(i.responseText || "", !0) : new Uint8Array(i.response || []);
 							}, c = this;
 							c.setDataGetter((e) => {
 								var n = e * o, r = (e + 1) * o - 1;
 								if (r = Math.min(r, t - 1), c.chunks[e] === void 0 && (c.chunks[e] = s(n, r)), c.chunks[e] === void 0) throw Error("doXHR failed!");
 								return c.chunks[e];
-							}), (a || !t) && (o = t = 1, t = this.getter(0).length, o = t, h("LazyFiles on gzip forces download of the whole file when length is accessed")), this._length = t, this._chunkSize = o, this.lengthKnown = !0;
+							}), (a || !t) && (o = t = 1, o = t = this.getter(0).length, p("LazyFiles on gzip forces download of the whole file when length is accessed")), this._length = t, this._chunkSize = o, this.lengthKnown = !0;
 						}
 						get length() {
 							return this.lengthKnown || this.cacheLength(), this._length;
@@ -1385,23 +1350,23 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						}
 					}
 					if (typeof XMLHttpRequest < "u") {
-						if (!s) throw "Cannot do synchronous binary XHRs outside webworkers in modern browsers. Use --embed-file or --preload-file in emcc";
-						var o = {
+						if (!o) throw "Cannot do synchronous binary XHRs outside webworkers in modern browsers. Use --embed-file or --preload-file in emcc";
+						var s = {
 							isDevice: !1,
 							contents: new a()
 						};
-					} else var o = {
+					} else var s = {
 						isDevice: !1,
 						url: n
 					};
-					var c = F.createFile(e, t, o, r, i);
-					o.contents ? c.contents = o.contents : o.url && (c.contents = null, c.url = o.url), Object.defineProperties(c, { usedBytes: { get: function() {
+					var c = P.createFile(e, t, s, r, i);
+					s.contents ? c.contents = s.contents : s.url && (c.contents = null, c.url = s.url), Object.defineProperties(c, { usedBytes: { get: function() {
 						return this.contents.length;
 					} } });
 					var l = {};
 					Object.keys(c.stream_ops).forEach((e) => {
 						var t = c.stream_ops[e];
-						l[e] = (...e) => (F.forceLoadFile(c), t(...e));
+						l[e] = (...e) => (P.forceLoadFile(c), t(...e));
 					});
 					function u(e, t, n, r, i) {
 						var a = e.node.contents;
@@ -1411,184 +1376,79 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						else for (var s = 0; s < o; s++) t[n + s] = a.get(i + s);
 						return o;
 					}
-					return l.read = (e, t, n, r, i) => (F.forceLoadFile(c), u(e, t, n, r, i)), l.mmap = (e, t, n, r, i) => {
-						F.forceLoadFile(c);
-						var a = He(t);
-						if (!a) throw new F.ErrnoError(48);
+					return l.read = (e, t, n, r, i) => (P.forceLoadFile(c), u(e, t, n, r, i)), l.mmap = (e, t, n, r, i) => {
+						P.forceLoadFile(c);
+						var a = er(t);
+						if (!a) throw new P.ErrnoError(48);
 						return u(e, v, a, t, n), {
 							ptr: a,
 							allocated: !0
 						};
 					}, c.stream_ops = l, c;
 				}
-			}, I = {
+			}, F = {
 				DEFAULT_POLLMASK: 5,
 				calculateAt(e, t, n) {
-					if (j.isAbs(t)) return t;
-					var r = e === -100 ? F.cwd() : I.getStreamFromFD(e).path;
+					if (A.isAbs(t)) return t;
+					var r = e === -100 ? P.cwd() : F.getStreamFromFD(e).path;
 					if (t.length == 0) {
-						if (!n) throw new F.ErrnoError(44);
+						if (!n) throw new P.ErrnoError(44);
 						return r;
 					}
-					return j.join2(r, t);
+					return A.join2(r, t);
 				},
 				doStat(e, t, n) {
 					var r = e(t);
-					S[n >> 2] = r.dev, S[n + 4 >> 2] = r.mode, C[n + 8 >> 2] = r.nlink, S[n + 12 >> 2] = r.uid, S[n + 16 >> 2] = r.gid, S[n + 20 >> 2] = r.rdev, D = [r.size >>> 0, (E = r.size, +Math.abs(E) >= 1 ? E > 0 ? Math.floor(E / 4294967296) >>> 0 : ~~+Math.ceil((E - +(~~E >>> 0)) / 4294967296) >>> 0 : 0)], S[n + 24 >> 2] = D[0], S[n + 28 >> 2] = D[1], S[n + 32 >> 2] = 4096, S[n + 36 >> 2] = r.blocks;
+					x[n >> 2] = r.dev, x[n + 4 >> 2] = r.mode, S[n + 8 >> 2] = r.nlink, x[n + 12 >> 2] = r.uid, x[n + 16 >> 2] = r.gid, x[n + 20 >> 2] = r.rdev, E = [r.size >>> 0, (T = r.size, +Math.abs(T) >= 1 ? T > 0 ? Math.floor(T / 4294967296) >>> 0 : ~~+Math.ceil((T - +(~~T >>> 0)) / 4294967296) >>> 0 : 0)], x[n + 24 >> 2] = E[0], x[n + 28 >> 2] = E[1], x[n + 32 >> 2] = 4096, x[n + 36 >> 2] = r.blocks;
 					var i = r.atime.getTime(), a = r.mtime.getTime(), o = r.ctime.getTime();
-					return D = [Math.floor(i / 1e3) >>> 0, (E = Math.floor(i / 1e3), +Math.abs(E) >= 1 ? E > 0 ? Math.floor(E / 4294967296) >>> 0 : ~~+Math.ceil((E - +(~~E >>> 0)) / 4294967296) >>> 0 : 0)], S[n + 40 >> 2] = D[0], S[n + 44 >> 2] = D[1], C[n + 48 >> 2] = i % 1e3 * 1e3, D = [Math.floor(a / 1e3) >>> 0, (E = Math.floor(a / 1e3), +Math.abs(E) >= 1 ? E > 0 ? Math.floor(E / 4294967296) >>> 0 : ~~+Math.ceil((E - +(~~E >>> 0)) / 4294967296) >>> 0 : 0)], S[n + 56 >> 2] = D[0], S[n + 60 >> 2] = D[1], C[n + 64 >> 2] = a % 1e3 * 1e3, D = [Math.floor(o / 1e3) >>> 0, (E = Math.floor(o / 1e3), +Math.abs(E) >= 1 ? E > 0 ? Math.floor(E / 4294967296) >>> 0 : ~~+Math.ceil((E - +(~~E >>> 0)) / 4294967296) >>> 0 : 0)], S[n + 72 >> 2] = D[0], S[n + 76 >> 2] = D[1], C[n + 80 >> 2] = o % 1e3 * 1e3, D = [r.ino >>> 0, (E = r.ino, +Math.abs(E) >= 1 ? E > 0 ? Math.floor(E / 4294967296) >>> 0 : ~~+Math.ceil((E - +(~~E >>> 0)) / 4294967296) >>> 0 : 0)], S[n + 88 >> 2] = D[0], S[n + 92 >> 2] = D[1], 0;
+					return E = [Math.floor(i / 1e3) >>> 0, (T = Math.floor(i / 1e3), +Math.abs(T) >= 1 ? T > 0 ? Math.floor(T / 4294967296) >>> 0 : ~~+Math.ceil((T - +(~~T >>> 0)) / 4294967296) >>> 0 : 0)], x[n + 40 >> 2] = E[0], x[n + 44 >> 2] = E[1], S[n + 48 >> 2] = i % 1e3 * 1e3, E = [Math.floor(a / 1e3) >>> 0, (T = Math.floor(a / 1e3), +Math.abs(T) >= 1 ? T > 0 ? Math.floor(T / 4294967296) >>> 0 : ~~+Math.ceil((T - +(~~T >>> 0)) / 4294967296) >>> 0 : 0)], x[n + 56 >> 2] = E[0], x[n + 60 >> 2] = E[1], S[n + 64 >> 2] = a % 1e3 * 1e3, E = [Math.floor(o / 1e3) >>> 0, (T = Math.floor(o / 1e3), +Math.abs(T) >= 1 ? T > 0 ? Math.floor(T / 4294967296) >>> 0 : ~~+Math.ceil((T - +(~~T >>> 0)) / 4294967296) >>> 0 : 0)], x[n + 72 >> 2] = E[0], x[n + 76 >> 2] = E[1], S[n + 80 >> 2] = o % 1e3 * 1e3, E = [r.ino >>> 0, (T = r.ino, +Math.abs(T) >= 1 ? T > 0 ? Math.floor(T / 4294967296) >>> 0 : ~~+Math.ceil((T - +(~~T >>> 0)) / 4294967296) >>> 0 : 0)], x[n + 88 >> 2] = E[0], x[n + 92 >> 2] = E[1], 0;
 				},
 				doMsync(e, t, n, r, i) {
-					if (!F.isFile(t.node.mode)) throw new F.ErrnoError(43);
+					if (!P.isFile(t.node.mode)) throw new P.ErrnoError(43);
 					if (r & 2) return 0;
 					var a = y.slice(e, e + n);
-					F.msync(t, a, i, n, r);
+					P.msync(t, a, i, n, r);
 				},
 				getStreamFromFD(e) {
-					return F.getStreamChecked(e);
+					return P.getStreamChecked(e);
 				},
 				varargs: void 0,
 				getStr(e) {
-					return k(e);
+					return O(e);
 				}
-			};
-			function Xe(e, t, n) {
-				I.varargs = n;
-				try {
-					var r = I.getStreamFromFD(e);
-					switch (t) {
-						case 0:
-							var i = Pe();
-							if (i < 0) return -28;
-							for (; F.streams[i];) i++;
-							return F.dupStream(r, i).fd;
-						case 1:
-						case 2: return 0;
-						case 3: return r.flags;
-						case 4:
-							var i = Pe();
-							return r.flags |= i, 0;
-						case 12:
-							var i = A(), a = 0;
-							return b[i + a >> 1] = 2, 0;
-						case 13:
-						case 14: return 0;
-					}
-					return -28;
-				} catch (e) {
-					if (F === void 0 || e.name !== "ErrnoError") throw e;
-					return -e.errno;
-				}
-			}
-			function Ze(e, t, n) {
-				I.varargs = n;
-				try {
-					var r = I.getStreamFromFD(e);
-					switch (t) {
-						case 21509: return r.tty ? 0 : -59;
-						case 21505:
-							if (!r.tty) return -59;
-							if (r.tty.ops.ioctl_tcgets) {
-								var i = r.tty.ops.ioctl_tcgets(r), a = A();
-								S[a >> 2] = i.c_iflag || 0, S[a + 4 >> 2] = i.c_oflag || 0, S[a + 8 >> 2] = i.c_cflag || 0, S[a + 12 >> 2] = i.c_lflag || 0;
-								for (var o = 0; o < 32; o++) v[a + o + 17] = i.c_cc[o] || 0;
-								return 0;
-							}
-							return 0;
-						case 21510:
-						case 21511:
-						case 21512: return r.tty ? 0 : -59;
-						case 21506:
-						case 21507:
-						case 21508:
-							if (!r.tty) return -59;
-							if (r.tty.ops.ioctl_tcsets) {
-								for (var a = A(), s = S[a >> 2], c = S[a + 4 >> 2], l = S[a + 8 >> 2], u = S[a + 12 >> 2], d = [], o = 0; o < 32; o++) d.push(v[a + o + 17]);
-								return r.tty.ops.ioctl_tcsets(r.tty, t, {
-									c_iflag: s,
-									c_oflag: c,
-									c_cflag: l,
-									c_lflag: u,
-									c_cc: d
-								});
-							}
-							return 0;
-						case 21519:
-							if (!r.tty) return -59;
-							var a = A();
-							return S[a >> 2] = 0, 0;
-						case 21520: return r.tty ? -28 : -59;
-						case 21531:
-							var a = A();
-							return F.ioctl(r, t, a);
-						case 21523:
-							if (!r.tty) return -59;
-							if (r.tty.ops.ioctl_tiocgwinsz) {
-								var f = r.tty.ops.ioctl_tiocgwinsz(r.tty), a = A();
-								b[a >> 1] = f[0], b[a + 2 >> 1] = f[1];
-							}
-							return 0;
-						case 21524:
-						case 21515: return r.tty ? 0 : -59;
-						default: return -28;
-					}
-				} catch (e) {
-					if (F === void 0 || e.name !== "ErrnoError") throw e;
-					return -e.errno;
-				}
-			}
-			function Qe(e, t, n, r) {
-				I.varargs = r;
-				try {
-					t = I.getStr(t), t = I.calculateAt(e, t);
-					var i = r ? Pe() : 0;
-					return F.open(t, n, i).fd;
-				} catch (e) {
-					if (F === void 0 || e.name !== "ErrnoError") throw e;
-					return -e.errno;
-				}
-			}
-			function $e(e, t, n) {
-				try {
-					return t = I.getStr(t), t = I.calculateAt(e, t), n === 0 ? F.unlink(t) : n === 512 ? F.rmdir(t) : T("Invalid flags passed to unlinkat"), 0;
-				} catch (e) {
-					if (F === void 0 || e.name !== "ErrnoError") throw e;
-					return -e.errno;
-				}
-			}
-			var et = () => {
-				T("");
-			}, tt = {}, nt = (e) => {
+			}, cr = () => {
+				nt("");
+			}, lr = {}, ur = (e) => {
 				for (; e.length;) {
 					var t = e.pop();
 					e.pop()(t);
 				}
 			};
-			function rt(e) {
-				return this.fromWireType(C[e >> 2]);
+			function dr(e) {
+				return this.fromWireType(S[e >> 2]);
 			}
-			var L = {}, R = {}, it = {}, at, ot = (e) => {
-				throw new at(e);
-			}, st = (e, t, n) => {
+			var I = {}, L = {}, ei = {}, ti, ni = (e) => {
+				throw new ti(e);
+			}, ri = (e, t, n) => {
 				e.forEach(function(e) {
-					it[e] = t;
+					ei[e] = t;
 				});
 				function r(t) {
 					var r = n(t);
-					r.length !== e.length && ot("Mismatched type converter count");
-					for (var i = 0; i < e.length; ++i) H(e[i], r[i]);
+					r.length !== e.length && ni("Mismatched type converter count");
+					for (var i = 0; i < e.length; ++i) B(e[i], r[i]);
 				}
 				var i = Array(t.length), a = [], o = 0;
 				t.forEach((e, t) => {
-					R.hasOwnProperty(e) ? i[t] = R[e] : (a.push(e), L.hasOwnProperty(e) || (L[e] = []), L[e].push(() => {
-						i[t] = R[e], ++o, o === a.length && r(i);
+					L.hasOwnProperty(e) ? i[t] = L[e] : (a.push(e), I.hasOwnProperty(e) || (I[e] = []), I[e].push(() => {
+						i[t] = L[e], ++o === a.length && r(i);
 					}));
 				}), a.length === 0 && r(i);
-			}, ct = (e) => {
-				var t = tt[e];
-				delete tt[e];
+			}, ii = (e) => {
+				var t = lr[e];
+				delete lr[e];
 				var n = t.rawConstructor, r = t.rawDestructor, i = t.fields, a = i.map((e) => e.getterReturnType).concat(i.map((e) => e.setterArgumentType));
-				st([e], a, (e) => {
+				ri([e], a, (e) => {
 					var a = {};
 					return i.forEach((t, n) => {
 						var r = t.fieldName, o = e[n], s = t.getter, c = t.getterContext, l = e[n + i.length], u = t.setter, d = t.setterContext;
@@ -1596,7 +1456,7 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 							read: (e) => o.fromWireType(s(c, e)),
 							write: (e, t) => {
 								var n = [];
-								u(d, e, l.toWireType(n, t)), nt(n);
+								u(d, e, l.toWireType(n, t)), ur(n);
 							}
 						};
 					}), [{
@@ -1612,37 +1472,37 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 							for (i in a) a[i].write(o, t[i]);
 							return e !== null && e.push(r, o), o;
 						},
-						argPackAdvance: U,
-						readValueFromPointer: rt,
+						argPackAdvance: V,
+						readValueFromPointer: dr,
 						destructorFunction: r
 					}];
 				});
-			}, lt = (e, t, n, r, i) => {}, ut = () => {
+			}, ai = (e, t, n, r, i) => {}, oi = () => {
 				for (var e = Array(256), t = 0; t < 256; ++t) e[t] = String.fromCharCode(t);
-				dt = e;
-			}, dt, z = (e) => {
-				for (var t = "", n = e; y[n];) t += dt[y[n++]];
+				si = e;
+			}, si, R = (e) => {
+				for (var t = "", n = e; y[n];) t += si[y[n++]];
 				return t;
-			}, B, V = (e) => {
-				throw new B(e);
+			}, ci, z = (e) => {
+				throw new ci(e);
 			};
-			function ft(e, t, n = {}) {
+			function li(e, t, n = {}) {
 				var r = t.name;
-				if (e || V(`type "${r}" must have a positive integer typeid pointer`), R.hasOwnProperty(e)) {
+				if (e || z(`type "${r}" must have a positive integer typeid pointer`), L.hasOwnProperty(e)) {
 					if (n.ignoreDuplicateRegistrations) return;
-					V(`Cannot register type '${r}' twice`);
+					z(`Cannot register type '${r}' twice`);
 				}
-				if (R[e] = t, delete it[e], L.hasOwnProperty(e)) {
-					var i = L[e];
-					delete L[e], i.forEach((e) => e());
+				if (L[e] = t, delete ei[e], I.hasOwnProperty(e)) {
+					var i = I[e];
+					delete I[e], i.forEach((e) => e());
 				}
 			}
-			function H(e, t, n = {}) {
+			function B(e, t, n = {}) {
 				if (!("argPackAdvance" in t)) throw TypeError("registerType registeredInstance requires argPackAdvance");
-				return ft(e, t, n);
+				return li(e, t, n);
 			}
-			var U = 8, pt = (e, t, n, r) => {
-				t = z(t), H(e, {
+			var V = 8, ui = (e, t, n, r) => {
+				t = R(t), B(e, {
 					name: t,
 					fromWireType: function(e) {
 						return !!e;
@@ -1650,13 +1510,13 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					toWireType: function(e, t) {
 						return t ? n : r;
 					},
-					argPackAdvance: U,
+					argPackAdvance: V,
 					readValueFromPointer: function(e) {
 						return this.fromWireType(y[e]);
 					},
 					destructorFunction: null
 				});
-			}, mt = (e) => ({
+			}, di = (e) => ({
 				count: e.count,
 				deleteScheduled: e.deleteScheduled,
 				preservePointerOnDelete: e.preservePointerOnDelete,
@@ -1664,86 +1524,83 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				ptrType: e.ptrType,
 				smartPtr: e.smartPtr,
 				smartPtrType: e.smartPtrType
-			}), ht = (e) => {
-				function t(e) {
-					return e.$$.ptrType.registeredClass.name;
-				}
-				V(t(e) + " instance already deleted");
-			}, gt = !1, _t = (e) => {}, vt = (e) => {
+			}), ea = (e) => {
+				z(e.$$.ptrType.registeredClass.name + " instance already deleted");
+			}, ta = !1, na = (e) => {}, ra = (e) => {
 				e.smartPtr ? e.smartPtrType.rawDestructor(e.smartPtr) : e.ptrType.registeredClass.rawDestructor(e.ptr);
-			}, yt = (e) => {
-				--e.count.value, e.count.value === 0 && vt(e);
-			}, bt = (e, t, n) => {
+			}, ia = (e) => {
+				--e.count.value, e.count.value === 0 && ra(e);
+			}, aa = (e, t, n) => {
 				if (t === n) return e;
 				if (n.baseClass === void 0) return null;
-				var r = bt(e, t, n.baseClass);
+				var r = aa(e, t, n.baseClass);
 				return r === null ? null : n.downcast(r);
-			}, xt = {}, St = () => Object.keys(K).length, Ct = () => {
+			}, oa = {}, sa = () => Object.keys(W).length, ca = () => {
 				var e = [];
-				for (var t in K) K.hasOwnProperty(t) && e.push(K[t]);
+				for (var t in W) W.hasOwnProperty(t) && e.push(W[t]);
 				return e;
-			}, W = [], wt = () => {
-				for (; W.length;) {
-					var e = W.pop();
+			}, H = [], la = () => {
+				for (; H.length;) {
+					var e = H.pop();
 					e.$$.deleteScheduled = !1, e.delete();
 				}
-			}, G, Tt = (e) => {
-				G = e, W.length && G && G(wt);
-			}, Et = () => {
-				r.getInheritedInstanceCount = St, r.getLiveInheritedInstances = Ct, r.flushPendingDeletes = wt, r.setDelayFunction = Tt;
-			}, K = {}, Dt = (e, t) => {
-				for (t === void 0 && V("ptr should not be undefined"); e.baseClass;) t = e.upcast(t), e = e.baseClass;
+			}, U, ua = (e) => {
+				U = e, H.length && U && U(la);
+			}, da = () => {
+				n.getInheritedInstanceCount = sa, n.getLiveInheritedInstances = ca, n.flushPendingDeletes = la, n.setDelayFunction = ua;
+			}, W = {}, eo = (e, t) => {
+				for (t === void 0 && z("ptr should not be undefined"); e.baseClass;) t = e.upcast(t), e = e.baseClass;
 				return t;
-			}, Ot = (e, t) => (t = Dt(e, t), K[t]), kt = (e, t) => (t.ptrType && t.ptr || ot("makeClassHandle requires ptr and ptrType"), !!t.smartPtrType != !!t.smartPtr && ot("Both smartPtrType and smartPtr must be specified"), t.count = { value: 1 }, q(Object.create(e, { $$: {
+			}, to = (e, t) => (t = eo(e, t), W[t]), no = (e, t) => (t.ptrType && t.ptr || ni("makeClassHandle requires ptr and ptrType"), !!t.smartPtrType != !!t.smartPtr && ni("Both smartPtrType and smartPtr must be specified"), t.count = { value: 1 }, G(Object.create(e, { $$: {
 				value: t,
 				writable: !0
 			} })));
-			function At(e) {
+			function ro(e) {
 				var t = this.getPointee(e);
 				if (!t) return this.destructor(e), null;
-				var n = Ot(this.registeredClass, t);
+				var n = to(this.registeredClass, t);
 				if (n !== void 0) {
 					if (n.$$.count.value === 0) return n.$$.ptr = t, n.$$.smartPtr = e, n.clone();
 					var r = n.clone();
 					return this.destructor(e), r;
 				}
 				function i() {
-					return this.isSmartPointer ? kt(this.registeredClass.instancePrototype, {
+					return this.isSmartPointer ? no(this.registeredClass.instancePrototype, {
 						ptrType: this.pointeeType,
 						ptr: t,
 						smartPtrType: this,
 						smartPtr: e
-					}) : kt(this.registeredClass.instancePrototype, {
+					}) : no(this.registeredClass.instancePrototype, {
 						ptrType: this,
 						ptr: e
 					});
 				}
-				var a = xt[this.registeredClass.getActualType(t)];
+				var a = oa[this.registeredClass.getActualType(t)];
 				if (!a) return i.call(this);
-				var o = this.isConst ? a.constPointerType : a.pointerType, s = bt(t, this.registeredClass, o.registeredClass);
-				return s === null ? i.call(this) : this.isSmartPointer ? kt(o.registeredClass.instancePrototype, {
+				var o = this.isConst ? a.constPointerType : a.pointerType, s = aa(t, this.registeredClass, o.registeredClass);
+				return s === null ? i.call(this) : this.isSmartPointer ? no(o.registeredClass.instancePrototype, {
 					ptrType: o,
 					ptr: s,
 					smartPtrType: this,
 					smartPtr: e
-				}) : kt(o.registeredClass.instancePrototype, {
+				}) : no(o.registeredClass.instancePrototype, {
 					ptrType: o,
 					ptr: s
 				});
 			}
-			var q = (e) => typeof FinalizationRegistry > "u" ? (q = (e) => e, e) : (gt = new FinalizationRegistry((e) => {
-				yt(e.$$);
-			}), q = (e) => {
+			var G = (e) => typeof FinalizationRegistry > "u" ? (G = (e) => e, e) : (ta = new FinalizationRegistry((e) => {
+				ia(e.$$);
+			}), G = (e) => {
 				var t = e.$$;
 				if (t.smartPtr) {
 					var n = { $$: t };
-					gt.register(e, n, e);
+					ta.register(e, n, e);
 				}
 				return e;
-			}, _t = (e) => gt.unregister(e), q(e)), jt = () => {
-				Object.assign(Mt.prototype, {
+			}, na = (e) => ta.unregister(e), G(e)), io = () => {
+				Object.assign(ao.prototype, {
 					isAliasOf(e) {
-						if (!(this instanceof Mt) || !(e instanceof Mt)) return !1;
+						if (!(this instanceof ao) || !(e instanceof ao)) return !1;
 						var t = this.$$.ptrType.registeredClass, n = this.$$.ptr;
 						e.$$ = e.$$;
 						for (var r = e.$$.ptrType.registeredClass, i = e.$$.ptr; t.baseClass;) n = t.upcast(n), t = t.baseClass;
@@ -1751,58 +1608,58 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						return t === r && n === i;
 					},
 					clone() {
-						if (this.$$.ptr || ht(this), this.$$.preservePointerOnDelete) return this.$$.count.value += 1, this;
-						var e = q(Object.create(Object.getPrototypeOf(this), { $$: { value: mt(this.$$) } }));
+						if (this.$$.ptr || ea(this), this.$$.preservePointerOnDelete) return this.$$.count.value += 1, this;
+						var e = G(Object.create(Object.getPrototypeOf(this), { $$: { value: di(this.$$) } }));
 						return e.$$.count.value += 1, e.$$.deleteScheduled = !1, e;
 					},
 					delete() {
-						this.$$.ptr || ht(this), this.$$.deleteScheduled && !this.$$.preservePointerOnDelete && V("Object already scheduled for deletion"), _t(this), yt(this.$$), this.$$.preservePointerOnDelete || (this.$$.smartPtr = void 0, this.$$.ptr = void 0);
+						this.$$.ptr || ea(this), this.$$.deleteScheduled && !this.$$.preservePointerOnDelete && z("Object already scheduled for deletion"), na(this), ia(this.$$), this.$$.preservePointerOnDelete || (this.$$.smartPtr = void 0, this.$$.ptr = void 0);
 					},
 					isDeleted() {
 						return !this.$$.ptr;
 					},
 					deleteLater() {
-						return this.$$.ptr || ht(this), this.$$.deleteScheduled && !this.$$.preservePointerOnDelete && V("Object already scheduled for deletion"), W.push(this), W.length === 1 && G && G(wt), this.$$.deleteScheduled = !0, this;
+						return this.$$.ptr || ea(this), this.$$.deleteScheduled && !this.$$.preservePointerOnDelete && z("Object already scheduled for deletion"), H.push(this), H.length === 1 && U && U(la), this.$$.deleteScheduled = !0, this;
 					}
 				});
 			};
-			function Mt() {}
-			var Nt = (e, t) => Object.defineProperty(t, "name", { value: e }), Pt = (e, t, n) => {
+			function ao() {}
+			var K = (e, t) => Object.defineProperty(t, "name", { value: e }), oo = (e, t, n) => {
 				if (e[t].overloadTable === void 0) {
 					var r = e[t];
 					e[t] = function(...r) {
-						return e[t].overloadTable.hasOwnProperty(r.length) || V(`Function '${n}' called with an invalid number of arguments (${r.length}) - expects one of (${e[t].overloadTable})!`), e[t].overloadTable[r.length].apply(this, r);
+						return e[t].overloadTable.hasOwnProperty(r.length) || z(`Function '${n}' called with an invalid number of arguments (${r.length}) - expects one of (${e[t].overloadTable})!`), e[t].overloadTable[r.length].apply(this, r);
 					}, e[t].overloadTable = [], e[t].overloadTable[r.argCount] = r;
 				}
-			}, Ft = (e, t, n) => {
-				r.hasOwnProperty(e) ? ((n === void 0 || r[e].overloadTable !== void 0 && r[e].overloadTable[n] !== void 0) && V(`Cannot register public name '${e}' twice`), Pt(r, e, e), r.hasOwnProperty(n) && V(`Cannot register multiple overloads of a function with the same number of arguments (${n})!`), r[e].overloadTable[n] = t) : (r[e] = t, n !== void 0 && (r[e].numArguments = n));
-			}, It = 48, Lt = 57, Rt = (e) => {
+			}, so = (e, t, r) => {
+				n.hasOwnProperty(e) ? ((r === void 0 || n[e].overloadTable !== void 0 && n[e].overloadTable[r] !== void 0) && z(`Cannot register public name '${e}' twice`), oo(n, e, e), n.hasOwnProperty(r) && z(`Cannot register multiple overloads of a function with the same number of arguments (${r})!`), n[e].overloadTable[r] = t) : (n[e] = t, r !== void 0 && (n[e].numArguments = r));
+			}, co = 48, lo = 57, uo = (e) => {
 				if (e === void 0) return "_unknown";
 				e = e.replace(/[^a-zA-Z0-9_]/g, "$");
 				var t = e.charCodeAt(0);
-				return t >= It && t <= Lt ? `_${e}` : e;
+				return t >= co && t <= lo ? `_${e}` : e;
 			};
-			function zt(e, t, n, r, i, a, o, s) {
+			function es(e, t, n, r, i, a, o, s) {
 				this.name = e, this.constructor = t, this.instancePrototype = n, this.rawDestructor = r, this.baseClass = i, this.getActualType = a, this.upcast = o, this.downcast = s, this.pureVirtualFunctions = [];
 			}
-			var Bt = (e, t, n) => {
-				for (; t !== n;) t.upcast || V(`Expected null or instance of ${n.name}, got an instance of ${t.name}`), e = t.upcast(e), t = t.baseClass;
+			var ts = (e, t, n) => {
+				for (; t !== n;) t.upcast || z(`Expected null or instance of ${n.name}, got an instance of ${t.name}`), e = t.upcast(e), t = t.baseClass;
 				return e;
 			};
-			function Vt(e, t) {
-				if (t === null) return this.isReference && V(`null is not a valid ${this.name}`), 0;
-				t.$$ || V(`Cannot pass "${hn(t)}" as a ${this.name}`), t.$$.ptr || V(`Cannot pass deleted object as a pointer of type ${this.name}`);
+			function ns(e, t) {
+				if (t === null) return this.isReference && z(`null is not a valid ${this.name}`), 0;
+				t.$$ || z(`Cannot pass "${al(t)}" as a ${this.name}`), t.$$.ptr || z(`Cannot pass deleted object as a pointer of type ${this.name}`);
 				var n = t.$$.ptrType.registeredClass;
-				return Bt(t.$$.ptr, n, this.registeredClass);
+				return ts(t.$$.ptr, n, this.registeredClass);
 			}
-			function Ht(e, t) {
+			function rs(e, t) {
 				var n;
-				if (t === null) return this.isReference && V(`null is not a valid ${this.name}`), this.isSmartPointer ? (n = this.rawConstructor(), e !== null && e.push(this.rawDestructor, n), n) : 0;
-				t && t.$$ || V(`Cannot pass "${hn(t)}" as a ${this.name}`), t.$$.ptr || V(`Cannot pass deleted object as a pointer of type ${this.name}`), !this.isConst && t.$$.ptrType.isConst && V(`Cannot convert argument of type ${t.$$.smartPtrType ? t.$$.smartPtrType.name : t.$$.ptrType.name} to parameter type ${this.name}`);
+				if (t === null) return this.isReference && z(`null is not a valid ${this.name}`), this.isSmartPointer ? (n = this.rawConstructor(), e !== null && e.push(this.rawDestructor, n), n) : 0;
+				t && t.$$ || z(`Cannot pass "${al(t)}" as a ${this.name}`), t.$$.ptr || z(`Cannot pass deleted object as a pointer of type ${this.name}`), !this.isConst && t.$$.ptrType.isConst && z(`Cannot convert argument of type ${t.$$.smartPtrType ? t.$$.smartPtrType.name : t.$$.ptrType.name} to parameter type ${this.name}`);
 				var r = t.$$.ptrType.registeredClass;
-				if (n = Bt(t.$$.ptr, r, this.registeredClass), this.isSmartPointer) switch (t.$$.smartPtr === void 0 && V("Passing raw pointer to smart pointer is illegal"), this.sharingPolicy) {
+				if (n = ts(t.$$.ptr, r, this.registeredClass), this.isSmartPointer) switch (t.$$.smartPtr === void 0 && z("Passing raw pointer to smart pointer is illegal"), this.sharingPolicy) {
 					case 0:
-						t.$$.smartPtrType === this ? n = t.$$.smartPtr : V(`Cannot convert argument of type ${t.$$.smartPtrType ? t.$$.smartPtrType.name : t.$$.ptrType.name} to parameter type ${this.name}`);
+						t.$$.smartPtrType === this ? n = t.$$.smartPtr : z(`Cannot convert argument of type ${t.$$.smartPtrType ? t.$$.smartPtrType.name : t.$$.ptrType.name} to parameter type ${this.name}`);
 						break;
 					case 1:
 						n = t.$$.smartPtr;
@@ -1811,21 +1668,21 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						if (t.$$.smartPtrType === this) n = t.$$.smartPtr;
 						else {
 							var i = t.clone();
-							n = this.rawShare(n, X.toHandle(() => i.delete())), e !== null && e.push(this.rawDestructor, n);
+							n = this.rawShare(n, Y.toHandle(() => i.delete())), e !== null && e.push(this.rawDestructor, n);
 						}
 						break;
-					default: V("Unsupporting sharing policy");
+					default: z("Unsupporting sharing policy");
 				}
 				return n;
 			}
-			function Ut(e, t) {
-				if (t === null) return this.isReference && V(`null is not a valid ${this.name}`), 0;
-				t.$$ || V(`Cannot pass "${hn(t)}" as a ${this.name}`), t.$$.ptr || V(`Cannot pass deleted object as a pointer of type ${this.name}`), t.$$.ptrType.isConst && V(`Cannot convert argument of type ${t.$$.ptrType.name} to parameter type ${this.name}`);
+			function is(e, t) {
+				if (t === null) return this.isReference && z(`null is not a valid ${this.name}`), 0;
+				t.$$ || z(`Cannot pass "${al(t)}" as a ${this.name}`), t.$$.ptr || z(`Cannot pass deleted object as a pointer of type ${this.name}`), t.$$.ptrType.isConst && z(`Cannot convert argument of type ${t.$$.ptrType.name} to parameter type ${this.name}`);
 				var n = t.$$.ptrType.registeredClass;
-				return Bt(t.$$.ptr, n, this.registeredClass);
+				return ts(t.$$.ptr, n, this.registeredClass);
 			}
-			var Wt = () => {
-				Object.assign(Gt.prototype, {
+			var as = () => {
+				Object.assign(os.prototype, {
 					getPointee(e) {
 						return this.rawGetPointee && (e = this.rawGetPointee(e)), e;
 					},
@@ -1833,28 +1690,25 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						var t;
 						(t = this.rawDestructor) == null || t.call(this, e);
 					},
-					argPackAdvance: U,
-					readValueFromPointer: rt,
-					fromWireType: At
+					argPackAdvance: V,
+					readValueFromPointer: dr,
+					fromWireType: ro
 				});
 			};
-			function Gt(e, t, n, r, i, a, o, s, c, l, u) {
-				this.name = e, this.registeredClass = t, this.isReference = n, this.isConst = r, this.isSmartPointer = i, this.pointeeType = a, this.sharingPolicy = o, this.rawGetPointee = s, this.rawConstructor = c, this.rawShare = l, this.rawDestructor = u, !i && t.baseClass === void 0 ? r ? (this.toWireType = Vt, this.destructorFunction = null) : (this.toWireType = Ut, this.destructorFunction = null) : this.toWireType = Ht;
+			function os(e, t, n, r, i, a, o, s, c, l, u) {
+				this.name = e, this.registeredClass = t, this.isReference = n, this.isConst = r, this.isSmartPointer = i, this.pointeeType = a, this.sharingPolicy = o, this.rawGetPointee = s, this.rawConstructor = c, this.rawShare = l, this.rawDestructor = u, !i && t.baseClass === void 0 ? r ? (this.toWireType = ns, this.destructorFunction = null) : (this.toWireType = is, this.destructorFunction = null) : this.toWireType = rs;
 			}
-			var Kt = (e, t, n) => {
-				r.hasOwnProperty(e) || ot("Replacing nonexistent public symbol"), r[e].overloadTable !== void 0 && n !== void 0 ? r[e].overloadTable[n] = t : (r[e] = t, r[e].argCount = n);
-			}, qt = (e, t, n) => (e = e.replace(/p/g, "i"), (0, r["dynCall_" + e])(t, ...n)), Jt = [], Yt, Xt = (e) => {
-				var t = Jt[e];
-				return t || (e >= Jt.length && (Jt.length = e + 1), Jt[e] = t = Yt.get(e)), t;
-			}, Zt = (e, t, n = []) => e.includes("j") ? qt(e, t, n) : Xt(t)(...n), Qt = (e, t) => (...n) => Zt(e, t, n), J = (e, t) => {
-				e = z(e);
-				function n() {
-					return e.includes("j") ? Qt(e, t) : Xt(t);
-				}
-				var r = n();
-				return typeof r != "function" && V(`unknown function pointer with signature ${e}: ${t}`), r;
-			}, $t = (e, t) => {
-				var n = Nt(t, function(e) {
+			var ss = (e, t, r) => {
+				n.hasOwnProperty(e) || ni("Replacing nonexistent public symbol"), n[e].overloadTable !== void 0 && r !== void 0 ? n[e].overloadTable[r] = t : (n[e] = t, n[e].argCount = r);
+			}, cs = (e, t, r) => (e = e.replace(/p/g, "i"), (0, n["dynCall_" + e])(t, ...r)), ls = [], us, ds = (e) => {
+				var t = ls[e];
+				return t || (e >= ls.length && (ls.length = e + 1), ls[e] = t = us.get(e)), t;
+			}, ec = (e, t, n = []) => e.includes("j") ? cs(e, t, n) : ds(t)(...n), tc = (e, t) => (...n) => ec(e, t, n), q = (e, t) => {
+				e = R(e);
+				var n = e.includes("j") ? tc(e, t) : ds(t);
+				return typeof n != "function" && z(`unknown function pointer with signature ${e}: ${t}`), n;
+			}, nc = (e, t) => {
+				var n = K(t, function(e) {
 					this.name = t, this.message = e;
 					var n = Error(e).stack;
 					n !== void 0 && (this.stack = this.toString() + "\n" + n.replace(/^Error(:[^\n]*)?\n/, ""));
@@ -1862,27 +1716,27 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				return n.prototype = Object.create(e.prototype), n.prototype.constructor = n, n.prototype.toString = function() {
 					return this.message === void 0 ? this.name : `${this.name}: ${this.message}`;
 				}, n;
-			}, en, tn = (e) => {
-				var t = Or(e), n = z(t);
+			}, rc, ic = (e) => {
+				var t = cm(e), n = R(t);
 				return Q(t), n;
-			}, nn = (e, t) => {
+			}, ac = (e, t) => {
 				var n = [], r = {};
 				function i(e) {
-					if (!r[e] && !R[e]) {
-						if (it[e]) {
-							it[e].forEach(i);
+					if (!r[e] && !L[e]) {
+						if (ei[e]) {
+							ei[e].forEach(i);
 							return;
 						}
 						n.push(e), r[e] = !0;
 					}
 				}
-				throw t.forEach(i), new en(`${e}: ` + n.map(tn).join([", "]));
-			}, rn = (e, t, n, r, i, a, o, s, c, l, u, d, f) => {
-				u = z(u), a = J(i, a), s &&= J(o, s), l &&= J(c, l), f = J(d, f);
-				var p = Rt(u);
-				Ft(p, function() {
-					nn(`Cannot construct ${u} due to unbound types`, [r]);
-				}), st([
+				throw t.forEach(i), new rc(`${e}: ` + n.map(ic).join([", "]));
+			}, oc = (e, t, n, r, i, a, o, s, c, l, u, d, f) => {
+				u = R(u), a = q(i, a), s &&= q(o, s), l &&= q(c, l), f = q(d, f);
+				var p = uo(u);
+				so(p, function() {
+					ac(`Cannot construct ${u} due to unbound types`, [r]);
+				}), ri([
 					e,
 					t,
 					n
@@ -1890,33 +1744,33 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					var n;
 					t = t[0];
 					var i, o;
-					r ? (i = t.registeredClass, o = i.instancePrototype) : o = Mt.prototype;
-					var c = Nt(u, function(...e) {
-						if (Object.getPrototypeOf(this) !== d) throw new B("Use 'new' to construct " + u);
-						if (m.constructor_body === void 0) throw new B(u + " has no accessible constructor");
+					r ? (i = t.registeredClass, o = i.instancePrototype) : o = ao.prototype;
+					var c = K(u, function(...e) {
+						if (Object.getPrototypeOf(this) !== d) throw new ci("Use 'new' to construct " + u);
+						if (m.constructor_body === void 0) throw new ci(u + " has no accessible constructor");
 						var t = m.constructor_body[e.length];
-						if (t === void 0) throw new B(`Tried to invoke ctor of ${u} with invalid number of parameters (${e.length}) - expected (${Object.keys(m.constructor_body).toString()}) parameters instead!`);
+						if (t === void 0) throw new ci(`Tried to invoke ctor of ${u} with invalid number of parameters (${e.length}) - expected (${Object.keys(m.constructor_body).toString()}) parameters instead!`);
 						return t.apply(this, e);
 					}), d = Object.create(o, { constructor: { value: c } });
 					c.prototype = d;
-					var m = new zt(u, c, d, f, i, a, s, l);
+					var m = new es(u, c, d, f, i, a, s, l);
 					m.baseClass && ((n = m.baseClass).__derivedClasses ?? (n.__derivedClasses = []), m.baseClass.__derivedClasses.push(m));
-					var h = new Gt(u, m, !0, !1, !1), g = new Gt(u + "*", m, !1, !1, !1), _ = new Gt(u + " const*", m, !1, !0, !1);
-					return xt[e] = {
+					var h = new os(u, m, !0, !1, !1), g = new os(u + "*", m, !1, !1, !1), _ = new os(u + " const*", m, !1, !0, !1);
+					return oa[e] = {
 						pointerType: g,
 						constPointerType: _
-					}, Kt(p, c), [
+					}, ss(p, c), [
 						h,
 						g,
 						_
 					];
 				});
-			}, an = [], Y = [], on = (e) => {
-				e > 9 && --Y[e + 1] === 0 && (Y[e] = void 0, an.push(e));
-			}, sn = () => Y.length / 2 - 5 - an.length, cn = () => {
-				Y.push(0, 1, void 0, 1, null, 1, !0, 1, !1, 1), r.count_emval_handles = sn;
-			}, X = {
-				toValue: (e) => (e || V("Cannot use deleted val. handle = " + e), Y[e]),
+			}, sc = [], J = [], cc = (e) => {
+				e > 9 && --J[e + 1] === 0 && (J[e] = void 0, sc.push(e));
+			}, lc = () => J.length / 2 - 5 - sc.length, uc = () => {
+				J.push(0, 1, void 0, 1, null, 1, !0, 1, !1, 1), n.count_emval_handles = lc;
+			}, Y = {
+				toValue: (e) => (e || z("Cannot use deleted val. handle = " + e), J[e]),
 				toHandle: (e) => {
 					switch (e) {
 						case void 0: return 2;
@@ -1924,22 +1778,22 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						case !0: return 6;
 						case !1: return 8;
 						default: {
-							let t = an.pop() || Y.length;
-							return Y[t] = e, Y[t + 1] = 1, t;
+							let t = sc.pop() || J.length;
+							return J[t] = e, J[t + 1] = 1, t;
 						}
 					}
 				}
-			}, ln = {
+			}, dc = {
 				name: "emscripten::val",
 				fromWireType: (e) => {
-					var t = X.toValue(e);
-					return on(e), t;
+					var t = Y.toValue(e);
+					return cc(e), t;
 				},
-				toWireType: (e, t) => X.toHandle(t),
-				argPackAdvance: U,
-				readValueFromPointer: rt,
+				toWireType: (e, t) => Y.toHandle(t),
+				argPackAdvance: V,
+				readValueFromPointer: dr,
 				destructorFunction: null
-			}, un = (e) => H(e, ln), dn = (e, t, n) => {
+			}, el = (e) => B(e, dc), tl = (e, t, n) => {
 				switch (t) {
 					case 1: return n ? function(e) {
 						return this.fromWireType(v[e]);
@@ -1949,113 +1803,111 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					case 2: return n ? function(e) {
 						return this.fromWireType(b[e >> 1]);
 					} : function(e) {
-						return this.fromWireType(x[e >> 1]);
+						return this.fromWireType(ee[e >> 1]);
 					};
 					case 4: return n ? function(e) {
-						return this.fromWireType(S[e >> 2]);
+						return this.fromWireType(x[e >> 2]);
 					} : function(e) {
-						return this.fromWireType(C[e >> 2]);
+						return this.fromWireType(S[e >> 2]);
 					};
 					default: throw TypeError(`invalid integer width (${t}): ${e}`);
 				}
-			}, fn = (e, t, n, r) => {
-				t = z(t);
+			}, nl = (e, t, n, r) => {
+				t = R(t);
 				function i() {}
-				i.values = {}, H(e, {
+				i.values = {}, B(e, {
 					name: t,
 					constructor: i,
 					fromWireType: function(e) {
 						return this.constructor.values[e];
 					},
 					toWireType: (e, t) => t.value,
-					argPackAdvance: U,
-					readValueFromPointer: dn(t, n, r),
+					argPackAdvance: V,
+					readValueFromPointer: tl(t, n, r),
 					destructorFunction: null
-				}), Ft(t, i);
-			}, pn = (e, t) => {
-				var n = R[e];
-				return n === void 0 && V(`${t} has unknown type ${tn(e)}`), n;
-			}, mn = (e, t, n) => {
-				var r = pn(e, "enum");
-				t = z(t);
+				}), so(t, i);
+			}, rl = (e, t) => {
+				var n = L[e];
+				return n === void 0 && z(`${t} has unknown type ${ic(e)}`), n;
+			}, il = (e, t, n) => {
+				var r = rl(e, "enum");
+				t = R(t);
 				var i = r.constructor, a = Object.create(r.constructor.prototype, {
 					value: { value: n },
-					constructor: { value: Nt(`${r.name}_${t}`, function() {}) }
+					constructor: { value: K(`${r.name}_${t}`, function() {}) }
 				});
 				i.values[n] = a, i[t] = a;
-			}, hn = (e) => {
+			}, al = (e) => {
 				if (e === null) return "null";
 				var t = typeof e;
 				return t === "object" || t === "array" || t === "function" ? e.toString() : "" + e;
-			}, gn = (e, t) => {
+			}, ol = (e, t) => {
 				switch (t) {
 					case 4: return function(e) {
-						return this.fromWireType(ne[e >> 2]);
+						return this.fromWireType(te[e >> 2]);
 					};
 					case 8: return function(e) {
-						return this.fromWireType(re[e >> 3]);
+						return this.fromWireType(ne[e >> 3]);
 					};
 					default: throw TypeError(`invalid float width (${t}): ${e}`);
 				}
-			}, _n = (e, t, n) => {
-				t = z(t), H(e, {
+			}, sl = (e, t, n) => {
+				t = R(t), B(e, {
 					name: t,
 					fromWireType: (e) => e,
 					toWireType: (e, t) => t,
-					argPackAdvance: U,
-					readValueFromPointer: gn(t, n),
+					argPackAdvance: V,
+					readValueFromPointer: ol(t, n),
 					destructorFunction: null
 				});
 			};
-			function vn(e) {
+			function cl(e) {
 				for (var t = 1; t < e.length; ++t) if (e[t] !== null && e[t].destructorFunction === void 0) return !0;
 				return !1;
 			}
-			function yn(e, t, n, r, i, a) {
+			function ll(e, t, n, r, i, a) {
 				var o = t.length;
-				o < 2 && V("argTypes array size mismatch! Must at least get return value and 'this' types!");
-				var s = t[1] !== null && n !== null, c = vn(t), l = t[0].name !== "void", u = o - 2, d = Array(u), f = [], p = [];
-				return Nt(e, function(...n) {
-					n.length !== u && V(`function ${e} called with ${n.length} arguments, expected ${u}`), p.length = 0;
+				o < 2 && z("argTypes array size mismatch! Must at least get return value and 'this' types!");
+				var s = t[1] !== null && n !== null, c = cl(t), l = t[0].name !== "void", u = o - 2, d = Array(u), f = [], p = [];
+				return K(e, function(...n) {
+					n.length !== u && z(`function ${e} called with ${n.length} arguments, expected ${u}`), p.length = 0;
 					var a;
 					f.length = s ? 2 : 1, f[0] = i, s && (a = t[1].toWireType(p, this), f[1] = a);
 					for (var o = 0; o < u; ++o) d[o] = t[o + 2].toWireType(p, n[o]), f.push(d[o]);
-					var m = r(...f);
-					function h(e) {
-						if (c) nt(p);
+					return function(e) {
+						if (c) ur(p);
 						else for (var n = s ? 1 : 2; n < t.length; n++) {
 							var r = n === 1 ? a : d[n - 2];
 							t[n].destructorFunction !== null && t[n].destructorFunction(r);
 						}
 						if (l) return t[0].fromWireType(e);
-					}
-					return h(m);
+					}(r(...f));
 				});
 			}
-			var bn = (e, t) => {
-				for (var n = [], r = 0; r < e; r++) n.push(C[t + r * 4 >> 2]);
+			var ul = (e, t) => {
+				for (var n = [], r = 0; r < e; r++) n.push(S[t + r * 4 >> 2]);
 				return n;
-			}, xn = (e) => {
+			}, dl = (e) => {
 				e = e.trim();
 				let t = e.indexOf("(");
 				return t === -1 ? e : e.substr(0, t);
-			}, Sn = (e, t, n, r, i, a, o) => {
-				var s = bn(t, n);
-				e = z(e), e = xn(e), i = J(r, i), Ft(e, function() {
-					nn(`Cannot call ${e} due to unbound types`, s);
-				}, t - 1), st([], s, (n) => {
+			}, eu = (e, t, n, r, i, a, o) => {
+				var s = ul(t, n);
+				e = R(e), e = dl(e), i = q(r, i), so(e, function() {
+					ac(`Cannot call ${e} due to unbound types`, s);
+				}, t - 1), ri([], s, (n) => {
 					var r = [n[0], null].concat(n.slice(1));
-					return Kt(e, yn(e, r, null, i, a, o), t - 1), [];
+					return ss(e, ll(e, r, null, i, a, o), t - 1), [];
 				});
-			}, Cn = (e, t, n) => {
+			}, tu = (e, t, n) => {
 				switch (t) {
 					case 1: return n ? (e) => v[e] : (e) => y[e];
-					case 2: return n ? (e) => b[e >> 1] : (e) => x[e >> 1];
-					case 4: return n ? (e) => S[e >> 2] : (e) => C[e >> 2];
+					case 2: return n ? (e) => b[e >> 1] : (e) => ee[e >> 1];
+					case 4: return n ? (e) => x[e >> 2] : (e) => S[e >> 2];
 					default: throw TypeError(`invalid integer width (${t}): ${e}`);
 				}
-			}, wn = (e, t, n, r, i) => {
-				t = z(t), i === -1 && (i = 0xffffffff);
+			}, nu = (e, t, n, r, i) => {
+				t = R(t), i === -1 && (i = 0xffffffff);
 				var a = (e) => e;
 				if (r === 0) {
 					var o = 32 - 8 * n;
@@ -2066,15 +1918,15 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				} : function(e, t) {
 					return this.name, t;
 				};
-				H(e, {
+				B(e, {
 					name: t,
 					fromWireType: a,
 					toWireType: s,
-					argPackAdvance: U,
-					readValueFromPointer: Cn(t, n, r !== 0),
+					argPackAdvance: V,
+					readValueFromPointer: tu(t, n, r !== 0),
 					destructorFunction: null
 				});
-			}, Tn = (e, t, n) => {
+			}, ru = (e, t, n) => {
 				var r = [
 					Int8Array,
 					Uint8Array,
@@ -2086,26 +1938,26 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					Float64Array
 				][t];
 				function i(e) {
-					var t = C[e >> 2], n = C[e + 4 >> 2];
+					var t = S[e >> 2], n = S[e + 4 >> 2];
 					return new r(v.buffer, n, t);
 				}
-				n = z(n), H(e, {
+				n = R(n), B(e, {
 					name: n,
 					fromWireType: i,
-					argPackAdvance: U,
+					argPackAdvance: V,
 					readValueFromPointer: i
 				}, { ignoreDuplicateRegistrations: !0 });
-			}, En = (e, t, n) => ze(e, y, t, n), Dn = (e, t) => {
-				t = z(t);
+			}, iu = (e, t, n) => ln(e, y, t, n), au = (e, t) => {
+				t = R(t);
 				var n = t === "std::string";
-				H(e, {
+				B(e, {
 					name: t,
 					fromWireType(e) {
-						var t = C[e >> 2], r = e + 4, i;
+						var t = S[e >> 2], r = e + 4, i;
 						if (n) for (var a = r, o = 0; o <= t; ++o) {
 							var s = r + o;
 							if (o == t || y[s] == 0) {
-								var c = s - a, l = k(a, c);
+								var c = s - a, l = O(a, c);
 								i === void 0 ? i = l : (i += "\0", i += l), a = s + 1;
 							}
 						}
@@ -2118,42 +1970,42 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					toWireType(e, t) {
 						t instanceof ArrayBuffer && (t = new Uint8Array(t));
 						var r, i = typeof t == "string";
-						i || t instanceof Uint8Array || t instanceof Uint8ClampedArray || t instanceof Int8Array || V("Cannot pass non-string to std::string"), r = n && i ? Re(t) : t.length;
-						var a = Dr(4 + r + 1), o = a + 4;
-						if (C[a >> 2] = r, n && i) En(t, o, r + 1);
+						i || t instanceof Uint8Array || t instanceof Uint8ClampedArray || t instanceof Int8Array || z("Cannot pass non-string to std::string"), r = n && i ? cn(t) : t.length;
+						var a = sm(4 + r + 1), o = a + 4;
+						if (S[a >> 2] = r, n && i) iu(t, o, r + 1);
 						else if (i) for (var s = 0; s < r; ++s) {
 							var c = t.charCodeAt(s);
-							c > 255 && (Q(o), V("String has UTF-16 code units that do not fit in 8 bits")), y[o + s] = c;
+							c > 255 && (Q(o), z("String has UTF-16 code units that do not fit in 8 bits")), y[o + s] = c;
 						}
 						else for (var s = 0; s < r; ++s) y[o + s] = t[s];
 						return e !== null && e.push(Q, a), a;
 					},
-					argPackAdvance: U,
-					readValueFromPointer: rt,
+					argPackAdvance: V,
+					readValueFromPointer: dr,
 					destructorFunction(e) {
 						Q(e);
 					}
 				});
-			}, On = typeof TextDecoder < "u" ? new TextDecoder("utf-16le") : void 0, kn = (e, t) => {
-				for (var n = e, r = n >> 1, i = r + t / 2; !(r >= i) && x[r];) ++r;
-				if (n = r << 1, n - e > 32 && On) return On.decode(y.subarray(e, n));
+			}, ou = typeof TextDecoder < "u" ? new TextDecoder("utf-16le") : void 0, su = (e, t) => {
+				for (var n = e, r = n >> 1, i = r + t / 2; !(r >= i) && ee[r];) ++r;
+				if ((n = r << 1) - e > 32 && ou) return ou.decode(y.subarray(e, n));
 				for (var a = "", o = 0; !(o >= t / 2); ++o) {
 					var s = b[e + o * 2 >> 1];
 					if (s == 0) break;
 					a += String.fromCharCode(s);
 				}
 				return a;
-			}, An = (e, t, n) => {
-				if (n ??= 0x7fffffff, n < 2) return 0;
+			}, cu = (e, t, n) => {
+				if ((n ??= 0x7fffffff) < 2) return 0;
 				n -= 2;
 				for (var r = t, i = n < e.length * 2 ? n / 2 : e.length, a = 0; a < i; ++a) {
 					var o = e.charCodeAt(a);
 					b[t >> 1] = o, t += 2;
 				}
 				return b[t >> 1] = 0, t - r;
-			}, jn = (e) => e.length * 2, Mn = (e, t) => {
+			}, lu = (e) => e.length * 2, uu = (e, t) => {
 				for (var n = 0, r = ""; !(n >= t / 4);) {
-					var i = S[e + n * 4 >> 2];
+					var i = x[e + n * 4 >> 2];
 					if (i == 0) break;
 					if (++n, i >= 65536) {
 						var a = i - 65536;
@@ -2161,30 +2013,30 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					} else r += String.fromCharCode(i);
 				}
 				return r;
-			}, Nn = (e, t, n) => {
-				if (n ??= 0x7fffffff, n < 4) return 0;
+			}, du = (e, t, n) => {
+				if ((n ??= 0x7fffffff) < 4) return 0;
 				for (var r = t, i = r + n - 4, a = 0; a < e.length; ++a) {
 					var o = e.charCodeAt(a);
 					if (o >= 55296 && o <= 57343) {
 						var s = e.charCodeAt(++a);
 						o = 65536 + ((o & 1023) << 10) | s & 1023;
 					}
-					if (S[t >> 2] = o, t += 4, t + 4 > i) break;
+					if (x[t >> 2] = o, (t += 4) + 4 > i) break;
 				}
-				return S[t >> 2] = 0, t - r;
-			}, Pn = (e) => {
+				return x[t >> 2] = 0, t - r;
+			}, ed = (e) => {
 				for (var t = 0, n = 0; n < e.length; ++n) {
 					var r = e.charCodeAt(n);
 					r >= 55296 && r <= 57343 && ++n, t += 4;
 				}
 				return t;
-			}, Fn = (e, t, n) => {
-				n = z(n);
+			}, td = (e, t, n) => {
+				n = R(n);
 				var r, i, a, o;
-				t === 2 ? (r = kn, i = An, o = jn, a = (e) => x[e >> 1]) : t === 4 && (r = Mn, i = Nn, o = Pn, a = (e) => C[e >> 2]), H(e, {
+				t === 2 ? (r = su, i = cu, o = lu, a = (e) => ee[e >> 1]) : t === 4 && (r = uu, i = du, o = ed, a = (e) => S[e >> 2]), B(e, {
 					name: n,
 					fromWireType: (e) => {
-						for (var n = C[e >> 2], i, o = e + 4, s = 0; s <= n; ++s) {
+						for (var n = S[e >> 2], i, o = e + 4, s = 0; s <= n; ++s) {
 							var c = e + 4 + s * t;
 							if (s == n || a(c) == 0) {
 								var l = c - o, u = r(o, l);
@@ -2194,88 +2046,88 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						return Q(e), i;
 					},
 					toWireType: (e, r) => {
-						typeof r != "string" && V(`Cannot pass non-string to C++ string type ${n}`);
-						var a = o(r), s = Dr(4 + a + t);
-						return C[s >> 2] = a / t, i(r, s + 4, a + t), e !== null && e.push(Q, s), s;
+						typeof r != "string" && z(`Cannot pass non-string to C++ string type ${n}`);
+						var a = o(r), s = sm(4 + a + t);
+						return S[s >> 2] = a / t, i(r, s + 4, a + t), e !== null && e.push(Q, s), s;
 					},
-					argPackAdvance: U,
-					readValueFromPointer: rt,
+					argPackAdvance: V,
+					readValueFromPointer: dr,
 					destructorFunction(e) {
 						Q(e);
 					}
 				});
-			}, In = (e, t, n, r, i, a) => {
-				tt[e] = {
-					name: z(t),
-					rawConstructor: J(n, r),
-					rawDestructor: J(i, a),
+			}, nd = (e, t, n, r, i, a) => {
+				lr[e] = {
+					name: R(t),
+					rawConstructor: q(n, r),
+					rawDestructor: q(i, a),
 					fields: []
 				};
-			}, Ln = (e, t, n, r, i, a, o, s, c, l) => {
-				tt[e].fields.push({
-					fieldName: z(t),
+			}, rd = (e, t, n, r, i, a, o, s, c, l) => {
+				lr[e].fields.push({
+					fieldName: R(t),
 					getterReturnType: n,
-					getter: J(r, i),
+					getter: q(r, i),
 					getterContext: a,
 					setterArgumentType: o,
-					setter: J(s, c),
+					setter: q(s, c),
 					setterContext: l
 				});
-			}, Rn = (e, t) => {
-				t = z(t), H(e, {
+			}, id = (e, t) => {
+				t = R(t), B(e, {
 					isVoid: !0,
 					name: t,
 					argPackAdvance: 0,
 					fromWireType: () => {},
 					toWireType: (e, t) => {}
 				});
-			}, zn = (e, t, n) => y.copyWithin(e, t, t + n), Bn = {}, Vn = (e) => {
-				var t = Bn[e];
-				return t === void 0 ? z(e) : t;
-			}, Hn = [], Un = (e, t, n, r, i) => (e = Hn[e], t = X.toValue(t), n = Vn(n), e(t, t[n], r, i)), Wn = (e) => {
-				var t = Hn.length;
-				return Hn.push(e), t;
-			}, Gn = (e, t) => {
-				for (var n = Array(e), r = 0; r < e; ++r) n[r] = pn(C[t + r * 4 >> 2], "parameter " + r);
+			}, ad = (e, t, n) => y.copyWithin(e, t, t + n), od = {}, sd = (e) => {
+				var t = od[e];
+				return t === void 0 ? R(e) : t;
+			}, cd = [], ld = (e, t, n, r, i) => (e = cd[e], t = Y.toValue(t), n = sd(n), e(t, t[n], r, i)), ud = (e) => {
+				var t = cd.length;
+				return cd.push(e), t;
+			}, dd = (e, t) => {
+				for (var n = Array(e), r = 0; r < e; ++r) n[r] = rl(S[t + r * 4 >> 2], "parameter " + r);
 				return n;
-			}, Kn = Reflect.construct, qn = (e, t, n) => {
+			}, ef = Reflect.construct, tf = (e, t, n) => {
 				var r = [], i = e.toWireType(r, n);
-				return r.length && (C[t >> 2] = X.toHandle(r)), i;
-			}, Jn = (e, t, n) => {
-				var r = Gn(e, t), i = r.shift();
+				return r.length && (S[t >> 2] = Y.toHandle(r)), i;
+			}, nf = (e, t, n) => {
+				var r = dd(e, t), i = r.shift();
 				e--;
 				var a = Array(e);
-				return Wn(Nt(`methodCaller<(${r.map((e) => e.name).join(", ")}) => ${i.name}>`, (t, o, s, c) => {
+				return ud(K(`methodCaller<(${r.map((e) => e.name).join(", ")}) => ${i.name}>`, (t, o, s, c) => {
 					for (var l = 0, u = 0; u < e; ++u) a[u] = r[u].readValueFromPointer(c + l), l += r[u].argPackAdvance;
-					return qn(i, s, n === 1 ? Kn(o, a) : o.apply(t, a));
+					return tf(i, s, n === 1 ? ef(o, a) : o.apply(t, a));
 				}));
-			}, Yn = (e) => {
-				e > 9 && (Y[e + 1] += 1);
-			}, Xn = () => X.toHandle([]), Zn = (e) => X.toHandle(Vn(e)), Qn = () => X.toHandle({}), $n = (e) => {
-				nt(X.toValue(e)), on(e);
-			}, er = (e, t, n) => {
-				e = X.toValue(e), t = X.toValue(t), n = X.toValue(n), e[t] = n;
-			}, tr = (e, t) => {
-				e = pn(e, "_emval_take_value");
+			}, rf = (e) => {
+				e > 9 && (J[e + 1] += 1);
+			}, af = () => Y.toHandle([]), of = (e) => Y.toHandle(sd(e)), sf = () => Y.toHandle({}), cf = (e) => {
+				ur(Y.toValue(e)), cc(e);
+			}, lf = (e, t, n) => {
+				e = Y.toValue(e), t = Y.toValue(t), n = Y.toValue(n), e[t] = n;
+			}, uf = (e, t) => {
+				e = rl(e, "_emval_take_value");
 				var n = e.readValueFromPointer(t);
-				return X.toHandle(n);
-			}, nr = () => 0x80000000, rr = (e) => {
-				var t = (e - ee.buffer.byteLength + 65535) / 65536;
+				return Y.toHandle(n);
+			}, df = () => 0x80000000, ep = (e) => {
+				var t = (e - g.buffer.byteLength + 65535) / 65536;
 				try {
-					return ee.grow(t), ie(), 1;
+					return g.grow(t), re(), 1;
 				} catch {}
-			}, ir = (e) => {
+			}, tp = (e) => {
 				var t = y.length;
 				e >>>= 0;
-				var n = nr();
+				var n = df();
 				if (e > n) return !1;
-				for (var r = (e, t) => e + (t - e % t) % t, i = 1; i <= 4; i *= 2) {
+				for (var r = ((e, t) => e + (t - e % t) % t), i = 1; i <= 4; i *= 2) {
 					var a = t * (1 + .2 / i);
-					if (a = Math.min(a, e + 0x6000000), rr(Math.min(n, r(Math.max(e, a), 65536)))) return !0;
+					if (a = Math.min(a, e + 0x6000000), ep(Math.min(n, r(Math.max(e, a), 65536)))) return !0;
 				}
 				return !1;
-			}, ar = {}, or = () => l || "./this.program", sr = () => {
-				if (!sr.strings) {
+			}, np = {}, rp = () => c || "./this.program", X = () => {
+				if (!X.strings) {
 					var e = {
 						USER: "web_user",
 						LOGNAME: "web_user",
@@ -2283,93 +2135,51 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						PWD: "/",
 						HOME: "/home/web_user",
 						LANG: (typeof navigator == "object" && navigator.languages && navigator.languages[0] || "C").replace("-", "_") + ".UTF-8",
-						_: or()
+						_: rp()
 					};
-					for (var t in ar) ar[t] === void 0 ? delete e[t] : e[t] = ar[t];
+					for (var t in np) np[t] === void 0 ? delete e[t] : e[t] = np[t];
 					var n = [];
 					for (var t in e) n.push(`${t}=${e[t]}`);
-					sr.strings = n;
+					X.strings = n;
 				}
-				return sr.strings;
-			}, cr = (e, t) => {
+				return X.strings;
+			}, ip = (e, t) => {
 				for (var n = 0; n < e.length; ++n) v[t++] = e.charCodeAt(n);
 				v[t] = 0;
-			}, lr = (e, t) => {
+			}, ap = (e, t) => {
 				var n = 0;
-				return sr().forEach((r, i) => {
+				return X().forEach((r, i) => {
 					var a = t + n;
-					C[e + i * 4 >> 2] = a, cr(r, a), n += r.length + 1;
+					S[e + i * 4 >> 2] = a, ip(r, a), n += r.length + 1;
 				}), 0;
-			}, ur = (e, t) => {
-				var n = sr();
-				C[e >> 2] = n.length;
+			}, op = (e, t) => {
+				var n = X();
+				S[e >> 2] = n.length;
 				var r = 0;
-				return n.forEach((e) => r += e.length + 1), C[t >> 2] = r, 0;
-			};
-			function dr(e) {
-				try {
-					var t = I.getStreamFromFD(e);
-					return F.close(t), 0;
-				} catch (e) {
-					if (F === void 0 || e.name !== "ErrnoError") throw e;
-					return e.errno;
-				}
-			}
-			var fr = (e, t, n, r) => {
+				return n.forEach((e) => r += e.length + 1), S[t >> 2] = r, 0;
+			}, sp = (e, t, n, r) => {
 				for (var i = 0, a = 0; a < n; a++) {
-					var o = C[t >> 2], s = C[t + 4 >> 2];
+					var o = S[t >> 2], s = S[t + 4 >> 2];
 					t += 8;
-					var c = F.read(e, v, o, s, r);
+					var c = P.read(e, v, o, s, r);
 					if (c < 0) return -1;
 					if (i += c, c < s) break;
 					r !== void 0 && (r += c);
 				}
 				return i;
-			};
-			function pr(e, t, n, r) {
-				try {
-					var i = fr(I.getStreamFromFD(e), t, n);
-					return C[r >> 2] = i, 0;
-				} catch (e) {
-					if (F === void 0 || e.name !== "ErrnoError") throw e;
-					return e.errno;
-				}
-			}
-			var mr = (e, t) => t + 2097152 >>> 0 < 4194305 - !!e ? (e >>> 0) + t * 4294967296 : NaN;
-			function hr(e, t, n, r, i) {
-				var a = mr(t, n);
-				try {
-					if (isNaN(a)) return 61;
-					var o = I.getStreamFromFD(e);
-					return F.llseek(o, a, r), D = [o.position >>> 0, (E = o.position, +Math.abs(E) >= 1 ? E > 0 ? Math.floor(E / 4294967296) >>> 0 : ~~+Math.ceil((E - +(~~E >>> 0)) / 4294967296) >>> 0 : 0)], S[i >> 2] = D[0], S[i + 4 >> 2] = D[1], o.getdents && a === 0 && r === 0 && (o.getdents = null), 0;
-				} catch (e) {
-					if (F === void 0 || e.name !== "ErrnoError") throw e;
-					return e.errno;
-				}
-			}
-			var gr = (e, t, n, r) => {
+			}, cp = (e, t) => t + 2097152 >>> 0 < 4194305 - !!e ? (e >>> 0) + t * 4294967296 : NaN, lp = (e, t, n, r) => {
 				for (var i = 0, a = 0; a < n; a++) {
-					var o = C[t >> 2], s = C[t + 4 >> 2];
+					var o = S[t >> 2], s = S[t + 4 >> 2];
 					t += 8;
-					var c = F.write(e, v, o, s, r);
+					var c = P.write(e, v, o, s, r);
 					if (c < 0) return -1;
 					i += c, r !== void 0 && (r += c);
 				}
 				return i;
-			};
-			function _r(e, t, n, r) {
-				try {
-					var i = gr(I.getStreamFromFD(e), t, n);
-					return C[r >> 2] = i, 0;
-				} catch (e) {
-					if (F === void 0 || e.name !== "ErrnoError") throw e;
-					return e.errno;
-				}
-			}
-			var vr = (e) => e % 4 == 0 && (e % 100 != 0 || e % 400 == 0), yr = (e, t) => {
+			}, up = (e) => e % 4 == 0 && (e % 100 != 0 || e % 400 == 0), dp = (e, t) => {
 				for (var n = 0, r = 0; r <= t; n += e[r++]);
 				return n;
-			}, br = [
+			}, em = [
 				31,
 				29,
 				31,
@@ -2382,7 +2192,7 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				31,
 				30,
 				31
-			], xr = [
+			], tm = [
 				31,
 				28,
 				31,
@@ -2395,29 +2205,29 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				31,
 				30,
 				31
-			], Sr = (e, t) => {
+			], nm = (e, t) => {
 				for (var n = new Date(e.getTime()); t > 0;) {
-					var r = vr(n.getFullYear()), i = n.getMonth(), a = (r ? br : xr)[i];
+					var r = up(n.getFullYear()), i = n.getMonth(), a = (r ? em : tm)[i];
 					if (t > a - n.getDate()) t -= a - n.getDate() + 1, n.setDate(1), i < 11 ? n.setMonth(i + 1) : (n.setMonth(0), n.setFullYear(n.getFullYear() + 1));
 					else return n.setDate(n.getDate() + t), n;
 				}
 				return n;
-			}, Cr = (e, t) => {
+			}, rm = (e, t) => {
 				v.set(e, t);
-			}, wr = (e, t, n, r) => {
-				var i = C[r + 40 >> 2], a = {
-					tm_sec: S[r >> 2],
-					tm_min: S[r + 4 >> 2],
-					tm_hour: S[r + 8 >> 2],
-					tm_mday: S[r + 12 >> 2],
-					tm_mon: S[r + 16 >> 2],
-					tm_year: S[r + 20 >> 2],
-					tm_wday: S[r + 24 >> 2],
-					tm_yday: S[r + 28 >> 2],
-					tm_isdst: S[r + 32 >> 2],
-					tm_gmtoff: S[r + 36 >> 2],
-					tm_zone: i ? k(i) : ""
-				}, o = k(n), s = {
+			}, im = (e, t, n, r) => {
+				var i = S[r + 40 >> 2], a = {
+					tm_sec: x[r >> 2],
+					tm_min: x[r + 4 >> 2],
+					tm_hour: x[r + 8 >> 2],
+					tm_mday: x[r + 12 >> 2],
+					tm_mon: x[r + 16 >> 2],
+					tm_year: x[r + 20 >> 2],
+					tm_wday: x[r + 24 >> 2],
+					tm_yday: x[r + 28 >> 2],
+					tm_isdst: x[r + 32 >> 2],
+					tm_gmtoff: x[r + 36 >> 2],
+					tm_zone: i ? O(i) : ""
+				}, o = O(n), s = {
 					"%c": "%a %b %d %H:%M:%S %Y",
 					"%D": "%m/%d/%y",
 					"%F": "%Y-%m-%d",
@@ -2496,7 +2306,7 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 					}
 				}
 				function h(e) {
-					var t = Sr(new Date(e.tm_year + 1900, 0, 1), e.tm_yday), n = new Date(t.getFullYear(), 0, 4), r = new Date(t.getFullYear() + 1, 0, 4), i = m(n), a = m(r);
+					var t = nm(new Date(e.tm_year + 1900, 0, 1), e.tm_yday), n = new Date(t.getFullYear(), 0, 4), r = new Date(t.getFullYear() + 1, 0, 4), i = m(n), a = m(r);
 					return p(i, t) <= 0 ? p(a, t) <= 0 ? t.getFullYear() + 1 : t.getFullYear() : t.getFullYear() - 1;
 				}
 				var g = {
@@ -2514,7 +2324,7 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						var t = e.tm_hour;
 						return t == 0 ? t = 12 : t > 12 && (t -= 12), f(t, 2);
 					},
-					"%j": (e) => f(e.tm_mday + yr(vr(e.tm_year + 1900) ? br : xr, e.tm_mon - 1), 3),
+					"%j": (e) => f(e.tm_mday + dp(up(e.tm_year + 1900) ? em : tm, e.tm_mon - 1), 3),
 					"%m": (e) => f(e.tm_mon + 1, 2),
 					"%M": (e) => f(e.tm_min, 2),
 					"%n": () => "\n",
@@ -2531,12 +2341,12 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 						if ((e.tm_wday + 371 - e.tm_yday - 2) % 7 <= 2 && t++, t) {
 							if (t == 53) {
 								var n = (e.tm_wday + 371 - e.tm_yday) % 7;
-								n == 4 || n == 3 && vr(e.tm_year) || (t = 1);
+								n == 4 || n == 3 && up(e.tm_year) || (t = 1);
 							}
 						} else {
 							t = 52;
 							var r = (e.tm_wday + 7 - e.tm_yday - 1) % 7;
-							(r == 4 || r == 5 && vr(e.tm_year % 400 - 1)) && t++;
+							(r == 4 || r == 5 && up(e.tm_year % 400 - 1)) && t++;
 						}
 						return f(t, 2);
 					},
@@ -2556,87 +2366,239 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				};
 				for (var c in o = o.replace(/%%/g, "\0\0"), g) o.includes(c) && (o = o.replace(new RegExp(c, "g"), g[c](a)));
 				o = o.replace(/\0\0/g, "%");
-				var _ = Be(o, !1);
-				return _.length > t ? 0 : (Cr(_, e), _.length - 1);
-			}, Tr = (e, t, n, r, i) => wr(e, t, n, r);
-			F.createPreloadedFile = qe, F.staticInit(), at = r.InternalError = class extends Error {
+				var _ = un(o, !1);
+				return _.length > t ? 0 : (rm(_, e), _.length - 1);
+			}, am = (e, t, n, r, i) => im(e, t, n, r);
+			P.createPreloadedFile = ar, P.staticInit(), ti = n.InternalError = class extends Error {
 				constructor(e) {
 					super(e), this.name = "InternalError";
 				}
-			}, ut(), B = r.BindingError = class extends Error {
+			}, oi(), ci = n.BindingError = class extends Error {
 				constructor(e) {
 					super(e), this.name = "BindingError";
 				}
-			}, jt(), Et(), Wt(), en = r.UnboundTypeError = $t(Error, "UnboundTypeError"), cn();
-			var Er = {
-				b: ke,
-				k: Ne,
-				r: Xe,
-				B: Ze,
-				F: Qe,
-				E: $e,
-				C: et,
-				w: ct,
-				z: lt,
-				K: pt,
-				o: rn,
-				J: un,
-				j: fn,
-				a: mn,
-				v: _n,
-				d: Sn,
-				i: wn,
-				f: Tn,
-				u: Dn,
-				q: Fn,
-				x: In,
-				n: Ln,
-				L: Rn,
-				I: zn,
-				N: Un,
-				c: on,
-				O: Jn,
-				P: Yn,
-				m: Xn,
-				h: Zn,
-				l: Qn,
-				M: $n,
-				g: er,
-				e: tr,
-				D: ir,
-				G: lr,
-				H: ur,
-				s: dr,
-				t: pr,
-				y: hr,
-				p: _r,
-				A: Tr
-			}, Z = Ee();
-			Z.R, r._memcpy = Z.S, r._heif_nclx_color_profile_alloc = Z.U, r._heif_nclx_color_profile_free = Z.V, r._heif_tai_timestamp_packet_copy = Z.W;
-			var Q = r._free = Z.X;
-			r._heif_color_conversion_options_set_defaults = Z.Y, r._heif_nclx_color_profile_set_color_primaries = Z.Z, r._heif_nclx_color_profile_set_transfer_characteristics = Z._, r._heif_nclx_color_profile_set_matrix_coefficients = Z.$, r._heif_init = Z.aa, r._heif_deinit = Z.ba, r._heif_load_plugin = Z.ca, r._heif_unload_plugin = Z.da, r._heif_load_plugins = Z.ea, r._heif_get_plugin_directories = Z.fa, r._heif_free_plugin_directories = Z.ga, r._heif_get_version_number = Z.ha, r._heif_context_alloc = Z.ia, r._heif_context_free = Z.ja, r._heif_context_get_number_of_top_level_images = Z.ka, r._heif_image_handle_release = Z.la, r._heif_image_handle_get_width = Z.ma, r._heif_image_handle_get_height = Z.na, r._heif_image_handle_is_primary_image = Z.oa, r._heif_image_release = Z.pa, r._heif_image_handle_has_alpha_channel = Z.qa, r._heif_image_handle_is_premultiplied_alpha = Z.ra, r._heif_context_get_number_of_items = Z.sa, r._heif_item_is_item_hidden = Z.ta, r._heif_get_version = Z.ua, r._heif_context_read_from_memory = Z.va, r._heif_check_filetype = Z.wa, r._heif_context_get_list_of_top_level_image_IDs = Z.xa, r._heif_context_get_image_handle = Z.ya, r._heif_context_get_primary_image_handle = Z.za, r._heif_decode_image = Z.Aa, r._heif_image_get_chroma_format = Z.Ba, r._heif_image_get_colorspace = Z.Ca, r._heif_image_has_channel = Z.Da, r._heif_image_get_plane_readonly2 = Z.Ea, r._heif_image_get_width = Z.Fa, r._heif_image_get_height = Z.Ga, r._heif_image_get_bits_per_pixel_range = Z.Ha, r._heif_context_get_list_of_item_IDs = Z.Ia, r._heif_item_get_item_type = Z.Ja;
-			var Dr = r._malloc = Z.Ka;
-			r._heif_item_get_mime_item_content_type = Z.La, r._heif_item_get_mime_item_content_encoding = Z.Ma, r._heif_item_get_uri_item_uri_type = Z.Na, r._heif_item_get_item_name = Z.Oa, r._heif_get_version_number_major = Z.Pa, r._heif_get_version_number_minor = Z.Qa, r._heif_get_version_number_maintenance = Z.Ra, r._heif_register_decoder_plugin = Z.Sa, r._heif_register_encoder_plugin = Z.Ta, r._heif_string_release = Z.Ua, r._heif_register_decoder = Z.Va, r._heif_image_get_primary_width = Z.Wa, r._heif_image_get_primary_height = Z.Xa, r._heif_image_crop = Z.Ya, r._heif_image_extract_area = Z.Za, r._heif_image_get_bits_per_pixel = Z._a, r._heif_image_get_plane_readonly = Z.$a, r._heif_image_get_plane = Z.ab, r._heif_image_get_plane2 = Z.bb, r._heif_image_scale_image = Z.cb, r._heif_image_extend_to_size_fill_with_zero = Z.db, r._heif_image_get_decoding_warnings = Z.eb, r._heif_image_add_decoding_warning = Z.fb, r._heif_image_get_pixel_aspect_ratio = Z.gb, r._heif_image_set_pixel_aspect_ratio = Z.hb, r._heif_image_handle_set_pixel_aspect_ratio = Z.ib, r._heif_image_create = Z.jb, r._heif_image_add_plane = Z.kb, r._heif_image_add_plane_safe = Z.lb, r._heif_image_set_premultiplied_alpha = Z.mb, r._heif_image_is_premultiplied_alpha = Z.nb, r._heif_image_extend_padding_to_size = Z.ob, r._heif_color_conversion_options_ext_alloc = Z.pb, r._heif_color_conversion_options_ext_copy = Z.qb, r._heif_color_conversion_options_ext_free = Z.rb, r._heif_image_handle_get_color_profile_type = Z.sb, r._heif_image_handle_get_raw_color_profile_size = Z.tb, r._heif_image_handle_get_raw_color_profile = Z.ub, r._heif_image_handle_get_nclx_color_profile = Z.vb, r._heif_image_get_color_profile_type = Z.wb, r._heif_image_get_raw_color_profile_size = Z.xb, r._heif_image_get_raw_color_profile = Z.yb, r._heif_image_get_nclx_color_profile = Z.zb, r._heif_image_set_raw_color_profile = Z.Ab, r._heif_image_set_nclx_color_profile = Z.Bb, r._heif_image_has_content_light_level = Z.Cb, r._heif_image_handle_has_content_light_level = Z.Db, r._heif_image_get_content_light_level = Z.Eb, r._heif_image_handle_get_content_light_level = Z.Fb, r._heif_image_set_content_light_level = Z.Gb, r._heif_image_handle_set_content_light_level = Z.Hb, r._heif_image_has_mastering_display_colour_volume = Z.Ib, r._heif_image_handle_has_mastering_display_colour_volume = Z.Jb, r._heif_image_get_mastering_display_colour_volume = Z.Kb, r._heif_image_handle_get_mastering_display_colour_volume = Z.Lb, r._heif_image_set_mastering_display_colour_volume = Z.Mb, r._heif_image_handle_set_mastering_display_colour_volume = Z.Nb, r._heif_image_has_ambient_viewing_environment = Z.Ob, r._heif_image_handle_has_ambient_viewing_environment = Z.Pb, r._heif_image_get_ambient_viewing_environment = Z.Qb, r._heif_image_handle_get_ambient_viewing_environment = Z.Rb, r._heif_image_set_ambient_viewing_environment = Z.Sb, r._heif_image_handle_set_ambient_viewing_environment = Z.Tb, r._heif_image_has_nominal_diffuse_white_luminance = Z.Ub, r._heif_image_get_nominal_diffuse_white_luminance = Z.Vb, r._heif_image_set_nominal_diffuse_white_luminance = Z.Wb, r._heif_image_handle_has_nominal_diffuse_white_luminance = Z.Xb, r._heif_image_handle_get_nominal_diffuse_white_luminance = Z.Yb, r._heif_image_handle_set_nominal_diffuse_white_luminance = Z.Zb, r._heif_mastering_display_colour_volume_decode = Z._b, r._heif_image_handle_get_number_of_region_items = Z.$b, r._heif_image_handle_get_list_of_region_item_ids = Z.ac, r._heif_context_get_region_item = Z.bc, r._heif_region_item_get_id = Z.cc, r._heif_region_item_release = Z.dc, r._heif_region_item_get_reference_size = Z.ec, r._heif_region_item_get_number_of_regions = Z.fc, r._heif_region_item_get_list_of_regions = Z.gc, r._heif_region_release = Z.hc, r._heif_region_release_many = Z.ic, r._heif_region_get_type = Z.jc, r._heif_region_get_point = Z.kc, r._heif_region_get_point_transformed = Z.lc, r._heif_region_get_rectangle = Z.mc, r._heif_region_get_rectangle_transformed = Z.nc, r._heif_region_get_ellipse = Z.oc, r._heif_region_get_ellipse_transformed = Z.pc, r._heif_region_get_polygon_num_points = Z.qc, r._heif_region_get_polygon_points = Z.rc, r._heif_region_get_polygon_points_transformed = Z.sc, r._heif_region_get_polyline_num_points = Z.tc, r._heif_region_get_polyline_points = Z.uc, r._heif_region_get_polyline_points_transformed = Z.vc, r._heif_region_get_referenced_mask_ID = Z.wc, r._heif_region_get_inline_mask_data_len = Z.xc, r._heif_region_item_add_region_inline_mask_data = Z.yc, r._heif_region_get_mask_image = Z.zc, r._heif_image_handle_add_region_item = Z.Ac, r._heif_region_item_add_region_point = Z.Bc, r._heif_region_item_add_region_rectangle = Z.Cc, r._heif_region_item_add_region_ellipse = Z.Dc, r._heif_region_item_add_region_polygon = Z.Ec, r._heif_region_item_add_region_polyline = Z.Fc, r._heif_region_item_add_region_referenced_mask = Z.Gc, r._heif_region_get_inline_mask_data = Z.Hc, r._heif_region_item_add_region_inline_mask = Z.Ic, r._heif_item_get_properties_of_type = Z.Jc, r._heif_item_get_transformation_properties = Z.Kc, r._heif_item_get_property_type = Z.Lc, r._heif_item_get_property_user_description = Z.Mc, r._heif_item_add_property_user_description = Z.Nc, r._heif_property_user_description_release = Z.Oc, r._heif_item_get_property_transform_mirror = Z.Pc, r._heif_item_get_property_transform_rotation_ccw = Z.Qc, r._heif_item_get_property_transform_crop_borders = Z.Rc, r._heif_item_add_raw_property = Z.Sc, r._heif_item_get_property_raw_size = Z.Tc, r._heif_item_get_property_raw_data = Z.Uc, r._heif_item_get_property_uuid_type = Z.Vc, r._heif_image_handle_has_camera_intrinsic_matrix = Z.Wc, r._heif_image_handle_get_camera_intrinsic_matrix = Z.Xc, r._heif_image_handle_has_camera_extrinsic_matrix = Z.Yc, r._heif_image_handle_get_camera_extrinsic_matrix = Z.Zc, r._heif_camera_extrinsic_matrix_release = Z._c, r._heif_camera_extrinsic_matrix_get_rotation_matrix = Z.$c, r._heif_image_set_bayer_pattern = Z.ad, r._heif_image_add_bayer_component = Z.bd, r._heif_image_get_bayer_pattern_size = Z.cd, r._heif_image_get_bayer_pattern = Z.dd, r._heif_polarization_angle_no_filter = Z.ed, r._heif_polarization_angle_is_no_filter = Z.fd, r._heif_image_add_polarization_pattern = Z.gd, r._heif_image_get_number_of_polarization_patterns = Z.hd, r._heif_image_get_polarization_pattern_info = Z.id, r._heif_image_get_polarization_pattern_data = Z.jd, r._heif_image_get_polarization_pattern_index_for_component = Z.kd, r._heif_image_add_sensor_bad_pixels_map = Z.ld, r._heif_image_get_number_of_sensor_bad_pixels_maps = Z.md, r._heif_image_get_sensor_bad_pixels_map_info = Z.nd, r._heif_image_get_sensor_bad_pixels_map_data = Z.od, r._heif_image_add_sensor_nuc = Z.pd, r._heif_image_get_number_of_sensor_nucs = Z.qd, r._heif_image_get_sensor_nuc_info = Z.rd, r._heif_image_get_sensor_nuc_data = Z.sd, r._heif_image_set_chroma_location = Z.td, r._heif_image_has_chroma_location = Z.ud, r._heif_image_get_chroma_location = Z.vd, r._heif_item_set_item_name = Z.wd, r._heif_item_get_item_data = Z.xd, r._heif_release_item_data = Z.yd, r._heif_item_get_property_extended_language = Z.zd, r._heif_item_set_property_extended_language = Z.Ad, r._heif_context_get_item_references = Z.Bd, r._heif_release_item_references = Z.Cd, r._heif_context_add_item_reference = Z.Dd, r._heif_context_add_item_references = Z.Ed, r._heif_context_add_item = Z.Fd, r._heif_context_add_mime_item = Z.Gd, r._heif_context_add_precompressed_mime_item = Z.Hd, r._heif_context_add_uri_item = Z.Id, r._heif_context_has_sequence = Z.Jd, r._heif_context_get_sequence_timescale = Z.Kd, r._heif_context_get_sequence_duration = Z.Ld, r._heif_track_release = Z.Md, r._heif_context_number_of_sequence_tracks = Z.Nd, r._heif_context_get_track_ids = Z.Od, r._heif_track_get_id = Z.Pd, r._heif_context_get_track = Z.Qd, r._heif_track_get_track_handler_type = Z.Rd, r._heif_track_get_auxiliary_info_type = Z.Sd, r._heif_track_get_auxiliary_info_type_urn = Z.Td, r._heif_track_has_alpha_channel = Z.Ud, r._heif_track_get_timescale = Z.Vd, r._heif_track_get_number_of_repetitions = Z.Wd, r._heif_track_get_image_resolution = Z.Xd, r._heif_track_decode_next_image = Z.Yd, r._heif_decoding_options_alloc = Z.Zd, r._heif_decoding_options_copy = Z._d, r._heif_decoding_options_free = Z.$d, r._heif_image_get_duration = Z.ae, r._heif_track_get_sample_entry_type_of_first_cluster = Z.be, r._heif_track_get_urim_sample_entry_uri_of_first_cluster = Z.ce, r._heif_track_get_next_raw_sequence_sample = Z.de, r._heif_raw_sequence_sample_release = Z.ee, r._heif_tai_timestamp_packet_release = Z.fe, r._heif_raw_sequence_sample_get_data = Z.ge, r._heif_raw_sequence_sample_get_data_size = Z.he, r._heif_raw_sequence_sample_get_duration = Z.ie, r._heif_context_set_sequence_timescale = Z.je, r._heif_context_set_number_of_sequence_repetitions = Z.ke, r._heif_track_options_alloc = Z.le, r._heif_track_options_release = Z.me, r._heif_tai_clock_info_release = Z.ne, r._heif_track_options_set_timescale = Z.oe, r._heif_track_options_set_interleaved_sample_aux_infos = Z.pe, r._heif_track_options_enable_sample_tai_timestamps = Z.qe, r._heif_tai_clock_info_alloc = Z.re, r._heif_tai_clock_info_copy = Z.se, r._heif_track_options_enable_sample_gimi_content_ids = Z.te, r._heif_track_options_set_gimi_track_id = Z.ue, r._heif_sequence_encoding_options_alloc = Z.ve, r._heif_sequence_encoding_options_copy = Z.we, r._heif_sequence_encoding_options_release = Z.xe, r._heif_context_add_visual_sequence_track = Z.ye, r._heif_image_set_duration = Z.ze, r._heif_track_encode_end_of_sequence = Z.Ae, r._heif_track_encode_sequence_image = Z.Be, r._heif_context_add_uri_metadata_sequence_track = Z.Ce, r._heif_raw_sequence_sample_alloc = Z.De, r._heif_raw_sequence_sample_set_data = Z.Ee, r._heif_raw_sequence_sample_set_duration = Z.Fe, r._heif_track_add_raw_sequence_sample = Z.Ge, r._heif_track_get_number_of_sample_aux_infos = Z.He, r._heif_track_get_sample_aux_info_types = Z.Ie, r._heif_track_get_gimi_track_content_id = Z.Je, r._heif_image_get_gimi_sample_content_id = Z.Ke, r._heif_raw_sequence_sample_get_gimi_sample_content_id = Z.Le, r._heif_image_set_gimi_sample_content_id = Z.Me, r._heif_raw_sequence_sample_set_gimi_sample_content_id = Z.Ne, r._heif_raw_sequence_sample_has_tai_timestamp = Z.Oe, r._heif_raw_sequence_sample_get_tai_timestamp = Z.Pe, r._heif_raw_sequence_sample_set_tai_timestamp = Z.Qe, r._heif_tai_timestamp_packet_alloc = Z.Re, r._heif_track_get_tai_clock_info_of_first_cluster = Z.Se, r._heif_track_add_reference_to_track = Z.Te, r._heif_track_get_number_of_track_reference_types = Z.Ue, r._heif_track_get_track_reference_types = Z.Ve, r._heif_track_get_number_of_track_reference_of_type = Z.We, r._heif_track_get_references_from_track = Z.Xe, r._heif_track_find_referring_tracks = Z.Ye, r._heif_item_set_property_tai_clock_info = Z.Ze, r._heif_item_get_property_tai_clock_info = Z._e, r._heif_item_set_property_tai_timestamp = Z.$e, r._heif_item_get_property_tai_timestamp = Z.af, r._heif_image_set_tai_timestamp = Z.bf, r._heif_image_get_tai_timestamp = Z.cf, r._heif_read_main_brand = Z.df, r._heif_fourcc_to_brand = Z.ef, r._heif_read_minor_version_brand = Z.ff, r._heif_brand_to_fourcc = Z.gf, r._heif_has_compatible_brand = Z.hf, r._heif_get_global_security_limits = Z.jf, r._heif_list_compatible_brands = Z.kf, r._heif_free_list_of_compatible_brands = Z.lf, r._heif_get_file_mime_type = Z.mf, r._heif_has_compatible_filetype = Z.nf, r._heif_check_jpeg_filetype = Z.of, r._heif_main_brand = Z.pf, r._heif_metadata_compression_method_supported = Z.qf, r._heif_image_handle_get_number_of_metadata_blocks = Z.rf, r._heif_image_handle_get_list_of_metadata_block_IDs = Z.sf, r._heif_image_handle_get_metadata_type = Z.tf, r._heif_image_handle_get_metadata_content_type = Z.uf, r._heif_image_handle_get_metadata_size = Z.vf, r._heif_image_handle_get_metadata = Z.wf, r._heif_image_handle_get_metadata_item_uri_type = Z.xf, r._heif_context_add_exif_metadata = Z.yf, r._heif_context_add_XMP_metadata = Z.zf, r._heif_context_add_XMP_metadata2 = Z.Af, r._heif_context_add_generic_metadata = Z.Bf, r._heif_context_add_generic_uri_metadata = Z.Cf, r._heif_image_handle_has_depth_image = Z.Df, r._heif_image_handle_get_number_of_depth_images = Z.Ef, r._heif_image_handle_get_list_of_depth_image_IDs = Z.Ff, r._heif_image_handle_get_depth_image_handle = Z.Gf, r._heif_depth_representation_info_free = Z.Hf, r._heif_image_handle_get_depth_image_representation_info = Z.If, r._heif_image_handle_get_number_of_thumbnails = Z.Jf, r._heif_image_handle_get_list_of_thumbnail_IDs = Z.Kf, r._heif_image_handle_get_thumbnail = Z.Lf, r._heif_context_encode_thumbnail = Z.Mf, r._heif_encoding_options_alloc = Z.Nf, r._heif_encoding_options_copy = Z.Of, r._heif_encoding_options_free = Z.Pf, r._heif_context_assign_thumbnail = Z.Qf, r._heif_image_handle_get_number_of_auxiliary_images = Z.Rf, r._heif_image_handle_get_list_of_auxiliary_image_IDs = Z.Sf, r._heif_image_handle_get_auxiliary_type = Z.Tf, r._heif_image_handle_release_auxiliary_type = Z.Uf, r._heif_image_handle_get_auxiliary_image_handle = Z.Vf, r._heif_image_handle_free_auxiliary_types = Z.Wf, r._heif_context_get_entity_groups = Z.Xf, r._heif_entity_groups_release = Z.Yf, r._heif_get_disabled_security_limits = Z.Zf, r._heif_context_get_security_limits = Z._f, r._heif_context_set_security_limits = Z.$f, r._heif_context_set_maximum_image_size_limit = Z.ag, r._heif_have_encoder_for_format = Z.bg, r._heif_get_encoder_descriptors = Z.cg, r._heif_encoder_descriptor_get_name = Z.dg, r._heif_encoder_descriptor_get_id_name = Z.eg, r._heif_encoder_descriptor_get_compression_format = Z.fg, r._heif_encoder_descriptor_supports_lossy_compression = Z.gg, r._heif_encoder_descriptor_supports_lossless_compression = Z.hg, r._heif_context_get_encoder = Z.ig, r._heif_context_get_encoder_for_format = Z.jg, r._heif_encoder_release = Z.kg, r._heif_encoder_get_name = Z.lg, r._heif_encoder_set_lossy_quality = Z.mg, r._heif_encoder_set_lossless = Z.ng, r._heif_encoder_set_logging_level = Z.og, r._heif_encoder_list_parameters = Z.pg, r._heif_encoder_parameter_get_name = Z.qg, r._heif_encoder_parameter_get_type = Z.rg, r._heif_encoder_parameter_get_valid_integer_range = Z.sg, r._heif_encoder_parameter_get_valid_integer_values = Z.tg, r._heif_encoder_parameter_get_valid_string_values = Z.ug, r._heif_encoder_set_parameter_integer = Z.vg, r._heif_encoder_get_parameter_integer = Z.wg, r._heif_encoder_parameter_integer_valid_range = Z.xg, r._heif_encoder_set_parameter_boolean = Z.yg, r._heif_encoder_get_parameter_boolean = Z.zg, r._heif_encoder_set_parameter_string = Z.Ag, r._heif_encoder_get_parameter_string = Z.Bg, r._heif_encoder_parameter_string_valid_values = Z.Cg, r._heif_encoder_parameter_integer_valid_values = Z.Dg, r._heif_encoder_set_parameter = Z.Eg, r._heif_encoder_get_parameter = Z.Fg, r._heif_encoder_has_default = Z.Gg, r._heif_orientation_concat = Z.Hg, r._heif_context_encode_image = Z.Ig, r._heif_context_add_overlay_image = Z.Jg, r._heif_context_set_primary_image = Z.Kg, r._heif_context_set_major_brand = Z.Lg, r._heif_context_add_compatible_brand = Z.Mg, r._heif_context_set_unif = Z.Ng, r._heif_encoder_descriptor_supportes_lossy_compression = Z.Og, r._heif_encoder_descriptor_supportes_lossless_compression = Z.Pg, r._heif_context_get_encoder_descriptors = Z.Qg, r._heif_context_set_max_decoding_threads = Z.Rg, r._heif_context_get_max_decoding_threads = Z.Sg, r._heif_have_decoder_for_format = Z.Tg, r._heif_get_decoder_descriptors = Z.Ug, r._heif_decoder_descriptor_get_name = Z.Vg, r._heif_decoder_descriptor_get_id_name = Z.Wg, r._heif_image_handle_get_item_id = Z.Xg, r._heif_image_handle_get_luma_bits_per_pixel = Z.Yg, r._heif_image_handle_get_chroma_bits_per_pixel = Z.Zg, r._heif_image_handle_get_preferred_decoding_colorspace = Z._g, r._heif_image_handle_get_ispe_width = Z.$g, r._heif_image_handle_get_ispe_height = Z.ah, r._heif_image_handle_get_pixel_aspect_ratio = Z.bh, r._heif_image_handle_get_context = Z.ch, r._heif_image_handle_get_gimi_content_id = Z.dh, r._heif_image_handle_set_gimi_content_id = Z.eh, r._heif_image_handle_get_number_of_cmpd_components = Z.fh, r._heif_image_handle_get_cmpd_component_type = Z.gh, r._heif_image_handle_get_cmpd_component_type_uri = Z.hh, r._heif_image_handle_has_gimi_component_content_ids = Z.ih, r._heif_image_handle_get_gimi_component_content_id = Z.jh, r._heif_image_handle_set_gimi_component_content_id = Z.kh, r._heif_context_read_from_file = Z.lh, r._heif_context_read_from_memory_without_copy = Z.mh, r._heif_context_read_from_reader = Z.nh, r._heif_context_is_top_level_image_ID = Z.oh, r._heif_context_get_primary_image_ID = Z.ph, r._heif_context_debug_dump_boxes_to_file = Z.qh, r._heif_context_set_write_mini_format = Z.rh, r._heif_context_write_to_file = Z.sh, r._heif_context_write = Z.th, r._heif_image_handle_get_image_tiling = Z.uh, r._heif_image_handle_get_grid_image_tile_id = Z.vh, r._heif_image_handle_decode_image_tile = Z.wh, r._heif_context_encode_grid = Z.xh, r._heif_context_add_grid_image = Z.yh, r._heif_context_add_image_tile = Z.zh, r._heif_image_get_number_of_used_components = Z.Ah, r._heif_image_get_used_component_ids = Z.Bh, r._heif_image_get_component_channel = Z.Ch, r._heif_image_get_component_width = Z.Dh, r._heif_image_get_component_height = Z.Eh, r._heif_image_get_component_bits_per_pixel = Z.Fh, r._heif_image_get_component_type = Z.Gh, r._heif_image_get_component_datatype = Z.Hh, r._heif_image_handle_get_number_of_components = Z.Ih, r._heif_image_handle_get_used_component_ids = Z.Jh, r._heif_image_handle_get_component_type = Z.Kh, r._heif_image_handle_get_component_bits_per_pixel = Z.Lh, r._heif_image_handle_get_component_datatype = Z.Mh, r._heif_image_add_component = Z.Nh, r._heif_image_get_component_readonly = Z.Oh, r._heif_image_get_component = Z.Ph, r._heif_image_get_component_uint16_readonly = Z.Qh, r._heif_image_get_component_uint16 = Z.Rh, r._heif_image_get_component_uint32_readonly = Z.Sh, r._heif_image_get_component_uint32 = Z.Th, r._heif_image_get_component_uint64_readonly = Z.Uh, r._heif_image_get_component_uint64 = Z.Vh, r._heif_image_get_component_int8_readonly = Z.Wh, r._heif_image_get_component_int8 = Z.Xh, r._heif_image_get_component_int16_readonly = Z.Yh, r._heif_image_get_component_int16 = Z.Zh, r._heif_image_get_component_int32_readonly = Z._h, r._heif_image_get_component_int32 = Z.$h, r._heif_image_get_component_int64_readonly = Z.ai, r._heif_image_get_component_int64 = Z.bi, r._heif_image_get_component_float32_readonly = Z.ci, r._heif_image_get_component_float32 = Z.di, r._heif_image_get_component_float64_readonly = Z.ei, r._heif_image_get_component_float64 = Z.fi, r._heif_image_get_component_complex32_readonly = Z.gi, r._heif_image_get_component_complex32 = Z.hi, r._heif_image_get_component_complex64_readonly = Z.ii, r._heif_image_get_component_complex64 = Z.ji, r._heif_image_set_gimi_component_content_id = Z.ki, r._heif_unci_image_parameters_alloc = Z.li, r._heif_unci_image_parameters_copy = Z.mi, r._heif_unci_image_parameters_release = Z.ni, r._heif_context_add_empty_unci_image = Z.oi, r._heif_image_handle_add_text_item = Z.pi, r._heif_text_item_release = Z.qi, r._heif_image_handle_get_number_of_text_items = Z.ri, r._heif_image_handle_get_list_of_text_item_ids = Z.si, r._heif_context_get_text_item = Z.ti, r._heif_text_item_get_id = Z.ui, r._heif_text_item_get_content = Z.vi, r._heif_text_item_get_property_extended_language = Z.wi, r._heif_text_item_set_extended_language = Z.xi, r._heif_image_handle_get_omaf_image_projection = Z.yi, r._heif_image_handle_set_omaf_image_projection = Z.zi, r._heif_image_get_omaf_image_projection = Z.Ai, r._heif_image_set_omaf_image_projection = Z.Bi, r._de265_new_decoder = Z.Ci, r._de265_set_parameter_bool = Z.Di, r._de265_get_version = Z.Ei, r._de265_init = Z.Fi, r._de265_free = Z.Gi, r._de265_free_decoder = Z.Hi, r._de265_push_NAL = Z.Ii, r._de265_isOK = Z.Ji, r._de265_get_error_text = Z.Ki, r._de265_flush_data = Z.Li, r._de265_decode = Z.Mi, r._de265_get_next_picture = Z.Ni, r._de265_get_image_user_data = Z.Oi, r._de265_get_chroma_format = Z.Pi, r._de265_get_image_width = Z.Qi, r._de265_get_image_height = Z.Ri, r._de265_get_bits_per_pixel = Z.Si, r._de265_get_image_plane = Z.Ti, r._de265_get_image_colour_primaries = Z.Ui, r._de265_get_image_transfer_characteristics = Z.Vi, r._de265_get_image_matrix_coefficients = Z.Wi, r._de265_get_image_full_range_flag = Z.Xi, r._de265_release_next_picture = Z.Yi;
-			var Or = Z.Zi, kr = Z._i;
-			r.dynCall_ji = Z.$i, r.dynCall_iij = Z.aj, r.dynCall_jijj = Z.bj, r.dynCall_vijj = Z.cj, r.dynCall_jiji = Z.dj, r.dynCall_viijii = Z.ej, r.dynCall_iiiiij = Z.fj, r.dynCall_iiiiijj = Z.gj, r.dynCall_iiiiiijj = Z.hj, r._heif_error_null_pointer_argument = 111624, r._heif_error_out_of_memory = 111636, r._heif_error_internal_exception = 111648, r._heif_error_success = 113952, r._heif_error_ok = 114400, r._heif_error_invalid_parameter_value = 114424, r._heif_error_unsupported_parameter = 114412;
-			var Ar;
-			he = function e() {
-				Ar || jr(), Ar || (he = e);
-			};
-			function jr() {
-				if (w > 0 || (ce(), w > 0)) return;
-				function e() {
-					Ar || (Ar = !0, r.calledRun = !0, !te && (le(), i(r), r.onRuntimeInitialized && r.onRuntimeInitialized(), ue()));
+			}, io(), da(), as(), rc = n.UnboundTypeError = nc(Error, "UnboundTypeError"), uc();
+			var om = {
+				b: ut,
+				k: nn,
+				r: function(e, t, n) {
+					F.varargs = n;
+					try {
+						var r = F.getStreamFromFD(e);
+						switch (t) {
+							case 0:
+								var i = rn();
+								if (i < 0) return -28;
+								for (; P.streams[i];) i++;
+								return P.dupStream(r, i).fd;
+							case 1:
+							case 2: return 0;
+							case 3: return r.flags;
+							case 4:
+								var i = rn();
+								return r.flags |= i, 0;
+							case 12:
+								var i = k(), a = 0;
+								return b[i + a >> 1] = 2, 0;
+							case 13:
+							case 14: return 0;
+						}
+						return -28;
+					} catch (e) {
+						if (P === void 0 || e.name !== "ErrnoError") throw e;
+						return -e.errno;
+					}
+				},
+				B: function(e, t, n) {
+					F.varargs = n;
+					try {
+						var r = F.getStreamFromFD(e);
+						switch (t) {
+							case 21509: return r.tty ? 0 : -59;
+							case 21505:
+								if (!r.tty) return -59;
+								if (r.tty.ops.ioctl_tcgets) {
+									var i = r.tty.ops.ioctl_tcgets(r), a = k();
+									x[a >> 2] = i.c_iflag || 0, x[a + 4 >> 2] = i.c_oflag || 0, x[a + 8 >> 2] = i.c_cflag || 0, x[a + 12 >> 2] = i.c_lflag || 0;
+									for (var o = 0; o < 32; o++) v[a + o + 17] = i.c_cc[o] || 0;
+								}
+								return 0;
+							case 21510:
+							case 21511:
+							case 21512: return r.tty ? 0 : -59;
+							case 21506:
+							case 21507:
+							case 21508:
+								if (!r.tty) return -59;
+								if (r.tty.ops.ioctl_tcsets) {
+									for (var a = k(), s = x[a >> 2], c = x[a + 4 >> 2], l = x[a + 8 >> 2], u = x[a + 12 >> 2], d = [], o = 0; o < 32; o++) d.push(v[a + o + 17]);
+									return r.tty.ops.ioctl_tcsets(r.tty, t, {
+										c_iflag: s,
+										c_oflag: c,
+										c_cflag: l,
+										c_lflag: u,
+										c_cc: d
+									});
+								}
+								return 0;
+							case 21519:
+								if (!r.tty) return -59;
+								var a = k();
+								return x[a >> 2] = 0, 0;
+							case 21520: return r.tty ? -28 : -59;
+							case 21531:
+								var a = k();
+								return P.ioctl(r, t, a);
+							case 21523:
+								if (!r.tty) return -59;
+								if (r.tty.ops.ioctl_tiocgwinsz) {
+									var f = r.tty.ops.ioctl_tiocgwinsz(r.tty), a = k();
+									b[a >> 1] = f[0], b[a + 2 >> 1] = f[1];
+								}
+								return 0;
+							case 21524:
+							case 21515: return r.tty ? 0 : -59;
+							default: return -28;
+						}
+					} catch (e) {
+						if (P === void 0 || e.name !== "ErrnoError") throw e;
+						return -e.errno;
+					}
+				},
+				F: function(e, t, n, r) {
+					F.varargs = r;
+					try {
+						t = F.getStr(t), t = F.calculateAt(e, t);
+						var i = r ? rn() : 0;
+						return P.open(t, n, i).fd;
+					} catch (e) {
+						if (P === void 0 || e.name !== "ErrnoError") throw e;
+						return -e.errno;
+					}
+				},
+				E: function(e, t, n) {
+					try {
+						return t = F.getStr(t), t = F.calculateAt(e, t), n === 0 ? P.unlink(t) : n === 512 ? P.rmdir(t) : nt("Invalid flags passed to unlinkat"), 0;
+					} catch (e) {
+						if (P === void 0 || e.name !== "ErrnoError") throw e;
+						return -e.errno;
+					}
+				},
+				C: cr,
+				w: ii,
+				z: ai,
+				K: ui,
+				o: oc,
+				J: el,
+				j: nl,
+				a: il,
+				v: sl,
+				d: eu,
+				i: nu,
+				f: ru,
+				u: au,
+				q: td,
+				x: nd,
+				n: rd,
+				L: id,
+				I: ad,
+				N: ld,
+				c: cc,
+				O: nf,
+				P: rf,
+				m: af,
+				h: of,
+				l: sf,
+				M: cf,
+				g: lf,
+				e: uf,
+				D: tp,
+				G: ap,
+				H: op,
+				s: function(e) {
+					try {
+						var t = F.getStreamFromFD(e);
+						return P.close(t), 0;
+					} catch (e) {
+						if (P === void 0 || e.name !== "ErrnoError") throw e;
+						return e.errno;
+					}
+				},
+				t: function(e, t, n, r) {
+					try {
+						var i = sp(F.getStreamFromFD(e), t, n);
+						return S[r >> 2] = i, 0;
+					} catch (e) {
+						if (P === void 0 || e.name !== "ErrnoError") throw e;
+						return e.errno;
+					}
+				},
+				y: function(e, t, n, r, i) {
+					var a = cp(t, n);
+					try {
+						if (isNaN(a)) return 61;
+						var o = F.getStreamFromFD(e);
+						return P.llseek(o, a, r), E = [o.position >>> 0, (T = o.position, +Math.abs(T) >= 1 ? T > 0 ? Math.floor(T / 4294967296) >>> 0 : ~~+Math.ceil((T - +(~~T >>> 0)) / 4294967296) >>> 0 : 0)], x[i >> 2] = E[0], x[i + 4 >> 2] = E[1], o.getdents && a === 0 && r === 0 && (o.getdents = null), 0;
+					} catch (e) {
+						if (P === void 0 || e.name !== "ErrnoError") throw e;
+						return e.errno;
+					}
+				},
+				p: function(e, t, n, r) {
+					try {
+						var i = lp(F.getStreamFromFD(e), t, n);
+						return S[r >> 2] = i, 0;
+					} catch (e) {
+						if (P === void 0 || e.name !== "ErrnoError") throw e;
+						return e.errno;
+					}
+				},
+				A: am
+			}, Z = function() {
+				var e = { a: om };
+				function t(e, t) {
+					return Z = e.exports, g = Z.Q, re(), us = Z.T, function(e) {
+						ae.unshift(e);
+					}(Z.R), tt("wasm-instantiate"), Z;
 				}
-				r.setStatus ? (r.setStatus("Running..."), setTimeout(function() {
+				if (et("wasm-instantiate"), n.instantiateWasm) try {
+					return n.instantiateWasm(e, t);
+				} catch (e) {
+					m(`Module.instantiateWasm callback failed with error: ${e}`), i(e);
+				}
+				return ot ||= function() {
+					var e = "libheif.wasm";
+					return it(e) ? e : n.locateFile ? n.locateFile(e, l) : l + e;
+				}(), t(function(e, t) {
+					var n, r = st(e);
+					return n = new WebAssembly.Module(r), [new WebAssembly.Instance(n, t), n];
+				}(ot, e)[0]);
+			}();
+			Z.R, n._memcpy = Z.S, n._heif_nclx_color_profile_alloc = Z.U, n._heif_nclx_color_profile_free = Z.V, n._heif_tai_timestamp_packet_copy = Z.W;
+			var Q = n._free = Z.X;
+			n._heif_color_conversion_options_set_defaults = Z.Y, n._heif_nclx_color_profile_set_color_primaries = Z.Z, n._heif_nclx_color_profile_set_transfer_characteristics = Z._, n._heif_nclx_color_profile_set_matrix_coefficients = Z.$, n._heif_init = Z.aa, n._heif_deinit = Z.ba, n._heif_load_plugin = Z.ca, n._heif_unload_plugin = Z.da, n._heif_load_plugins = Z.ea, n._heif_get_plugin_directories = Z.fa, n._heif_free_plugin_directories = Z.ga, n._heif_get_version_number = Z.ha, n._heif_context_alloc = Z.ia, n._heif_context_free = Z.ja, n._heif_context_get_number_of_top_level_images = Z.ka, n._heif_image_handle_release = Z.la, n._heif_image_handle_get_width = Z.ma, n._heif_image_handle_get_height = Z.na, n._heif_image_handle_is_primary_image = Z.oa, n._heif_image_release = Z.pa, n._heif_image_handle_has_alpha_channel = Z.qa, n._heif_image_handle_is_premultiplied_alpha = Z.ra, n._heif_context_get_number_of_items = Z.sa, n._heif_item_is_item_hidden = Z.ta, n._heif_get_version = Z.ua, n._heif_context_read_from_memory = Z.va, n._heif_check_filetype = Z.wa, n._heif_context_get_list_of_top_level_image_IDs = Z.xa, n._heif_context_get_image_handle = Z.ya, n._heif_context_get_primary_image_handle = Z.za, n._heif_decode_image = Z.Aa, n._heif_image_get_chroma_format = Z.Ba, n._heif_image_get_colorspace = Z.Ca, n._heif_image_has_channel = Z.Da, n._heif_image_get_plane_readonly2 = Z.Ea, n._heif_image_get_width = Z.Fa, n._heif_image_get_height = Z.Ga, n._heif_image_get_bits_per_pixel_range = Z.Ha, n._heif_context_get_list_of_item_IDs = Z.Ia, n._heif_item_get_item_type = Z.Ja;
+			var sm = n._malloc = Z.Ka;
+			n._heif_item_get_mime_item_content_type = Z.La, n._heif_item_get_mime_item_content_encoding = Z.Ma, n._heif_item_get_uri_item_uri_type = Z.Na, n._heif_item_get_item_name = Z.Oa, n._heif_get_version_number_major = Z.Pa, n._heif_get_version_number_minor = Z.Qa, n._heif_get_version_number_maintenance = Z.Ra, n._heif_register_decoder_plugin = Z.Sa, n._heif_register_encoder_plugin = Z.Ta, n._heif_string_release = Z.Ua, n._heif_register_decoder = Z.Va, n._heif_image_get_primary_width = Z.Wa, n._heif_image_get_primary_height = Z.Xa, n._heif_image_crop = Z.Ya, n._heif_image_extract_area = Z.Za, n._heif_image_get_bits_per_pixel = Z._a, n._heif_image_get_plane_readonly = Z.$a, n._heif_image_get_plane = Z.ab, n._heif_image_get_plane2 = Z.bb, n._heif_image_scale_image = Z.cb, n._heif_image_extend_to_size_fill_with_zero = Z.db, n._heif_image_get_decoding_warnings = Z.eb, n._heif_image_add_decoding_warning = Z.fb, n._heif_image_get_pixel_aspect_ratio = Z.gb, n._heif_image_set_pixel_aspect_ratio = Z.hb, n._heif_image_handle_set_pixel_aspect_ratio = Z.ib, n._heif_image_create = Z.jb, n._heif_image_add_plane = Z.kb, n._heif_image_add_plane_safe = Z.lb, n._heif_image_set_premultiplied_alpha = Z.mb, n._heif_image_is_premultiplied_alpha = Z.nb, n._heif_image_extend_padding_to_size = Z.ob, n._heif_color_conversion_options_ext_alloc = Z.pb, n._heif_color_conversion_options_ext_copy = Z.qb, n._heif_color_conversion_options_ext_free = Z.rb, n._heif_image_handle_get_color_profile_type = Z.sb, n._heif_image_handle_get_raw_color_profile_size = Z.tb, n._heif_image_handle_get_raw_color_profile = Z.ub, n._heif_image_handle_get_nclx_color_profile = Z.vb, n._heif_image_get_color_profile_type = Z.wb, n._heif_image_get_raw_color_profile_size = Z.xb, n._heif_image_get_raw_color_profile = Z.yb, n._heif_image_get_nclx_color_profile = Z.zb, n._heif_image_set_raw_color_profile = Z.Ab, n._heif_image_set_nclx_color_profile = Z.Bb, n._heif_image_has_content_light_level = Z.Cb, n._heif_image_handle_has_content_light_level = Z.Db, n._heif_image_get_content_light_level = Z.Eb, n._heif_image_handle_get_content_light_level = Z.Fb, n._heif_image_set_content_light_level = Z.Gb, n._heif_image_handle_set_content_light_level = Z.Hb, n._heif_image_has_mastering_display_colour_volume = Z.Ib, n._heif_image_handle_has_mastering_display_colour_volume = Z.Jb, n._heif_image_get_mastering_display_colour_volume = Z.Kb, n._heif_image_handle_get_mastering_display_colour_volume = Z.Lb, n._heif_image_set_mastering_display_colour_volume = Z.Mb, n._heif_image_handle_set_mastering_display_colour_volume = Z.Nb, n._heif_image_has_ambient_viewing_environment = Z.Ob, n._heif_image_handle_has_ambient_viewing_environment = Z.Pb, n._heif_image_get_ambient_viewing_environment = Z.Qb, n._heif_image_handle_get_ambient_viewing_environment = Z.Rb, n._heif_image_set_ambient_viewing_environment = Z.Sb, n._heif_image_handle_set_ambient_viewing_environment = Z.Tb, n._heif_image_has_nominal_diffuse_white_luminance = Z.Ub, n._heif_image_get_nominal_diffuse_white_luminance = Z.Vb, n._heif_image_set_nominal_diffuse_white_luminance = Z.Wb, n._heif_image_handle_has_nominal_diffuse_white_luminance = Z.Xb, n._heif_image_handle_get_nominal_diffuse_white_luminance = Z.Yb, n._heif_image_handle_set_nominal_diffuse_white_luminance = Z.Zb, n._heif_mastering_display_colour_volume_decode = Z._b, n._heif_image_handle_get_number_of_region_items = Z.$b, n._heif_image_handle_get_list_of_region_item_ids = Z.ac, n._heif_context_get_region_item = Z.bc, n._heif_region_item_get_id = Z.cc, n._heif_region_item_release = Z.dc, n._heif_region_item_get_reference_size = Z.ec, n._heif_region_item_get_number_of_regions = Z.fc, n._heif_region_item_get_list_of_regions = Z.gc, n._heif_region_release = Z.hc, n._heif_region_release_many = Z.ic, n._heif_region_get_type = Z.jc, n._heif_region_get_point = Z.kc, n._heif_region_get_point_transformed = Z.lc, n._heif_region_get_rectangle = Z.mc, n._heif_region_get_rectangle_transformed = Z.nc, n._heif_region_get_ellipse = Z.oc, n._heif_region_get_ellipse_transformed = Z.pc, n._heif_region_get_polygon_num_points = Z.qc, n._heif_region_get_polygon_points = Z.rc, n._heif_region_get_polygon_points_transformed = Z.sc, n._heif_region_get_polyline_num_points = Z.tc, n._heif_region_get_polyline_points = Z.uc, n._heif_region_get_polyline_points_transformed = Z.vc, n._heif_region_get_referenced_mask_ID = Z.wc, n._heif_region_get_inline_mask_data_len = Z.xc, n._heif_region_item_add_region_inline_mask_data = Z.yc, n._heif_region_get_mask_image = Z.zc, n._heif_image_handle_add_region_item = Z.Ac, n._heif_region_item_add_region_point = Z.Bc, n._heif_region_item_add_region_rectangle = Z.Cc, n._heif_region_item_add_region_ellipse = Z.Dc, n._heif_region_item_add_region_polygon = Z.Ec, n._heif_region_item_add_region_polyline = Z.Fc, n._heif_region_item_add_region_referenced_mask = Z.Gc, n._heif_region_get_inline_mask_data = Z.Hc, n._heif_region_item_add_region_inline_mask = Z.Ic, n._heif_item_get_properties_of_type = Z.Jc, n._heif_item_get_transformation_properties = Z.Kc, n._heif_item_get_property_type = Z.Lc, n._heif_item_get_property_user_description = Z.Mc, n._heif_item_add_property_user_description = Z.Nc, n._heif_property_user_description_release = Z.Oc, n._heif_item_get_property_transform_mirror = Z.Pc, n._heif_item_get_property_transform_rotation_ccw = Z.Qc, n._heif_item_get_property_transform_crop_borders = Z.Rc, n._heif_item_add_raw_property = Z.Sc, n._heif_item_get_property_raw_size = Z.Tc, n._heif_item_get_property_raw_data = Z.Uc, n._heif_item_get_property_uuid_type = Z.Vc, n._heif_image_handle_has_camera_intrinsic_matrix = Z.Wc, n._heif_image_handle_get_camera_intrinsic_matrix = Z.Xc, n._heif_image_handle_has_camera_extrinsic_matrix = Z.Yc, n._heif_image_handle_get_camera_extrinsic_matrix = Z.Zc, n._heif_camera_extrinsic_matrix_release = Z._c, n._heif_camera_extrinsic_matrix_get_rotation_matrix = Z.$c, n._heif_image_set_bayer_pattern = Z.ad, n._heif_image_add_bayer_component = Z.bd, n._heif_image_get_bayer_pattern_size = Z.cd, n._heif_image_get_bayer_pattern = Z.dd, n._heif_polarization_angle_no_filter = Z.ed, n._heif_polarization_angle_is_no_filter = Z.fd, n._heif_image_add_polarization_pattern = Z.gd, n._heif_image_get_number_of_polarization_patterns = Z.hd, n._heif_image_get_polarization_pattern_info = Z.id, n._heif_image_get_polarization_pattern_data = Z.jd, n._heif_image_get_polarization_pattern_index_for_component = Z.kd, n._heif_image_add_sensor_bad_pixels_map = Z.ld, n._heif_image_get_number_of_sensor_bad_pixels_maps = Z.md, n._heif_image_get_sensor_bad_pixels_map_info = Z.nd, n._heif_image_get_sensor_bad_pixels_map_data = Z.od, n._heif_image_add_sensor_nuc = Z.pd, n._heif_image_get_number_of_sensor_nucs = Z.qd, n._heif_image_get_sensor_nuc_info = Z.rd, n._heif_image_get_sensor_nuc_data = Z.sd, n._heif_image_set_chroma_location = Z.td, n._heif_image_has_chroma_location = Z.ud, n._heif_image_get_chroma_location = Z.vd, n._heif_item_set_item_name = Z.wd, n._heif_item_get_item_data = Z.xd, n._heif_release_item_data = Z.yd, n._heif_item_get_property_extended_language = Z.zd, n._heif_item_set_property_extended_language = Z.Ad, n._heif_context_get_item_references = Z.Bd, n._heif_release_item_references = Z.Cd, n._heif_context_add_item_reference = Z.Dd, n._heif_context_add_item_references = Z.Ed, n._heif_context_add_item = Z.Fd, n._heif_context_add_mime_item = Z.Gd, n._heif_context_add_precompressed_mime_item = Z.Hd, n._heif_context_add_uri_item = Z.Id, n._heif_context_has_sequence = Z.Jd, n._heif_context_get_sequence_timescale = Z.Kd, n._heif_context_get_sequence_duration = Z.Ld, n._heif_track_release = Z.Md, n._heif_context_number_of_sequence_tracks = Z.Nd, n._heif_context_get_track_ids = Z.Od, n._heif_track_get_id = Z.Pd, n._heif_context_get_track = Z.Qd, n._heif_track_get_track_handler_type = Z.Rd, n._heif_track_get_auxiliary_info_type = Z.Sd, n._heif_track_get_auxiliary_info_type_urn = Z.Td, n._heif_track_has_alpha_channel = Z.Ud, n._heif_track_get_timescale = Z.Vd, n._heif_track_get_number_of_repetitions = Z.Wd, n._heif_track_get_image_resolution = Z.Xd, n._heif_track_decode_next_image = Z.Yd, n._heif_decoding_options_alloc = Z.Zd, n._heif_decoding_options_copy = Z._d, n._heif_decoding_options_free = Z.$d, n._heif_image_get_duration = Z.ae, n._heif_track_get_sample_entry_type_of_first_cluster = Z.be, n._heif_track_get_urim_sample_entry_uri_of_first_cluster = Z.ce, n._heif_track_get_next_raw_sequence_sample = Z.de, n._heif_raw_sequence_sample_release = Z.ee, n._heif_tai_timestamp_packet_release = Z.fe, n._heif_raw_sequence_sample_get_data = Z.ge, n._heif_raw_sequence_sample_get_data_size = Z.he, n._heif_raw_sequence_sample_get_duration = Z.ie, n._heif_context_set_sequence_timescale = Z.je, n._heif_context_set_number_of_sequence_repetitions = Z.ke, n._heif_track_options_alloc = Z.le, n._heif_track_options_release = Z.me, n._heif_tai_clock_info_release = Z.ne, n._heif_track_options_set_timescale = Z.oe, n._heif_track_options_set_interleaved_sample_aux_infos = Z.pe, n._heif_track_options_enable_sample_tai_timestamps = Z.qe, n._heif_tai_clock_info_alloc = Z.re, n._heif_tai_clock_info_copy = Z.se, n._heif_track_options_enable_sample_gimi_content_ids = Z.te, n._heif_track_options_set_gimi_track_id = Z.ue, n._heif_sequence_encoding_options_alloc = Z.ve, n._heif_sequence_encoding_options_copy = Z.we, n._heif_sequence_encoding_options_release = Z.xe, n._heif_context_add_visual_sequence_track = Z.ye, n._heif_image_set_duration = Z.ze, n._heif_track_encode_end_of_sequence = Z.Ae, n._heif_track_encode_sequence_image = Z.Be, n._heif_context_add_uri_metadata_sequence_track = Z.Ce, n._heif_raw_sequence_sample_alloc = Z.De, n._heif_raw_sequence_sample_set_data = Z.Ee, n._heif_raw_sequence_sample_set_duration = Z.Fe, n._heif_track_add_raw_sequence_sample = Z.Ge, n._heif_track_get_number_of_sample_aux_infos = Z.He, n._heif_track_get_sample_aux_info_types = Z.Ie, n._heif_track_get_gimi_track_content_id = Z.Je, n._heif_image_get_gimi_sample_content_id = Z.Ke, n._heif_raw_sequence_sample_get_gimi_sample_content_id = Z.Le, n._heif_image_set_gimi_sample_content_id = Z.Me, n._heif_raw_sequence_sample_set_gimi_sample_content_id = Z.Ne, n._heif_raw_sequence_sample_has_tai_timestamp = Z.Oe, n._heif_raw_sequence_sample_get_tai_timestamp = Z.Pe, n._heif_raw_sequence_sample_set_tai_timestamp = Z.Qe, n._heif_tai_timestamp_packet_alloc = Z.Re, n._heif_track_get_tai_clock_info_of_first_cluster = Z.Se, n._heif_track_add_reference_to_track = Z.Te, n._heif_track_get_number_of_track_reference_types = Z.Ue, n._heif_track_get_track_reference_types = Z.Ve, n._heif_track_get_number_of_track_reference_of_type = Z.We, n._heif_track_get_references_from_track = Z.Xe, n._heif_track_find_referring_tracks = Z.Ye, n._heif_item_set_property_tai_clock_info = Z.Ze, n._heif_item_get_property_tai_clock_info = Z._e, n._heif_item_set_property_tai_timestamp = Z.$e, n._heif_item_get_property_tai_timestamp = Z.af, n._heif_image_set_tai_timestamp = Z.bf, n._heif_image_get_tai_timestamp = Z.cf, n._heif_read_main_brand = Z.df, n._heif_fourcc_to_brand = Z.ef, n._heif_read_minor_version_brand = Z.ff, n._heif_brand_to_fourcc = Z.gf, n._heif_has_compatible_brand = Z.hf, n._heif_get_global_security_limits = Z.jf, n._heif_list_compatible_brands = Z.kf, n._heif_free_list_of_compatible_brands = Z.lf, n._heif_get_file_mime_type = Z.mf, n._heif_has_compatible_filetype = Z.nf, n._heif_check_jpeg_filetype = Z.of, n._heif_main_brand = Z.pf, n._heif_metadata_compression_method_supported = Z.qf, n._heif_image_handle_get_number_of_metadata_blocks = Z.rf, n._heif_image_handle_get_list_of_metadata_block_IDs = Z.sf, n._heif_image_handle_get_metadata_type = Z.tf, n._heif_image_handle_get_metadata_content_type = Z.uf, n._heif_image_handle_get_metadata_size = Z.vf, n._heif_image_handle_get_metadata = Z.wf, n._heif_image_handle_get_metadata_item_uri_type = Z.xf, n._heif_context_add_exif_metadata = Z.yf, n._heif_context_add_XMP_metadata = Z.zf, n._heif_context_add_XMP_metadata2 = Z.Af, n._heif_context_add_generic_metadata = Z.Bf, n._heif_context_add_generic_uri_metadata = Z.Cf, n._heif_image_handle_has_depth_image = Z.Df, n._heif_image_handle_get_number_of_depth_images = Z.Ef, n._heif_image_handle_get_list_of_depth_image_IDs = Z.Ff, n._heif_image_handle_get_depth_image_handle = Z.Gf, n._heif_depth_representation_info_free = Z.Hf, n._heif_image_handle_get_depth_image_representation_info = Z.If, n._heif_image_handle_get_number_of_thumbnails = Z.Jf, n._heif_image_handle_get_list_of_thumbnail_IDs = Z.Kf, n._heif_image_handle_get_thumbnail = Z.Lf, n._heif_context_encode_thumbnail = Z.Mf, n._heif_encoding_options_alloc = Z.Nf, n._heif_encoding_options_copy = Z.Of, n._heif_encoding_options_free = Z.Pf, n._heif_context_assign_thumbnail = Z.Qf, n._heif_image_handle_get_number_of_auxiliary_images = Z.Rf, n._heif_image_handle_get_list_of_auxiliary_image_IDs = Z.Sf, n._heif_image_handle_get_auxiliary_type = Z.Tf, n._heif_image_handle_release_auxiliary_type = Z.Uf, n._heif_image_handle_get_auxiliary_image_handle = Z.Vf, n._heif_image_handle_free_auxiliary_types = Z.Wf, n._heif_context_get_entity_groups = Z.Xf, n._heif_entity_groups_release = Z.Yf, n._heif_get_disabled_security_limits = Z.Zf, n._heif_context_get_security_limits = Z._f, n._heif_context_set_security_limits = Z.$f, n._heif_context_set_maximum_image_size_limit = Z.ag, n._heif_have_encoder_for_format = Z.bg, n._heif_get_encoder_descriptors = Z.cg, n._heif_encoder_descriptor_get_name = Z.dg, n._heif_encoder_descriptor_get_id_name = Z.eg, n._heif_encoder_descriptor_get_compression_format = Z.fg, n._heif_encoder_descriptor_supports_lossy_compression = Z.gg, n._heif_encoder_descriptor_supports_lossless_compression = Z.hg, n._heif_context_get_encoder = Z.ig, n._heif_context_get_encoder_for_format = Z.jg, n._heif_encoder_release = Z.kg, n._heif_encoder_get_name = Z.lg, n._heif_encoder_set_lossy_quality = Z.mg, n._heif_encoder_set_lossless = Z.ng, n._heif_encoder_set_logging_level = Z.og, n._heif_encoder_list_parameters = Z.pg, n._heif_encoder_parameter_get_name = Z.qg, n._heif_encoder_parameter_get_type = Z.rg, n._heif_encoder_parameter_get_valid_integer_range = Z.sg, n._heif_encoder_parameter_get_valid_integer_values = Z.tg, n._heif_encoder_parameter_get_valid_string_values = Z.ug, n._heif_encoder_set_parameter_integer = Z.vg, n._heif_encoder_get_parameter_integer = Z.wg, n._heif_encoder_parameter_integer_valid_range = Z.xg, n._heif_encoder_set_parameter_boolean = Z.yg, n._heif_encoder_get_parameter_boolean = Z.zg, n._heif_encoder_set_parameter_string = Z.Ag, n._heif_encoder_get_parameter_string = Z.Bg, n._heif_encoder_parameter_string_valid_values = Z.Cg, n._heif_encoder_parameter_integer_valid_values = Z.Dg, n._heif_encoder_set_parameter = Z.Eg, n._heif_encoder_get_parameter = Z.Fg, n._heif_encoder_has_default = Z.Gg, n._heif_orientation_concat = Z.Hg, n._heif_context_encode_image = Z.Ig, n._heif_context_add_overlay_image = Z.Jg, n._heif_context_set_primary_image = Z.Kg, n._heif_context_set_major_brand = Z.Lg, n._heif_context_add_compatible_brand = Z.Mg, n._heif_context_set_unif = Z.Ng, n._heif_encoder_descriptor_supportes_lossy_compression = Z.Og, n._heif_encoder_descriptor_supportes_lossless_compression = Z.Pg, n._heif_context_get_encoder_descriptors = Z.Qg, n._heif_context_set_max_decoding_threads = Z.Rg, n._heif_context_get_max_decoding_threads = Z.Sg, n._heif_have_decoder_for_format = Z.Tg, n._heif_get_decoder_descriptors = Z.Ug, n._heif_decoder_descriptor_get_name = Z.Vg, n._heif_decoder_descriptor_get_id_name = Z.Wg, n._heif_image_handle_get_item_id = Z.Xg, n._heif_image_handle_get_luma_bits_per_pixel = Z.Yg, n._heif_image_handle_get_chroma_bits_per_pixel = Z.Zg, n._heif_image_handle_get_preferred_decoding_colorspace = Z._g, n._heif_image_handle_get_ispe_width = Z.$g, n._heif_image_handle_get_ispe_height = Z.ah, n._heif_image_handle_get_pixel_aspect_ratio = Z.bh, n._heif_image_handle_get_context = Z.ch, n._heif_image_handle_get_gimi_content_id = Z.dh, n._heif_image_handle_set_gimi_content_id = Z.eh, n._heif_image_handle_get_number_of_cmpd_components = Z.fh, n._heif_image_handle_get_cmpd_component_type = Z.gh, n._heif_image_handle_get_cmpd_component_type_uri = Z.hh, n._heif_image_handle_has_gimi_component_content_ids = Z.ih, n._heif_image_handle_get_gimi_component_content_id = Z.jh, n._heif_image_handle_set_gimi_component_content_id = Z.kh, n._heif_context_read_from_file = Z.lh, n._heif_context_read_from_memory_without_copy = Z.mh, n._heif_context_read_from_reader = Z.nh, n._heif_context_is_top_level_image_ID = Z.oh, n._heif_context_get_primary_image_ID = Z.ph, n._heif_context_debug_dump_boxes_to_file = Z.qh, n._heif_context_set_write_mini_format = Z.rh, n._heif_context_write_to_file = Z.sh, n._heif_context_write = Z.th, n._heif_image_handle_get_image_tiling = Z.uh, n._heif_image_handle_get_grid_image_tile_id = Z.vh, n._heif_image_handle_decode_image_tile = Z.wh, n._heif_context_encode_grid = Z.xh, n._heif_context_add_grid_image = Z.yh, n._heif_context_add_image_tile = Z.zh, n._heif_image_get_number_of_used_components = Z.Ah, n._heif_image_get_used_component_ids = Z.Bh, n._heif_image_get_component_channel = Z.Ch, n._heif_image_get_component_width = Z.Dh, n._heif_image_get_component_height = Z.Eh, n._heif_image_get_component_bits_per_pixel = Z.Fh, n._heif_image_get_component_type = Z.Gh, n._heif_image_get_component_datatype = Z.Hh, n._heif_image_handle_get_number_of_components = Z.Ih, n._heif_image_handle_get_used_component_ids = Z.Jh, n._heif_image_handle_get_component_type = Z.Kh, n._heif_image_handle_get_component_bits_per_pixel = Z.Lh, n._heif_image_handle_get_component_datatype = Z.Mh, n._heif_image_add_component = Z.Nh, n._heif_image_get_component_readonly = Z.Oh, n._heif_image_get_component = Z.Ph, n._heif_image_get_component_uint16_readonly = Z.Qh, n._heif_image_get_component_uint16 = Z.Rh, n._heif_image_get_component_uint32_readonly = Z.Sh, n._heif_image_get_component_uint32 = Z.Th, n._heif_image_get_component_uint64_readonly = Z.Uh, n._heif_image_get_component_uint64 = Z.Vh, n._heif_image_get_component_int8_readonly = Z.Wh, n._heif_image_get_component_int8 = Z.Xh, n._heif_image_get_component_int16_readonly = Z.Yh, n._heif_image_get_component_int16 = Z.Zh, n._heif_image_get_component_int32_readonly = Z._h, n._heif_image_get_component_int32 = Z.$h, n._heif_image_get_component_int64_readonly = Z.ai, n._heif_image_get_component_int64 = Z.bi, n._heif_image_get_component_float32_readonly = Z.ci, n._heif_image_get_component_float32 = Z.di, n._heif_image_get_component_float64_readonly = Z.ei, n._heif_image_get_component_float64 = Z.fi, n._heif_image_get_component_complex32_readonly = Z.gi, n._heif_image_get_component_complex32 = Z.hi, n._heif_image_get_component_complex64_readonly = Z.ii, n._heif_image_get_component_complex64 = Z.ji, n._heif_image_set_gimi_component_content_id = Z.ki, n._heif_unci_image_parameters_alloc = Z.li, n._heif_unci_image_parameters_copy = Z.mi, n._heif_unci_image_parameters_release = Z.ni, n._heif_context_add_empty_unci_image = Z.oi, n._heif_image_handle_add_text_item = Z.pi, n._heif_text_item_release = Z.qi, n._heif_image_handle_get_number_of_text_items = Z.ri, n._heif_image_handle_get_list_of_text_item_ids = Z.si, n._heif_context_get_text_item = Z.ti, n._heif_text_item_get_id = Z.ui, n._heif_text_item_get_content = Z.vi, n._heif_text_item_get_property_extended_language = Z.wi, n._heif_text_item_set_extended_language = Z.xi, n._heif_image_handle_get_omaf_image_projection = Z.yi, n._heif_image_handle_set_omaf_image_projection = Z.zi, n._heif_image_get_omaf_image_projection = Z.Ai, n._heif_image_set_omaf_image_projection = Z.Bi, n._de265_new_decoder = Z.Ci, n._de265_set_parameter_bool = Z.Di, n._de265_get_version = Z.Ei, n._de265_init = Z.Fi, n._de265_free = Z.Gi, n._de265_free_decoder = Z.Hi, n._de265_push_NAL = Z.Ii, n._de265_isOK = Z.Ji, n._de265_get_error_text = Z.Ki, n._de265_flush_data = Z.Li, n._de265_decode = Z.Mi, n._de265_get_next_picture = Z.Ni, n._de265_get_image_user_data = Z.Oi, n._de265_get_chroma_format = Z.Pi, n._de265_get_image_width = Z.Qi, n._de265_get_image_height = Z.Ri, n._de265_get_bits_per_pixel = Z.Si, n._de265_get_image_plane = Z.Ti, n._de265_get_image_colour_primaries = Z.Ui, n._de265_get_image_transfer_characteristics = Z.Vi, n._de265_get_image_matrix_coefficients = Z.Wi, n._de265_get_image_full_range_flag = Z.Xi, n._de265_release_next_picture = Z.Yi;
+			var cm = Z.Zi, lm = Z._i;
+			n.dynCall_ji = Z.$i, n.dynCall_iij = Z.aj, n.dynCall_jijj = Z.bj, n.dynCall_vijj = Z.cj, n.dynCall_jiji = Z.dj, n.dynCall_viijii = Z.ej, n.dynCall_iiiiij = Z.fj, n.dynCall_iiiiijj = Z.gj, n.dynCall_iiiiiijj = Z.hj, n._heif_error_null_pointer_argument = 111624, n._heif_error_out_of_memory = 111636, n._heif_error_internal_exception = 111648, n._heif_error_success = 113952, n._heif_error_ok = 114400, n._heif_error_invalid_parameter_value = 114424, n._heif_error_unsupported_parameter = 114412;
+			var um;
+			w = function e() {
+				um || dm(), um || (w = e);
+			};
+			function dm() {
+				if (C > 0 || (se(), C > 0)) return;
+				function e() {
+					um || (um = !0, n.calledRun = !0, !_ && (!n.noFSInit && !P.init.initialized && P.init(), P.ignorePermissions = !1, M.init(), ct(ae), r(n), n.onRuntimeInitialized && n.onRuntimeInitialized(), ce()));
+				}
+				n.setStatus ? (n.setStatus("Running..."), setTimeout(function() {
 					setTimeout(function() {
-						r.setStatus("");
+						n.setStatus("");
 					}, 1), e();
 				}, 1)) : e();
 			}
-			if (r.preInit) for (typeof r.preInit == "function" && (r.preInit = [r.preInit]); r.preInit.length > 0;) r.preInit.pop()();
-			jr();
-			function Mr(e) {
+			if (n.preInit) for (typeof n.preInit == "function" && (n.preInit = [n.preInit]); n.preInit.length > 0;) n.preInit.pop()();
+			dm();
+			function eh(e) {
 				for (var t = new ArrayBuffer(e.length), n = new Uint8Array(t), r = 0, i = e.length; r < i; r++) n[r] = e.charCodeAt(r);
 				return t;
 			}
@@ -2644,62 +2606,62 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				this.handle = e, this.img = null;
 			};
 			$.prototype.free = function() {
-				this.handle &&= (r.heif_image_handle_release(this.handle), null);
+				this.handle &&= (n.heif_image_handle_release(this.handle), null);
 			}, $.prototype._ensureImage = function() {
 				if (!this.img) {
-					var e = r.heif_js_decode_image(this.handle, r.heif_colorspace.heif_colorspace_YCbCr, r.heif_chroma.heif_chroma_420);
+					var e = n.heif_js_decode_image(this.handle, n.heif_colorspace.heif_colorspace_YCbCr, n.heif_chroma.heif_chroma_420);
 					if (!e || e.code) {
 						console.log("Decoding image failed", this.handle, e);
 						return;
 					}
-					this.data = new Uint8Array(Mr(e.data)), delete e.data, this.img = e, e.alpha !== void 0 && (this.alpha = new Uint8Array(Mr(e.alpha)), delete e.alpha);
+					this.data = new Uint8Array(eh(e.data)), delete e.data, this.img = e, e.alpha !== void 0 && (this.alpha = new Uint8Array(eh(e.alpha)), delete e.alpha);
 				}
 			}, $.prototype.get_width = function() {
-				return r.heif_image_handle_get_width(this.handle);
+				return n.heif_image_handle_get_width(this.handle);
 			}, $.prototype.get_height = function() {
-				return r.heif_image_handle_get_height(this.handle);
+				return n.heif_image_handle_get_height(this.handle);
 			}, $.prototype.is_primary = function() {
-				return !!r.heif_image_handle_is_primary_image(this.handle);
+				return !!n.heif_image_handle_is_primary_image(this.handle);
 			}, $.prototype.has_alpha_channel = function() {
-				return !!r.heif_image_handle_has_alpha_channel(this.handle);
+				return !!n.heif_image_handle_has_alpha_channel(this.handle);
 			}, $.prototype.is_premultiplied_alpha = function() {
-				return !!r.heif_image_handle_is_premultiplied_alpha(this.handle);
+				return !!n.heif_image_handle_is_premultiplied_alpha(this.handle);
 			}, $.prototype.display = function(e, t) {
 				this.get_width(), this.get_height(), setTimeout(async function() {
 					if (!this.img) {
-						var n = await r.heif_js_decode_image2(this.handle, r.heif_colorspace.heif_colorspace_RGB, r.heif_chroma.heif_chroma_interleaved_RGBA);
-						if (!n || n.code) {
-							console.log("Decoding image failed", this.handle, n), t(null);
+						var r = await n.heif_js_decode_image2(this.handle, n.heif_colorspace.heif_colorspace_RGB, n.heif_chroma.heif_chroma_interleaved_RGBA);
+						if (!r || r.code) {
+							console.log("Decoding image failed", this.handle, r), t(null);
 							return;
 						}
-						for (let t of n.channels) if (t.id == r.heif_channel.heif_channel_interleaved) {
+						for (let t of r.channels) if (t.id == n.heif_channel.heif_channel_interleaved) {
 							if (t.stride == t.width * 4) e.data.set(t.data);
 							else for (let n = 0; n < t.height; n++) {
 								let r = t.data.slice(n * t.stride, n * t.stride + t.width * 4), i = n * t.width * 4;
 								e.data.set(r, i);
 							}
 						}
-						r.heif_image_release(n.image);
+						n.heif_image_release(r.image);
 					}
 					t(e);
 				}.bind(this), 0);
 			};
-			var Nr = function() {
+			var th = function() {
 				this.decoder = null;
 			};
-			Nr.prototype.decode = function(e) {
-				if (this.decoder && r.heif_context_free(this.decoder), this.decoder = r.heif_context_alloc(), !this.decoder) return console.log("Could not create HEIF context"), [];
-				var t = r.heif_context_read_from_memory(this.decoder, e);
-				if (t.code !== r.heif_error_code.heif_error_Ok) return console.log("Could not parse HEIF file", t.message), [];
-				var n = r.heif_js_context_get_list_of_top_level_image_IDs(this.decoder);
-				if (!n || n.code) return console.log("Error loading image ids", n), [];
-				if (!n.length) return console.log("No images found"), [];
-				for (var i = [], a = 0; a < n.length; a++) {
-					var o = r.heif_js_context_get_image_handle(this.decoder, n[a]);
-					!o || o.code ? console.log("Could not get image data for id", n[a], o) : i.push(new $(o));
+			th.prototype.decode = function(e) {
+				if (this.decoder && n.heif_context_free(this.decoder), this.decoder = n.heif_context_alloc(), !this.decoder) return console.log("Could not create HEIF context"), [];
+				var t = n.heif_context_read_from_memory(this.decoder, e);
+				if (t.code !== n.heif_error_code.heif_error_Ok) return console.log("Could not parse HEIF file", t.message), [];
+				var r = n.heif_js_context_get_list_of_top_level_image_IDs(this.decoder);
+				if (!r || r.code) return console.log("Error loading image ids", r), [];
+				if (!r.length) return console.log("No images found"), [];
+				for (var i = [], a = 0; a < r.length; a++) {
+					var o = n.heif_js_context_get_image_handle(this.decoder, r[a]);
+					!o || o.code ? console.log("Could not get image data for id", r[a], o) : i.push(new $(o));
 				}
 				return i;
-			}, r.HeifImage = $, r.HeifDecoder = Nr, r.fourcc = function(e) {
+			}, n.HeifImage = $, n.HeifDecoder = th, n.fourcc = function(e) {
 				return e.charCodeAt(0) << 24 | e.charCodeAt(1) << 16 | e.charCodeAt(2) << 8 | e.charCodeAt(3);
 			};
 			for (let e of [
@@ -2709,9 +2671,9 @@ var s = (e, t) => () => (t || e((t = { exports: {} }).exports, t), t.exports), c
 				"heif_chroma",
 				"heif_colorspace",
 				"heif_channel"
-			]) for (let t in r[e]) !r[e].hasOwnProperty(t) || t === "values" || (r[t] = r[e][t]);
-			for (let e in r) e.indexOf("_heif_") !== 0 || r[e.slice(1)] !== void 0 || (r[e.slice(1)] = r[e]);
-			return n = r, n;
+			]) for (let t in n[e]) !n[e].hasOwnProperty(t) || t === "values" || (n[t] = n[e][t]);
+			for (let e in n) e.indexOf("_heif_") !== 0 || n[e.slice(1)] !== void 0 || (n[e.slice(1)] = n[e]);
+			return n;
 		};
 	})();
 	typeof e == "object" && typeof t == "object" ? t.exports = n : typeof define == "function" && define.amd && define([], () => n);

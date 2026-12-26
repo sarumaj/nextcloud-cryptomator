@@ -19,7 +19,7 @@ by `npm run notice`.
 | @nextcloud/capabilities    | 1.2.1   | GPL-3.0-or-later          |
 | @nextcloud/dialogs         | 8.0.0   | AGPL-3.0-or-later         |
 | @nextcloud/event-bus       | 3.3.3   | GPL-3.0-or-later          |
-| @nextcloud/files           | 4.2.0   | AGPL-3.0-or-later         |
+| @nextcloud/files           | 4.2.1   | AGPL-3.0-or-later         |
 | @nextcloud/initial-state   | 3.0.0   | GPL-3.0-or-later          |
 | @nextcloud/l10n            | 3.5.0   | GPL-3.0-or-later          |
 | @nextcloud/logger          | 3.0.3   | GPL-3.0-or-later          |
@@ -44,14 +44,14 @@ by `npm run notice`.
 | is-svg                     | 6.1.0   | MIT                       |
 | jszip                      | 3.10.2  | (MIT OR GPL-3.0-or-later) |
 | libheif-js                 | 1.23.7  | LGPL-3.0                  |
-| marked                     | 18.4.1  | MIT                       |
+| marked                     | 18.4.4  | MIT                       |
 | p-queue                    | 10.0.0  | MIT                       |
 | sax                        | 1.6.1   | BlueOak-1.0.0             |
 | semver                     | 7.8.5   | ISC                       |
 | tabbable                   | 6.5.1   | MIT                       |
 | typescript-event-target    | 1.1.2   | MIT                       |
 | vue-router                 | 5.4.0   | MIT                       |
-| webdav                     | 5.11.0  | MIT                       |
+| webdav                     | 5.12.1  | MIT                       |
 | xlsx                       | 0.20.3  | Apache-2.0                |
 
 The office previews use docx-preview and SheetJS (`xlsx`, from cdn.sheetjs.com). The vault

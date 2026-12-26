@@ -178,7 +178,7 @@ var ee = class e {
 		return this._attributes;
 	}
 	get permissions() {
-		return this.owner === null && !this.isDavResource ? r.READ : this._data.permissions === void 0 ? r.NONE : this._data.permissions;
+		return this.source.startsWith("blob:") ? this._data.permissions ?? r.READ : this.owner === null && !this.isDavResource ? r.READ : this._data.permissions === void 0 ? r.NONE : this._data.permissions;
 	}
 	set permissions(e) {
 		p({
@@ -245,14 +245,14 @@ var ee = class e {
 	toJSON() {
 		return JSON.stringify([structuredClone(this._data), this._knownDavService.toString()]);
 	}
-}, g = class extends ee {
+}, te = class extends ee {
 	constructor(...[e, t]) {
 		super(e, t);
 	}
 	get type() {
 		return n.File;
 	}
-}, _ = class extends ee {
+}, g = class extends ee {
 	constructor(...[e, t]) {
 		super({
 			...e,
@@ -268,20 +268,20 @@ var ee = class e {
 	get mime() {
 		return "httpd/unix-directory";
 	}
-}, te = class extends EventTarget {
+}, ne = class extends EventTarget {
 	dispatchTypedEvent(e, t) {
 		return super.dispatchEvent(t);
 	}
 };
 window._nc_files_scope ??= {}, window._nc_files_scope.v4_0 ??= {};
-var v = window._nc_files_scope.v4_0, y = class extends te {};
-function b() {
-	return v.registry ??= new y(), v.registry;
+var _ = window._nc_files_scope.v4_0, v = class extends ne {};
+function y() {
+	return _.registry ??= new v(), _.registry;
 }
 // node_modules/semver/internal/debug.js
-var x = /* @__PURE__ */ t(((e, t) => {
+var b = /* @__PURE__ */ t(((e, t) => {
 	t.exports = typeof process == "object" && process.env && process.env.NODE_DEBUG && /\bsemver\b/i.test(process.env.NODE_DEBUG) ? (...e) => console.error("SEMVER", ...e) : () => {};
-})), S = /* @__PURE__ */ t(((e, t) => {
+})), x = /* @__PURE__ */ t(((e, t) => {
 	t.exports = {
 		MAX_LENGTH: 256,
 		MAX_SAFE_COMPONENT_LENGTH: 16,
@@ -301,8 +301,8 @@ var x = /* @__PURE__ */ t(((e, t) => {
 		FLAG_INCLUDE_PRERELEASE: 1,
 		FLAG_LOOSE: 2
 	};
-})), C = /* @__PURE__ */ t(((e, t) => {
-	var { MAX_SAFE_COMPONENT_LENGTH: n, MAX_SAFE_BUILD_LENGTH: r, MAX_LENGTH: i } = S(), a = x();
+})), S = /* @__PURE__ */ t(((e, t) => {
+	var { MAX_SAFE_COMPONENT_LENGTH: n, MAX_SAFE_BUILD_LENGTH: r, MAX_LENGTH: i } = x(), a = b();
 	e = t.exports = {};
 	var o = e.re = [], s = e.safeRe = [], c = e.src = [], l = e.safeSrc = [], u = e.t = {}, d = 0, f = "[a-zA-Z0-9-]", p = [
 		["\\s", 1],
@@ -316,10 +316,10 @@ var x = /* @__PURE__ */ t(((e, t) => {
 		a(e, i, t), u[e] = i, c[i] = t, l[i] = r, o[i] = new RegExp(t, n ? "g" : void 0), s[i] = new RegExp(r, n ? "g" : void 0);
 	};
 	h("NUMERICIDENTIFIER", "0|[1-9]\\d*"), h("NUMERICIDENTIFIERLOOSE", "\\d+"), h("NONNUMERICIDENTIFIER", `\\d*[a-zA-Z-]${f}*`), h("MAINVERSION", `(${c[u.NUMERICIDENTIFIER]})\\.(${c[u.NUMERICIDENTIFIER]})\\.(${c[u.NUMERICIDENTIFIER]})`), h("MAINVERSIONLOOSE", `(${c[u.NUMERICIDENTIFIERLOOSE]})\\.(${c[u.NUMERICIDENTIFIERLOOSE]})\\.(${c[u.NUMERICIDENTIFIERLOOSE]})`), h("PRERELEASEIDENTIFIER", `(?:${c[u.NONNUMERICIDENTIFIER]}|${c[u.NUMERICIDENTIFIER]})`), h("PRERELEASEIDENTIFIERLOOSE", `(?:${c[u.NONNUMERICIDENTIFIER]}|${c[u.NUMERICIDENTIFIERLOOSE]})`), h("PRERELEASE", `(?:-(${c[u.PRERELEASEIDENTIFIER]}(?:\\.${c[u.PRERELEASEIDENTIFIER]})*))`), h("PRERELEASELOOSE", `(?:-?(${c[u.PRERELEASEIDENTIFIERLOOSE]}(?:\\.${c[u.PRERELEASEIDENTIFIERLOOSE]})*))`), h("BUILDIDENTIFIER", `${f}+`), h("BUILD", `(?:\\+(${c[u.BUILDIDENTIFIER]}(?:\\.${c[u.BUILDIDENTIFIER]})*))`), h("FULLPLAIN", `v?${c[u.MAINVERSION]}${c[u.PRERELEASE]}?${c[u.BUILD]}?`), h("FULL", `^${c[u.FULLPLAIN]}$`), h("LOOSEPLAIN", `[v=\\s]*${c[u.MAINVERSIONLOOSE]}${c[u.PRERELEASELOOSE]}?${c[u.BUILD]}?`), h("LOOSE", `^${c[u.LOOSEPLAIN]}$`), h("GTLT", "((?:<|>)?=?)"), h("XRANGEIDENTIFIERLOOSE", `${c[u.NUMERICIDENTIFIERLOOSE]}|x|X|\\*`), h("XRANGEIDENTIFIER", `${c[u.NUMERICIDENTIFIER]}|x|X|\\*`), h("XRANGEPLAIN", `[v=\\s]*(${c[u.XRANGEIDENTIFIER]})(?:\\.(${c[u.XRANGEIDENTIFIER]})(?:\\.(${c[u.XRANGEIDENTIFIER]})(?:${c[u.PRERELEASE]})?${c[u.BUILD]}?)?)?`), h("XRANGEPLAINLOOSE", `[v=\\s]*(${c[u.XRANGEIDENTIFIERLOOSE]})(?:\\.(${c[u.XRANGEIDENTIFIERLOOSE]})(?:\\.(${c[u.XRANGEIDENTIFIERLOOSE]})(?:${c[u.PRERELEASELOOSE]})?${c[u.BUILD]}?)?)?`), h("XRANGE", `^${c[u.GTLT]}\\s*${c[u.XRANGEPLAIN]}$`), h("XRANGELOOSE", `^${c[u.GTLT]}\\s*${c[u.XRANGEPLAINLOOSE]}$`), h("COERCEPLAIN", `(^|[^\\d])(\\d{1,${n}})(?:\\.(\\d{1,${n}}))?(?:\\.(\\d{1,${n}}))?`), h("COERCE", `${c[u.COERCEPLAIN]}(?:$|[^\\d])`), h("COERCEFULL", c[u.COERCEPLAIN] + `(?:${c[u.PRERELEASE]})?(?:${c[u.BUILD]})?(?:$|[^\\d])`), h("COERCERTL", c[u.COERCE], !0), h("COERCERTLFULL", c[u.COERCEFULL], !0), h("LONETILDE", "(?:~>?)"), h("TILDETRIM", `(\\s*)${c[u.LONETILDE]}\\s+`, !0), e.tildeTrimReplace = "$1~", h("TILDE", `^${c[u.LONETILDE]}${c[u.XRANGEPLAIN]}$`), h("TILDELOOSE", `^${c[u.LONETILDE]}${c[u.XRANGEPLAINLOOSE]}$`), h("LONECARET", "(?:\\^)"), h("CARETTRIM", `(\\s*)${c[u.LONECARET]}\\s+`, !0), e.caretTrimReplace = "$1^", h("CARET", `^${c[u.LONECARET]}${c[u.XRANGEPLAIN]}$`), h("CARETLOOSE", `^${c[u.LONECARET]}${c[u.XRANGEPLAINLOOSE]}$`), h("COMPARATORLOOSE", `^${c[u.GTLT]}\\s*(${c[u.LOOSEPLAIN]})$|^$`), h("COMPARATOR", `^${c[u.GTLT]}\\s*(${c[u.FULLPLAIN]})$|^$`), h("COMPARATORTRIM", `(\\s*)${c[u.GTLT]}\\s*(${c[u.LOOSEPLAIN]}|${c[u.XRANGEPLAIN]})`, !0), e.comparatorTrimReplace = "$1$2$3", h("HYPHENRANGE", `^\\s*(${c[u.XRANGEPLAIN]})\\s+-\\s+(${c[u.XRANGEPLAIN]})\\s*$`), h("HYPHENRANGELOOSE", `^\\s*(${c[u.XRANGEPLAINLOOSE]})\\s+-\\s+(${c[u.XRANGEPLAINLOOSE]})\\s*$`), h("STAR", "(<|>)?=?\\s*\\*"), h("GTE0", "^\\s*>=\\s*0\\.0\\.0\\s*$"), h("GTE0PRE", "^\\s*>=\\s*0\\.0\\.0-0\\s*$");
-})), ne = /* @__PURE__ */ t(((e, t) => {
+})), re = /* @__PURE__ */ t(((e, t) => {
 	var n = Object.freeze({ loose: !0 }), r = Object.freeze({});
 	t.exports = (e) => e ? typeof e == "object" ? e : n : r;
-})), w = /* @__PURE__ */ t(((e, t) => {
+})), ie = /* @__PURE__ */ t(((e, t) => {
 	var n = /^[0-9]+$/, r = (e, t) => {
 		if (typeof e == "number" && typeof t == "number") return e === t ? 0 : e < t ? -1 : 1;
 		let r = n.test(e), i = n.test(t);
@@ -329,8 +329,8 @@ var x = /* @__PURE__ */ t(((e, t) => {
 		compareIdentifiers: r,
 		rcompareIdentifiers: (e, t) => r(t, e)
 	};
-})), re = /* @__PURE__ */ t(((e, t) => {
-	var n = x(), { MAX_LENGTH: r, MAX_SAFE_INTEGER: i } = S(), { safeRe: a, t: o } = C(), s = ne(), { compareIdentifiers: c } = w(), l = (e, t) => {
+})), C = /* @__PURE__ */ t(((e, t) => {
+	var n = b(), { MAX_LENGTH: r, MAX_SAFE_INTEGER: i } = x(), { safeRe: a, t: o } = S(), s = re(), { compareIdentifiers: c } = ie(), l = (e, t) => {
 		let n = t.split(".");
 		if (n.length > e.length) return !1;
 		for (let t = 0; t < n.length; t++) if (c(e[t], n[t]) !== 0) return !1;
@@ -456,11 +456,11 @@ var x = /* @__PURE__ */ t(((e, t) => {
 			return this.raw = this.format(), this.build.length && (this.raw += `+${this.build.join(".")}`), this;
 		}
 	};
-})), T = /* @__PURE__ */ t(((e, t) => {
-	var n = re();
+})), w = /* @__PURE__ */ t(((e, t) => {
+	var n = C();
 	t.exports = (e, t) => new n(e, t).major;
-})), ie = /* @__PURE__ */ t(((e, t) => {
-	var n = re();
+})), T = /* @__PURE__ */ t(((e, t) => {
+	var n = C();
 	t.exports = (e, t, r = !1) => {
 		if (e instanceof n) return e;
 		try {
@@ -470,16 +470,16 @@ var x = /* @__PURE__ */ t(((e, t) => {
 			throw e;
 		}
 	};
-})), ae = /* @__PURE__ */ t(((e, t) => {
-	var n = ie();
+})), E = /* @__PURE__ */ t(((e, t) => {
+	var n = T();
 	t.exports = (e, t) => {
 		let r = n(e, t);
 		return r ? r.version : null;
 	};
-})), E = /* @__PURE__ */ e(T(), 1), D = /* @__PURE__ */ e(ae(), 1), oe = class {
+})), ae = /* @__PURE__ */ e(w(), 1), D = /* @__PURE__ */ e(E(), 1), oe = class {
 	bus;
 	constructor(e) {
-		typeof e.getVersion != "function" || !(0, D.default)(e.getVersion()) ? console.warn("Proxying an event bus with an unknown or invalid version") : (0, E.default)(e.getVersion()) !== (0, E.default)(this.getVersion()) && console.warn("Proxying an event bus of version " + e.getVersion() + " with " + this.getVersion()), this.bus = e;
+		typeof e.getVersion != "function" || !(0, D.default)(e.getVersion()) ? console.warn("Proxying an event bus with an unknown or invalid version") : (0, ae.default)(e.getVersion()) !== (0, ae.default)(this.getVersion()) && console.warn("Proxying an event bus of version " + e.getVersion() + " with " + this.getVersion()), this.bus = e;
 	}
 	getVersion() {
 		return "3.3.3";
@@ -528,10 +528,10 @@ function ue(e, ...t) {
 }
 // node_modules/@nextcloud/router/dist/index.mjs
 var de = (e) => "/remote.php/" + e;
-function fe(e, t) {
-	return be(t), (t?.baseURL ?? ge()) + de(e);
+function et(e, t) {
+	return ot(t), (t?.baseURL ?? (at(), window.location.protocol + "//" + window.location.host + it())) + de(e);
 }
-function pe(e, t, n) {
+function tt(e, t, n) {
 	let r = {
 		escape: !0,
 		...n || {}
@@ -543,28 +543,27 @@ function pe(e, t, n) {
 		});
 	}(e, t || {});
 }
-function me(e, t, n) {
+function nt(e, t, n) {
 	let r = {
 		noRewrite: !1,
 		...n || {}
 	};
-	be(r);
-	let i = n?.baseURL ?? _e();
-	return !r.noRewrite && typeof window < "u" && window.OC?.config?.modRewriteWorking === !0 ? i + pe(e, t, n) : i + "/index.php" + pe(e, t, n);
+	ot(r);
+	let i = n?.baseURL ?? it();
+	return !r.noRewrite && typeof window < "u" && window.OC?.config?.modRewriteWorking === !0 ? i + tt(e, t, n) : i + "/index.php" + tt(e, t, n);
 }
 function A(e, t) {
-	return t.includes(".") ? he(e, "img", t) : he(e, "img", `${t}.svg`);
+	return t.includes(".") ? rt(e, "img", t) : rt(e, "img", `${t}.svg`);
 }
-function he(e, t, n) {
-	ye();
-	let r = window.OC?.coreApps?.includes(e) ?? !1, i = n.slice(-3) === "php", a = _e();
-	return i && !r ? (a += `/index.php/apps/${e}`, t && (a += `/${encodeURI(t)}`), n !== "index.php" && (a += `/${n}`)) : !i && !r ? (a = ve(e), t && (a += `/${t}/`), a.at(-1) !== "/" && (a += "/"), a += n) : ((e === "settings" || e === "core" || e === "search") && t === "ajax" && (a += "/index.php"), e && (a += `/${e}`), t && (a += `/${t}`), a += `/${n}`), a;
+function rt(e, t, n) {
+	at();
+	let r = window.OC?.coreApps?.includes(e) ?? !1, i = n.slice(-3) === "php", a = it();
+	return i && !r ? (a += `/index.php/apps/${e}`, t && (a += `/${encodeURI(t)}`), n !== "index.php" && (a += `/${n}`)) : !i && !r ? (a = function(e) {
+		return at(), (window._oc_appswebroots ?? {})[e] ?? "";
+	}(e), t && (a += `/${t}/`), a.at(-1) !== "/" && (a += "/"), a += n) : ((e === "settings" || e === "core" || e === "search") && t === "ajax" && (a += "/index.php"), e && (a += `/${e}`), t && (a += `/${t}`), a += `/${n}`), a;
 }
-function ge() {
-	return ye(), window.location.protocol + "//" + window.location.host + _e();
-}
-function _e() {
-	ye();
+function it() {
+	at();
 	let e = window._oc_webroot;
 	if (e === void 0) {
 		e = location.pathname;
@@ -577,17 +576,14 @@ function _e() {
 	}
 	return e;
 }
-function ve(e) {
-	return ye(), (window._oc_appswebroots ?? {})[e] ?? "";
-}
-function ye() {
+function at() {
 	if (typeof window > "u") throw Error("This function is only available in a DOM environment");
 }
-function be(e) {
+function ot(e) {
 	if (typeof window > "u" && !e?.baseURL) throw Error("This function requires baseURL option to be provided in non-DOM environments");
 }
 // node_modules/@nextcloud/browser-storage/dist/ScopedStorage.js
-var xe = class e {
+var st = class e {
 	static GLOBAL_SCOPE_VOLATILE = "nextcloud_vol";
 	static GLOBAL_SCOPE_PERSISTENT = "nextcloud_per";
 	scope;
@@ -610,7 +606,7 @@ var xe = class e {
 	clear() {
 		Object.keys(this.wrapped).filter((e) => e.startsWith(this.scope)).map(this.wrapped.removeItem.bind(this.wrapped));
 	}
-}, Se = class {
+}, ct = class {
 	appId;
 	persisted = !1;
 	clearedOnLogout = !1;
@@ -624,36 +620,38 @@ var xe = class e {
 		return this.clearedOnLogout = e, this;
 	}
 	build() {
-		return new xe(this.appId, this.persisted ? window.localStorage : window.sessionStorage, !this.clearedOnLogout);
+		return new st(this.appId, this.persisted ? window.localStorage : window.sessionStorage, !this.clearedOnLogout);
 	}
 };
 // node_modules/@nextcloud/browser-storage/dist/index.js
-function Ce(e) {
-	return new Se(e);
+function lt(e) {
+	return new ct(e);
 }
 // node_modules/@nextcloud/auth/dist/index.mjs
-N();
-function j() {
+ce("csrf-token-update", ({ token: e, _internal: t }) => {
+	t || dt(e);
+});
+function ut() {
 	return globalThis._nc_auth_requestToken ? globalThis._nc_auth_requestToken : globalThis.document ? document.head.dataset.requesttoken ?? null : null;
 }
-function we(e) {
+function dt(e) {
 	if (!e || typeof e != "string") throw Error("Invalid CSRF token given", { cause: { token: e } });
 	globalThis._nc_auth_requestToken !== e && (globalThis._nc_auth_requestToken = e, globalThis.document && (document.head.dataset.requesttoken = e), ue("csrf-token-update", {
 		token: e,
 		_internal: !0
 	}));
 }
-async function M() {
-	let e = me("/csrftoken"), t = await fetch(e);
+async function j() {
+	let e = nt("/csrftoken"), t = await fetch(e);
 	if (!t.ok) throw Error("Could not fetch CSRF token from API", { cause: t });
 	try {
 		let { token: e } = await t.json();
-		return we(e), e;
+		return dt(e), e;
 	} catch (e) {
 		throw Error("Could not parse CSRF token from API response", { cause: e });
 	}
 }
-function Te(e) {
+function en(e) {
 	let t = async ({ token: t }) => {
 		try {
 			e(t);
@@ -663,106 +661,98 @@ function Te(e) {
 	};
 	return ce("csrf-token-update", t), () => le("csrf-token-update", t);
 }
-function N() {
-	ce("csrf-token-update", ({ token: e, _internal: t }) => {
-		t || we(e);
-	});
-}
-var P = Ce("public").persist().build(), Ee = class {
+var M = lt("public").persist().build(), tn = class {
 	_displayName;
 	uid;
 	isAdmin;
 	constructor() {
-		P.getItem("guestUid") || P.setItem("guestUid", Ae()), this._displayName = P.getItem("guestNickname") || "", this.uid = P.getItem("guestUid") || Ae(), this.isAdmin = !1, ce("user:info:changed", (e) => {
-			this._displayName = e.displayName, P.setItem("guestNickname", e.displayName || "");
+		M.getItem("guestUid") || M.setItem("guestUid", rn()), this._displayName = M.getItem("guestNickname") || "", this.uid = M.getItem("guestUid") || rn(), this.isAdmin = !1, ce("user:info:changed", (e) => {
+			this._displayName = e.displayName, M.setItem("guestNickname", e.displayName || "");
 		});
 	}
 	get displayName() {
 		return this._displayName;
 	}
 	set displayName(e) {
-		this._displayName = e, P.setItem("guestNickname", e), ue("user:info:changed", this);
+		this._displayName = e, M.setItem("guestNickname", e), ue("user:info:changed", this);
 	}
-}, De;
-function Oe() {
-	return De ||= new Ee();
-}
-function ke(e) {
+}, N;
+function nn(e) {
 	if (!e || e.trim().length === 0) throw Error("Nickname cannot be empty");
-	Oe().displayName = e;
+	(N ||= new tn()).displayName = e;
 }
-function Ae() {
+function rn() {
 	return globalThis.crypto?.randomUUID ? globalThis.crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (e) => {
 		let t = Math.random() * 16 | 0;
 		return (e === "x" ? t : t & 3 | 8).toString(16);
 	});
 }
-var je;
-function F(e, t) {
+var P;
+function an(e, t) {
 	return e ? e.getAttribute(t) : null;
 }
-function I() {
-	if (je !== void 0) return je;
+function on() {
+	if (P !== void 0) return P;
 	let e = document?.getElementsByTagName("head")[0];
 	if (!e) return null;
-	let t = F(e, "data-user");
-	return je = t === null ? null : {
+	let t = an(e, "data-user");
+	return P = t === null ? null : {
 		uid: t,
-		displayName: F(e, "data-user-displayname"),
+		displayName: an(e, "data-user-displayname"),
 		isAdmin: !!window._oc_isadmin
 	};
 }
 // node_modules/@nextcloud/logger/dist/index.mjs
-var L = /* @__PURE__ */ ((e) => (e[e.Debug = 0] = "Debug", e[e.Info = 1] = "Info", e[e.Warn = 2] = "Warn", e[e.Error = 3] = "Error", e[e.Fatal = 4] = "Fatal", e))(L || {}), Me = class {
+var F = /* @__PURE__ */ ((e) => (e[e.Debug = 0] = "Debug", e[e.Info = 1] = "Info", e[e.Warn = 2] = "Warn", e[e.Error = 3] = "Error", e[e.Fatal = 4] = "Fatal", e))(F || {}), sn = class {
 	context;
 	constructor(e) {
 		this.context = e || {};
 	}
 	formatMessage(e, t, n) {
-		let r = "[" + L[t].toUpperCase() + "] ";
-		return n && n.app && (r += n.app + ": "), typeof e == "string" ? r + e : (r += `Unexpected ${e.name}`, e.message && (r += ` "${e.message}"`), t === L.Debug && e.stack && (r += `
+		let r = "[" + F[t].toUpperCase() + "] ";
+		return n && n.app && (r += n.app + ": "), typeof e == "string" ? r + e : (r += `Unexpected ${e.name}`, e.message && (r += ` "${e.message}"`), t === F.Debug && e.stack && (r += `
 
 Stack trace:
 ${e.stack}`), r);
 	}
 	log(e, t, n) {
 		if (!(typeof this.context?.level == "number" && e < this.context?.level)) switch (typeof t == "object" && n?.error === void 0 && (n.error = t), e) {
-			case L.Debug:
-				console.debug(this.formatMessage(t, L.Debug, n), n);
+			case F.Debug:
+				console.debug(this.formatMessage(t, F.Debug, n), n);
 				break;
-			case L.Info:
-				console.info(this.formatMessage(t, L.Info, n), n);
+			case F.Info:
+				console.info(this.formatMessage(t, F.Info, n), n);
 				break;
-			case L.Warn:
-				console.warn(this.formatMessage(t, L.Warn, n), n);
+			case F.Warn:
+				console.warn(this.formatMessage(t, F.Warn, n), n);
 				break;
-			case L.Error:
-				console.error(this.formatMessage(t, L.Error, n), n);
+			case F.Error:
+				console.error(this.formatMessage(t, F.Error, n), n);
 				break;
-			case L.Fatal:
-			default: console.error(this.formatMessage(t, L.Fatal, n), n);
+			case F.Fatal:
+			default: console.error(this.formatMessage(t, F.Fatal, n), n);
 		}
 	}
 	debug(e, t) {
-		this.log(L.Debug, e, Object.assign({}, this.context, t));
+		this.log(F.Debug, e, Object.assign({}, this.context, t));
 	}
 	info(e, t) {
-		this.log(L.Info, e, Object.assign({}, this.context, t));
+		this.log(F.Info, e, Object.assign({}, this.context, t));
 	}
 	warn(e, t) {
-		this.log(L.Warn, e, Object.assign({}, this.context, t));
+		this.log(F.Warn, e, Object.assign({}, this.context, t));
 	}
 	error(e, t) {
-		this.log(L.Error, e, Object.assign({}, this.context, t));
+		this.log(F.Error, e, Object.assign({}, this.context, t));
 	}
 	fatal(e, t) {
-		this.log(L.Fatal, e, Object.assign({}, this.context, t));
+		this.log(F.Fatal, e, Object.assign({}, this.context, t));
 	}
 };
-function Ne(e) {
-	return new Me(e);
+function I(e) {
+	return new sn(e);
 }
-var Pe = class {
+var cn = class {
 	context;
 	factory;
 	constructor(e) {
@@ -778,12 +768,12 @@ var Pe = class {
 		return this.context.uid = e, this;
 	}
 	detectUser() {
-		let e = I();
+		let e = on();
 		return e !== null && (this.context.uid = e.uid), this;
 	}
 	detectLogLevel() {
 		let e = this, t = () => {
-			document.readyState === "complete" || document.readyState === "interactive" ? (e.context.level = window._oc_config?.loglevel ?? L.Warn, window._oc_debug && (e.context.level = L.Debug), document.removeEventListener("readystatechange", t)) : document.addEventListener("readystatechange", t);
+			document.readyState === "complete" || document.readyState === "interactive" ? (e.context.level = window._oc_config?.loglevel ?? F.Warn, window._oc_debug && (e.context.level = F.Debug), document.removeEventListener("readystatechange", t)) : document.addEventListener("readystatechange", t);
 		};
 		return t(), this;
 	}
@@ -791,21 +781,21 @@ var Pe = class {
 		return this.context.level === void 0 && this.detectLogLevel(), this.factory(this.context);
 	}
 };
-function Fe() {
-	return new Pe(Ne);
+function L() {
+	return new cn(I);
 }
 // node_modules/@nextcloud/files/dist/utils/logger.mjs
-var Ie = Fe().setApp("@nextcloud/files").detectUser().build(), Le = Object.freeze({
+var ln = L().setApp("@nextcloud/files").detectUser().build(), un = Object.freeze({
 	DEFAULT: "default",
 	HIDDEN: "hidden"
 });
-function Re(e) {
-	Be(e), v.fileActions ??= /* @__PURE__ */ new Map(), v.fileActions.has(e.id) ? Ie.error(`FileAction ${e.id} already registered`, { action: e }) : (v.fileActions.set(e.id, e), b().dispatchTypedEvent("register:action", new CustomEvent("register:action", { detail: e })));
+function dn(e) {
+	tr(e), _.fileActions ??= /* @__PURE__ */ new Map(), _.fileActions.has(e.id) ? ln.error(`FileAction ${e.id} already registered`, { action: e }) : (_.fileActions.set(e.id, e), y().dispatchTypedEvent("register:action", new CustomEvent("register:action", { detail: e })));
 }
-function ze() {
-	return v.fileActions ? [...v.fileActions.values()] : [];
+function er() {
+	return _.fileActions ? [..._.fileActions.values()] : [];
 }
-function Be(e) {
+function tr(e) {
 	if (!e.id || typeof e.id != "string") throw Error("Invalid id");
 	if (!e.displayName || typeof e.displayName != "function") throw Error("Invalid displayName function");
 	if ("title" in e && typeof e.title != "function") throw Error("Invalid title function");
@@ -816,7 +806,7 @@ function Be(e) {
 	if ("order" in e && typeof e.order != "number") throw Error("Invalid order");
 	if (e.destructive !== void 0 && typeof e.destructive != "boolean") throw Error("Invalid destructive flag");
 	if ("parent" in e && typeof e.parent != "string") throw Error("Invalid parent");
-	if (e.default && !Object.values(Le).includes(e.default)) throw Error("Invalid default");
+	if (e.default && !Object.values(un).includes(e.default)) throw Error("Invalid default");
 	if ("inline" in e && typeof e.inline != "function") throw Error("Invalid inline function");
 	if ("renderInline" in e && typeof e.renderInline != "function") throw Error("Invalid renderInline function");
 	if ("hotkey" in e && e.hotkey !== void 0) {
@@ -826,10 +816,10 @@ function Be(e) {
 	}
 }
 // node_modules/@nextcloud/files/dist/ui/actions/fileListAction.mjs
-function Ve(e) {
-	He(e), v.fileListActions ??= /* @__PURE__ */ new Map(), v.fileListActions.has(e.id) ? Ie.error(`FileListAction with id "${e.id}" is already registered`, { action: e }) : (v.fileListActions.set(e.id, e), b().dispatchTypedEvent("register:listAction", new CustomEvent("register:listAction", { detail: e })));
+function nr(e) {
+	rr(e), _.fileListActions ??= /* @__PURE__ */ new Map(), _.fileListActions.has(e.id) ? ln.error(`FileListAction with id "${e.id}" is already registered`, { action: e }) : (_.fileListActions.set(e.id, e), y().dispatchTypedEvent("register:listAction", new CustomEvent("register:listAction", { detail: e })));
 }
-function He(e) {
+function rr(e) {
 	if (!e.id || typeof e.id != "string") throw Error("Invalid id");
 	if (!e.displayName || typeof e.displayName != "function") throw Error("Invalid displayName function");
 	if ("iconSvgInline" in e && typeof e.iconSvgInline != "function") throw Error("Invalid iconSvgInline function");
@@ -838,10 +828,10 @@ function He(e) {
 	if (!e.exec || typeof e.exec != "function") throw Error("Invalid exec function");
 }
 // node_modules/@nextcloud/files/dist/ui/headers/listHeaders.mjs
-function Ue(e) {
-	R(e), v.fileListHeaders ??= /* @__PURE__ */ new Map(), v.fileListHeaders.has(e.id) ? Ie.error(`Header ${e.id} already registered`, { header: e }) : (v.fileListHeaders.set(e.id, e), b().dispatchTypedEvent("register:listHeader", new CustomEvent("register:listHeader", { detail: e })));
+function ir(e) {
+	ar(e), _.fileListHeaders ??= /* @__PURE__ */ new Map(), _.fileListHeaders.has(e.id) ? ln.error(`Header ${e.id} already registered`, { header: e }) : (_.fileListHeaders.set(e.id, e), y().dispatchTypedEvent("register:listHeader", new CustomEvent("register:listHeader", { detail: e })));
 }
-function R(e) {
+function ar(e) {
 	if (!e.id || !e.render || !e.updated) throw Error("Invalid header: id, render and updated are required");
 	if (typeof e.id != "string") throw Error("Invalid id property");
 	if (e.enabled !== void 0 && typeof e.enabled != "function") throw Error("Invalid enabled property");
@@ -849,7 +839,7 @@ function R(e) {
 	if (e.updated && typeof e.updated != "function") throw Error("Invalid updated property");
 }
 // node_modules/@nextcloud/files/dist/ui/navigation/column.mjs
-function We(e) {
+function or(e) {
 	if (typeof e != "object" || !e) throw Error("View column must be an object");
 	if (!e.id || typeof e.id != "string") throw Error("A column id is required");
 	if (!e.title || typeof e.title != "string") throw Error("A column title is required");
@@ -857,13 +847,15 @@ function We(e) {
 	l(e, "sort", "function"), l(e, "summary", "function");
 }
 // __vite-browser-external
-var Ge = /* @__PURE__ */ t(((e, t) => {
+var sr = /* @__PURE__ */ t(((e, t) => {
 	t.exports = {};
-})), Ke = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
+})), cr = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 	(function(e) {
 		e.parser = function(e, t) {
 			return new n(e, t);
-		}, e.SAXParser = n, e.SAXStream = u, e.createStream = c, e.MAX_BUFFER_LENGTH = 65536;
+		}, e.SAXParser = n, e.SAXStream = c, e.createStream = function(e, t) {
+			return new c(e, t);
+		}, e.MAX_BUFFER_LENGTH = 65536;
 		var t = [
 			"comment",
 			"sgmlDecl",
@@ -898,10 +890,12 @@ var Ge = /* @__PURE__ */ t(((e, t) => {
 			"opennamespace",
 			"closenamespace"
 		];
-		function n(t, r) {
-			if (!(this instanceof n)) return new n(t, r);
+		function n(r, i) {
+			if (!(this instanceof n)) return new n(r, i);
 			var a = this;
-			i(a), a.q = a.c = "", a.bufferCheckPosition = e.MAX_BUFFER_LENGTH, a.encoding = null, a.opt = r || {}, a.opt.lowercase = a.opt.lowercase || a.opt.lowercasetags, a.looseCase = a.opt.lowercase ? "toLowerCase" : "toUpperCase", a.opt.maxEntityCount = a.opt.maxEntityCount || 512, a.opt.maxEntityDepth = a.opt.maxEntityDepth || 4, a.entityCount = a.entityDepth = 0, a.tags = [], a.closed = a.closedRoot = a.sawRoot = !1, a.tag = a.error = null, a.strict = !!t, a.noscript = !!(t || a.opt.noscript), a.state = C.BEGIN, a.strictEntities = a.opt.strictEntities, a.ENTITIES = a.strictEntities ? Object.create(e.XML_ENTITIES) : Object.create(e.ENTITIES), a.attribList = [], a.opt.xmlns && (a.ns = Object.create(h)), a.opt.unquotedAttributeValues === void 0 && (a.opt.unquotedAttributeValues = !t), a.trackPosition = a.opt.position !== !1, a.trackPosition && (a.position = a.line = a.column = 0), w(a, "onready");
+			(function(e) {
+				for (var n = 0, r = t.length; n < r; n++) e[t[n]] = "";
+			})(a), a.q = a.c = "", a.bufferCheckPosition = e.MAX_BUFFER_LENGTH, a.encoding = null, a.opt = i || {}, a.opt.lowercase = a.opt.lowercase || a.opt.lowercasetags, a.looseCase = a.opt.lowercase ? "toLowerCase" : "toUpperCase", a.opt.maxEntityCount = a.opt.maxEntityCount || 512, a.opt.maxEntityDepth = a.opt.maxEntityDepth || 4, a.entityCount = a.entityDepth = 0, a.tags = [], a.closed = a.closedRoot = a.sawRoot = !1, a.tag = a.error = null, a.strict = !!r, a.noscript = !!(r || a.opt.noscript), a.state = b.BEGIN, a.strictEntities = a.opt.strictEntities, a.ENTITIES = a.strictEntities ? Object.create(e.XML_ENTITIES) : Object.create(e.ENTITIES), a.attribList = [], a.opt.xmlns && (a.ns = Object.create(p)), a.opt.unquotedAttributeValues === void 0 && (a.opt.unquotedAttributeValues = !r), a.trackPosition = a.opt.position !== !1, a.trackPosition && (a.position = a.line = a.column = 0), S(a, "onready");
 		}
 		Object.create || (Object.create = function(e) {
 			function t() {}
@@ -916,31 +910,199 @@ var Ge = /* @__PURE__ */ t(((e, t) => {
 				var s = n[t[a]].length;
 				if (s > r) switch (t[a]) {
 					case "textNode":
-						D(n);
+						w(n);
 						break;
 					case "cdata":
-						E(n, "oncdata", n.cdata), n.cdata = "";
+						C(n, "oncdata", n.cdata), n.cdata = "";
 						break;
 					case "script":
-						E(n, "onscript", n.script), n.script = "";
+						C(n, "onscript", n.script), n.script = "";
 						break;
-					default: O(n, "Max buffer length exceeded: " + t[a]);
+					default: E(n, "Max buffer length exceeded: " + t[a]);
 				}
 				i = Math.max(i, s);
 			}
 			n.bufferCheckPosition = e.MAX_BUFFER_LENGTH - i + n.position;
 		}
 		function i(e) {
-			for (var n = 0, r = t.length; n < r; n++) e[t[n]] = "";
-		}
-		function a(e) {
-			D(e), e.cdata !== "" && (E(e, "oncdata", e.cdata), e.cdata = ""), e.script !== "" && (E(e, "onscript", e.script), e.script = "");
+			w(e), e.cdata !== "" && (C(e, "oncdata", e.cdata), e.cdata = ""), e.script !== "" && (C(e, "onscript", e.script), e.script = "");
 		}
 		n.prototype = {
 			end: function() {
-				se(this);
+				ae(this);
 			},
-			write: ge,
+			write: function(t) {
+				var n = this;
+				if (this.error) throw this.error;
+				if (n.closed) return E(n, "Cannot write after close. Assign an onready handler.");
+				if (t === null) return ae(n);
+				typeof t == "object" && (t = t.toString());
+				for (var i = 0, a = ""; a = et(t, i++), n.c = a, a;) switch (n.trackPosition && (n.position++, a === "\n" ? (n.line++, n.column = 0) : n.column++), n.state) {
+					case b.BEGIN:
+						if (n.state = b.BEGIN_WHITESPACE, a === "\ufeff") continue;
+						de(n, a);
+						continue;
+					case b.BEGIN_WHITESPACE:
+						de(n, a);
+						continue;
+					case b.TEXT:
+						if (n.sawRoot && !n.closedRoot) {
+							for (var o = i - 1; a && a !== "<" && a !== "&";) (a = et(t, i++)) && n.trackPosition && (n.position++, a === "\n" ? (n.line++, n.column = 0) : n.column++);
+							n.textNode += t.substring(o, i - 1);
+						}
+						a === "<" && !(n.sawRoot && n.closedRoot && !n.strict) ? (n.state = b.OPEN_WAKA, n.startTagPosition = n.position) : (g(a) || n.sawRoot && !n.closedRoot || D(n, "Text data outside of root node."), a === "&" ? n.state = b.TEXT_ENTITY : n.textNode += a);
+						continue;
+					case b.SCRIPT:
+						a === "<" ? n.state = b.SCRIPT_ENDING : n.script += a;
+						continue;
+					case b.SCRIPT_ENDING:
+						a === "/" ? n.state = b.CLOSE_TAG : (n.script += "<" + a, n.state = b.SCRIPT);
+						continue;
+					case b.OPEN_WAKA:
+						if (a === "!") n.state = b.SGML_DECL, n.sgmlDecl = "";
+						else if (!g(a)) {
+							if (v(m, a)) n.state = b.OPEN_TAG, n.tagName = a;
+							else if (a === "/") n.state = b.CLOSE_TAG, n.tagName = "";
+							else if (a === "?") n.state = b.PROC_INST, n.procInstName = n.procInstBody = "";
+							else {
+								if (D(n, "Unencoded <"), n.startTagPosition + 1 < n.position) {
+									var s = n.position - n.startTagPosition;
+									a = Array(s).join(" ") + a;
+								}
+								n.textNode += "<" + a, n.state = b.TEXT;
+							}
+						}
+						continue;
+					case b.SGML_DECL:
+						if (n.sgmlDecl + a === "--") {
+							n.state = b.COMMENT, n.comment = "", n.sgmlDecl = "";
+							continue;
+						}
+						n.doctype && n.doctype !== !0 && n.sgmlDecl ? (n.state = b.DOCTYPE_DTD, n.doctype += "<!" + n.sgmlDecl + a, n.sgmlDecl = "") : l.test(n.sgmlDecl + a) ? (C(n, "onopencdata"), n.state = b.CDATA, n.sgmlDecl = "", n.cdata = "") : u.test(n.sgmlDecl + a) ? (n.state = b.DOCTYPE, (n.doctype || n.sawRoot) && D(n, "Inappropriately located doctype declaration"), n.doctype = "", n.sgmlDecl = "") : a === ">" ? (C(n, "onsgmldeclaration", n.sgmlDecl), n.sgmlDecl = "", n.state = b.TEXT) : (ne(a) && (n.state = b.SGML_DECL_QUOTED), n.sgmlDecl += a);
+						continue;
+					case b.SGML_DECL_QUOTED:
+						a === n.q && (n.state = b.SGML_DECL, n.q = ""), n.sgmlDecl += a;
+						continue;
+					case b.DOCTYPE:
+						a === ">" ? (n.state = b.TEXT, C(n, "ondoctype", n.doctype), n.doctype = !0) : (n.doctype += a, a === "[" ? n.state = b.DOCTYPE_DTD : ne(a) && (n.state = b.DOCTYPE_QUOTED, n.q = a));
+						continue;
+					case b.DOCTYPE_QUOTED:
+						n.doctype += a, a === n.q && (n.q = "", n.state = b.DOCTYPE);
+						continue;
+					case b.DOCTYPE_DTD:
+						a === "]" ? (n.doctype += a, n.state = b.DOCTYPE) : a === "<" ? (n.state = b.OPEN_WAKA, n.startTagPosition = n.position) : ne(a) ? (n.doctype += a, n.state = b.DOCTYPE_DTD_QUOTED, n.q = a) : n.doctype += a;
+						continue;
+					case b.DOCTYPE_DTD_QUOTED:
+						n.doctype += a, a === n.q && (n.state = b.DOCTYPE_DTD, n.q = "");
+						continue;
+					case b.COMMENT:
+						a === "-" ? n.state = b.COMMENT_ENDING : n.comment += a;
+						continue;
+					case b.COMMENT_ENDING:
+						a === "-" ? (n.state = b.COMMENT_ENDED, n.comment = T(n.opt, n.comment), n.comment && C(n, "oncomment", n.comment), n.comment = "") : (n.comment += "-" + a, n.state = b.COMMENT);
+						continue;
+					case b.COMMENT_ENDED:
+						a === ">" ? n.state = n.doctype && n.doctype !== !0 ? b.DOCTYPE_DTD : b.TEXT : (D(n, "Malformed comment"), n.comment += "--" + a, n.state = b.COMMENT);
+						continue;
+					case b.CDATA:
+						for (var o = i - 1; a && a !== "]";) (a = et(t, i++)) && n.trackPosition && (n.position++, a === "\n" ? (n.line++, n.column = 0) : n.column++);
+						n.cdata += t.substring(o, i - 1), a === "]" && (n.state = b.CDATA_ENDING);
+						continue;
+					case b.CDATA_ENDING:
+						a === "]" ? n.state = b.CDATA_ENDING_2 : (n.cdata += "]" + a, n.state = b.CDATA);
+						continue;
+					case b.CDATA_ENDING_2:
+						a === ">" ? (n.cdata && C(n, "oncdata", n.cdata), C(n, "onclosecdata"), n.cdata = "", n.state = b.TEXT) : a === "]" ? n.cdata += "]" : (n.cdata += "]]" + a, n.state = b.CDATA);
+						continue;
+					case b.PROC_INST:
+						a === "?" ? n.state = b.PROC_INST_ENDING : g(a) ? n.state = b.PROC_INST_BODY : n.procInstName += a;
+						continue;
+					case b.PROC_INST_BODY:
+						if (!n.procInstBody && g(a)) continue;
+						a === "?" ? n.state = b.PROC_INST_ENDING : n.procInstBody += a;
+						continue;
+					case b.PROC_INST_ENDING:
+						if (a === ">") {
+							let e = {
+								name: n.procInstName,
+								body: n.procInstBody
+							};
+							ie(n, e), C(n, "onprocessinginstruction", e), n.procInstName = n.procInstBody = "", n.state = b.TEXT;
+						} else n.procInstBody += "?" + a, n.state = b.PROC_INST_BODY;
+						continue;
+					case b.OPEN_TAG:
+						v(h, a) ? n.tagName += a : (oe(n), a === ">" ? k(n) : a === "/" ? n.state = b.OPEN_TAG_SLASH : (g(a) || D(n, "Invalid character in tag name"), n.state = b.ATTRIB));
+						continue;
+					case b.OPEN_TAG_SLASH:
+						a === ">" ? (k(n, !0), ce(n)) : (D(n, "Forward-slash in opening tag not followed by >"), n.state = b.ATTRIB);
+						continue;
+					case b.ATTRIB:
+						if (g(a)) continue;
+						a === ">" ? k(n) : a === "/" ? n.state = b.OPEN_TAG_SLASH : v(m, a) ? (n.attribName = a, n.attribValue = "", n.state = b.ATTRIB_NAME) : D(n, "Invalid attribute name");
+						continue;
+					case b.ATTRIB_NAME:
+						a === "=" ? n.state = b.ATTRIB_VALUE : a === ">" ? (D(n, "Attribute without value"), n.attribValue = n.attribName, se(n), k(n)) : g(a) ? n.state = b.ATTRIB_NAME_SAW_WHITE : v(h, a) ? n.attribName += a : D(n, "Invalid attribute name");
+						continue;
+					case b.ATTRIB_NAME_SAW_WHITE:
+						a === "=" ? n.state = b.ATTRIB_VALUE : g(a) || (D(n, "Attribute without value"), n.tag.attributes[n.attribName] = "", n.attribValue = "", C(n, "onattribute", {
+							name: n.attribName,
+							value: ""
+						}), n.attribName = "", a === ">" ? k(n) : v(m, a) ? (n.attribName = a, n.state = b.ATTRIB_NAME) : (D(n, "Invalid attribute name"), n.state = b.ATTRIB));
+						continue;
+					case b.ATTRIB_VALUE:
+						if (g(a)) continue;
+						ne(a) ? (n.q = a, n.state = b.ATTRIB_VALUE_QUOTED) : (n.opt.unquotedAttributeValues || E(n, "Unquoted attribute value"), n.state = b.ATTRIB_VALUE_UNQUOTED, n.attribValue = a);
+						continue;
+					case b.ATTRIB_VALUE_QUOTED:
+						if (a !== n.q) {
+							a === "&" ? n.state = b.ATTRIB_VALUE_ENTITY_Q : n.attribValue += a;
+							continue;
+						}
+						se(n), n.q = "", n.state = b.ATTRIB_VALUE_CLOSED;
+						continue;
+					case b.ATTRIB_VALUE_CLOSED:
+						g(a) ? n.state = b.ATTRIB : a === ">" ? k(n) : a === "/" ? n.state = b.OPEN_TAG_SLASH : v(m, a) ? (D(n, "No whitespace between attributes"), n.attribName = a, n.attribValue = "", n.state = b.ATTRIB_NAME) : D(n, "Invalid attribute name");
+						continue;
+					case b.ATTRIB_VALUE_UNQUOTED:
+						if (!_(a)) {
+							a === "&" ? n.state = b.ATTRIB_VALUE_ENTITY_U : n.attribValue += a;
+							continue;
+						}
+						se(n), a === ">" ? k(n) : n.state = b.ATTRIB;
+						continue;
+					case b.CLOSE_TAG:
+						if (n.tagName) a === ">" ? ce(n) : v(h, a) ? n.tagName += a : n.script ? (n.script += "</" + n.tagName + a, n.tagName = "", n.state = b.SCRIPT) : (g(a) || D(n, "Invalid tagname in closing tag"), n.state = b.CLOSE_TAG_SAW_WHITE);
+						else {
+							if (g(a)) continue;
+							y(m, a) ? n.script ? (n.script += "</" + a, n.state = b.SCRIPT) : D(n, "Invalid tagname in closing tag.") : n.tagName = a;
+						}
+						continue;
+					case b.CLOSE_TAG_SAW_WHITE:
+						if (g(a)) continue;
+						a === ">" ? ce(n) : D(n, "Invalid characters in closing tag");
+						continue;
+					case b.TEXT_ENTITY:
+					case b.ATTRIB_VALUE_ENTITY_Q:
+					case b.ATTRIB_VALUE_ENTITY_U:
+						var c, d;
+						switch (n.state) {
+							case b.TEXT_ENTITY:
+								c = b.TEXT, d = "textNode";
+								break;
+							case b.ATTRIB_VALUE_ENTITY_Q:
+								c = b.ATTRIB_VALUE_QUOTED, d = "attribValue";
+								break;
+							case b.ATTRIB_VALUE_ENTITY_U: c = b.ATTRIB_VALUE_UNQUOTED, d = "attribValue";
+						}
+						if (a === ";") {
+							var f = le(n);
+							n.opt.unparsedEntities && !Object.values(e.XML_ENTITIES).includes(f) ? ((n.entityCount += 1) > n.opt.maxEntityCount && E(n, "Parsed entity count exceeds max entity count"), (n.entityDepth += 1) > n.opt.maxEntityDepth && E(n, "Parsed entity depth exceeds max entity depth"), n.entity = "", n.state = c, n.write(f), --n.entityDepth) : (n[d] += f, n.entity = "", n.state = c);
+						} else v(n.entity.length ? te : ee, a) ? n.entity += a : (D(n, "Invalid character in entity name"), n[d] += "&" + n.entity + a, n.entity = "", n.state = c);
+						continue;
+					default: throw Error(n, "Unknown state: " + n.state);
+				}
+				return n.position >= n.bufferCheckPosition && r(n), n;
+			},
 			resume: function() {
 				return this.error = null, this;
 			},
@@ -948,38 +1110,35 @@ var Ge = /* @__PURE__ */ t(((e, t) => {
 				return this.write(null);
 			},
 			flush: function() {
-				a(this);
+				i(this);
 			}
 		};
-		var o;
+		var a;
 		try {
-			o = Ge().Stream;
+			a = sr().Stream;
 		} catch {
-			o = function() {};
+			a = function() {};
 		}
-		o ||= function() {};
-		var s = e.EVENTS.filter(function(e) {
+		a ||= function() {};
+		var o = e.EVENTS.filter(function(e) {
 			return e !== "error" && e !== "end";
 		});
-		function c(e, t) {
-			return new u(e, t);
-		}
-		function l(e, t) {
+		function s(e, t) {
 			if (e.length >= 2) {
 				if (e[0] === 255 && e[1] === 254) return "utf-16le";
 				if (e[0] === 254 && e[1] === 255) return "utf-16be";
 			}
 			return e.length >= 3 && e[0] === 239 && e[1] === 187 && e[2] === 191 ? "utf8" : e.length >= 4 ? e[0] === 60 && e[1] === 0 && e[2] === 63 && e[3] === 0 ? "utf-16le" : e[0] === 0 && e[1] === 60 && e[2] === 0 && e[3] === 63 ? "utf-16be" : "utf8" : t ? "utf8" : null;
 		}
-		function u(e, t) {
-			if (!(this instanceof u)) return new u(e, t);
-			o.apply(this), this._parser = new n(e, t), this.writable = !0, this.readable = !0;
+		function c(e, t) {
+			if (!(this instanceof c)) return new c(e, t);
+			a.apply(this), this._parser = new n(e, t), this.writable = !0, this.readable = !0;
 			var r = this;
 			this._parser.onend = function() {
 				r.emit("end");
 			}, this._parser.onerror = function(e) {
 				r.emit("error", e), r._parser.error = null;
-			}, this._decoder = null, this._decoderBuffer = null, s.forEach(function(e) {
+			}, this._decoder = null, this._decoderBuffer = null, o.forEach(function(e) {
 				Object.defineProperty(r, "on" + e, {
 					get: function() {
 						return r._parser["on" + e];
@@ -993,21 +1152,21 @@ var Ge = /* @__PURE__ */ t(((e, t) => {
 				});
 			});
 		}
-		u.prototype = Object.create(o.prototype, { constructor: { value: u } }), u.prototype._decodeBuffer = function(e, t) {
+		c.prototype = Object.create(a.prototype, { constructor: { value: c } }), c.prototype._decodeBuffer = function(e, t) {
 			if (this._decoderBuffer &&= (e = Buffer.concat([this._decoderBuffer, e]), null), !this._decoder) {
-				var n = l(e, t);
+				var n = s(e, t);
 				if (!n) return this._decoderBuffer = e, "";
 				this._parser.encoding = n, this._decoder = new TextDecoder(n);
 			}
 			return this._decoder.decode(e, { stream: !t });
-		}, u.prototype.write = function(e) {
+		}, c.prototype.write = function(e) {
 			if (typeof Buffer == "function" && typeof Buffer.isBuffer == "function" && Buffer.isBuffer(e)) e = this._decodeBuffer(e, !1);
 			else if (this._decoderBuffer) {
 				var t = this._decodeBuffer(Buffer.alloc(0), !0);
 				t && (this._parser.write(t), this.emit("data", t));
 			}
 			return this._parser.write(e.toString()), this.emit("data", e), !0;
-		}, u.prototype.end = function(e) {
+		}, c.prototype.end = function(e) {
 			if (e && e.length && this.write(e), this._decoderBuffer) {
 				var t = this._decodeBuffer(Buffer.alloc(0), !0);
 				t && (this._parser.write(t), this.emit("data", t));
@@ -1016,70 +1175,70 @@ var Ge = /* @__PURE__ */ t(((e, t) => {
 				n && (this._parser.write(n), this.emit("data", n));
 			}
 			return this._parser.end(), !0;
-		}, u.prototype.on = function(e, t) {
+		}, c.prototype.on = function(e, t) {
 			var n = this;
-			return !n._parser["on" + e] && s.indexOf(e) !== -1 && (n._parser["on" + e] = function() {
+			return !n._parser["on" + e] && o.indexOf(e) !== -1 && (n._parser["on" + e] = function() {
 				var t = arguments.length === 1 ? [arguments[0]] : Array.apply(null, arguments);
 				t.splice(0, 0, e), n.emit.apply(n, t);
-			}), o.prototype.on.call(n, e, t);
+			}), a.prototype.on.call(n, e, t);
 		};
-		var d = /^\[CDATA\[$/i, f = /^DOCTYPE$/i, p = "http://www.w3.org/XML/1998/namespace", m = "http://www.w3.org/2000/xmlns/", h = {
-			xml: p,
-			xmlns: m
-		}, ee = /[:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD]/, g = /[:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u00B7\u0300-\u036F\u203F-\u2040.\d-]/, _ = /[#:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD]/, te = /[#:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u00B7\u0300-\u036F\u203F-\u2040.\d-]/;
-		function v(e) {
+		var l = /^\[CDATA\[$/i, u = /^DOCTYPE$/i, d = "http://www.w3.org/XML/1998/namespace", f = "http://www.w3.org/2000/xmlns/", p = {
+			xml: d,
+			xmlns: f
+		}, m = /[:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD]/, h = /[:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u00B7\u0300-\u036F\u203F-\u2040.\d-]/, ee = /[#:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD]/, te = /[#:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u00B7\u0300-\u036F\u203F-\u2040.\d-]/;
+		function g(e) {
 			return e === " " || e === "\n" || e === "\r" || e === "	";
 		}
-		function y(e) {
+		function ne(e) {
 			return e === "\"" || e === "'";
 		}
-		function b(e) {
-			return e === ">" || v(e);
+		function _(e) {
+			return e === ">" || g(e);
 		}
-		function x(e, t) {
+		function v(e, t) {
 			return e.test(t);
 		}
-		function S(e, t) {
-			return !x(e, t);
+		function y(e, t) {
+			return !v(e, t);
 		}
-		var C = 0;
-		for (var ne in e.STATE = {
-			BEGIN: C++,
-			BEGIN_WHITESPACE: C++,
-			TEXT: C++,
-			TEXT_ENTITY: C++,
-			OPEN_WAKA: C++,
-			SGML_DECL: C++,
-			SGML_DECL_QUOTED: C++,
-			DOCTYPE: C++,
-			DOCTYPE_QUOTED: C++,
-			DOCTYPE_DTD: C++,
-			DOCTYPE_DTD_QUOTED: C++,
-			COMMENT_STARTING: C++,
-			COMMENT: C++,
-			COMMENT_ENDING: C++,
-			COMMENT_ENDED: C++,
-			CDATA: C++,
-			CDATA_ENDING: C++,
-			CDATA_ENDING_2: C++,
-			PROC_INST: C++,
-			PROC_INST_BODY: C++,
-			PROC_INST_ENDING: C++,
-			OPEN_TAG: C++,
-			OPEN_TAG_SLASH: C++,
-			ATTRIB: C++,
-			ATTRIB_NAME: C++,
-			ATTRIB_NAME_SAW_WHITE: C++,
-			ATTRIB_VALUE: C++,
-			ATTRIB_VALUE_QUOTED: C++,
-			ATTRIB_VALUE_CLOSED: C++,
-			ATTRIB_VALUE_UNQUOTED: C++,
-			ATTRIB_VALUE_ENTITY_Q: C++,
-			ATTRIB_VALUE_ENTITY_U: C++,
-			CLOSE_TAG: C++,
-			CLOSE_TAG_SAW_WHITE: C++,
-			SCRIPT: C++,
-			SCRIPT_ENDING: C++
+		var b = 0;
+		for (var x in e.STATE = {
+			BEGIN: b++,
+			BEGIN_WHITESPACE: b++,
+			TEXT: b++,
+			TEXT_ENTITY: b++,
+			OPEN_WAKA: b++,
+			SGML_DECL: b++,
+			SGML_DECL_QUOTED: b++,
+			DOCTYPE: b++,
+			DOCTYPE_QUOTED: b++,
+			DOCTYPE_DTD: b++,
+			DOCTYPE_DTD_QUOTED: b++,
+			COMMENT_STARTING: b++,
+			COMMENT: b++,
+			COMMENT_ENDING: b++,
+			COMMENT_ENDED: b++,
+			CDATA: b++,
+			CDATA_ENDING: b++,
+			CDATA_ENDING_2: b++,
+			PROC_INST: b++,
+			PROC_INST_BODY: b++,
+			PROC_INST_ENDING: b++,
+			OPEN_TAG: b++,
+			OPEN_TAG_SLASH: b++,
+			ATTRIB: b++,
+			ATTRIB_NAME: b++,
+			ATTRIB_NAME_SAW_WHITE: b++,
+			ATTRIB_VALUE: b++,
+			ATTRIB_VALUE_QUOTED: b++,
+			ATTRIB_VALUE_CLOSED: b++,
+			ATTRIB_VALUE_UNQUOTED: b++,
+			ATTRIB_VALUE_ENTITY_Q: b++,
+			ATTRIB_VALUE_ENTITY_U: b++,
+			CLOSE_TAG: b++,
+			CLOSE_TAG_SAW_WHITE: b++,
+			SCRIPT: b++,
+			SCRIPT_ENDING: b++
 		}, e.XML_ENTITIES = Object.assign(Object.create(null), {
 			amp: "&",
 			gt: ">",
@@ -1343,340 +1502,164 @@ var Ge = /* @__PURE__ */ t(((e, t) => {
 		}), Object.keys(e.ENTITIES).forEach(function(t) {
 			var n = e.ENTITIES[t], r = typeof n == "number" ? String.fromCharCode(n) : n;
 			e.ENTITIES[t] = r;
-		}), e.STATE) e.STATE[e.STATE[ne]] = ne;
-		C = e.STATE;
-		function w(e, t, n) {
+		}), e.STATE) e.STATE[e.STATE[x]] = x;
+		b = e.STATE;
+		function S(e, t, n) {
 			e[t] && e[t](n);
 		}
 		function re(e) {
-			var t = e && e.match(/(?:^|\s)encoding\s*=\s*(['"])([^'"]+)\1/i);
-			return t ? t[2] : null;
-		}
-		function T(e) {
 			return e ? e.toLowerCase().replace(/[^a-z0-9]/g, "") : null;
 		}
 		function ie(e, t) {
-			let n = T(e), r = T(t);
-			return !n || !r ? !0 : r === "utf16" ? n === "utf16le" || n === "utf16be" : n === r;
-		}
-		function ae(e, t) {
 			if (e.strict && e.encoding && t && t.name === "xml") {
-				var n = re(t.body);
-				n && !ie(e.encoding, n) && k(e, "XML declaration encoding " + n + " does not match detected stream encoding " + e.encoding.toUpperCase());
+				var n = function(e) {
+					var t = e && e.match(/(?:^|\s)encoding\s*=\s*(['"])([^'"]+)\1/i);
+					return t ? t[2] : null;
+				}(t.body);
+				n && !function(e, t) {
+					let n = re(e), r = re(t);
+					return !n || !r ? !0 : r === "utf16" ? n === "utf16le" || n === "utf16be" : n === r;
+				}(e.encoding, n) && D(e, "XML declaration encoding " + n + " does not match detected stream encoding " + e.encoding.toUpperCase());
 			}
 		}
-		function E(e, t, n) {
-			e.textNode && D(e), w(e, t, n);
+		function C(e, t, n) {
+			e.textNode && w(e), S(e, t, n);
 		}
-		function D(e) {
-			e.textNode = oe(e.opt, e.textNode), e.textNode && w(e, "ontext", e.textNode), e.textNode = "";
+		function w(e) {
+			e.textNode = T(e.opt, e.textNode), e.textNode && S(e, "ontext", e.textNode), e.textNode = "";
 		}
-		function oe(e, t) {
+		function T(e, t) {
 			return e.trim && (t = t.trim()), e.normalize && (t = t.replace(/\s+/g, " ")), t;
 		}
-		function O(e, t) {
-			return D(e), e.trackPosition && (t += "\nLine: " + e.line + "\nColumn: " + e.column + "\nChar: " + e.c), t = Error(t), e.error = t, w(e, "onerror", t), e;
+		function E(e, t) {
+			return w(e), e.trackPosition && (t += "\nLine: " + e.line + "\nColumn: " + e.column + "\nChar: " + e.c), t = Error(t), e.error = t, S(e, "onerror", t), e;
 		}
-		function se(e) {
-			return e.sawRoot && !e.closedRoot && k(e, "Unclosed root tag"), e.state !== C.BEGIN && e.state !== C.BEGIN_WHITESPACE && e.state !== C.TEXT && O(e, "Unexpected end"), D(e), e.c = "", e.closed = !0, w(e, "onend"), n.call(e, e.strict, e.opt), e;
+		function ae(e) {
+			return e.sawRoot && !e.closedRoot && D(e, "Unclosed root tag"), e.state !== b.BEGIN && e.state !== b.BEGIN_WHITESPACE && e.state !== b.TEXT && E(e, "Unexpected end"), w(e), e.c = "", e.closed = !0, S(e, "onend"), n.call(e, e.strict, e.opt), e;
 		}
-		function k(e, t) {
+		function D(e, t) {
 			if (typeof e != "object" || !(e instanceof n)) throw Error("bad call to strictFail");
-			e.strict && O(e, t);
+			e.strict && E(e, t);
 		}
-		function ce(e) {
+		function oe(e) {
 			e.strict || (e.tagName = e.tagName[e.looseCase]());
 			var t = e.tags[e.tags.length - 1] || e, n = e.tag = {
 				name: e.tagName,
 				attributes: {}
 			};
-			e.opt.xmlns && (n.ns = t.ns), e.attribList.length = 0, E(e, "onopentagstart", n);
+			e.opt.xmlns && (n.ns = t.ns), e.attribList.length = 0, C(e, "onopentagstart", n);
 		}
-		function le(e, t) {
+		function O(e, t) {
 			var n = e.indexOf(":") < 0 ? ["", e] : e.split(":"), r = n[0], i = n[1];
 			return t && e === "xmlns" && (r = "xmlns", i = ""), {
 				prefix: r,
 				local: i
 			};
 		}
-		function ue(e) {
+		function se(e) {
 			if (e.strict || (e.attribName = e.attribName[e.looseCase]()), e.attribList.indexOf(e.attribName) !== -1 || e.tag.attributes.hasOwnProperty(e.attribName)) e.attribName = e.attribValue = "";
 			else {
 				if (e.opt.xmlns) {
-					var t = le(e.attribName, !0), n = t.prefix, r = t.local;
+					var t = O(e.attribName, !0), n = t.prefix, r = t.local;
 					if (n === "xmlns") {
-						if (r === "xml" && e.attribValue !== p) k(e, "xml: prefix must be bound to " + p + "\nActual: " + e.attribValue);
-						else if (r === "xmlns" && e.attribValue !== m) k(e, "xmlns: prefix must be bound to " + m + "\nActual: " + e.attribValue);
+						if (r === "xml" && e.attribValue !== d) D(e, "xml: prefix must be bound to " + d + "\nActual: " + e.attribValue);
+						else if (r === "xmlns" && e.attribValue !== f) D(e, "xmlns: prefix must be bound to " + f + "\nActual: " + e.attribValue);
 						else {
 							var i = e.tag, a = e.tags[e.tags.length - 1] || e;
 							i.ns === a.ns && (i.ns = Object.create(a.ns)), i.ns[r] = e.attribValue;
 						}
 					}
 					e.attribList.push([e.attribName, e.attribValue]);
-				} else e.tag.attributes[e.attribName] = e.attribValue, E(e, "onattribute", {
+				} else e.tag.attributes[e.attribName] = e.attribValue, C(e, "onattribute", {
 					name: e.attribName,
 					value: e.attribValue
 				});
 				e.attribName = e.attribValue = "";
 			}
 		}
-		function de(e, t) {
+		function k(e, t) {
 			if (e.opt.xmlns) {
-				var n = e.tag, r = le(e.tagName);
-				n.prefix = r.prefix, n.local = r.local, n.uri = n.ns[r.prefix] || "", n.prefix && !n.uri && (k(e, "Unbound namespace prefix: " + JSON.stringify(e.tagName)), n.uri = r.prefix);
+				var n = e.tag, r = O(e.tagName);
+				n.prefix = r.prefix, n.local = r.local, n.uri = n.ns[r.prefix] || "", n.prefix && !n.uri && (D(e, "Unbound namespace prefix: " + JSON.stringify(e.tagName)), n.uri = r.prefix);
 				var i = e.tags[e.tags.length - 1] || e;
 				n.ns && i.ns !== n.ns && Object.keys(n.ns).forEach(function(t) {
-					E(e, "onopennamespace", {
+					C(e, "onopennamespace", {
 						prefix: t,
 						uri: n.ns[t]
 					});
 				});
 				for (var a = 0, o = e.attribList.length; a < o; a++) {
-					var s = e.attribList[a], c = s[0], l = s[1], u = le(c, !0), d = u.prefix, f = u.local, p = d === "" ? "" : n.ns[d] || "", m = {
+					var s = e.attribList[a], c = s[0], l = s[1], u = O(c, !0), d = u.prefix, f = u.local, p = d === "" ? "" : n.ns[d] || "", m = {
 						name: c,
 						value: l,
 						prefix: d,
 						local: f,
 						uri: p
 					};
-					d && d !== "xmlns" && !p && (k(e, "Unbound namespace prefix: " + JSON.stringify(d)), m.uri = d), e.tag.attributes[c] = m, E(e, "onattribute", m);
+					d && d !== "xmlns" && !p && (D(e, "Unbound namespace prefix: " + JSON.stringify(d)), m.uri = d), e.tag.attributes[c] = m, C(e, "onattribute", m);
 				}
 				e.attribList.length = 0;
 			}
-			e.tag.isSelfClosing = !!t, e.sawRoot = !0, e.tags.push(e.tag), E(e, "onopentag", e.tag), t || (e.state = !e.noscript && e.tagName.toLowerCase() === "script" ? C.SCRIPT : C.TEXT, e.tag = null, e.tagName = ""), e.attribName = e.attribValue = "", e.attribList.length = 0;
+			e.tag.isSelfClosing = !!t, e.sawRoot = !0, e.tags.push(e.tag), C(e, "onopentag", e.tag), t || (e.state = !e.noscript && e.tagName.toLowerCase() === "script" ? b.SCRIPT : b.TEXT, e.tag = null, e.tagName = ""), e.attribName = e.attribValue = "", e.attribList.length = 0;
 		}
-		function fe(e) {
-			if (!e.tagName) k(e, "Weird empty close tag."), e.textNode += "</>", e.state = C.TEXT;
+		function ce(e) {
+			if (!e.tagName) D(e, "Weird empty close tag."), e.textNode += "</>", e.state = b.TEXT;
 			else {
 				if (e.script) {
 					if (e.tagName !== "script") {
-						e.script += "</" + e.tagName + ">", e.tagName = "", e.state = C.SCRIPT;
+						e.script += "</" + e.tagName + ">", e.tagName = "", e.state = b.SCRIPT;
 						return;
 					}
-					E(e, "onscript", e.script), e.script = "";
+					C(e, "onscript", e.script), e.script = "";
 				}
 				var t = e.tags.length, n = e.tagName;
 				e.strict || (n = n[e.looseCase]());
-				for (var r = n; t-- && e.tags[t].name !== r;) k(e, "Unexpected close tag");
-				if (t < 0) k(e, "Unmatched closing tag: " + e.tagName), e.textNode += "</" + e.tagName + ">", e.state = C.TEXT;
+				for (var r = n; t-- && e.tags[t].name !== r;) D(e, "Unexpected close tag");
+				if (t < 0) D(e, "Unmatched closing tag: " + e.tagName), e.textNode += "</" + e.tagName + ">", e.state = b.TEXT;
 				else {
 					e.tagName = n;
 					for (var i = e.tags.length; i-- > t;) {
 						var a = e.tag = e.tags.pop();
-						e.tagName = e.tag.name, E(e, "onclosetag", e.tagName);
+						e.tagName = e.tag.name, C(e, "onclosetag", e.tagName);
 						var o = {};
 						for (var s in a.ns) o[s] = a.ns[s];
 						var c = e.tags[e.tags.length - 1] || e;
 						e.opt.xmlns && a.ns !== c.ns && Object.keys(a.ns).forEach(function(t) {
-							E(e, "onclosenamespace", {
+							C(e, "onclosenamespace", {
 								prefix: t,
 								uri: a.ns[t]
 							});
 						});
 					}
-					t === 0 && (e.closedRoot = !0), e.tagName = e.attribValue = e.attribName = "", e.attribList.length = 0, e.state = C.TEXT;
+					t === 0 && (e.closedRoot = !0), e.tagName = e.attribValue = e.attribName = "", e.attribList.length = 0, e.state = b.TEXT;
 				}
 			}
 		}
-		function pe(e) {
+		function le(e) {
 			var t = e.entity, n = t.toLowerCase(), r, i = "";
-			return e.ENTITIES[t] ? e.ENTITIES[t] : e.ENTITIES[n] ? e.ENTITIES[n] : (t = n, t.charAt(0) === "#" && (t.charAt(1) === "x" ? (t = t.slice(2), r = parseInt(t, 16), i = r.toString(16)) : (t = t.slice(1), r = parseInt(t, 10), i = r.toString(10))), t = t.replace(/^0+/, ""), isNaN(r) || i.toLowerCase() !== t || r < 0 || r > 1114111 || !me(r) ? (k(e, "Invalid character entity"), "&" + e.entity + ";") : String.fromCodePoint(r));
+			return e.ENTITIES[t] ? e.ENTITIES[t] : e.ENTITIES[n] ? e.ENTITIES[n] : ((t = n).charAt(0) === "#" && (t.charAt(1) === "x" ? (t = t.slice(2), r = parseInt(t, 16), i = r.toString(16)) : (t = t.slice(1), r = parseInt(t, 10), i = r.toString(10))), t = t.replace(/^0+/, ""), isNaN(r) || i.toLowerCase() !== t || r < 0 || r > 1114111 || !ue(r) ? (D(e, "Invalid character entity"), "&" + e.entity + ";") : String.fromCodePoint(r));
 		}
-		function me(e) {
+		function ue(e) {
 			return e === 9 || e === 10 || e === 13 || e >= 32 && e <= 55295 || e >= 57344 && e <= 65533 || e >= 65536 && e <= 1114111;
 		}
-		function A(e, t) {
-			t === "<" ? (e.state = C.OPEN_WAKA, e.startTagPosition = e.position) : v(t) || (k(e, "Non-whitespace before first tag."), e.textNode = t, e.state = C.TEXT);
+		function de(e, t) {
+			t === "<" ? (e.state = b.OPEN_WAKA, e.startTagPosition = e.position) : g(t) || (D(e, "Non-whitespace before first tag."), e.textNode = t, e.state = b.TEXT);
 		}
-		function he(e, t) {
+		function et(e, t) {
 			var n = "";
 			return t < e.length && (n = e.charAt(t)), n;
-		}
-		function ge(t) {
-			var n = this;
-			if (this.error) throw this.error;
-			if (n.closed) return O(n, "Cannot write after close. Assign an onready handler.");
-			if (t === null) return se(n);
-			typeof t == "object" && (t = t.toString());
-			for (var i = 0, a = ""; a = he(t, i++), n.c = a, a;) switch (n.trackPosition && (n.position++, a === "\n" ? (n.line++, n.column = 0) : n.column++), n.state) {
-				case C.BEGIN:
-					if (n.state = C.BEGIN_WHITESPACE, a === "\ufeff") continue;
-					A(n, a);
-					continue;
-				case C.BEGIN_WHITESPACE:
-					A(n, a);
-					continue;
-				case C.TEXT:
-					if (n.sawRoot && !n.closedRoot) {
-						for (var o = i - 1; a && a !== "<" && a !== "&";) a = he(t, i++), a && n.trackPosition && (n.position++, a === "\n" ? (n.line++, n.column = 0) : n.column++);
-						n.textNode += t.substring(o, i - 1);
-					}
-					a === "<" && !(n.sawRoot && n.closedRoot && !n.strict) ? (n.state = C.OPEN_WAKA, n.startTagPosition = n.position) : (v(a) || n.sawRoot && !n.closedRoot || k(n, "Text data outside of root node."), a === "&" ? n.state = C.TEXT_ENTITY : n.textNode += a);
-					continue;
-				case C.SCRIPT:
-					a === "<" ? n.state = C.SCRIPT_ENDING : n.script += a;
-					continue;
-				case C.SCRIPT_ENDING:
-					a === "/" ? n.state = C.CLOSE_TAG : (n.script += "<" + a, n.state = C.SCRIPT);
-					continue;
-				case C.OPEN_WAKA:
-					if (a === "!") n.state = C.SGML_DECL, n.sgmlDecl = "";
-					else if (!v(a)) {
-						if (x(ee, a)) n.state = C.OPEN_TAG, n.tagName = a;
-						else if (a === "/") n.state = C.CLOSE_TAG, n.tagName = "";
-						else if (a === "?") n.state = C.PROC_INST, n.procInstName = n.procInstBody = "";
-						else {
-							if (k(n, "Unencoded <"), n.startTagPosition + 1 < n.position) {
-								var s = n.position - n.startTagPosition;
-								a = Array(s).join(" ") + a;
-							}
-							n.textNode += "<" + a, n.state = C.TEXT;
-						}
-					}
-					continue;
-				case C.SGML_DECL:
-					if (n.sgmlDecl + a === "--") {
-						n.state = C.COMMENT, n.comment = "", n.sgmlDecl = "";
-						continue;
-					}
-					n.doctype && n.doctype !== !0 && n.sgmlDecl ? (n.state = C.DOCTYPE_DTD, n.doctype += "<!" + n.sgmlDecl + a, n.sgmlDecl = "") : d.test(n.sgmlDecl + a) ? (E(n, "onopencdata"), n.state = C.CDATA, n.sgmlDecl = "", n.cdata = "") : f.test(n.sgmlDecl + a) ? (n.state = C.DOCTYPE, (n.doctype || n.sawRoot) && k(n, "Inappropriately located doctype declaration"), n.doctype = "", n.sgmlDecl = "") : a === ">" ? (E(n, "onsgmldeclaration", n.sgmlDecl), n.sgmlDecl = "", n.state = C.TEXT) : (y(a) && (n.state = C.SGML_DECL_QUOTED), n.sgmlDecl += a);
-					continue;
-				case C.SGML_DECL_QUOTED:
-					a === n.q && (n.state = C.SGML_DECL, n.q = ""), n.sgmlDecl += a;
-					continue;
-				case C.DOCTYPE:
-					a === ">" ? (n.state = C.TEXT, E(n, "ondoctype", n.doctype), n.doctype = !0) : (n.doctype += a, a === "[" ? n.state = C.DOCTYPE_DTD : y(a) && (n.state = C.DOCTYPE_QUOTED, n.q = a));
-					continue;
-				case C.DOCTYPE_QUOTED:
-					n.doctype += a, a === n.q && (n.q = "", n.state = C.DOCTYPE);
-					continue;
-				case C.DOCTYPE_DTD:
-					a === "]" ? (n.doctype += a, n.state = C.DOCTYPE) : a === "<" ? (n.state = C.OPEN_WAKA, n.startTagPosition = n.position) : y(a) ? (n.doctype += a, n.state = C.DOCTYPE_DTD_QUOTED, n.q = a) : n.doctype += a;
-					continue;
-				case C.DOCTYPE_DTD_QUOTED:
-					n.doctype += a, a === n.q && (n.state = C.DOCTYPE_DTD, n.q = "");
-					continue;
-				case C.COMMENT:
-					a === "-" ? n.state = C.COMMENT_ENDING : n.comment += a;
-					continue;
-				case C.COMMENT_ENDING:
-					a === "-" ? (n.state = C.COMMENT_ENDED, n.comment = oe(n.opt, n.comment), n.comment && E(n, "oncomment", n.comment), n.comment = "") : (n.comment += "-" + a, n.state = C.COMMENT);
-					continue;
-				case C.COMMENT_ENDED:
-					a === ">" ? n.state = n.doctype && n.doctype !== !0 ? C.DOCTYPE_DTD : C.TEXT : (k(n, "Malformed comment"), n.comment += "--" + a, n.state = C.COMMENT);
-					continue;
-				case C.CDATA:
-					for (var o = i - 1; a && a !== "]";) a = he(t, i++), a && n.trackPosition && (n.position++, a === "\n" ? (n.line++, n.column = 0) : n.column++);
-					n.cdata += t.substring(o, i - 1), a === "]" && (n.state = C.CDATA_ENDING);
-					continue;
-				case C.CDATA_ENDING:
-					a === "]" ? n.state = C.CDATA_ENDING_2 : (n.cdata += "]" + a, n.state = C.CDATA);
-					continue;
-				case C.CDATA_ENDING_2:
-					a === ">" ? (n.cdata && E(n, "oncdata", n.cdata), E(n, "onclosecdata"), n.cdata = "", n.state = C.TEXT) : a === "]" ? n.cdata += "]" : (n.cdata += "]]" + a, n.state = C.CDATA);
-					continue;
-				case C.PROC_INST:
-					a === "?" ? n.state = C.PROC_INST_ENDING : v(a) ? n.state = C.PROC_INST_BODY : n.procInstName += a;
-					continue;
-				case C.PROC_INST_BODY:
-					if (!n.procInstBody && v(a)) continue;
-					a === "?" ? n.state = C.PROC_INST_ENDING : n.procInstBody += a;
-					continue;
-				case C.PROC_INST_ENDING:
-					if (a === ">") {
-						let e = {
-							name: n.procInstName,
-							body: n.procInstBody
-						};
-						ae(n, e), E(n, "onprocessinginstruction", e), n.procInstName = n.procInstBody = "", n.state = C.TEXT;
-					} else n.procInstBody += "?" + a, n.state = C.PROC_INST_BODY;
-					continue;
-				case C.OPEN_TAG:
-					x(g, a) ? n.tagName += a : (ce(n), a === ">" ? de(n) : a === "/" ? n.state = C.OPEN_TAG_SLASH : (v(a) || k(n, "Invalid character in tag name"), n.state = C.ATTRIB));
-					continue;
-				case C.OPEN_TAG_SLASH:
-					a === ">" ? (de(n, !0), fe(n)) : (k(n, "Forward-slash in opening tag not followed by >"), n.state = C.ATTRIB);
-					continue;
-				case C.ATTRIB:
-					if (v(a)) continue;
-					a === ">" ? de(n) : a === "/" ? n.state = C.OPEN_TAG_SLASH : x(ee, a) ? (n.attribName = a, n.attribValue = "", n.state = C.ATTRIB_NAME) : k(n, "Invalid attribute name");
-					continue;
-				case C.ATTRIB_NAME:
-					a === "=" ? n.state = C.ATTRIB_VALUE : a === ">" ? (k(n, "Attribute without value"), n.attribValue = n.attribName, ue(n), de(n)) : v(a) ? n.state = C.ATTRIB_NAME_SAW_WHITE : x(g, a) ? n.attribName += a : k(n, "Invalid attribute name");
-					continue;
-				case C.ATTRIB_NAME_SAW_WHITE:
-					if (a === "=") n.state = C.ATTRIB_VALUE;
-					else if (v(a)) continue;
-					else k(n, "Attribute without value"), n.tag.attributes[n.attribName] = "", n.attribValue = "", E(n, "onattribute", {
-						name: n.attribName,
-						value: ""
-					}), n.attribName = "", a === ">" ? de(n) : x(ee, a) ? (n.attribName = a, n.state = C.ATTRIB_NAME) : (k(n, "Invalid attribute name"), n.state = C.ATTRIB);
-					continue;
-				case C.ATTRIB_VALUE:
-					if (v(a)) continue;
-					y(a) ? (n.q = a, n.state = C.ATTRIB_VALUE_QUOTED) : (n.opt.unquotedAttributeValues || O(n, "Unquoted attribute value"), n.state = C.ATTRIB_VALUE_UNQUOTED, n.attribValue = a);
-					continue;
-				case C.ATTRIB_VALUE_QUOTED:
-					if (a !== n.q) {
-						a === "&" ? n.state = C.ATTRIB_VALUE_ENTITY_Q : n.attribValue += a;
-						continue;
-					}
-					ue(n), n.q = "", n.state = C.ATTRIB_VALUE_CLOSED;
-					continue;
-				case C.ATTRIB_VALUE_CLOSED:
-					v(a) ? n.state = C.ATTRIB : a === ">" ? de(n) : a === "/" ? n.state = C.OPEN_TAG_SLASH : x(ee, a) ? (k(n, "No whitespace between attributes"), n.attribName = a, n.attribValue = "", n.state = C.ATTRIB_NAME) : k(n, "Invalid attribute name");
-					continue;
-				case C.ATTRIB_VALUE_UNQUOTED:
-					if (!b(a)) {
-						a === "&" ? n.state = C.ATTRIB_VALUE_ENTITY_U : n.attribValue += a;
-						continue;
-					}
-					ue(n), a === ">" ? de(n) : n.state = C.ATTRIB;
-					continue;
-				case C.CLOSE_TAG:
-					if (n.tagName) a === ">" ? fe(n) : x(g, a) ? n.tagName += a : n.script ? (n.script += "</" + n.tagName + a, n.tagName = "", n.state = C.SCRIPT) : (v(a) || k(n, "Invalid tagname in closing tag"), n.state = C.CLOSE_TAG_SAW_WHITE);
-					else {
-						if (v(a)) continue;
-						S(ee, a) ? n.script ? (n.script += "</" + a, n.state = C.SCRIPT) : k(n, "Invalid tagname in closing tag.") : n.tagName = a;
-					}
-					continue;
-				case C.CLOSE_TAG_SAW_WHITE:
-					if (v(a)) continue;
-					a === ">" ? fe(n) : k(n, "Invalid characters in closing tag");
-					continue;
-				case C.TEXT_ENTITY:
-				case C.ATTRIB_VALUE_ENTITY_Q:
-				case C.ATTRIB_VALUE_ENTITY_U:
-					var c, l;
-					switch (n.state) {
-						case C.TEXT_ENTITY:
-							c = C.TEXT, l = "textNode";
-							break;
-						case C.ATTRIB_VALUE_ENTITY_Q:
-							c = C.ATTRIB_VALUE_QUOTED, l = "attribValue";
-							break;
-						case C.ATTRIB_VALUE_ENTITY_U: c = C.ATTRIB_VALUE_UNQUOTED, l = "attribValue";
-					}
-					if (a === ";") {
-						var u = pe(n);
-						n.opt.unparsedEntities && !Object.values(e.XML_ENTITIES).includes(u) ? ((n.entityCount += 1) > n.opt.maxEntityCount && O(n, "Parsed entity count exceeds max entity count"), (n.entityDepth += 1) > n.opt.maxEntityDepth && O(n, "Parsed entity depth exceeds max entity depth"), n.entity = "", n.state = c, n.write(u), --n.entityDepth) : (n[l] += u, n.entity = "", n.state = c);
-					} else x(n.entity.length ? te : _, a) ? n.entity += a : (k(n, "Invalid character in entity name"), n[l] += "&" + n.entity + a, n.entity = "", n.state = c);
-					continue;
-				default: throw Error(n, "Unknown state: " + n.state);
-			}
-			return n.position >= n.bufferCheckPosition && r(n), n;
 		}
 		/* istanbul ignore next */
 		String.fromCodePoint || (function() {
 			var e = String.fromCharCode, t = Math.floor, n = function() {
-				var n = 16384, r = [], i, a, o = -1, s = arguments.length;
-				if (!s) return "";
-				for (var c = ""; ++o < s;) {
-					var l = Number(arguments[o]);
-					if (!isFinite(l) || l < 0 || l > 1114111 || t(l) !== l) throw RangeError("Invalid code point: " + l);
-					l <= 65535 ? r.push(l) : (l -= 65536, i = (l >> 10) + 55296, a = l % 1024 + 56320, r.push(i, a)), (o + 1 === s || r.length > n) && (c += e.apply(null, r), r.length = 0);
+				var n = [], r, i, a = -1, o = arguments.length;
+				if (!o) return "";
+				for (var s = ""; ++a < o;) {
+					var c = Number(arguments[a]);
+					if (!isFinite(c) || c < 0 || c > 1114111 || t(c) !== c) throw RangeError("Invalid code point: " + c);
+					c <= 65535 ? n.push(c) : (c -= 65536, r = (c >> 10) + 55296, i = c % 1024 + 56320, n.push(r, i)), (a + 1 === o || n.length > 16384) && (s += e.apply(null, n), n.length = 0);
 				}
-				return c;
+				return s;
 			};
 			/* istanbul ignore next */
 			Object.defineProperty ? Object.defineProperty(String, "fromCodePoint", {
@@ -1686,7 +1669,7 @@ var Ge = /* @__PURE__ */ t(((e, t) => {
 			}) : String.fromCodePoint = n;
 		})();
 	})(e === void 0 ? n.sax = {} : e);
-})))(), 1), qe = {
+})))(), 1), R = {
 	"http://www.w3.org/2000/svg": {
 		ext: "svg",
 		mime: "image/svg+xml"
@@ -1703,7 +1686,7 @@ var Ge = /* @__PURE__ */ t(((e, t) => {
 		ext: "gml",
 		mime: "application/gml+xml"
 	}
-}, Je = {
+}, lr = {
 	rss: {
 		ext: "rss",
 		mime: "application/rss+xml"
@@ -1716,12 +1699,12 @@ var Ge = /* @__PURE__ */ t(((e, t) => {
 		ext: "svg",
 		mime: "image/svg+xml"
 	}
-}, Ye = class {
+}, ur = class {
 	constructor(e) {
-		this.options = e ?? {}, this.firstTag = !0, this.onEnd = !1, this.parser = Ke.default.parser(!0, { xmlns: !0 }), this.nesting = 0, this.parser.onerror = (e) => {
+		this.options = e ?? {}, this.firstTag = !0, this.onEnd = !1, this.parser = cr.default.parser(!0, { xmlns: !0 }), this.nesting = 0, this.parser.onerror = (e) => {
 			e.message.startsWith("Invalid character entity") || (this.fileType = void 0, this.onEnd = !0);
 		}, this.parser.onopentag = (e) => {
-			++this.nesting, this.firstTag && !this.onEnd && (this.firstTag = !1, e.uri ? this.fileType = qe[e.uri] : e.name && (this.fileType = Je[e.name.toLowerCase()]), this.fileType && !this.options.fullScan && (this.onEnd = !0));
+			++this.nesting, this.firstTag && !this.onEnd && (this.firstTag = !1, e.uri ? this.fileType = R[e.uri] : e.name && (this.fileType = lr[e.name.toLowerCase()]), this.fileType && !this.options.fullScan && (this.onEnd = !0));
 		}, this.parser.onclosetag = () => {
 			--this.nesting;
 		};
@@ -1737,10 +1720,10 @@ var Ge = /* @__PURE__ */ t(((e, t) => {
 	}
 };
 // node_modules/is-svg/index.js
-function Xe(e, { validate: t = !0 } = {}) {
+function dr(e, { validate: t = !0 } = {}) {
 	if (typeof e != "string") throw TypeError(`Expected a \`string\`, got \`${typeof e}\``);
-	if (e = e.trim(), e.length === 0) return !1;
-	let n = new Ye({ fullScan: t });
+	if ((e = e.trim()).length === 0) return !1;
+	let n = new ur({ fullScan: t });
 	if (t) {
 		if (n.write(e), !n.isValid()) return !1;
 	} else {
@@ -1750,10 +1733,10 @@ function Xe(e, { validate: t = !0 } = {}) {
 	return n.fileType?.ext === "svg";
 }
 // node_modules/@nextcloud/files/dist/ui/navigation/view.mjs
-var Ze = class {
+var ei = class {
 	_view;
 	constructor(e) {
-		Qe(e), this._view = e;
+		ti(e), this._view = e;
 	}
 	get id() {
 		return this._view.id;
@@ -1819,21 +1802,21 @@ var Ze = class {
 		return this._view.loadChildViews;
 	}
 };
-function Qe(e) {
-	if (!e.icon || typeof e.icon != "string" || !Xe(e.icon)) throw Error("View icon is required and must be a valid svg string");
+function ti(e) {
+	if (!e.icon || typeof e.icon != "string" || !dr(e.icon)) throw Error("View icon is required and must be a valid svg string");
 	if (!e.id || typeof e.id != "string") throw Error("View id is required and must be a string");
 	if (!e.getContents || typeof e.getContents != "function") throw Error("View getContents is required and must be a function");
 	if (!e.name || typeof e.name != "string") throw Error("View name is required and must be a string");
-	if (l(e, "caption", "string"), l(e, "columns", "array"), l(e, "defaultSortKey", "string"), l(e, "emptyCaption", "string"), l(e, "emptyTitle", "string"), l(e, "emptyView", "function"), l(e, "expanded", "boolean"), l(e, "hidden", "boolean"), l(e, "loadChildViews", "function"), l(e, "order", "number"), l(e, "params", "object"), l(e, "parent", "string"), l(e, "sticky", "boolean"), e.columns && (e.columns.forEach(We), e.columns.reduce((e, t) => e.add(t.id), /* @__PURE__ */ new Set()).size !== e.columns.length)) throw Error("View columns must have unique ids");
+	if (l(e, "caption", "string"), l(e, "columns", "array"), l(e, "defaultSortKey", "string"), l(e, "emptyCaption", "string"), l(e, "emptyTitle", "string"), l(e, "emptyView", "function"), l(e, "expanded", "boolean"), l(e, "hidden", "boolean"), l(e, "loadChildViews", "function"), l(e, "order", "number"), l(e, "params", "object"), l(e, "parent", "string"), l(e, "sticky", "boolean"), e.columns && (e.columns.forEach(or), e.columns.reduce((e, t) => e.add(t.id), /* @__PURE__ */ new Set()).size !== e.columns.length)) throw Error("View columns must have unique ids");
 }
 // node_modules/@nextcloud/files/dist/ui/navigation/navigation.mjs
-var $e = class extends te {
+var ni = class extends ne {
 	_views = [];
 	_currentView = null;
 	register(...e) {
 		for (let t of e) {
 			if (this._views.find((e) => e.id === t.id)) throw Error(`IView id ${t.id} is already registered`);
-			Qe(t);
+			ti(t);
 		}
 		this._views.push(...e), this.dispatchTypedEvent("update", new CustomEvent("update"));
 	}
@@ -1858,11 +1841,11 @@ var $e = class extends te {
 		return this._views;
 	}
 };
-function z() {
-	return v.navigation ??= new $e(), v.navigation;
+function ri() {
+	return _.navigation ??= new ni(), _.navigation;
 }
 // node_modules/@nextcloud/initial-state/dist/index.js
-function et(e, t, n) {
+function ii(e, t, n) {
 	let r = `#initial-state-${e}-${t}`;
 	if (window._nc_initial_state?.has(r)) return window._nc_initial_state.get(r);
 	window._nc_initial_state || (window._nc_initial_state = /* @__PURE__ */ new Map());
@@ -1884,19 +1867,19 @@ function et(e, t, n) {
 	}
 }
 // node_modules/@nextcloud/capabilities/dist/index.mjs
-function tt() {
+function ai() {
 	try {
-		return et("core", "capabilities");
+		return ii("core", "capabilities");
 	} catch {
 		return console.debug("Could not find capabilities initial state fall back to _oc_capabilities"), "_oc_capabilities" in window ? window._oc_capabilities : {};
 	}
 }
 // node_modules/@nextcloud/files/dist/utils/filename-validation.mjs
-var nt = Object.freeze({
+var oi = Object.freeze({
 	ReservedName: "reserved name",
 	Character: "character",
 	Extension: "extension"
-}), rt = class extends Error {
+}), z = class extends Error {
 	constructor(e) {
 		super(`Invalid ${e.reason} '${e.segment}' in filename '${e.filename}'`, { cause: e });
 	}
@@ -1910,41 +1893,41 @@ var nt = Object.freeze({
 		return this.cause.segment;
 	}
 };
-function it(e) {
-	let t = tt().files, n = t.forbidden_filename_characters ?? ["/", "\\"];
-	for (let t of n) if (e.includes(t)) throw new rt({
+function si(e) {
+	let t = ai().files, n = t.forbidden_filename_characters ?? ["/", "\\"];
+	for (let t of n) if (e.includes(t)) throw new z({
 		segment: t,
-		reason: nt.Character,
+		reason: oi.Character,
 		filename: e
 	});
-	if (e = e.toLocaleLowerCase(), (t.forbidden_filenames ?? [".htaccess"]).includes(e)) throw new rt({
+	if (e = e.toLocaleLowerCase(), (t.forbidden_filenames ?? [".htaccess"]).includes(e)) throw new z({
 		filename: e,
 		segment: e,
-		reason: nt.ReservedName
+		reason: oi.ReservedName
 	});
 	let r = e.indexOf(".", 1), i = e.substring(0, r === -1 ? void 0 : r);
-	if ((t.forbidden_filename_basenames ?? []).includes(i)) throw new rt({
+	if ((t.forbidden_filename_basenames ?? []).includes(i)) throw new z({
 		filename: e,
 		segment: i,
-		reason: nt.ReservedName
+		reason: oi.ReservedName
 	});
 	let a = t.forbidden_filename_extensions ?? [];
-	for (let t of a) if (e.length > t.length && e.endsWith(t)) throw new rt({
+	for (let t of a) if (e.length > t.length && e.endsWith(t)) throw new z({
 		segment: t,
-		reason: nt.Extension,
+		reason: oi.Extension,
 		filename: e
 	});
 }
 // node_modules/dompurify/dist/purify.es.mjs
-function at(e, t) {
+function ci(e, t) {
 	this.v = e, this.k = t;
 }
-function ot(e, t) {
+function li(e, t) {
 	(t == null || t > e.length) && (t = e.length);
 	for (var n = 0, r = Array(t); n < t; n++) r[n] = e[n];
 	return r;
 }
-function st(e, t) {
+function ui(e, t) {
 	var n = e == null ? null : typeof Symbol < "u" && e[Symbol.iterator] || e["@@iterator"];
 	if (Array.isArray(e) && (n == null || n === (typeof Symbol < "u" && [][Symbol.iterator]) || n === []["@@iterator"])) return e;
 	if (n != null) {
@@ -1966,24 +1949,23 @@ function st(e, t) {
 		return s;
 	}
 }
-function ct() {
-	throw TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+function di(e, t) {
+	return ui(e, t) || ea(e, t) || function() {
+		throw TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+	}();
 }
-function lt(e, t) {
-	return st(e, t) || ut(e, t) || ct();
-}
-function ut(e, t) {
+function ea(e, t) {
 	if (e) {
-		if (typeof e == "string") return ot(e, t);
+		if (typeof e == "string") return li(e, t);
 		var n = {}.toString.call(e).slice(8, -1);
-		return n === "Object" && e.constructor && (n = e.constructor.name), n === "Map" || n === "Set" ? Array.from(e) : n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n) ? ot(e, t) : void 0;
+		return n === "Object" && e.constructor && (n = e.constructor.name), n === "Map" || n === "Set" ? Array.from(e) : n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n) ? li(e, t) : void 0;
 	}
 }
-function dt(e) {
+function ta(e) {
 	var t, n;
 	function r(t, n) {
 		try {
-			var a = e[t](n), o = a.value, s = o instanceof at;
+			var a = e[t](n), o = a.value, s = o instanceof ci;
 			Promise.resolve(s ? o.v : o).then(function(n) {
 				if (s) {
 					var c = t === "return" && o.k ? t : "next";
@@ -2017,124 +1999,123 @@ function dt(e) {
 		});
 	}, typeof e.return != "function" && (this.return = void 0);
 }
-dt.prototype[typeof Symbol == "function" && Symbol.asyncIterator || "@@asyncIterator"] = function() {
+ta.prototype[typeof Symbol == "function" && Symbol.asyncIterator || "@@asyncIterator"] = function() {
 	return this;
-}, dt.prototype.next = function(e) {
+}, ta.prototype.next = function(e) {
 	return this._invoke("next", e);
-}, dt.prototype.throw = function(e) {
+}, ta.prototype.throw = function(e) {
 	return this._invoke("throw", e);
-}, dt.prototype.return = function(e) {
+}, ta.prototype.return = function(e) {
 	return this._invoke("return", e);
 };
-var ft = Object.entries, B = Object.keys, pt = Object.setPrototypeOf, mt = Object.isFrozen, ht = Object.getPrototypeOf, gt = Object.getOwnPropertyDescriptor, V = Object.freeze, H = Object.seal, _t = Object.create, vt = typeof Reflect < "u" && Reflect, yt = vt.apply, bt = vt.construct;
-V ||= function(e) {
+var na = Object.entries, ra = Object.keys, ia = Object.setPrototypeOf, aa = Object.isFrozen, oa = Object.getPrototypeOf, sa = Object.getOwnPropertyDescriptor, B = Object.freeze, V = Object.seal, ca = Object.create, H = typeof Reflect < "u" && Reflect, la = H.apply, ua = H.construct;
+B ||= function(e) {
 	return e;
-}, H ||= function(e) {
+}, V ||= function(e) {
 	return e;
-}, yt ||= function(e, t) {
+}, la ||= function(e, t) {
 	var n = [...arguments].slice(2);
 	return e.apply(t, n);
-}, bt ||= function(e) {
+}, ua ||= function(e) {
 	return new e(...[...arguments].slice(1));
 };
-var U = J(Array.prototype.forEach), xt = J(Array.prototype.lastIndexOf), St = J(Array.prototype.pop), Ct = J(Array.prototype.push), wt = J(Array.prototype.slice), Tt = J(Array.prototype.splice), Et = Array.isArray, Dt = Gt(Set), Ot = J(Set.prototype.add), kt = J(Set.prototype.has), At = J(Set.prototype.delete), jt = Gt(Map), Mt = J(Map.prototype.get), Nt = J(Map.prototype.set), Pt = J(String.prototype.toLowerCase), Ft = J(String.prototype.toString), It = J(String.prototype.match), Lt = J(String.prototype.replace), Rt = J(String.prototype.indexOf), zt = J(String.prototype.trim), Bt = J(Number.prototype.toString), Vt = J(Boolean.prototype.toString), Ht = typeof BigInt > "u" ? null : J(BigInt.prototype.toString), Ut = typeof Symbol > "u" ? null : J(Symbol.prototype.toString), W = J(Object.prototype.hasOwnProperty), G = J(Object.prototype.toString), Wt = RegExp.prototype.test, K = function(e, t) {
-	return e instanceof RegExp && (e.lastIndex = 0), yt(Wt, e, [t]);
-}, q = Gt(TypeError);
-function J(e) {
+var U = q(Array.prototype.forEach), da = q(Array.prototype.lastIndexOf), eo = q(Array.prototype.pop), to = q(Array.prototype.push), no = q(Array.prototype.slice), ro = q(Array.prototype.splice), io = Array.isArray, ao = tc(Set), oo = q(Set.prototype.add), so = q(Set.prototype.has), co = q(Set.prototype.delete), lo = tc(Map), uo = q(Map.prototype.get), es = q(Map.prototype.set), ts = q(String.prototype.toLowerCase), ns = q(String.prototype.toString), rs = q(String.prototype.match), is = q(String.prototype.replace), as = q(String.prototype.indexOf), os = q(String.prototype.trim), ss = q(Number.prototype.toString), cs = q(Boolean.prototype.toString), ls = typeof BigInt > "u" ? null : q(BigInt.prototype.toString), us = typeof Symbol > "u" ? null : q(Symbol.prototype.toString), W = q(Object.prototype.hasOwnProperty), ds = q(Object.prototype.toString), ec = RegExp.prototype.test, G = function(e, t) {
+	return e instanceof RegExp && (e.lastIndex = 0), la(ec, e, [t]);
+}, K = tc(TypeError);
+function q(e) {
 	return function(t) {
 		var n = [...arguments].slice(1);
-		return yt(e, t, n);
+		return la(e, t, n);
 	};
 }
-function Gt(e) {
+function tc(e) {
 	return function() {
-		return bt(e, [...arguments]);
+		return ua(e, [...arguments]);
 	};
 }
-function Y(e, t) {
-	let n = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : Pt;
-	if (pt && pt(e, null), !Et(t)) return e;
+function J(e, t) {
+	let n = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : ts;
+	if (ia && ia(e, null), !io(t)) return e;
 	let r = t.length;
 	for (; r--;) {
 		let i = t[r];
 		if (typeof i == "string") {
 			let e = n(i);
-			e !== i && (mt(t) || (t[r] = e), i = e);
+			e !== i && (aa(t) || (t[r] = e), i = e);
 		}
 		e[i] = !0;
 	}
 	return e;
 }
-function Kt(e) {
+function nc(e) {
 	for (let t = 0; t < e.length; t++) W(e, t) || (e[t] = null);
 	return e;
 }
-function qt(e) {
-	let t = _t(null);
-	for (let r of ft(e)) {
-		var n = lt(r, 2);
+function rc(e) {
+	let t = ca(null);
+	for (let r of na(e)) {
+		var n = di(r, 2);
 		let i = n[0], a = n[1];
-		W(e, i) && (t[i] = Et(a) ? Kt(a) : a && typeof a == "object" && a.constructor === Object ? qt(a) : a);
+		W(e, i) && (t[i] = io(a) ? nc(a) : a && typeof a == "object" && a.constructor === Object ? rc(a) : a);
 	}
 	return t;
 }
-function Jt(e) {
-	let t = _t(null), n = B(e), r = n.length;
+function ic(e) {
+	let t = ca(null), n = ra(e), r = n.length;
 	for (; r--;) t[n[r]] = e[n[r]];
 	return t;
 }
-function Yt(e) {
+function ac(e) {
 	switch (typeof e) {
 		case "string": return e;
-		case "number": return Bt(e);
-		case "boolean": return Vt(e);
-		case "bigint": return Ht ? Ht(e) : "0";
-		case "symbol": return Ut ? Ut(e) : "Symbol()";
-		case "undefined": return G(e);
+		case "number": return ss(e);
+		case "boolean": return cs(e);
+		case "bigint": return ls ? ls(e) : "0";
+		case "symbol": return us ? us(e) : "Symbol()";
+		case "undefined": return ds(e);
 		case "function":
 		case "object": {
-			if (e === null) return G(e);
-			let t = e, n = X(t, "toString");
+			if (e === null) return ds(e);
+			let t = e, n = Y(t, "toString");
 			if (typeof n == "function") {
 				let e = n(t);
-				return typeof e == "string" ? e : G(e);
+				return typeof e == "string" ? e : ds(e);
 			}
-			return G(e);
+			return ds(e);
 		}
-		default: return G(e);
+		default: return ds(e);
 	}
 }
-function X(e, t) {
+function Y(e, t) {
 	for (; e !== null;) {
-		let n = gt(e, t);
+		let n = sa(e, t);
 		if (n) {
-			if (n.get) return J(n.get);
-			if (typeof n.value == "function") return J(n.value);
+			if (n.get) return q(n.get);
+			if (typeof n.value == "function") return q(n.value);
 		}
-		e = ht(e);
+		e = oa(e);
 	}
-	function n() {
+	return function() {
 		return null;
-	}
-	return n;
+	};
 }
-function Xt(e, t) {
+function oc(e, t) {
 	for (; e !== null;) {
-		let n = gt(e, t);
-		if (n) return n.get ? J(n.get) : null;
-		e = ht(e);
+		let n = sa(e, t);
+		if (n) return n.get ? q(n.get) : null;
+		e = oa(e);
 	}
 	return null;
 }
-function Zt(e) {
+function sc(e) {
 	if (!e) return !1;
 	try {
-		return K(e, ""), !0;
+		return G(e, ""), !0;
 	} catch {
 		return !1;
 	}
 }
-var Qt = V(/* @__PURE__ */ "a.abbr.acronym.address.area.article.aside.audio.b.bdi.bdo.big.blink.blockquote.body.br.button.canvas.caption.center.cite.code.col.colgroup.content.data.datalist.dd.decorator.del.details.dfn.dialog.dir.div.dl.dt.element.em.fieldset.figcaption.figure.font.footer.form.h1.h2.h3.h4.h5.h6.head.header.hgroup.hr.html.i.img.input.ins.kbd.label.legend.li.main.map.mark.marquee.menu.menuitem.meter.nav.nobr.ol.optgroup.option.output.p.picture.pre.progress.q.rp.rt.ruby.s.samp.search.section.select.shadow.slot.small.source.spacer.span.strike.strong.style.sub.summary.sup.table.tbody.td.template.textarea.tfoot.th.thead.time.tr.track.tt.u.ul.var.video.wbr".split(".")), $t = V(/* @__PURE__ */ "svg.a.altglyph.altglyphdef.altglyphitem.animatecolor.animatemotion.animatetransform.circle.clippath.defs.desc.ellipse.filter.font.g.glyph.glyphref.hkern.image.line.lineargradient.marker.mask.metadata.mpath.path.pattern.polygon.polyline.radialgradient.rect.stop.style.switch.symbol.text.textpath.title.tref.tspan.view.vkern".split(".")), en = V([
+var cc = B(/* @__PURE__ */ "a.abbr.acronym.address.area.article.aside.audio.b.bdi.bdo.big.blink.blockquote.body.br.button.canvas.caption.center.cite.code.col.colgroup.content.data.datalist.dd.decorator.del.details.dfn.dialog.dir.div.dl.dt.element.em.fieldset.figcaption.figure.font.footer.form.h1.h2.h3.h4.h5.h6.head.header.hgroup.hr.html.i.img.input.ins.kbd.label.legend.li.main.map.mark.marquee.menu.menuitem.meter.nav.nobr.ol.optgroup.option.output.p.picture.pre.progress.q.rp.rt.ruby.s.samp.search.section.select.shadow.slot.small.source.spacer.span.strike.strong.style.sub.summary.sup.table.tbody.td.template.textarea.tfoot.th.thead.time.tr.track.tt.u.ul.var.video.wbr".split(".")), lc = B(/* @__PURE__ */ "svg.a.altglyph.altglyphdef.altglyphitem.animatecolor.animatemotion.animatetransform.circle.clippath.defs.desc.ellipse.filter.font.g.glyph.glyphref.hkern.image.line.lineargradient.marker.mask.metadata.mpath.path.pattern.polygon.polyline.radialgradient.rect.stop.style.switch.symbol.text.textpath.title.tref.tspan.view.vkern".split(".")), uc = B([
 	"feBlend",
 	"feColorMatrix",
 	"feComponentTransfer",
@@ -2160,7 +2141,7 @@ var Qt = V(/* @__PURE__ */ "a.abbr.acronym.address.area.article.aside.audio.b.bd
 	"feSpotLight",
 	"feTile",
 	"feTurbulence"
-]), tn = V([
+]), dc = B([
 	"animate",
 	"color-profile",
 	"cursor",
@@ -2183,7 +2164,7 @@ var Qt = V(/* @__PURE__ */ "a.abbr.acronym.address.area.article.aside.audio.b.bd
 	"solidcolor",
 	"unknown",
 	"use"
-]), nn = V(/* @__PURE__ */ "math.menclose.merror.mfenced.mfrac.mglyph.mi.mlabeledtr.mmultiscripts.mn.mo.mover.mpadded.mphantom.mroot.mrow.ms.mspace.msqrt.mstyle.msub.msup.msubsup.mtable.mtd.mtext.mtr.munder.munderover.mprescripts".split(".")), rn = V([
+]), el = B(/* @__PURE__ */ "math.menclose.merror.mfenced.mfrac.mglyph.mi.mlabeledtr.mmultiscripts.mn.mo.mover.mpadded.mphantom.mroot.mrow.ms.mspace.msqrt.mstyle.msub.msup.msubsup.mtable.mtd.mtext.mtr.munder.munderover.mprescripts".split(".")), tl = B([
 	"maction",
 	"maligngroup",
 	"malignmark",
@@ -2199,20 +2180,20 @@ var Qt = V(/* @__PURE__ */ "a.abbr.acronym.address.area.article.aside.audio.b.bd
 	"annotation-xml",
 	"mprescripts",
 	"none"
-]), an = V(["#text"]), on = V(/* @__PURE__ */ "accept.action.align.alt.autocapitalize.autocomplete.autopictureinpicture.autoplay.background.bgcolor.border.capture.cellpadding.cellspacing.checked.cite.class.clear.color.cols.colspan.command.commandfor.controls.controlslist.coords.crossorigin.datetime.decoding.default.dir.disabled.disablepictureinpicture.disableremoteplayback.download.draggable.enctype.enterkeyhint.exportparts.face.for.headers.height.hidden.high.href.hreflang.id.inert.inputmode.integrity.ismap.kind.label.lang.list.loading.loop.low.max.maxlength.media.method.min.minlength.multiple.muted.name.nonce.noshade.novalidate.nowrap.open.optimum.part.pattern.placeholder.playsinline.popover.popovertarget.popovertargetaction.poster.preload.pubdate.radiogroup.readonly.rel.required.rev.reversed.role.rows.rowspan.spellcheck.scope.selected.shape.size.sizes.slot.span.srclang.start.src.srcset.step.style.summary.tabindex.title.translate.type.usemap.valign.value.width.wrap.xmlns".split(".")), sn = V(/* @__PURE__ */ "accent-height.accumulate.additive.alignment-baseline.amplitude.ascent.attributename.attributetype.azimuth.basefrequency.baseline-shift.begin.bias.by.class.clip.clippathunits.clip-path.clip-rule.color.color-interpolation.color-interpolation-filters.color-profile.color-rendering.cx.cy.d.dx.dy.diffuseconstant.direction.display.divisor.dominant-baseline.dur.edgemode.elevation.end.exponent.fill.fill-opacity.fill-rule.filter.filterunits.flood-color.flood-opacity.font-family.font-size.font-size-adjust.font-stretch.font-style.font-variant.font-weight.fx.fy.g1.g2.glyph-name.glyphref.gradientunits.gradienttransform.height.href.id.image-rendering.in.in2.intercept.k.k1.k2.k3.k4.kerning.keypoints.keysplines.keytimes.lang.lengthadjust.letter-spacing.kernelmatrix.kernelunitlength.lighting-color.local.marker-end.marker-mid.marker-start.markerheight.markerunits.markerwidth.maskcontentunits.maskunits.max.mask.mask-type.media.method.mode.min.name.numoctaves.offset.operator.opacity.order.orient.orientation.origin.overflow.paint-order.path.pathlength.patterncontentunits.patterntransform.patternunits.pointer-events.points.preservealpha.preserveaspectratio.primitiveunits.r.rx.ry.radius.refx.refy.repeatcount.repeatdur.restart.result.rotate.scale.seed.shape-rendering.slope.specularconstant.specularexponent.spreadmethod.startoffset.stddeviation.stitchtiles.stop-color.stop-opacity.stroke-dasharray.stroke-dashoffset.stroke-linecap.stroke-linejoin.stroke-miterlimit.stroke-opacity.stroke.stroke-width.style.surfacescale.systemlanguage.tabindex.tablevalues.targetx.targety.transform.transform-origin.text-anchor.text-decoration.text-orientation.text-rendering.textlength.type.u1.u2.unicode.values.vector-effect.viewbox.visibility.version.vert-adv-y.vert-origin-x.vert-origin-y.width.word-spacing.wrap.writing-mode.xchannelselector.ychannelselector.x.x1.x2.xmlns.y.y1.y2.z.zoomandpan".split(".")), cn = V(/* @__PURE__ */ "accent.accentunder.align.bevelled.close.columnalign.columnlines.columnspacing.columnspan.denomalign.depth.dir.display.displaystyle.encoding.fence.frame.height.href.id.largeop.length.linethickness.lquote.lspace.mathbackground.mathcolor.mathsize.mathvariant.maxsize.minsize.movablelimits.notation.numalign.open.rowalign.rowlines.rowspacing.rowspan.rspace.rquote.scriptlevel.scriptminsize.scriptsizemultiplier.selection.separator.separators.stretchy.subscriptshift.supscriptshift.symmetric.voffset.width.xmlns".split(".")), ln = V([
+]), nl = B(["#text"]), rl = B(/* @__PURE__ */ "accept.action.align.alt.autocapitalize.autocomplete.autopictureinpicture.autoplay.background.bgcolor.border.capture.cellpadding.cellspacing.checked.cite.class.clear.color.cols.colspan.command.commandfor.controls.controlslist.coords.crossorigin.datetime.decoding.default.dir.disabled.disablepictureinpicture.disableremoteplayback.download.draggable.enctype.enterkeyhint.exportparts.face.for.headers.height.hidden.high.href.hreflang.id.inert.inputmode.integrity.ismap.kind.label.lang.list.loading.loop.low.max.maxlength.media.method.min.minlength.multiple.muted.name.nonce.noshade.novalidate.nowrap.open.optimum.part.pattern.placeholder.playsinline.popover.popovertarget.popovertargetaction.poster.preload.pubdate.radiogroup.readonly.rel.required.rev.reversed.role.rows.rowspan.spellcheck.scope.selected.shape.size.sizes.slot.span.srclang.start.src.srcset.step.style.summary.tabindex.title.translate.type.usemap.valign.value.width.wrap.xmlns".split(".")), il = B(/* @__PURE__ */ "accent-height.accumulate.additive.alignment-baseline.amplitude.ascent.attributename.attributetype.azimuth.basefrequency.baseline-shift.begin.bias.by.class.clip.clippathunits.clip-path.clip-rule.color.color-interpolation.color-interpolation-filters.color-profile.color-rendering.cx.cy.d.dx.dy.diffuseconstant.direction.display.divisor.dominant-baseline.dur.edgemode.elevation.end.exponent.fill.fill-opacity.fill-rule.filter.filterunits.flood-color.flood-opacity.font-family.font-size.font-size-adjust.font-stretch.font-style.font-variant.font-weight.fx.fy.g1.g2.glyph-name.glyphref.gradientunits.gradienttransform.height.href.id.image-rendering.in.in2.intercept.k.k1.k2.k3.k4.kerning.keypoints.keysplines.keytimes.lang.lengthadjust.letter-spacing.kernelmatrix.kernelunitlength.lighting-color.local.marker-end.marker-mid.marker-start.markerheight.markerunits.markerwidth.maskcontentunits.maskunits.max.mask.mask-type.media.method.mode.min.name.numoctaves.offset.operator.opacity.order.orient.orientation.origin.overflow.paint-order.path.pathlength.patterncontentunits.patterntransform.patternunits.pointer-events.points.preservealpha.preserveaspectratio.primitiveunits.r.rx.ry.radius.refx.refy.repeatcount.repeatdur.restart.result.rotate.scale.seed.shape-rendering.slope.specularconstant.specularexponent.spreadmethod.startoffset.stddeviation.stitchtiles.stop-color.stop-opacity.stroke-dasharray.stroke-dashoffset.stroke-linecap.stroke-linejoin.stroke-miterlimit.stroke-opacity.stroke.stroke-width.style.surfacescale.systemlanguage.tabindex.tablevalues.targetx.targety.transform.transform-origin.text-anchor.text-decoration.text-orientation.text-rendering.textlength.type.u1.u2.unicode.values.vector-effect.viewbox.visibility.version.vert-adv-y.vert-origin-x.vert-origin-y.width.word-spacing.wrap.writing-mode.xchannelselector.ychannelselector.x.x1.x2.xmlns.y.y1.y2.z.zoomandpan".split(".")), al = B(/* @__PURE__ */ "accent.accentunder.align.bevelled.close.columnalign.columnlines.columnspacing.columnspan.denomalign.depth.dir.display.displaystyle.encoding.fence.frame.height.href.id.largeop.length.linethickness.lquote.lspace.mathbackground.mathcolor.mathsize.mathvariant.maxsize.minsize.movablelimits.notation.numalign.open.rowalign.rowlines.rowspacing.rowspan.rspace.rquote.scriptlevel.scriptminsize.scriptsizemultiplier.selection.separator.separators.stretchy.subscriptshift.supscriptshift.symmetric.voffset.width.xmlns".split(".")), ol = B([
 	"xlink:href",
 	"xml:id",
 	"xlink:title",
 	"xml:space",
 	"xmlns:xlink"
-]), un = H(/{{[\w\W]*|^[\w\W]*}}/g), dn = H(/<%[\w\W]*|^[\w\W]*%>/g), fn = H(/\${[\w\W]*/g), pn = H(/{{|}}|\${|<%|%>/), mn = H(/[^\t\n\f\r ]/), hn = H(/\u0000/g), gn = H(/^data-[\-\w.\u00B7-\uFFFF]+$/), _n = H(/^aria-[\-\w]+$/), vn = H(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i), yn = H(/^(?:\w+script|data):/i), bn = H(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g), xn = H(/^html$/i), Sn = H(/^[a-z][.\w]*(-[.\w]+)+$/i), Cn = H(/<[/\w!]/g), wn = H(/<[/\w]/g), Tn = H(/<[/\w]|^-?>|--!?>|<!-$/g), En = H(/<\/no(script|embed|frames)/i), Dn = H(/\/>/i), On = H(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i), kn = H(/^[\r\n\t ]+/), Z = {
+]), sl = V(/{{[\w\W]*|^[\w\W]*}}/g), cl = V(/<%[\w\W]*|^[\w\W]*%>/g), ll = V(/\${[\w\W]*/g), ul = V(/{{|}}|\${|<%|%>/), dl = V(/[^\t\n\f\r ]/), eu = V(/\u0000/g), tu = V(/^data-[\-\w.\u00B7-\uFFFF]+$/), nu = V(/^aria-[\-\w]+$/), ru = V(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i), iu = V(/^(?:\w+script|data):/i), au = V(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g), ou = V(/^html$/i), su = V(/^[a-z][.\w]*(-[.\w]+)+$/i), cu = V(/<[/\w!]/g), lu = V(/<[/\w]/g), uu = V(/<[/\w]|^-?>|--!?>|<!-$/g), du = V(/<\/no(script|embed|frames)/i), ed = V(/\/>/i), td = V(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i), nd = V(/^[\r\n\t ]+/), X = {
 	element: 1,
 	text: 3,
 	processingInstruction: 7,
 	comment: 8,
 	document: 9,
 	documentFragment: 11
-}, An = V(Y({}, [
+}, rd = B(J({}, [
 	"style",
 	"script",
 	"xmp",
@@ -2221,7 +2202,7 @@ var Qt = V(/* @__PURE__ */ "a.abbr.acronym.address.area.article.aside.audio.b.bd
 	"noframes",
 	"plaintext",
 	"noscript"
-])), jn = V(Y({}, ["textarea", "title"])), Mn = V(Y({}, [
+])), id = B(J({}, ["textarea", "title"])), ad = B(J({}, [
 	"area",
 	"base",
 	"basefont",
@@ -2240,9 +2221,9 @@ var Qt = V(/* @__PURE__ */ "a.abbr.acronym.address.area.article.aside.audio.b.bd
 	"source",
 	"track",
 	"wbr"
-])), Nn = function() {
+])), od = function() {
 	return typeof window > "u" ? null : window;
-}, Pn = function(e, t) {
+}, sd = function(e, t) {
 	if (typeof e != "object" || typeof e.createPolicy != "function") return null;
 	let n = null, r = "data-tt-policy-suffix";
 	t && t.hasAttribute(r) && (n = t.getAttribute(r));
@@ -2259,7 +2240,7 @@ var Qt = V(/* @__PURE__ */ "a.abbr.acronym.address.area.article.aside.audio.b.bd
 	} catch {
 		return console.warn("TrustedTypes policy " + i + " could not be created."), null;
 	}
-}, Fn = function() {
+}, cd = function() {
 	return {
 		afterSanitizeAttributes: [],
 		afterSanitizeElements: [],
@@ -2271,62 +2252,62 @@ var Qt = V(/* @__PURE__ */ "a.abbr.acronym.address.area.article.aside.audio.b.bd
 		uponSanitizeElement: [],
 		uponSanitizeShadowNode: []
 	};
-}, In = function(e, t, n, r) {
-	return W(e, t) && Et(e[t]) ? Y(r.base ? Jt(r.base) : {}, e[t], r.transform) : n;
-}, Ln = function(e, t, n) {
+}, ld = function(e, t, n, r) {
+	return W(e, t) && io(e[t]) ? J(r.base ? ic(r.base) : {}, e[t], r.transform) : n;
+}, ud = function(e, t, n) {
 	let r = W(e, t) ? e[t] : void 0;
-	return r && typeof r == "object" ? qt(r) : n;
+	return r && typeof r == "object" ? rc(r) : n;
 };
-function Rn() {
-	let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : Nn(), t = (e) => Rn(e);
-	if (t.version = "3.5.1", t.removed = [], !e || !e.document || e.document.nodeType !== Z.document || !e.Element) return t.isSupported = !1, t;
-	let n = e.document, r = n, i = r.currentScript, a = e.HTMLTemplateElement, o = e.Node, s = e.Element, c = e.NodeFilter, l = e.DOMParser, u = e.MutationObserver, d = e.trustedTypes, f = s.prototype, p = X(f, "remove"), m = X(f, "removeChild"), h = X(f, "removeAttributeNode"), ee = X(f, "nextSibling"), g = X(f, "childNodes"), _ = X(f, "parentNode"), te = X(f, "shadowRoot"), v = X(f, "attributes"), y = o && o.prototype ? X(o.prototype, "nodeType") : null, b = o && o.prototype ? X(o.prototype, "nodeName") : null, x = o && o.prototype ? X(o.prototype, "ownerDocument") : null, S = function(e) {
-		return y ? y(e) : e.nodeType;
+function dd() {
+	let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : od(), t = (e) => dd(e);
+	if (t.version = "3.5.1", t.removed = [], !e || !e.document || e.document.nodeType !== X.document || !e.Element) return t.isSupported = !1, t;
+	let n = e.document, r = n, i = r.currentScript, a = e.HTMLTemplateElement, o = e.Node, s = e.Element, c = e.NodeFilter, l = e.DOMParser, u = e.MutationObserver, d = e.trustedTypes, f = s.prototype, p = Y(f, "remove"), m = Y(f, "removeChild"), h = Y(f, "removeAttributeNode"), ee = Y(f, "nextSibling"), te = Y(f, "childNodes"), g = Y(f, "parentNode"), ne = Y(f, "shadowRoot"), _ = Y(f, "attributes"), v = o && o.prototype ? Y(o.prototype, "nodeType") : null, y = o && o.prototype ? Y(o.prototype, "nodeName") : null, b = o && o.prototype ? Y(o.prototype, "ownerDocument") : null, x = function(e) {
+		return v ? v(e) : e.nodeType;
+	}, S = function(e) {
+		return y ? y(e) : e.nodeName;
+	}, re = oc(f, "namespaceURI"), ie = function(e) {
+		return re ? re(e) : e.namespaceURI;
 	}, C = function(e) {
-		return b ? b(e) : e.nodeName;
-	}, ne = Xt(f, "namespaceURI"), w = function(e) {
-		return ne ? ne(e) : e.namespaceURI;
-	}, re = function(e) {
-		return S(e) === Z.element ? v(e) : null;
+		return x(e) === X.element ? _(e) : null;
 	};
 	if (typeof a == "function") {
 		let e = n.createElement("template");
 		e.content && e.content.ownerDocument && (n = e.content.ownerDocument);
 	}
-	let T, ie = "", ae, E = !1, D = 0, oe = function() {
-		if (D > 0) throw q("A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the \"DOMPurify and Trusted Types\" section of the README.");
+	let w, T = "", E, ae = !1, D = 0, oe = function() {
+		if (D > 0) throw K("A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the \"DOMPurify and Trusted Types\" section of the README.");
 	}, O = function(e) {
 		oe(), D++;
 		try {
-			return T.createHTML(e);
+			return w.createHTML(e);
 		} finally {
 			D--;
 		}
 	}, se = function(e) {
-		return T && Re ? O(e) : e;
+		return w && rr ? O(e) : e;
 	}, k = function(e) {
 		oe(), D++;
 		try {
-			return T.createScriptURL(e);
+			return w.createScriptURL(e);
 		} finally {
 			D--;
 		}
 	}, ce = function() {
-		return E ||= (ae = Pn(d, i), !0), ae;
-	}, le = n, ue = le.implementation, de = le.createNodeIterator, fe = le.createDocumentFragment, pe = le.getElementsByTagName, me = r.importNode, A = Fn();
-	t.isSupported = typeof ft == "function" && typeof _ == "function" && ue && ue.createHTMLDocument !== void 0;
-	let he = un, ge = dn, _e = fn, ve = gn, ye = _n, be = yn, xe = bn, Se = Sn, Ce = vn, j = null, we = Y({}, [
-		...Qt,
-		...$t,
-		...en,
-		...nn,
-		...an
-	]), M = null, Te = Y({}, [
-		...on,
-		...sn,
-		...cn,
-		...ln
-	]), N = null, P = null, Ee = null, De = Object.seal(_t(null, {
+		return ae ||= (E = sd(d, i), !0), E;
+	}, le = n, ue = le.implementation, de = le.createNodeIterator, et = le.createDocumentFragment, tt = le.getElementsByTagName, nt = r.importNode, A = cd();
+	t.isSupported = typeof na == "function" && typeof g == "function" && ue && ue.createHTMLDocument !== void 0;
+	let rt = sl, it = cl, at = ll, ot = tu, st = nu, ct = iu, lt = au, ut = su, dt = ru, j = null, en = J({}, [
+		...cc,
+		...lc,
+		...uc,
+		...el,
+		...nl
+	]), M = null, tn = J({}, [
+		...rl,
+		...il,
+		...al,
+		...ol
+	]), N = null, nn = null, rn = null, P = Object.seal(ca(null, {
 		tagCheck: {
 			writable: !0,
 			configurable: !1,
@@ -2339,14 +2320,14 @@ function Rn() {
 			enumerable: !0,
 			value: null
 		}
-	})), Oe = !0, ke = !0, Ae = !1, je = !0, F = !1, I = !0, L = !1, Me = !1, Ne = null, Pe = null, Fe = !1, Ie = !1, Le = !1, Re = !1, ze = !0, Be = !1, Ve = "user-content-", He = !0, Ue = !1, R = null, We = null, Ge = !1, Ke = null, qe = Y({}, /* @__PURE__ */ "annotation-xml.audio.colgroup.desc.foreignobject.head.iframe.math.mi.mn.mo.ms.mtext.noembed.noframes.noscript.plaintext.script.selectedcontent.style.svg.template.thead.title.video.xmp".split(".")), Je = null, Ye = Y({}, [
+	})), an = !0, on = !0, F = !1, sn = !0, I = !1, cn = !0, L = !1, ln = !1, un = null, dn = null, er = !1, tr = !1, nr = !1, rr = !1, ir = !0, ar = !1, or = "user-content-", sr = !0, cr = !1, R = null, lr = null, ur = !1, dr = null, ei = J({}, /* @__PURE__ */ "annotation-xml.audio.colgroup.desc.foreignobject.head.iframe.math.mi.mn.mo.ms.mtext.noembed.noframes.noscript.plaintext.script.selectedcontent.style.svg.template.thead.title.video.xmp".split(".")), ti = null, ni = J({}, [
 		"audio",
 		"video",
 		"img",
 		"source",
 		"image",
 		"track"
-	]), Xe = null, Ze = Y({}, [
+	]), ri = null, ii = J({}, [
 		"alt",
 		"class",
 		"for",
@@ -2361,71 +2342,71 @@ function Rn() {
 		"value",
 		"style",
 		"xmlns"
-	]), Qe = "http://www.w3.org/1998/Math/MathML", $e = "http://www.w3.org/2000/svg", z = "http://www.w3.org/1999/xhtml", et = z, tt = !1, nt = null, rt = Y({}, [
-		Qe,
-		$e,
+	]), ai = "http://www.w3.org/1998/Math/MathML", oi = "http://www.w3.org/2000/svg", z = "http://www.w3.org/1999/xhtml", si = z, ci = !1, li = null, ui = J({}, [
+		ai,
+		oi,
 		z
-	], Ft), it = V(Y({}, [
+	], ns), di = B(J({}, [
 		"mi",
 		"mo",
 		"mn",
 		"ms",
 		"mtext"
-	])), at = null, ot = V(Y({}, ["annotation-xml"])), st = null, ct = V(_t(null)), lt = Y({}, [
+	])), ea = null, ta = B(J({}, ["annotation-xml"])), ra = null, ia = B(ca(null)), aa = J({}, [
 		"title",
 		"style",
 		"font",
 		"a",
 		"script"
-	]), ut = null, dt = ["application/xhtml+xml", "text/html"], B = null, pt = null, mt = null, ht = n.createElement("form"), gt = function(e) {
+	]), oa = null, sa = ["application/xhtml+xml", "text/html"], H = null, la = null, ua = null, ss = n.createElement("form"), cs = function(e) {
 		return e instanceof RegExp || e instanceof Function;
-	}, vt = function() {
+	}, ls = function() {
 		let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-		e && typeof e == "object" || (e = {}), e = qt(e), ut = dt.indexOf(e.PARSER_MEDIA_TYPE) === -1 ? "text/html" : e.PARSER_MEDIA_TYPE, B = ut === "application/xhtml+xml" ? Ft : Pt, j = In(e, "ALLOWED_TAGS", we, { transform: B }), M = In(e, "ALLOWED_ATTR", Te, { transform: B }), nt = In(e, "ALLOWED_NAMESPACES", rt, { transform: Ft }), Xe = In(e, "ADD_URI_SAFE_ATTR", Ze, {
-			transform: B,
-			base: Ze
-		}), Je = In(e, "ADD_DATA_URI_TAGS", Ye, {
-			transform: B,
-			base: Ye
-		}), Ke = In(e, "FORBID_CONTENTS", qe, { transform: B }), P = In(e, "FORBID_TAGS", _t(null), { transform: B }), Ee = In(e, "FORBID_ATTR", _t(null), { transform: B }), Ge = W(e, "USE_PROFILES") ? e.USE_PROFILES && typeof e.USE_PROFILES == "object" ? qt(e.USE_PROFILES) : e.USE_PROFILES : !1, Oe = e.ALLOW_ARIA_ATTR !== !1, ke = e.ALLOW_DATA_ATTR !== !1, Ae = e.ALLOW_UNKNOWN_PROTOCOLS || !1, je = e.ALLOW_SELF_CLOSE_IN_ATTR !== !1, F = e.SAFE_FOR_TEMPLATES || !1, I = e.SAFE_FOR_XML !== !1, L = e.WHOLE_DOCUMENT || !1, Ie = e.RETURN_DOM || !1, Le = e.RETURN_DOM_FRAGMENT || !1, Re = e.RETURN_TRUSTED_TYPE || !1, Fe = e.FORCE_BODY || !1, ze = e.SANITIZE_DOM !== !1, Be = e.SANITIZE_NAMED_PROPS || !1, He = e.KEEP_CONTENT !== !1, Ue = e.IN_PLACE || !1, Ce = Zt(e.ALLOWED_URI_REGEXP) ? e.ALLOWED_URI_REGEXP : vn, et = typeof e.NAMESPACE == "string" ? e.NAMESPACE : z, at = Ln(e, "MATHML_TEXT_INTEGRATION_POINTS", it), st = Ln(e, "HTML_INTEGRATION_POINTS", ot);
-		let t = Ln(e, "CUSTOM_ELEMENT_HANDLING", ct);
-		if (N = _t(null), W(t, "tagNameCheck") && gt(t.tagNameCheck) && (N.tagNameCheck = t.tagNameCheck), W(t, "attributeNameCheck") && gt(t.attributeNameCheck) && (N.attributeNameCheck = t.attributeNameCheck), W(t, "allowCustomizedBuiltInElements") && typeof t.allowCustomizedBuiltInElements == "boolean" && (N.allowCustomizedBuiltInElements = t.allowCustomizedBuiltInElements), H(N), F && (ke = !1), Le && (Ie = !0), Ge && ((W(e, "ALLOWED_TAGS") || W(e, "ALLOWED_ATTR")) && typeof console < "u" && typeof console.warn == "function" && console.warn("DOMPurify: USE_PROFILES overrides ALLOWED_TAGS and ALLOWED_ATTR. Do not use these options together."), j = Y({}, an), M = _t(null), Ge.html === !0 && (Y(j, Qt), Y(M, on)), Ge.svg === !0 && (Y(j, $t), Y(M, sn), Y(M, ln)), Ge.svgFilters === !0 && (Y(j, en), Y(M, sn), Y(M, ln)), Ge.mathMl === !0 && (Y(j, nn), Y(M, cn), Y(M, ln))), De.tagCheck = null, De.attributeCheck = null, W(e, "ADD_TAGS") && (typeof e.ADD_TAGS == "function" ? De.tagCheck = e.ADD_TAGS : Et(e.ADD_TAGS) && (j === we && (j = Jt(j)), Y(j, e.ADD_TAGS, B))), W(e, "ADD_ATTR") && (typeof e.ADD_ATTR == "function" ? De.attributeCheck = e.ADD_ATTR : Et(e.ADD_ATTR) && (M === Te && (M = Jt(M)), Y(M, e.ADD_ATTR, B))), W(e, "ADD_FORBID_CONTENTS") && Et(e.ADD_FORBID_CONTENTS) && (Ke === qe && (Ke = Jt(Ke)), Y(Ke, e.ADD_FORBID_CONTENTS, B)), He && (j["#text"] = !0), L && Y(j, [
+		e && typeof e == "object" || (e = {}), e = rc(e), oa = sa.indexOf(e.PARSER_MEDIA_TYPE) === -1 ? "text/html" : e.PARSER_MEDIA_TYPE, H = oa === "application/xhtml+xml" ? ns : ts, j = ld(e, "ALLOWED_TAGS", en, { transform: H }), M = ld(e, "ALLOWED_ATTR", tn, { transform: H }), li = ld(e, "ALLOWED_NAMESPACES", ui, { transform: ns }), ri = ld(e, "ADD_URI_SAFE_ATTR", ii, {
+			transform: H,
+			base: ii
+		}), ti = ld(e, "ADD_DATA_URI_TAGS", ni, {
+			transform: H,
+			base: ni
+		}), dr = ld(e, "FORBID_CONTENTS", ei, { transform: H }), nn = ld(e, "FORBID_TAGS", ca(null), { transform: H }), rn = ld(e, "FORBID_ATTR", ca(null), { transform: H }), ur = W(e, "USE_PROFILES") ? e.USE_PROFILES && typeof e.USE_PROFILES == "object" ? rc(e.USE_PROFILES) : e.USE_PROFILES : !1, an = e.ALLOW_ARIA_ATTR !== !1, on = e.ALLOW_DATA_ATTR !== !1, F = e.ALLOW_UNKNOWN_PROTOCOLS || !1, sn = e.ALLOW_SELF_CLOSE_IN_ATTR !== !1, I = e.SAFE_FOR_TEMPLATES || !1, cn = e.SAFE_FOR_XML !== !1, L = e.WHOLE_DOCUMENT || !1, tr = e.RETURN_DOM || !1, nr = e.RETURN_DOM_FRAGMENT || !1, rr = e.RETURN_TRUSTED_TYPE || !1, er = e.FORCE_BODY || !1, ir = e.SANITIZE_DOM !== !1, ar = e.SANITIZE_NAMED_PROPS || !1, sr = e.KEEP_CONTENT !== !1, cr = e.IN_PLACE || !1, dt = sc(e.ALLOWED_URI_REGEXP) ? e.ALLOWED_URI_REGEXP : ru, si = typeof e.NAMESPACE == "string" ? e.NAMESPACE : z, ea = ud(e, "MATHML_TEXT_INTEGRATION_POINTS", di), ra = ud(e, "HTML_INTEGRATION_POINTS", ta);
+		let t = ud(e, "CUSTOM_ELEMENT_HANDLING", ia);
+		if (N = ca(null), W(t, "tagNameCheck") && cs(t.tagNameCheck) && (N.tagNameCheck = t.tagNameCheck), W(t, "attributeNameCheck") && cs(t.attributeNameCheck) && (N.attributeNameCheck = t.attributeNameCheck), W(t, "allowCustomizedBuiltInElements") && typeof t.allowCustomizedBuiltInElements == "boolean" && (N.allowCustomizedBuiltInElements = t.allowCustomizedBuiltInElements), V(N), I && (on = !1), nr && (tr = !0), ur && ((W(e, "ALLOWED_TAGS") || W(e, "ALLOWED_ATTR")) && typeof console < "u" && typeof console.warn == "function" && console.warn("DOMPurify: USE_PROFILES overrides ALLOWED_TAGS and ALLOWED_ATTR. Do not use these options together."), j = J({}, nl), M = ca(null), ur.html === !0 && (J(j, cc), J(M, rl)), ur.svg === !0 && (J(j, lc), J(M, il), J(M, ol)), ur.svgFilters === !0 && (J(j, uc), J(M, il), J(M, ol)), ur.mathMl === !0 && (J(j, el), J(M, al), J(M, ol))), P.tagCheck = null, P.attributeCheck = null, W(e, "ADD_TAGS") && (typeof e.ADD_TAGS == "function" ? P.tagCheck = e.ADD_TAGS : io(e.ADD_TAGS) && (j === en && (j = ic(j)), J(j, e.ADD_TAGS, H))), W(e, "ADD_ATTR") && (typeof e.ADD_ATTR == "function" ? P.attributeCheck = e.ADD_ATTR : io(e.ADD_ATTR) && (M === tn && (M = ic(M)), J(M, e.ADD_ATTR, H))), W(e, "ADD_FORBID_CONTENTS") && io(e.ADD_FORBID_CONTENTS) && (dr === ei && (dr = ic(dr)), J(dr, e.ADD_FORBID_CONTENTS, H)), sr && (j["#text"] = !0), L && J(j, [
 			"html",
 			"head",
 			"body"
-		]), j.table && (j.tbody = !0, delete P.tbody), e.TRUSTED_TYPES_POLICY) {
-			if (typeof e.TRUSTED_TYPES_POLICY.createHTML != "function") throw q("TRUSTED_TYPES_POLICY configuration option must provide a \"createHTML\" hook.");
-			if (typeof e.TRUSTED_TYPES_POLICY.createScriptURL != "function") throw q("TRUSTED_TYPES_POLICY configuration option must provide a \"createScriptURL\" hook.");
-			let t = T;
-			T = e.TRUSTED_TYPES_POLICY;
+		]), j.table && (j.tbody = !0, delete nn.tbody), e.TRUSTED_TYPES_POLICY) {
+			if (typeof e.TRUSTED_TYPES_POLICY.createHTML != "function") throw K("TRUSTED_TYPES_POLICY configuration option must provide a \"createHTML\" hook.");
+			if (typeof e.TRUSTED_TYPES_POLICY.createScriptURL != "function") throw K("TRUSTED_TYPES_POLICY configuration option must provide a \"createScriptURL\" hook.");
+			let t = w;
+			w = e.TRUSTED_TYPES_POLICY;
 			try {
-				ie = O("");
+				T = O("");
 			} catch (e) {
-				throw T = t, e;
+				throw w = t, e;
 			}
-		} else e.TRUSTED_TYPES_POLICY === null ? (T = void 0, ie = "") : (T === void 0 && (T = ce()), T && typeof ie == "string" && (ie = O("")));
-		pt = V(e);
-	}, yt = Y({}, [
-		...$t,
-		...en,
-		...tn
-	]), bt = Y({}, [...nn, ...rn]), Bt = function(e, t, n) {
-		return t === z ? e === "svg" : t === Qe ? e === "svg" && (n === "annotation-xml" || at[n]) : !!yt[e];
-	}, Vt = function(e, t, n) {
-		return t === z ? e === "math" : t === $e ? e === "math" && st[n] : !!bt[e];
-	}, Ht = function(e, t, n) {
-		return t === $e && !st[n] || t === Qe && !at[n] ? !1 : !bt[e] && (lt[e] || !yt[e]);
-	}, Ut = function(e) {
-		let t = w(e), n = Pt(C(e)), r = _(e), i = et, a = "template";
-		return r && S(r) === Z.element && (i = w(r), a = Pt(C(r))), nt[t] ? t === $e ? Bt(n, i, a) : t === Qe ? Vt(n, i, a) : t === z ? Ht(n, i, a) : ut === "application/xhtml+xml" : !1;
-	}, G = function(e) {
-		Ct(t.removed, { element: e }), Xn(e);
+		} else e.TRUSTED_TYPES_POLICY === null ? (w = void 0, T = "") : (w === void 0 && (w = ce()), w && typeof T == "string" && (T = O("")));
+		la = B(e);
+	}, us = J({}, [
+		...lc,
+		...uc,
+		...dc
+	]), ds = J({}, [...el, ...tl]), ec = function(e, t, n) {
+		return t === z ? e === "svg" : t === ai ? e === "svg" && (n === "annotation-xml" || ea[n]) : !!us[e];
+	}, q = function(e, t, n) {
+		return t === z ? e === "math" : t === oi ? e === "math" && ra[n] : !!ds[e];
+	}, tc = function(e, t, n) {
+		return t === oi && !ra[n] || t === ai && !ea[n] ? !1 : !ds[e] && (aa[e] || !us[e]);
+	}, nc = function(e) {
+		let t = ie(e), n = ts(S(e)), r = g(e), i = si, a = "template";
+		return r && x(r) === X.element && (i = ie(r), a = ts(S(r))), li[t] ? t === oi ? ec(n, i, a) : t === ai ? q(n, i, a) : t === z ? tc(n, i, a) : oa === "application/xhtml+xml" : !1;
+	}, ef = function(e) {
+		to(t.removed, { element: e }), rp(e);
 		try {
-			_(e).removeChild(e);
+			g(e).removeChild(e);
 		} catch {
-			if (p(e), !_(e)) throw q("a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place");
+			if (p(e), !g(e)) throw K("a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place");
 		}
-	}, Wt = function(e, t, n) {
+	}, tf = function(e, t, n) {
 		try {
 			h(e, t);
 		} catch {
@@ -2433,163 +2414,163 @@ function Rn() {
 				e.removeAttribute(n);
 			} catch {}
 		}
-	}, J = function(e) {
-		Bn(e);
-		let t = g(e);
-		t && U(wt(t), (t) => {
+	}, nf = function(e) {
+		Q(e);
+		let t = te(e);
+		t && U(no(t), (t) => {
 			try {
 				m(e, t);
 			} catch {}
-		}), S(e) === Z.element && Kt(e, !1);
-	}, Gt = function(e, n, r) {
+		}), x(e) === X.element && rf(e, !1);
+	}, Z = function(e, n, r) {
 		if (!r) try {
 			r = n.getAttributeNode(e);
 		} catch {
 			r = null;
 		}
-		if (Ct(t.removed, {
+		if (to(t.removed, {
 			attribute: r || null,
 			from: n
-		}), r) Wt(n, r, e);
+		}), r) tf(n, r, e);
 		else try {
 			n.removeAttribute(e);
 		} catch {}
 		if (e === "is") {
-			if (Ie || Le) try {
-				G(n);
+			if (tr || nr) try {
+				ef(n);
 			} catch {}
 			else try {
 				n.setAttribute(e, "");
 			} catch {}
 		}
-	}, Kt = function(e, t) {
-		let n = v(e);
+	}, rf = function(e, t) {
+		let n = _(e);
 		if (n) for (let r = n.length - 1; r >= 0; --r) {
 			let i = n[r], a = i && i.name;
-			typeof a == "string" && !(t && M[B(a)]) && Wt(e, i, a);
+			typeof a == "string" && !(t && M[H(a)]) && tf(e, i, a);
 		}
-	}, zn = function(e, t) {
+	}, af = function(e, t) {
 		let n = arguments.length > 2 && arguments[2] !== void 0 && arguments[2], r = [e];
 		for (; r.length > 0;) {
 			let e = r.pop();
 			if (t(e) === !1) continue;
-			if (n && S(e) === Z.element) {
-				let t = te(e);
-				sr(t) && r.push(t);
+			if (n && x(e) === X.element) {
+				let t = ne(e);
+				rm(t) && r.push(t);
 			}
-			let i = g(e);
+			let i = te(e);
 			if (i) for (let e = i.length - 1; e >= 0; --e) r.push(i[e]);
 		}
-	}, Bn = function(e) {
-		zn(e, (e) => {
-			S(e) === Z.element && Kt(e, !0);
+	}, Q = function(e) {
+		af(e, (e) => {
+			x(e) === X.element && rf(e, !0);
 		});
-	}, Vn = function(e) {
+	}, of = function(e) {
 		let t = [];
-		return zn(e, (e) => {
+		return af(e, (e) => {
 			t.push(e);
 		}, !0), t;
-	}, Hn = function(e) {
+	}, sf = function(e) {
 		let t = null;
 		return u && U(e, (e) => {
-			S(e) === Z.element && B(C(e)) === "selectedcontent" && (t ||= new u(() => void 0), t.observe(e, { childList: !0 }));
+			x(e) === X.element && H(S(e)) === "selectedcontent" && (t ||= new u(() => void 0)).observe(e, { childList: !0 });
 		}), t;
-	}, Un = function(e) {
+	}, cf = function(e) {
 		U(e.takeRecords(), (e) => {
-			U(e.addedNodes, Bn), U(e.removedNodes, Bn);
+			U(e.addedNodes, Q), U(e.removedNodes, Q);
 		}), e.disconnect();
-	}, Wn = function(e, t) {
-		let n = Dt();
-		U(Vn(e), (e) => {
-			S(e) === Z.element && Ot(n, e);
+	}, lf = function(e, t) {
+		let n = ao();
+		U(of(e), (e) => {
+			x(e) === X.element && oo(n, e);
 		}), U(t, (e) => {
-			S(e) === Z.element && !kt(n, e) && Kt(e, !0);
+			x(e) === X.element && !so(n, e) && rf(e, !0);
 		});
-	}, Gn = function(e, n) {
+	}, uf = function(e, n) {
 		let r = !1;
 		return U(t.removed, (t) => {
-			t.element && (r ||= t.element === e, Bn(t.element));
-		}), Wn(e, n), r;
-	}, Kn = function(e, t) {
-		J(e), Gn(e, t);
-	}, qn = function(e, t) {
-		let n = R, r = null, i = () => (r || (r = Dt(), U(t, (e) => {
-			Ot(r, e);
+			t.element && (r ||= t.element === e, Q(t.element));
+		}), lf(e, n), r;
+	}, df = function(e, t) {
+		nf(e), uf(e, t);
+	}, ep = function(e, t) {
+		let n = R, r = null, i = () => (r || (r = ao(), U(t, (e) => {
+			oo(r, e);
 		})), r);
 		for (let t = 0;; t++) {
-			let r = Vn(e), a = [e], o = !1;
+			let r = of(e), a = [e], o = !1;
 			if (U(r, (e) => {
-				S(e) === Z.documentFragment ? Ct(a, e) : !o && !kt(n, e) && (o = kt(i(), e));
+				x(e) === X.documentFragment ? to(a, e) : !o && !so(n, e) && (o = so(i(), e));
 			}), !o) return;
-			if (t >= 8) throw q("the tree kept changing during in-place sanitization; refusing to return it");
+			if (t >= 8) throw K("the tree kept changing during in-place sanitization; refusing to return it");
 			U(a, (t, n) => {
-				Jn(t, n > 0, e, i());
+				tp(t, n > 0, e, i());
 			});
 		}
-	}, Jn = function(e, t, n, r) {
-		let i = er(e), a;
-		for (; a = i.nextNode();) kt(r, a) && !kt(R, a) && (t && $(A.uponSanitizeShadowNode, a, null), Cr(a, n));
-	}, Yn = function(e) {
+	}, tp = function(e, t, n, r) {
+		let i = sp(e), a;
+		for (; a = i.nextNode();) so(r, a) && !so(R, a) && (t && $(A.uponSanitizeShadowNode, a, null), sh(a, n));
+	}, np = function(e) {
 		if (!R) return;
-		Ot(R, e);
-		let t = Mt(We, e);
+		oo(R, e);
+		let t = uo(lr, e);
 		if (t !== void 0) {
-			if (t >= 8) throw q("the tree kept changing during in-place sanitization; refusing to return it");
-			Nt(We, e, t + 1);
+			if (t >= 8) throw K("the tree kept changing during in-place sanitization; refusing to return it");
+			es(lr, e, t + 1);
 		}
-	}, Xn = function(e) {
-		R && (At(R, e), Mt(We, e) === void 0 && Nt(We, e, 0));
-	}, Zn = function(e, t) {
-		return I ? e === "patchsrc" || e === "for" && t !== "label" && t !== "output" : !1;
-	}, Qn = function(e) {
-		I && zn(e, (e) => {
-			let t = S(e);
-			if (t === Z.processingInstruction || t === Z.comment && K(wn, e.data)) {
+	}, rp = function(e) {
+		R && (co(R, e), uo(lr, e) === void 0 && es(lr, e, 0));
+	}, ip = function(e, t) {
+		return cn ? e === "patchsrc" || e === "for" && t !== "label" && t !== "output" : !1;
+	}, ap = function(e) {
+		cn && af(e, (e) => {
+			let t = x(e);
+			if (t === X.processingInstruction || t === X.comment && G(lu, e.data)) {
 				try {
 					p(e);
 				} catch {}
 				return !1;
 			}
-			if (t === Z.element) {
-				let t = e, n = B(C(e));
+			if (t === X.element) {
+				let t = e, n = H(S(e));
 				try {
-					t.hasAttribute && t.hasAttribute("patchsrc") && t.removeAttribute("patchsrc"), t.hasAttribute && t.hasAttribute("for") && Zn("for", n) && t.removeAttribute("for");
+					t.hasAttribute && t.hasAttribute("patchsrc") && t.removeAttribute("patchsrc"), t.hasAttribute && t.hasAttribute("for") && ip("for", n) && t.removeAttribute("for");
 				} catch {}
 			}
 			return !0;
 		});
-	}, $n = function(e) {
+	}, op = function(e) {
 		let t = null, r = null;
-		if (Fe) e = "<remove></remove>" + e;
+		if (er) e = "<remove></remove>" + e;
 		else {
-			let t = It(e, kn);
+			let t = rs(e, nd);
 			r = t && t[0];
 		}
-		ut === "application/xhtml+xml" && et === z && (e = "<html xmlns=\"http://www.w3.org/1999/xhtml\"><head></head><body>" + e + "</body></html>");
-		let i = T ? O(e) : e;
-		if (et === z) try {
-			t = new l().parseFromString(i, ut);
+		oa === "application/xhtml+xml" && si === z && (e = "<html xmlns=\"http://www.w3.org/1999/xhtml\"><head></head><body>" + e + "</body></html>");
+		let i = w ? O(e) : e;
+		if (si === z) try {
+			t = new l().parseFromString(i, oa);
 		} catch {}
 		if (!t || !t.documentElement) {
-			t = ue.createDocument(et, "template", null);
+			t = ue.createDocument(si, "template", null);
 			try {
-				t.documentElement.innerHTML = tt ? ie : i;
+				t.documentElement.innerHTML = ci ? T : i;
 			} catch {}
 		}
 		let a = t.body || t.documentElement;
-		return e && r && a.insertBefore(n.createTextNode(r), a.childNodes[0] || null), et === z ? pe.call(t, L ? "html" : "body")[0] : L ? t.documentElement : a;
-	}, er = function(e) {
-		let t = arguments.length > 1 && arguments[1] !== void 0 && arguments[1], n = x ? x(e) : e.ownerDocument;
+		return e && r && a.insertBefore(n.createTextNode(r), a.childNodes[0] || null), si === z ? tt.call(t, L ? "html" : "body")[0] : L ? t.documentElement : a;
+	}, sp = function(e) {
+		let t = arguments.length > 1 && arguments[1] !== void 0 && arguments[1], n = b ? b(e) : e.ownerDocument;
 		return de.call(n || e, e, (t ? 0 : c.SHOW_ELEMENT) | c.SHOW_COMMENT | c.SHOW_TEXT | c.SHOW_PROCESSING_INSTRUCTION | c.SHOW_CDATA_SECTION, null);
-	}, Q = function(e) {
-		return e = Lt(e, he, " "), e = Lt(e, ge, " "), e = Lt(e, _e, " ");
-	}, tr = function(e) {
-		ir(e);
+	}, cp = function(e) {
+		return e = is(e, rt, " "), e = is(e, it, " "), e = is(e, at, " ");
+	}, lp = function(e) {
+		em(e);
 		let t = e.querySelectorAll?.call(e, "template");
 		t && U(t, (e) => {
-			sr(e.content) && tr(e.content);
+			rm(e.content) && lp(e.content);
 		});
-	}, nr = Y({}, [
+	}, up = J({}, [
 		"caption",
 		"colgroup",
 		"col",
@@ -2602,102 +2583,102 @@ function Rn() {
 		"style",
 		"script",
 		"template"
-	]), rr = function(e) {
-		if (ut === "application/xhtml+xml") return;
+	]), dp = function(e) {
+		if (oa === "application/xhtml+xml") return;
 		let t = e.querySelectorAll?.call(e, "table,tbody,thead,tfoot,tr,colgroup");
 		t && t.length !== 0 && U(t, (t) => {
-			U(wt(g(t)), (n) => {
-				let r = S(n);
-				if (!(r === Z.text ? K(mn, n.data) : r === Z.element && !nr[Pt(C(n))])) return;
+			U(no(te(t)), (n) => {
+				let r = x(n);
+				if (!(r === X.text ? G(dl, n.data) : r === X.element && !up[ts(S(n))])) return;
 				let i = t;
-				for (; i && Pt(C(i)) !== "table";) i = i === e ? null : _(i);
-				let a = i && i !== e ? _(i) : null;
+				for (; i && ts(S(i)) !== "table";) i = i === e ? null : g(i);
+				let a = i && i !== e ? g(i) : null;
 				if (a) try {
 					a.insertBefore(n, i);
 				} catch {}
 			});
 		});
-	}, ir = function(e) {
-		rr(e), e.normalize();
-		let t = er(e, !0), n = null, r = t.nextNode();
+	}, em = function(e) {
+		dp(e), e.normalize();
+		let t = sp(e, !0), n = null, r = t.nextNode();
 		for (; r;) {
 			let e = r.data;
-			if (K(hn, e) && (e = Lt(e, hn, ""), r.data = e), K(pn, e) && (e = Q(e), r.data = e), e && S(r) === Z.text) {
+			if (G(eu, e) && (e = is(e, eu, ""), r.data = e), G(ul, e) && (e = cp(e), r.data = e), e && x(r) === X.text) {
 				if (n) {
 					let t = n.data;
-					K(pn, t[t.length - 1] + e[0]) && (n.data = Q(t + e[0]));
+					G(ul, t[t.length - 1] + e[0]) && (n.data = cp(t + e[0]));
 				}
 				n = r;
 			}
 			r = t.nextNode();
 		}
-	}, ar = function(e) {
-		let t = b ? b(e) : null;
-		return typeof t != "string" || B(t) !== "form" ? !1 : typeof e.nodeName != "string" || typeof e.textContent != "string" || typeof e.removeChild != "function" || e.attributes !== v(e) || typeof e.removeAttribute != "function" || typeof e.removeAttributeNode != "function" || typeof e.getAttributeNode != "function" || typeof e.setAttribute != "function" || typeof e.namespaceURI != "string" || typeof e.insertBefore != "function" || typeof e.hasChildNodes != "function" || e.nodeType !== y(e) || e.childNodes !== g(e);
-	}, or = function(e) {
-		if (!y || typeof e != "object" || !e) return null;
+	}, tm = function(e) {
+		let t = y ? y(e) : null;
+		return typeof t != "string" || H(t) !== "form" ? !1 : typeof e.nodeName != "string" || typeof e.textContent != "string" || typeof e.removeChild != "function" || e.attributes !== _(e) || typeof e.removeAttribute != "function" || typeof e.removeAttributeNode != "function" || typeof e.getAttributeNode != "function" || typeof e.setAttribute != "function" || typeof e.namespaceURI != "string" || typeof e.insertBefore != "function" || typeof e.hasChildNodes != "function" || e.nodeType !== v(e) || e.childNodes !== te(e);
+	}, nm = function(e) {
+		if (!v || typeof e != "object" || !e) return null;
 		try {
-			let t = y(e);
+			let t = v(e);
 			return typeof t == "number" ? t : null;
 		} catch {
 			return null;
 		}
-	}, sr = function(e) {
-		return or(e) === Z.documentFragment;
-	}, cr = function(e) {
-		return or(e) !== null;
+	}, rm = function(e) {
+		return nm(e) === X.documentFragment;
+	}, im = function(e) {
+		return nm(e) !== null;
 	};
 	function $(e, n, r) {
 		e.length !== 0 && U(e, (e) => {
-			e.call(t, n, r, pt);
+			e.call(t, n, r, la);
 		});
 	}
-	let lr = function(e, t) {
-		let n = !!Mn[t], r = !!An[t];
-		return !n && !r && !jn[t] || w(e) !== z ? !1 : n ? e.hasChildNodes() : cr(e.firstElementChild) ? !0 : r && typeof e.textContent == "string" && K(Cn, e.textContent);
-	}, ur = function(e, t, n, r) {
-		return !!(I && n === Z.element && (t !== "body" || _(e) !== r) && e.hasChildNodes() && !cr(e.firstElementChild) && K(Cn, e.textContent) && K(Cn, e.innerHTML) || I && n === Z.element && lr(e, t) || n === Z.processingInstruction || I && n === Z.comment && K(Tn, e.data));
-	}, dr = function(e, t) {
-		return e instanceof RegExp ? K(e, t) : e instanceof Function && !!e(t, ...[...arguments].slice(2));
-	}, fr = function(e, t, n) {
-		if (!P[t] && vr(t) && dr(N.tagNameCheck, t)) return !1;
-		if (He && !Ke[t] && !Ke[Pt(t)]) {
-			let t = _(e), r = g(e);
+	let am = function(e, t) {
+		let n = !!ad[t], r = !!rd[t];
+		return !n && !r && !id[t] || ie(e) !== z ? !1 : n ? e.hasChildNodes() : im(e.firstElementChild) ? !0 : r && typeof e.textContent == "string" && G(cu, e.textContent);
+	}, om = function(e, t, n, r) {
+		return !!(cn && n === X.element && (t !== "body" || g(e) !== r) && e.hasChildNodes() && !im(e.firstElementChild) && G(cu, e.textContent) && G(cu, e.innerHTML) || cn && n === X.element && am(e, t) || n === X.processingInstruction || cn && n === X.comment && G(uu, e.data));
+	}, sm = function(e, t) {
+		return e instanceof RegExp ? G(e, t) : e instanceof Function && !!e(t, ...[...arguments].slice(2));
+	}, cm = function(e, t, n) {
+		if (!nn[t] && nh(t) && sm(N.tagNameCheck, t)) return !1;
+		if (sr && !dr[t] && !dr[ts(t)]) {
+			let t = g(e), r = te(e);
 			if (r && t && e !== n) {
 				let n = r.length;
 				for (let i = n - 1; i >= 0; --i) t.insertBefore(r[i], ee(e));
 			}
 		}
-		return G(e), !0;
-	}, pr = function(e, t, n, r) {
-		return e.length === 0 ? t : t === n || t === r ? Jt(t) : t;
-	}, mr = function(e, t) {
-		return e === t || _(e) !== null ? !1 : (Ue && Bn(e), Xn(e), !0);
-	}, hr = function(e, n) {
-		if (Yn(e), $(A.beforeSanitizeElements, e, null), mr(e, n)) return !0;
-		if (ar(e)) return G(e), !0;
-		let r = B(C(e)), i = S(e);
-		if (j = pr(A.uponSanitizeElement, j, we, Ne), $(A.uponSanitizeElement, e, {
+		return ef(e), !0;
+	}, lm = function(e, t, n, r) {
+		return e.length === 0 ? t : t === n || t === r ? ic(t) : t;
+	}, um = function(e, t) {
+		return e === t || g(e) !== null ? !1 : (cr && Q(e), rp(e), !0);
+	}, dm = function(e, n) {
+		if (np(e), $(A.beforeSanitizeElements, e, null), um(e, n)) return !0;
+		if (tm(e)) return ef(e), !0;
+		let r = H(S(e)), i = x(e);
+		if (j = lm(A.uponSanitizeElement, j, en, un), $(A.uponSanitizeElement, e, {
 			tagName: r,
 			allowedTags: j
-		}), mr(e, n)) return !0;
-		if (ur(e, r, i, n)) return G(e), !0;
-		if ((P[r] || !(De.tagCheck instanceof Function && De.tagCheck(r)) && !j[r]) && fr(e, r, n)) return !0;
-		if (i === Z.element && !Ut(e) || (r === "noscript" || r === "noembed" || r === "noframes") && K(En, e.innerHTML)) return G(e), !0;
-		if (F && i === Z.text) {
-			let n = e.textContent, r = Q(n);
-			n !== r && (Ct(t.removed, { element: e.cloneNode() }), e.textContent = r);
+		}), um(e, n)) return !0;
+		if (om(e, r, i, n)) return ef(e), !0;
+		if ((nn[r] || !(P.tagCheck instanceof Function && P.tagCheck(r)) && !j[r]) && cm(e, r, n)) return !0;
+		if (i === X.element && !nc(e) || (r === "noscript" || r === "noembed" || r === "noframes") && G(du, e.innerHTML)) return ef(e), !0;
+		if (I && i === X.text) {
+			let n = e.textContent, r = cp(n);
+			n !== r && (to(t.removed, { element: e.cloneNode() }), e.textContent = r);
 		}
-		return $(A.afterSanitizeElements, e, null), mr(e, n);
-	}, gr = function(e, t, r) {
-		if (Ee[t] || Zn(t, e) || ze && (t === "id" || t === "name") && (r in n || r in ht)) return !1;
-		let i = M[t] || De.attributeCheck instanceof Function && De.attributeCheck(t, e);
-		if (ke && K(ve, t) || Oe && K(ye, t)) return !0;
-		if (!i) return vr(e) && dr(N.tagNameCheck, e) && dr(N.attributeNameCheck, t, e) || t === "is" && N.allowCustomizedBuiltInElements && dr(N.tagNameCheck, r);
-		if (Xe[t]) return !0;
-		let a = Lt(r, xe, "");
-		return K(Ce, a) || (t === "src" || t === "xlink:href" || t === "href") && e !== "script" && Rt(r, "data:") === 0 && Je[e] || Ae && !K(be, a) ? !0 : !r;
-	}, _r = Y({}, [
+		return $(A.afterSanitizeElements, e, null), um(e, n);
+	}, eh = function(e, t, r) {
+		if (rn[t] || ip(t, e) || ir && (t === "id" || t === "name") && (r in n || r in ss)) return !1;
+		let i = M[t] || P.attributeCheck instanceof Function && P.attributeCheck(t, e);
+		if (on && G(ot, t) || an && G(st, t)) return !0;
+		if (!i) return nh(e) && sm(N.tagNameCheck, e) && sm(N.attributeNameCheck, t, e) || t === "is" && N.allowCustomizedBuiltInElements && sm(N.tagNameCheck, r);
+		if (ri[t]) return !0;
+		let a = is(r, lt, "");
+		return G(dt, a) || (t === "src" || t === "xlink:href" || t === "href") && e !== "script" && as(r, "data:") === 0 && ti[e] || F && !G(ct, a) ? !0 : !r;
+	}, th = J({}, [
 		"annotation-xml",
 		"color-profile",
 		"font-face",
@@ -2706,51 +2687,51 @@ function Rn() {
 		"font-face-src",
 		"font-face-uri",
 		"missing-glyph"
-	]), vr = function(e) {
-		return !_r[Pt(e)] && K(Se, e);
-	}, yr = function(e, t, n, r) {
-		if (T && typeof d == "object" && typeof d.getAttributeType == "function" && !n) switch (d.getAttributeType(e, t)) {
+	]), nh = function(e) {
+		return !th[ts(e)] && G(ut, e);
+	}, rh = function(e, t, n, r) {
+		if (w && typeof d == "object" && typeof d.getAttributeType == "function" && !n) switch (d.getAttributeType(e, t)) {
 			case "TrustedHTML": return O(r);
 			case "TrustedScriptURL": return k(r);
 		}
 		return r;
-	}, br = function(e, t, n, r) {
+	}, ih = function(e, t, n, r) {
 		try {
-			return n ? e.setAttributeNS(n, t, r) : e.setAttribute(t, r), !ar(e) || (G(e), !1);
+			return n ? e.setAttributeNS(n, t, r) : e.setAttribute(t, r), !tm(e) || (ef(e), !1);
 		} catch {
-			return Gt(t, e), !1;
+			return Z(t, e), !1;
 		}
-	}, xr = function(e, t) {
-		return I && K(On, t) ? !0 : Pt(e) === "attributename" && Rt(t, "href") !== -1;
-	}, Sr = function(e, n) {
-		if ($(A.beforeSanitizeAttributes, e, null), mr(e, n)) return;
-		let r = re(e);
-		if (!r || ar(e)) return;
-		M = pr(A.uponSanitizeAttribute, M, Te, Pe);
+	}, ah = function(e, t) {
+		return cn && G(td, t) ? !0 : ts(e) === "attributename" && as(t, "href") !== -1;
+	}, oh = function(e, n) {
+		if ($(A.beforeSanitizeAttributes, e, null), um(e, n)) return;
+		let r = C(e);
+		if (!r || tm(e)) return;
+		M = lm(A.uponSanitizeAttribute, M, tn, dn);
 		let i = {
 			attrName: "",
 			attrValue: "",
 			keepAttr: !0,
 			allowedAttributes: M,
 			forceKeepAttr: void 0
-		}, a = r.length, o = B(C(e));
+		}, a = r.length, o = H(S(e));
 		for (; a--;) {
 			let n = r[a];
 			if (!n) continue;
-			let s = n.name, c = n.namespaceURI, l = n.value, u = B(s), d = l, f = s === "value" ? d : zt(d), p = !1;
-			i.attrName = u, i.attrValue = f, i.keepAttr = !0, i.forceKeepAttr = void 0, $(A.uponSanitizeAttribute, e, i), f = i.attrValue, Be && (u === "id" || u === "name") && Rt(f, Ve) !== 0 && (Gt(s, e, n), f = Ve + f, p = !0), xr(s, f) ? Gt(s, e, n) : i.forceKeepAttr || (i.keepAttr ? !je && K(Dn, f) ? Gt(s, e, n) : (F && (f = Q(f)), gr(o, u, f) ? (f = yr(o, u, c, f), f !== d && br(e, s, c, f) && p && St(t.removed)) : Gt(s, e, n)) : Gt(s, e, n));
+			let s = n.name, c = n.namespaceURI, l = n.value, u = H(s), d = l, f = s === "value" ? d : os(d), p = !1;
+			i.attrName = u, i.attrValue = f, i.keepAttr = !0, i.forceKeepAttr = void 0, $(A.uponSanitizeAttribute, e, i), f = i.attrValue, ar && (u === "id" || u === "name") && as(f, or) !== 0 && (Z(s, e, n), f = or + f, p = !0), ah(s, f) ? Z(s, e, n) : i.forceKeepAttr || (i.keepAttr ? !sn && G(ed, f) ? Z(s, e, n) : (I && (f = cp(f)), eh(o, u, f) ? (f = rh(o, u, c, f)) !== d && ih(e, s, c, f) && p && eo(t.removed) : Z(s, e, n)) : Z(s, e, n));
 		}
-		$(A.afterSanitizeAttributes, e, null), mr(e, n);
-	}, Cr = function(e, t) {
-		hr(e, t), Sr(e, t), sr(e.content) && wr(e.content);
-	}, wr = function(e) {
-		let t = null, n = er(e);
-		for ($(A.beforeSanitizeShadowDOM, e, null); t = n.nextNode();) if ($(A.uponSanitizeShadowNode, t, null), Cr(t, e), S(t) === Z.element) {
-			let e = te(t);
-			sr(e) && (Tr(e), wr(e));
+		$(A.afterSanitizeAttributes, e, null), um(e, n);
+	}, sh = function(e, t) {
+		dm(e, t), oh(e, t), rm(e.content) && ch(e.content);
+	}, ch = function(e) {
+		let t = null, n = sp(e);
+		for ($(A.beforeSanitizeShadowDOM, e, null); t = n.nextNode();) if ($(A.uponSanitizeShadowNode, t, null), sh(t, e), x(t) === X.element) {
+			let e = ne(t);
+			rm(e) && (lh(e), ch(e));
 		}
-		F && ir(e), $(A.afterSanitizeShadowDOM, e, null);
-	}, Tr = function(e) {
+		I && em(e), $(A.afterSanitizeShadowDOM, e, null);
+	}, lh = function(e) {
 		let t = [{
 			node: e,
 			shadow: null
@@ -2758,27 +2739,27 @@ function Rn() {
 		for (; t.length > 0;) {
 			let e = t.pop();
 			if (e.shadow) {
-				wr(e.shadow);
+				ch(e.shadow);
 				continue;
 			}
-			let n = e.node, r = S(n) === Z.element, i = g(n);
+			let n = e.node, r = x(n) === X.element, i = te(n);
 			if (i) for (let e = i.length - 1; e >= 0; --e) t.push({
 				node: i[e],
 				shadow: null
 			});
 			if (r) {
-				let e = b ? b(n) : null;
-				if (typeof e == "string" && B(e) === "template") {
+				let e = y ? y(n) : null;
+				if (typeof e == "string" && H(e) === "template") {
 					let e = n.content;
-					sr(e) && t.push({
+					rm(e) && t.push({
 						node: e,
 						shadow: null
 					});
 				}
 			}
 			if (r) {
-				let e = te(n);
-				sr(e) && t.push({
+				let e = ne(n);
+				rm(e) && t.push({
 					node: null,
 					shadow: e
 				}, {
@@ -2787,93 +2768,92 @@ function Rn() {
 				});
 			}
 		}
-	}, Er = function(e) {
+	}, uh = function(e) {
 		let n = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {}, i = null, a = null, o = null, s = null;
-		if (tt = !e, tt && (e = "<!-->"), typeof e != "string" && !cr(e) && (e = Yt(e), typeof e != "string")) throw q("dirty is not a string, aborting");
+		if ((ci = !e) && (e = "<!-->"), typeof e != "string" && !im(e) && typeof (e = ac(e)) != "string") throw K("dirty is not a string, aborting");
 		if (!t.isSupported) return e;
-		Me ? (j = Ne, M = Pe) : vt(n), mt = pt, t.removed = [];
-		let c = Ue && typeof e != "string" && cr(e), l = [], u = R, d = We;
+		ln ? (j = un, M = dn) : ls(n), ua = la, t.removed = [];
+		let c = cr && typeof e != "string" && im(e), l = [], u = R, d = lr;
 		if (c) {
-			Qn(e), l = Vn(e);
-			let t = C(e);
+			ap(e), l = of(e);
+			let t = S(e);
 			if (typeof t == "string") {
-				let n = B(t);
-				if (!j[n] || P[n]) throw Kn(e, l), q("root node is forbidden and cannot be sanitized in-place");
+				let n = H(t);
+				if (!j[n] || nn[n]) throw df(e, l), K("root node is forbidden and cannot be sanitized in-place");
 			}
-			if (ar(e)) throw Kn(e, l), q("root node is clobbered and cannot be sanitized in-place");
-			R = Dt(), We = jt();
-		} else if (cr(e)) {
-			i = $n("<!---->");
+			if (tm(e)) throw df(e, l), K("root node is clobbered and cannot be sanitized in-place");
+			R = ao(), lr = lo();
+		} else if (im(e)) {
+			i = op("<!---->");
 			let t = i.ownerDocument;
 			a = t.importNode(e, !0);
-			let n = a.nodeType === Z.element && w(a) === z;
-			n && t.body && a.nodeName === "BODY" ? (t.documentElement.replaceChild(a, t.body), i = a) : n && a.nodeName === "HTML" ? (t.replaceChild(a, t.documentElement), i = a) : i.appendChild(a), Tr(i);
+			let n = a.nodeType === X.element && ie(a) === z;
+			n && t.body && a.nodeName === "BODY" ? (t.documentElement.replaceChild(a, t.body), i = a) : n && a.nodeName === "HTML" ? (t.replaceChild(a, t.documentElement), i = a) : i.appendChild(a), lh(i);
 		} else {
-			if (!Ie && !F && !L && e.indexOf("<") === -1) return se(e);
-			if (i = $n(e), !i) return Ie ? null : Re ? ie : "";
+			if (!tr && !I && !L && e.indexOf("<") === -1) return se(e);
+			if (!(i = op(e))) return tr ? null : rr ? T : "";
 		}
-		i && Fe && G(i.firstChild);
+		i && er && ef(i.firstChild);
 		let f = c ? e : i, p = null;
 		try {
-			c && (p = Hn(l), Tr(e));
-			let t = er(f);
-			for (; o = t.nextNode();) Cr(o, f);
-			c && qn(e, l);
+			c && (p = sf(l), lh(e));
+			let t = sp(f);
+			for (; o = t.nextNode();) sh(o, f);
+			c && ep(e, l);
 		} catch (t) {
-			throw c && Kn(e, l), t;
+			throw c && df(e, l), t;
 		} finally {
-			p && Un(p), R = u, We = d;
+			p && cf(p), R = u, lr = d;
 		}
 		if (c) {
-			if (Gn(e, l)) throw q("a node selected for removal could not be safely returned; refusing to sanitize in place");
-			return F && tr(e), e;
+			if (uf(e, l)) throw K("a node selected for removal could not be safely returned; refusing to sanitize in place");
+			return I && lp(e), e;
 		}
-		if (Ie) {
-			if (F && tr(i), Le) for (s = fe.call(i.ownerDocument); i.firstChild;) s.appendChild(i.firstChild);
+		if (tr) {
+			if (I && lp(i), nr) for (s = et.call(i.ownerDocument); i.firstChild;) s.appendChild(i.firstChild);
 			else s = i;
-			return (M.shadowroot || M.shadowrootmode) && (s = me.call(r, s, !0)), s;
+			return (M.shadowroot || M.shadowrootmode) && (s = nt.call(r, s, !0)), s;
 		}
-		F && ir(i);
+		I && em(i);
 		let m = L ? i.outerHTML : i.innerHTML;
-		return L && j["!doctype"] && i.ownerDocument && i.ownerDocument.doctype && i.ownerDocument.doctype.name && K(xn, i.ownerDocument.doctype.name) && (m = "<!DOCTYPE " + i.ownerDocument.doctype.name + ">\n" + m), se(m);
+		return L && j["!doctype"] && i.ownerDocument && i.ownerDocument.doctype && i.ownerDocument.doctype.name && G(ou, i.ownerDocument.doctype.name) && (m = "<!DOCTYPE " + i.ownerDocument.doctype.name + ">\n" + m), se(m);
 	};
 	return t.sanitize = function(e) {
-		let n = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {}, r = mt, i = j, a = M, o = t.removed;
-		mt = null;
+		let n = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {}, r = ua, i = j, a = M, o = t.removed;
+		ua = null;
 		try {
-			return Er(e, n);
+			return uh(e, n);
 		} finally {
-			mt = r, r && (Me || vt(r), j = i, M = a, t.removed = o);
+			ua = r, r && (ln || ls(r), j = i, M = a, t.removed = o);
 		}
 	}, t.setConfig = function() {
 		let e = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-		vt(e), Me = !0, Ne = j, Pe = M;
+		ls(e), ln = !0, un = j, dn = M;
 	}, t.clearConfig = function() {
-		pt = null, Me = !1, Ne = null, Pe = null, T = ae, ie = "";
+		la = null, ln = !1, un = null, dn = null, w = E, T = "";
 	}, t.isValidAttribute = function(e, t, n) {
-		pt || vt({});
-		let r = B(e), i = B(t);
-		return typeof n == "string" && (xr(t, n) || !je && K(Dn, n)) ? !1 : gr(r, i, n);
+		la || ls({});
+		let r = H(e), i = H(t);
+		return typeof n == "string" && (ah(t, n) || !sn && G(ed, n)) ? !1 : eh(r, i, n);
 	}, t.addHook = function(e, t) {
-		typeof t == "function" && W(A, e) && Ct(A[e], t);
+		typeof t == "function" && W(A, e) && to(A[e], t);
 	}, t.removeHook = function(e, t) {
 		if (W(A, e)) {
 			if (t !== void 0) {
-				let n = xt(A[e], t);
-				return n === -1 ? void 0 : Tt(A[e], n, 1)[0];
+				let n = da(A[e], t);
+				return n === -1 ? void 0 : ro(A[e], n, 1)[0];
 			}
-			return St(A[e]);
+			return eo(A[e]);
 		}
 	}, t.removeHooks = function(e) {
 		W(A, e) && (A[e] = []);
 	}, t.removeAllHooks = function() {
-		A = Fn();
+		A = cd();
 	}, t;
 }
-var zn = Rn(), Bn = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t) => {
+var ef = dd(), tf = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t) => {
 	var n = /["'&<>]/;
-	t.exports = r;
-	function r(e) {
+	t.exports = function(e) {
 		var t = "" + e, r = n.exec(t);
 		if (!r) return t;
 		var i, a = "", o = 0, s = 0;
@@ -2899,19 +2879,16 @@ var zn = Rn(), Bn = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t) => {
 			s !== o && (a += t.substring(s, o)), s = o + 1, a += i;
 		}
 		return s === o ? a : a + t.substring(s, o);
-	}
+	};
 })))(), 1);
-function Vn() {
-	return globalThis._nc_l10n_locale ??= typeof document < "u" && document.documentElement.dataset.locale || Intl.DateTimeFormat().resolvedOptions().locale.replaceAll(/-/g, "_"), globalThis._nc_l10n_locale;
+function nf() {
+	return (globalThis._nc_l10n_locale ??= typeof document < "u" && document.documentElement.dataset.locale || Intl.DateTimeFormat().resolvedOptions().locale.replaceAll(/-/g, "_"), globalThis._nc_l10n_locale).replaceAll(/_/g, "-");
 }
-function Hn() {
-	return Vn().replaceAll(/_/g, "-");
-}
-function Un() {
+function Z() {
 	return globalThis._nc_l10n_language ??= typeof document < "u" && document.documentElement.lang || (globalThis.navigator?.language ?? "en"), globalThis._nc_l10n_language;
 }
-function Wn(e) {
-	let t = e || Un();
+function rf(e) {
+	let t = e || Z();
 	return [
 		"ae",
 		"ar",
@@ -2940,36 +2917,36 @@ function Wn(e) {
 		"yi"
 	].includes(t);
 }
-function Gn(e) {
+function af(e) {
 	return {
 		translations: globalThis._oc_l10n_registry_translations?.[e] ?? {},
 		pluralFunction: globalThis._oc_l10n_registry_plural_functions?.[e] ?? ((e) => e)
 	};
 }
-function Kn(e, t, n, r, i) {
+function Q(e, t, n, r, i) {
 	let a = typeof n == "object" ? n : void 0, o = typeof r == "number" ? r : typeof n == "number" ? n : void 0, s = {
 		escape: !0,
 		sanitize: !0,
 		...typeof i == "object" ? i : typeof r == "object" ? r : {}
-	}, c = (e) => e, l = (s.sanitize ? zn.sanitize : c) || c, u = s.escape ? Bn.default : c, d = (e) => typeof e == "string" || typeof e == "number", f = (e, t, n) => e.replace(/%n/g, "" + n).replace(/{([^{}]*)}/g, (e, n) => {
+	}, c = (e) => e, l = (s.sanitize ? ef.sanitize : c) || c, u = s.escape ? tf.default : c, d = (e) => typeof e == "string" || typeof e == "number", f = (e, t, n) => e.replace(/%n/g, "" + n).replace(/{([^{}]*)}/g, (e, n) => {
 		if (t === void 0 || !(n in t)) return u(e);
 		let r = t[n];
-		return d(r) ? u(`${r}`) : typeof r == "object" && d(r.value) ? (r.escape === !1 ? c : Bn.default)(`${r.value}`) : u(e);
-	}), p = (i?.bundle ?? Gn(e)).translations[t] || t;
+		return d(r) ? u(`${r}`) : typeof r == "object" && d(r.value) ? (r.escape === !1 ? c : tf.default)(`${r.value}`) : u(e);
+	}), p = (i?.bundle ?? af(e)).translations[t] || t;
 	return p = Array.isArray(p) ? p[0] : p, l(typeof a == "object" || o !== void 0 ? f(p, a, o) : p);
 }
-function qn(e, t, n, r, i, a) {
-	let o = "_" + t + "_::_" + n + "_", s = a?.bundle ?? Gn(e), c = s.translations[o];
+function of(e, t, n, r, i, a) {
+	let o = "_" + t + "_::_" + n + "_", s = a?.bundle ?? af(e), c = s.translations[o];
 	if (c !== void 0) {
 		let t = c;
 		if (Array.isArray(t)) {
 			let n = t[s.pluralFunction(r)];
-			if (n) return Kn(e, n, i, r, a);
+			if (n) return Q(e, n, i, r, a);
 		}
 	}
-	return r === 1 ? Kn(e, t, i, r, a) : Kn(e, n, i, r, a);
+	return r === 1 ? Q(e, t, i, r, a) : Q(e, n, i, r, a);
 }
-function Jn(e, t = Un()) {
+function sf(e, t = Z()) {
 	switch (t === "pt-BR" && (t = "xbr"), t.length > 3 && (t = t.substring(0, t.lastIndexOf("-"))), t) {
 		case "az":
 		case "bo":
@@ -3072,13 +3049,13 @@ function Jn(e, t = Un()) {
 		default: return 0;
 	}
 }
-function Yn(e = Date.now(), t = {}) {
+function cf(e = Date.now(), t = {}) {
 	let n = {
 		ignoreSeconds: !1,
-		language: Un(),
+		language: Z(),
 		relativeTime: "long",
 		...t
-	}, r = new Date(e), i = new Intl.RelativeTimeFormat([n.language, Un()], {
+	}, r = new Date(e), i = new Intl.RelativeTimeFormat([n.language, Z()], {
 		numeric: "auto",
 		style: n.relativeTime
 	}), a = (r.getTime() - Date.now()) / 1e3;
@@ -3100,17 +3077,17 @@ function Yn(e = Date.now(), t = {}) {
 		year: n.relativeTime === "narrow" ? "2-digit" : "numeric",
 		month: n.relativeTime
 	};
-	return new Intl.DateTimeFormat([n.language, Un()], l).format(r);
+	return new Intl.DateTimeFormat([n.language, Z()], l).format(r);
 }
 // node_modules/@nextcloud/files/dist/utils/fileSize.mjs
-var Xn = [
+var lf = [
 	"B",
 	"KB",
 	"MB",
 	"GB",
 	"TB",
 	"PB"
-], Zn = [
+], uf = [
 	"B",
 	"KiB",
 	"MiB",
@@ -3118,64 +3095,63 @@ var Xn = [
 	"TiB",
 	"PiB"
 ];
-function Qn(e, t = !1, n = !1, r = !1) {
+function df(e, t = !1, n = !1, r = !1) {
 	n &&= !r, typeof e == "string" && (e = Number(e));
 	let i = e > 0 ? Math.floor(Math.log(e) / Math.log(r ? 1e3 : 1024)) : 0;
-	i = Math.min((n ? Zn.length : Xn.length) - 1, i);
-	let a = n ? Zn[i] : Xn[i], o = (e / (r ? 1e3 : 1024) ** i).toFixed(1);
-	return t === !0 && i === 0 ? (o === "0.0" ? "0 " : "< 1 ") + (n ? Zn[1] : Xn[1]) : (o = i < 2 ? parseFloat(o).toFixed(0) : parseFloat(o).toLocaleString(Hn()), o + " " + a);
+	i = Math.min((n ? uf.length : lf.length) - 1, i);
+	let a = n ? uf[i] : lf[i], o = (e / (r ? 1e3 : 1024) ** i).toFixed(1);
+	return t === !0 && i === 0 ? (o === "0.0" ? "0 " : "< 1 ") + (n ? uf[1] : lf[1]) : (o = i < 2 ? parseFloat(o).toFixed(0) : parseFloat(o).toLocaleString(nf())) + " " + a;
 }
 // node_modules/@nextcloud/files/dist/utils/sorting.mjs
-function $n(e) {
+function ep(e) {
 	if (u(e)) {
 		let t = Date.prototype.getTime.call(e);
 		return Number.isNaN(t) ? String(e) : new Date(t).toISOString();
 	}
 	return String(e);
 }
-function er(e, t, n) {
+function tp(e, t, n) {
 	t ??= [(e) => e], n ??= [];
-	let r = t.map((e, t) => (n[t] ?? "asc") === "asc" ? 1 : -1), i = Intl.Collator([Un(), Hn()], {
+	let r = t.map((e, t) => (n[t] ?? "asc") === "asc" ? 1 : -1), i = Intl.Collator([Z(), nf()], {
 		numeric: !0,
 		usage: "sort"
 	});
 	return [...e].sort((e, n) => {
 		for (let [a, o] of t.entries()) {
-			let t = i.compare($n(o(e)), $n(o(n)));
+			let t = i.compare(ep(o(e)), ep(o(n)));
 			if (t !== 0) return t * r[a];
 		}
 		return 0;
 	});
 }
 // node_modules/@nextcloud/files/dist/utils/fileSorting.mjs
-var Q = Object.freeze({
+var np = Object.freeze({
 	Name: "basename",
 	Modified: "mtime",
 	Size: "size"
 });
-function tr(e, t = {}) {
+function rp(e, t = {}) {
 	let r = {
-		sortingMode: Q.Name,
+		sortingMode: np.Name,
 		sortingOrder: "asc",
 		...t
 	};
-	function i(e) {
-		let t = e.displayname || e.attributes?.displayname || e.basename || "";
-		return e.type === n.Folder ? t : t.lastIndexOf(".") > 0 ? t.slice(0, t.lastIndexOf(".")) : t;
-	}
-	return er(e, [
+	return tp(e, [
 		...r.sortFavoritesFirst ? [(e) => e.attributes?.favorite !== 1] : [],
 		...r.sortFoldersFirst ? [(e) => e.type !== "folder"] : [],
-		...r.sortingMode === Q.Name ? [] : [(e) => e[r.sortingMode] ?? e.attributes[r.sortingMode]],
-		(e) => i(e),
+		...r.sortingMode === np.Name ? [] : [(e) => e[r.sortingMode] ?? e.attributes[r.sortingMode]],
+		(e) => function(e) {
+			let t = e.displayname || e.attributes?.displayname || e.basename || "";
+			return e.type === n.Folder ? t : t.lastIndexOf(".") > 0 ? t.slice(0, t.lastIndexOf(".")) : t;
+		}(e),
 		(e) => e.basename
 	], [
 		...r.sortFavoritesFirst ? ["asc"] : [],
 		...r.sortFoldersFirst ? ["asc"] : [],
-		...r.sortingMode === Q.Modified ? [r.sortingOrder === "asc" ? "desc" : "asc"] : [],
-		...r.sortingMode !== Q.Modified && r.sortingMode !== Q.Name ? [r.sortingOrder] : [],
+		...r.sortingMode === np.Modified ? [r.sortingOrder === "asc" ? "desc" : "asc"] : [],
+		...r.sortingMode !== np.Modified && r.sortingMode !== np.Name ? [r.sortingOrder] : [],
 		r.sortingOrder,
 		r.sortingOrder
 	]);
 }
-export { he as A, d as B, Fe as C, Te as D, j as E, ce as F, n as G, s as H, le as I, v as L, me as M, A as N, ke as O, ue as P, _ as R, Re as S, I as T, c as U, a as V, r as W, Ze as _, Un as a, Le as b, Kn as c, rt as d, nt as f, z as g, et as h, Hn as i, fe as j, Ce as k, qn as l, tt as m, Qn as n, Jn as o, it as p, Yn as r, Wn as s, tr as t, zn as u, Ue as v, M as w, ze as x, Ve as y, g as z };
+export { rt as A, d as B, L as C, en as D, ut as E, ce as F, n as G, s as H, le as I, _ as L, nt as M, A as N, nn as O, ue as P, g as R, dn as S, on as T, c as U, a as V, r as W, ei as _, Z as a, un as b, Q as c, z as d, oi as f, ri as g, ii as h, nf as i, et as j, lt as k, of as l, ai as m, df as n, sf as o, si as p, cf as r, rf as s, rp as t, ef as u, ir as v, j as w, er as x, nr as y, te as z };
