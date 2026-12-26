@@ -252,17 +252,23 @@ function currentDir() {
 	return window.OCP?.Files?.Router?.query?.dir || '/'
 }
 
-/** Opens and unlocks a vault with the person's password; false if they gave up. */
-async function unlock(vault) {
+/**
+ * Opens and unlocks a vault with the person's password; false if they gave up.
+ * With the `signal` of a listing, an abort before the password is asked rejects.
+ */
+async function unlock(vault, signal) {
 	if (vault.vault?.unlocked) {
 		return true
 	}
 	try {
 		vault.vault = vault.vault || await Vault.open(davStorage(vault.folder))
 	} catch (error) {
+		signal?.throwIfAborted()
 		showError(message(error))
 		return false
 	}
+	// No password asked for a folder Files has left meanwhile.
+	signal?.throwIfAborted()
 	const ok = await askPassword(vault.name, async (password) => {
 		try {
 			await vault.vault.unlock(password)
@@ -293,13 +299,20 @@ async function rootContents() {
 // Web Crypto exists only on HTTPS (and localhost).
 const SECURE = window.isSecureContext && Boolean(window.crypto?.subtle)
 
-async function getContents(path) {
+/**
+ * The view's listing of `path`, for Files. Files aborts `signal` when it goes to
+ * another folder before this one is listed; Files 35 shows whichever listing
+ * resolves last, so an aborted one rejects (AbortError, which Files does not show)
+ * rather than replace the folder gone to, and leaves `shown` and the address alone.
+ */
+async function getContents(path, { signal } = {}) {
 	guardActions()
 	if (!SECURE) {
 		shown = { kind: 'insecure' }
 		return { folder: new Folder({ id: ID_BASE + 1, source: BASE + '/', root: ROOT, owner: userId(), permissions: Permission.READ }), contents: [] }
 	}
 	await loadVaults()
+	signal?.throwIfAborted()
 	const parts = path.split('/').filter(Boolean)
 	if (parts.length === 0) {
 		return rootContents()
@@ -310,7 +323,9 @@ async function getContents(path) {
 		goTo('/')
 		return rootContents()
 	}
-	if (!vault.vault?.unlocked && !(await unlock(vault))) {
+	const unlocked = vault.vault?.unlocked || await unlock(vault, signal)
+	signal?.throwIfAborted()
+	if (!unlocked) {
 		shown = { kind: 'locked', vault }
 		return { folder: folderNode(path, vault.name, vault, { attributes: { cryptomatorVaultRoot: parts.length === 1 } }, false), contents: [] }
 	}
@@ -327,19 +342,27 @@ async function getContents(path) {
 		dirId = dir.dirId
 		name = dir.name
 	}
-	const entries = await vault.vault.list(dirId)
+	const entries = await vault.vault.list(dirId).catch((error) => {
+		signal?.throwIfAborted()
+		throw error
+	})
 	const contents = []
 	for (const entry of entries) {
+		// Checked before each name is kept: a lock meanwhile (which goes to the list of
+		// vaults) has cleared the vault's names, and they must stay gone.
 		if (entry.type === 'dir') {
 			const seg = 'd' + await hash(vault.seg + ':dir:' + entry.dirId, 12)
+			signal?.throwIfAborted()
 			vault.dirs.set(seg, { dirId: entry.dirId, name: entry.name })
 			contents.push(folderNode(path + '/' + seg, entry.name, vault, { mtime: entry.mtime }))
 		} else {
 			const seg = 'f' + await hash(vault.seg + ':file:' + entry.path, 12)
+			signal?.throwIfAborted()
 			vault.entries.set(seg, entry)
 			contents.push(fileNode(path + '/' + seg, entry, vault))
 		}
 	}
+	signal?.throwIfAborted()
 	shown = { kind: 'folder', vault, dirId, path }
 	return { folder: folderNode(path, name, vault, undefined, parts.length > 1), contents }
 }

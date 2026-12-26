@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Fixed
+
+- Going back twice quickly (or to another folder before one is listed) could leave Files showing
+  the folder left instead of the one gone to, when its listing came last: a listing Files no
+  longer wants is now dropped.
+
 ## 0.10.0 - 2026-11-07
 
 ### Added

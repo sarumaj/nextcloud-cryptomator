@@ -2480,21 +2480,22 @@ function lc(e) {
 function uc() {
 	return window.OCP?.Files?.Router?.query?.dir || "/";
 }
-async function dc(e) {
+async function dc(e, t) {
 	if (e.vault?.unlocked) return !0;
 	try {
 		e.vault = e.vault || await ca.open(B(e.folder));
 	} catch (e) {
-		return H(K(e)), !1;
+		return t?.throwIfAborted(), H(K(e)), !1;
 	}
-	let t = await lt(e.name, async (t) => {
+	t?.throwIfAborted();
+	let n = await lt(e.name, async (t) => {
 		try {
 			await e.vault.unlock(t);
 		} catch (e) {
 			throw Error(K(e));
 		}
 	}, e.folder);
-	return t && (al(), D(), e.vault.removeLeftovers().catch(() => {}), rp(e)), t;
+	return n && (al(), D(), e.vault.removeLeftovers().catch(() => {}), rp(e)), n;
 }
 async function el() {
 	return W = { kind: "vaults" }, {
@@ -3881,7 +3882,7 @@ v({
 	},
 	icon: co,
 	order: 90,
-	getContents: async function(e) {
+	getContents: async function(e, { signal: t } = {}) {
 		if (eu(), !tl) return W = { kind: "insecure" }, {
 			folder: new s({
 				id: nc + 1,
@@ -3892,46 +3893,49 @@ v({
 			}),
 			contents: []
 		};
-		await sc();
-		let t = e.split("/").filter(Boolean);
-		if (t.length === 0) return el();
-		let n = U.get(t[0]);
-		if (!n) return lc("/"), el();
-		if (!n.vault?.unlocked && !await dc(n)) return W = {
+		await sc(), t?.throwIfAborted();
+		let n = e.split("/").filter(Boolean);
+		if (n.length === 0) return el();
+		let r = U.get(n[0]);
+		if (!r) return lc("/"), el();
+		let i = r.vault?.unlocked || await dc(r, t);
+		if (t?.throwIfAborted(), !i) return W = {
 			kind: "locked",
-			vault: n
+			vault: r
 		}, {
-			folder: G(e, n.name, n, { attributes: { cryptomatorVaultRoot: t.length === 1 } }, !1),
+			folder: G(e, r.name, r, { attributes: { cryptomatorVaultRoot: n.length === 1 } }, !1),
 			contents: []
 		};
-		let r = "", i = n.name;
-		if (t.length > 1) {
-			let a = n.dirs.get(t[t.length - 1]);
-			if (!a) return lc("/" + n.seg), {
-				folder: G(e, n.name, n),
+		let a = "", o = r.name;
+		if (n.length > 1) {
+			let t = r.dirs.get(n[n.length - 1]);
+			if (!t) return lc("/" + r.seg), {
+				folder: G(e, r.name, r),
 				contents: []
 			};
-			r = a.dirId, i = a.name;
+			a = t.dirId, o = t.name;
 		}
-		let a = await n.vault.list(r), o = [];
-		for (let t of a) if (t.type === "dir") {
-			let r = "d" + await ec(n.seg + ":dir:" + t.dirId, 12);
-			n.dirs.set(r, {
-				dirId: t.dirId,
-				name: t.name
-			}), o.push(G(e + "/" + r, t.name, n, { mtime: t.mtime }));
+		let c = await r.vault.list(a).catch((e) => {
+			throw t?.throwIfAborted(), e;
+		}), l = [];
+		for (let n of c) if (n.type === "dir") {
+			let i = "d" + await ec(r.seg + ":dir:" + n.dirId, 12);
+			t?.throwIfAborted(), r.dirs.set(i, {
+				dirId: n.dirId,
+				name: n.name
+			}), l.push(G(e + "/" + i, n.name, r, { mtime: n.mtime }));
 		} else {
-			let r = "f" + await ec(n.seg + ":file:" + t.path, 12);
-			n.entries.set(r, t), o.push(cc(e + "/" + r, t, n));
+			let i = "f" + await ec(r.seg + ":file:" + n.path, 12);
+			t?.throwIfAborted(), r.entries.set(i, n), l.push(cc(e + "/" + i, n, r));
 		}
-		return W = {
+		return t?.throwIfAborted(), W = {
 			kind: "folder",
-			vault: n,
-			dirId: r,
+			vault: r,
+			dirId: a,
 			path: e
 		}, {
-			folder: G(e, i, n, void 0, t.length > 1),
-			contents: o
+			folder: G(e, o, r, void 0, n.length > 1),
+			contents: l
 		};
 	}
 })), eu();
