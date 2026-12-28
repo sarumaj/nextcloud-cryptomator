@@ -1,5 +1,5 @@
 import { i as e, t } from "./cryptomator_vaults-rolldown-runtime-BIlKYjNY.mjs";
-import { A as n, F as r, G as i, N as a, P as o, R as s, S as c, T as l, W as u, _ as d, b as f, c as p, g as m, j as h, l as g, v as _, x as ee, y as v, z as te } from "./cryptomator_vaults-common-Bh53MebP.mjs";
+import { A as n, B as r, D as i, E as a, F as o, P as s, V as c, _ as l, f as u, g as d, h as f, j as p, k as m, m as h, n as g, p as _, t as ee, v, x as te } from "./cryptomator_vaults-common-Cb727RlY.mjs";
 // src/l10n.js
 var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 	(function(e, n) {
@@ -1229,13 +1229,13 @@ var y = /* @__PURE__ */ e((/* @__PURE__ */ t(((e, t, n) => {
 	});
 })))()), ne = "cryptomator_vaults";
 function b(e, t) {
-	return p(ne, e, t, void 0, { escape: !1 });
+	return ee(ne, e, t, void 0, { escape: !1 });
 }
 function re(e, t, n, r) {
 	return g(ne, e, t, n, r, { escape: !1 });
 }
 // src/stream.js
-var ie = new URL(n("cryptomator_vaults", "js", "stream-worker.js"), window.location.href).href, x = new URL("stream/", ie).href, S = 1e4, C = 1e4, ae = 18e5, w = /* @__PURE__ */ new Map(), oe = null, T = null, E = null;
+var ie = new URL(a("cryptomator_vaults", "js", "stream-worker.js"), window.location.href).href, x = new URL("stream/", ie).href, S = 1e4, C = 1e4, ae = 18e5, w = /* @__PURE__ */ new Map(), oe = null, T = null, E = null;
 function D() {
 	return oe ??= se().catch(() => !1);
 }
@@ -1980,7 +1980,7 @@ function L(e) {
 	};
 }
 function R() {
-	return l()?.uid ?? "";
+	return te()?.uid ?? "";
 }
 function ei(e) {
 	return e.split("/").filter((e) => e !== "").map(encodeURIComponent).join("/");
@@ -2028,39 +2028,39 @@ async function ii(e, t, n, r, i = []) {
 function B(e) {
 	let t = function(e) {
 		let t = ei(e);
-		return h("dav") + "/files/" + encodeURIComponent(R()) + "/" + (t ? t + "/" : "");
+		return i("dav") + "/files/" + encodeURIComponent(R()) + "/" + (t ? t + "/" : "");
 	}(e), n = (e) => t + ei(e);
-	async function r(e, t, r, i, a) {
-		let o = h("dav") + "/uploads/" + encodeURIComponent(R()) + "/cryptomator-vaults-" + crypto.randomUUID(), s = new URL(n(e), window.location.href).href, c = {
-			Destination: s,
+	async function r(e, t, r, a, o) {
+		let s = i("dav") + "/uploads/" + encodeURIComponent(R()) + "/cryptomator-vaults-" + crypto.randomUUID(), c = new URL(n(e), window.location.href).href, l = {
+			Destination: c,
 			"OC-Total-Length": String(t)
 		};
-		await ii("MKCOL", o, { Destination: s }, e);
+		await ii("MKCOL", s, { Destination: c }, e);
 		try {
-			let n = 0, s = 1;
-			for await (let i of r) {
-				let r = await ri("PUT", o + "/" + String(s).padStart(5, "0"), c, i, (e) => a?.(n + e, t));
-				if (!ni(r, !1)) throw z(r, e, "PUT (part " + s + ")");
-				n += i.length, s++;
+			let n = 0, i = 1;
+			for await (let a of r) {
+				let r = await ri("PUT", s + "/" + String(i).padStart(5, "0"), l, a, (e) => o?.(n + e, t));
+				if (!ni(r, !1)) throw z(r, e, "PUT (part " + i + ")");
+				n += a.length, i++;
 			}
-			let l = await fetch(o + "/.file", {
+			let c = await fetch(s + "/.file", {
 				method: "MOVE",
 				headers: L({
-					...c,
-					Overwrite: i ? "F" : "T"
+					...l,
+					Overwrite: a ? "F" : "T"
 				}),
 				credentials: "same-origin"
 			});
-			if (!ni(l.status, l.redirected)) throw z(l.redirected ? 0 : l.status, e, "MOVE (assembling the parts)");
+			if (!ni(c.status, c.redirected)) throw z(c.redirected ? 0 : c.status, e, "MOVE (assembling the parts)");
 		} catch (e) {
-			throw await fetch(o, {
+			throw await fetch(s, {
 				method: "DELETE",
 				headers: L(),
 				credentials: "same-origin"
 			}).catch(() => {}), e;
 		}
 	}
-	function* i(e) {
+	function* a(e) {
 		for (let t = 0; t < e.length; t += dr) yield e.subarray(t, Math.min(t + dr, e.length));
 	}
 	return {
@@ -2101,9 +2101,9 @@ function B(e) {
 				permissions: r.permissions
 			};
 		},
-		async write(e, t, { create: a = !1, onProgress: o } = {}) {
-			if (t.length >= ur) return r(e, t.length, i(t), a, o);
-			let s = await ri("PUT", n(e), a ? { "If-None-Match": "*" } : {}, t, o);
+		async write(e, t, { create: i = !1, onProgress: o } = {}) {
+			if (t.length >= ur) return r(e, t.length, a(t), i, o);
+			let s = await ri("PUT", n(e), i ? { "If-None-Match": "*" } : {}, t, o);
 			if (!ni(s, !1)) throw z(s, e, "PUT");
 		},
 		async writeParts(e, t, n, { create: i = !1, onProgress: a } = {}) {
@@ -2185,15 +2185,15 @@ function B(e) {
 	};
 }
 async function ai(e) {
-	let t = R(), n = (e) => e.replace(/&/g, "&amp;").replace(/</g, "&lt;"), r = await fetch(h("dav") + "/", {
+	let t = R(), n = (e) => e.replace(/&/g, "&amp;").replace(/</g, "&lt;"), r = await fetch(i("dav") + "/", {
 		method: "SEARCH",
 		headers: L({ "Content-Type": "text/xml; charset=utf-8" }),
 		credentials: "same-origin",
 		body: "<?xml version=\"1.0\" encoding=\"UTF-8\"?><d:searchrequest xmlns:d=\"DAV:\"><d:basicsearch><d:select><d:prop><d:displayname/></d:prop></d:select><d:from><d:scope><d:href>/files/" + n(t) + "</d:href><d:depth>infinity</d:depth></d:scope></d:from><d:where><d:like><d:prop><d:displayname/></d:prop><d:literal>" + n(e) + "</d:literal></d:like></d:where></d:basicsearch></d:searchrequest>"
 	});
 	if (!r.ok) throw Error("HTTP " + r.status);
-	let i = "/files/" + t + "/";
-	return ti(await r.text()).map((e) => decodeURIComponent(e.href)).filter((t) => t.endsWith("/" + e) && t.includes(i)).map((t) => "/" + t.slice(t.indexOf(i) + i.length, -("/" + e).length)).map((e) => e.replace(/\/+$/, "") || "/").sort((e, t) => e.localeCompare(t));
+	let a = "/files/" + t + "/";
+	return ti(await r.text()).map((e) => decodeURIComponent(e.href)).filter((t) => t.endsWith("/" + e) && t.includes(a)).map((t) => "/" + t.slice(t.indexOf(a) + a.length, -("/" + e).length)).map((e) => e.replace(/\/+$/, "") || "/").sort((e, t) => e.localeCompare(t));
 }
 function oi() {
 	return ai("vault.cryptomator");
@@ -2248,7 +2248,7 @@ async function li(e) {
 	return (await ui([e])).has(e.replace(/^\/+|\/+$/g, ""));
 }
 async function ui(e, { onlyEmpty: t = !1 } = {}) {
-	let n = e.map((e) => e.replace(/^\/+|\/+$/g, "")), r = h("dav") + "/trashbin/" + encodeURIComponent(R()) + "/trash/", i = (e) => fetch(e, {
+	let n = e.map((e) => e.replace(/^\/+|\/+$/g, "")), r = i("dav") + "/trashbin/" + encodeURIComponent(R()) + "/trash/", a = (e) => fetch(e, {
 		method: "PROPFIND",
 		headers: L({
 			Depth: "1",
@@ -2256,21 +2256,21 @@ async function ui(e, { onlyEmpty: t = !1 } = {}) {
 		}),
 		credentials: "same-origin",
 		body: "<?xml version=\"1.0\"?><d:propfind xmlns:d=\"DAV:\" xmlns:nc=\"http://nextcloud.org/ns\"><d:prop><d:resourcetype/><nc:trashbin-original-location/><nc:trashbin-deletion-time/></d:prop></d:propfind>"
-	}), a = await i(r);
-	if (a.status === 404 || a.status === 405) return new Set(n);
-	if (a.status !== 207) throw z(a.status, n[0] ?? "", "PROPFIND (deleted files)");
-	let o = ti(await a.text()).slice(1), s = /* @__PURE__ */ new Set();
+	}), o = await a(r);
+	if (o.status === 404 || o.status === 405) return new Set(n);
+	if (o.status !== 207) throw z(o.status, n[0] ?? "", "PROPFIND (deleted files)");
+	let s = ti(await o.text()).slice(1), c = /* @__PURE__ */ new Set();
 	for (let e of n) {
-		let [n] = o.filter((t) => t.originalLocation === e).sort((e, t) => t.deletionTime - e.deletionTime);
+		let [n] = s.filter((t) => t.originalLocation === e).sort((e, t) => t.deletionTime - e.deletionTime);
 		if (!n) continue;
 		let r = new URL(n.href, window.location.href).href;
 		if (t && n.isDir) {
-			let e = await i(r);
+			let e = await a(r);
 			if (e.status !== 207 || ti(await e.text()).length > 1) continue;
 		}
-		await ii("DELETE", r, {}, e, [404]), s.add(e);
+		await ii("DELETE", r, {}, e, [404]), c.add(e);
 	}
-	return s;
+	return c;
 }
 // src/inbox.mjs
 var di = ".cryptomator-inbox.json", ea = 12e4;
@@ -2364,8 +2364,8 @@ var { Vault: ca, VaultError: la, checkName: ua } = y.default, da = null;
 function eo() {
 	return da ||= (document.head.append(O("link", {
 		rel: "stylesheet",
-		href: n("cryptomator_vaults", "css", "cryptomator_vaults-files.css")
-	})), import("./cryptomator_vaults-dialogs-BKTF57qD.mjs").then((e) => e.t));
+		href: a("cryptomator_vaults", "css", "cryptomator_vaults-files.css")
+	})), import("./cryptomator_vaults-dialogs-DO7fFng4.mjs").then((e) => e.t));
 }
 function H(e) {
 	eo().then(({ showError: t }) => t(e));
@@ -2373,7 +2373,7 @@ function H(e) {
 function to(e) {
 	eo().then(({ showInfo: t }) => t(e));
 }
-var no = "cryptomator-vaults", ro = "/cryptomator-vaults", io = window.location.origin + "/apps/cryptomator_vaults/cryptomator-vaults", ao = a("cryptomator_vaults", "file.svg"), oo = 15, so = "cryptomator_vaults.added", co = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M4 3h16a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-1v1h-3v-1H8v1H5v-1H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v13h16V5zm8 2.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.5 8h1.5v7H5.5z\"/></svg>", lo = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 8a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5z\"/></svg>", uo = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z\"/></svg>", es = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6-9h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9V6zm9 14H6V10h12v10z\"/></svg>", ts = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z\"/></svg>", ns = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-1 8h-3v3h-2v-3h-3v-2h3V9h2v3h3v2z\"/></svg>", rs = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z\"/></svg>", is = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-6 12v-3h-4v-4h4V8l5 5-5 5z\"/></svg>", as = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z\"/></svg>", os = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6-9h-1V6a5 5 0 0 0-9.9-1l1.95.45A3 3 0 0 1 15 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm0 12H6V10h12v10z\"/></svg>", ss = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4h-2v4H6V4h7v5h5v1h2V8l-6-6H6zm12 10v3h-4v2h4v3l4-4-4-4z\"/></svg>", cs = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M14 2H6a2 2 0 0 0-2 2v6h2V4h7v5h5v11H6v-4H4v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM10 11v3H2v2h8v3l4-4-4-4z\"/></svg>", ls = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2zm5 9h-2v2h-2v-2H9v-2h2V9h2v2h2v2z\"/></svg>", U = /* @__PURE__ */ new Map(), us = null, ds = null, W = { kind: "vaults" };
+var no = "cryptomator-vaults", ro = "/cryptomator-vaults", io = window.location.origin + "/apps/cryptomator_vaults/cryptomator-vaults", ao = m("cryptomator_vaults", "file.svg"), oo = 15, so = "cryptomator_vaults.added", co = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M4 3h16a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-1v1h-3v-1H8v1H5v-1H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v13h16V5zm8 2.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.5 8h1.5v7H5.5z\"/></svg>", lo = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 8a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-12.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5z\"/></svg>", uo = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z\"/></svg>", es = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6-9h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9V6zm9 14H6V10h12v10z\"/></svg>", ts = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z\"/></svg>", ns = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-1 8h-3v3h-2v-3h-3v-2h3V9h2v3h3v2z\"/></svg>", rs = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z\"/></svg>", is = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-6 12v-3h-4v-4h4V8l5 5-5 5z\"/></svg>", as = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z\"/></svg>", os = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6-9h-1V6a5 5 0 0 0-9.9-1l1.95.45A3 3 0 0 1 15 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm0 12H6V10h12v10z\"/></svg>", ss = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4h-2v4H6V4h7v5h5v1h2V8l-6-6H6zm12 10v3h-4v2h4v3l4-4-4-4z\"/></svg>", cs = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M14 2H6a2 2 0 0 0-2 2v6h2V4h7v5h5v11H6v-4H4v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM10 11v3H2v2h8v3l4-4-4-4z\"/></svg>", ls = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2zm5 9h-2v2h-2v-2H9v-2h2V9h2v2h2v2z\"/></svg>", U = /* @__PURE__ */ new Map(), us = null, ds = null, W = { kind: "vaults" };
 async function ec(e, t) {
 	let n = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(e)));
 	return Array.from(n, (e) => e.toString(16).padStart(2, "0")).join("").slice(0, t);
@@ -2418,25 +2418,25 @@ function sc() {
 		for (let t of [.../* @__PURE__ */ new Set([...e, ...ic()])]) await oc(t);
 	})();
 }
-function G(e, t, n, r, i = !0) {
-	let a = e.split("/").filter(Boolean).pop() || tc, o = new s({
-		id: rc(a),
+function G(e, t, n, i, a = !0) {
+	let o = e.split("/").filter(Boolean).pop() || tc, c = new s({
+		id: rc(o),
 		source: io + e,
 		root: ro,
 		owner: R(),
 		displayname: t,
-		permissions: u.READ,
-		mtime: r?.mtime,
+		permissions: r.READ,
+		mtime: i?.mtime,
 		attributes: {
 			cryptomatorVault: n?.seg ?? null,
-			...r?.attributes
+			...i?.attributes
 		}
 	});
-	return i && n?.nodes.add(o), o;
+	return a && n?.nodes.add(c), c;
 }
 function cc(e, t, n) {
-	let r = e.split("/").pop(), i = new te({
-		id: rc(r),
+	let i = e.split("/").pop(), a = new o({
+		id: rc(i),
 		source: io + e,
 		root: ro,
 		owner: R(),
@@ -2444,7 +2444,7 @@ function cc(e, t, n) {
 		mime: "application/octet-stream",
 		size: t.size ?? 0,
 		mtime: t.mtime,
-		permissions: u.READ,
+		permissions: r.READ,
 		attributes: {
 			"has-preview": !0,
 			previewUrl: ao,
@@ -2452,7 +2452,7 @@ function cc(e, t, n) {
 			cryptomatorType: t.type
 		}
 	});
-	return n.nodes.add(i), i;
+	return n.nodes.add(a), a;
 }
 function K(e) {
 	switch (e?.code) {
@@ -2508,7 +2508,7 @@ async function el() {
 }
 var tl = window.isSecureContext && !!window.crypto?.subtle;
 function nl(e) {
-	o("files:node:updated", G(uc(), e, null));
+	n("files:node:updated", G(uc(), e, null));
 }
 function rl(e) {
 	if (e.vault?.unlocked) {
@@ -2519,7 +2519,7 @@ function rl(e) {
 			}, 500);
 		} else {
 			e.vault.lock();
-			for (let t of e.nodes) o("files:node:deleted", t);
+			for (let t of e.nodes) n("files:node:deleted", t);
 			e.nodes.clear(), e.dirs.clear(), e.entries.clear(), e.inbox = null, ct(), X(Y?.folder), uc().startsWith("/" + e.seg) && lc("/"), [...U.values()].some((e) => e.vault?.unlocked) || (clearTimeout(ds), ds = null);
 		}
 	}
@@ -2548,7 +2548,7 @@ async function cl() {
 	let e;
 	try {
 		let { getFilePickerBuilder: t } = await eo();
-		e = await t(b("Choose a vault")).startAt("/").setMultiSelect(!1).allowDirectories(!0).setFilter((e) => e.type === i.Folder || e.basename === "vault.cryptomator").addButton({
+		e = await t(b("Choose a vault")).startAt("/").setMultiSelect(!1).allowDirectories(!0).setFilter((e) => e.type === c.Folder || e.basename === "vault.cryptomator").addButton({
 			label: b("Open vault"),
 			variant: "primary",
 			callback: () => {}
@@ -2578,7 +2578,7 @@ var ll = /* @__PURE__ */ new Set([
 	"cryptomator-vaults-make-inbox"
 ]), ul = /* @__PURE__ */ new WeakSet(), dl = 0;
 function eu() {
-	let e = ee();
+	let e = l();
 	if (e.length !== dl) {
 		dl = e.length;
 		for (let t of e) {
@@ -2602,20 +2602,20 @@ function tu(e) {
 		entry: t?.entries.get(e.basename)
 	};
 }
-c({
+v({
 	id: "cryptomator-vaults-open",
-	displayName: ({ nodes: e }) => e[0]?.type === i.Folder ? b("Open") : b("View"),
+	displayName: ({ nodes: e }) => e[0]?.type === c.Folder ? b("Open") : b("View"),
 	iconSvgInline: () => lo,
 	enabled: ({ nodes: e, view: t }) => (eu(), q(t) && e.length === 1),
 	async exec({ nodes: e }) {
 		let t = e[0];
-		if (t.type === i.Folder) return lc(t.path), null;
+		if (t.type === c.Folder) return lc(t.path), null;
 		let { vault: n, entry: r } = tu(t);
 		return !n?.vault?.unlocked || !r ? (H(b("The vault is locked.")), null) : (r.type === "link" ? to(b("A link to {target}", { target: r.target })) : r.type === "broken" ? H(b("This entry cannot be read: {detail}", { detail: r.error })) : r.size >= ou && !function(e) {
 			return nn(e).kind !== "none";
 		}(r.name) ? await nu(n, r) : await cn(r.name, r.size, (e, t) => n.vault.readFile(r, e, t), K, () => n.vault.openFile(r)), null);
 	},
-	default: f.DEFAULT,
+	default: d.DEFAULT,
 	order: -1e3
 });
 async function nu(e, t) {
@@ -2646,11 +2646,11 @@ async function ru(e) {
 	let { vault: t, entry: n } = tu(e);
 	return !t?.vault?.unlocked || !n ? (H(b("The vault is locked.")), null) : (await nu(t, n), null);
 }
-c({
+v({
 	id: "cryptomator-vaults-download",
 	displayName: () => b("Download"),
 	iconSvgInline: () => uo,
-	enabled: ({ nodes: e, view: t }) => q(t) && e.length > 0 && e.every((e) => e.type === i.File && e.attributes?.cryptomatorType === "file"),
+	enabled: ({ nodes: e, view: t }) => q(t) && e.length > 0 && e.every((e) => e.type === c.File && e.attributes?.cryptomatorType === "file"),
 	exec: ({ nodes: e }) => ru(e[0]),
 	async execBatch({ nodes: e }) {
 		let t = [];
@@ -2658,7 +2658,7 @@ c({
 		return t;
 	},
 	order: -900
-}), c({
+}), v({
 	id: "cryptomator-vaults-lock",
 	displayName: () => b("Lock"),
 	iconSvgInline: () => es,
@@ -2667,14 +2667,14 @@ c({
 		return rl(U.get(e[0].attributes.cryptomatorVault)), null;
 	},
 	order: -800
-}), c({
+}), v({
 	id: "cryptomator-vaults-open-vault",
 	displayName: () => b("Open vault"),
 	iconSvgInline: () => co,
-	enabled: ({ nodes: e, view: t }) => t?.id === "files" && e.length === 1 && e[0].root?.startsWith("/files/") && (e[0].basename === "vault.cryptomator" || e[0].type === i.Folder && [...U.values()].some((t) => t.folder === e[0].path)),
+	enabled: ({ nodes: e, view: t }) => t?.id === "files" && e.length === 1 && e[0].root?.startsWith("/files/") && (e[0].basename === "vault.cryptomator" || e[0].type === c.Folder && [...U.values()].some((t) => t.folder === e[0].path)),
 	async exec({ nodes: e }) {
 		let t = e[0];
-		return await sl(t.type === i.Folder ? t.path : t.dirname), null;
+		return await sl(t.type === c.Folder ? t.path : t.dirname), null;
 	},
 	order: 50
 });
@@ -2725,7 +2725,7 @@ function X(e) {
 		}, b("Lock"))
 	]), ...np(t)), Y.el.querySelector(".cryptomator-banner__icon").innerHTML = os) : Y.el.replaceChildren();
 }
-_({
+h({
 	id: "cryptomator-vaults-unlocked",
 	order: 4,
 	enabled: (e, t) => tl && q(t),
@@ -2738,7 +2738,7 @@ _({
 	updated(e) {
 		X(e);
 	}
-}), _({
+}), h({
 	id: "cryptomator-vaults-banner",
 	order: 5,
 	enabled: (e, t) => tl && t?.id === "files",
@@ -2751,8 +2751,8 @@ _({
 	updated(e) {
 		au(e);
 	}
-}), r("files:list:updated", ({ view: e, folder: t, contents: n }) => {
-	e?.id === "files" && t?.path && ((n || []).some((e) => e.type === i.File && e.basename === "vault.cryptomator") && iu.add(t.path), au(t));
+}), p("files:list:updated", ({ view: e, folder: t, contents: n }) => {
+	e?.id === "files" && t?.path && ((n || []).some((e) => e.type === c.File && e.basename === "vault.cryptomator") && iu.add(t.path), au(t));
 });
 function Z() {
 	let e = W.kind === "folder" ? W : null;
@@ -2965,22 +2965,22 @@ async function ad(e) {
 	});
 }
 async function od(e) {
-	let t = Z(), { vault: n } = t.vault, r = new Set(e.filter((e) => e.type === i.Folder).map((e) => t.vault.dirs.get(e.basename)?.dirId).filter(Boolean)), a = await tr(e.length === 1 ? b("Move “{name}” to …", { name: e[0].displayname }) : b("Move {count} items to …", { count: e.length }), t.vault.name, async (e) => (await n.list(e)).filter((e) => e.type === "dir").map((e) => ({
+	let t = Z(), { vault: n } = t.vault, r = new Set(e.filter((e) => e.type === c.Folder).map((e) => t.vault.dirs.get(e.basename)?.dirId).filter(Boolean)), i = await tr(e.length === 1 ? b("Move “{name}” to …", { name: e[0].displayname }) : b("Move {count} items to …", { count: e.length }), t.vault.name, async (e) => (await n.list(e)).filter((e) => e.type === "dir").map((e) => ({
 		name: e.name,
 		dirId: e.dirId
 	})), r, b("Move here"));
-	a !== null && a.dirId !== t.dirId && await nd(t, async () => {
+	i !== null && i.dirId !== t.dirId && await nd(t, async () => {
 		let r = [];
-		for (let i of e) try {
-			await n.moveEntry(t.dirId, i.displayname, a.dirId, void 0, { ancestors: a.ancestors });
+		for (let a of e) try {
+			await n.moveEntry(t.dirId, a.displayname, i.dirId, void 0, { ancestors: i.ancestors });
 		} catch (e) {
-			r.push(i.displayname + ": " + rd(e, i.displayname));
+			r.push(a.displayname + ": " + rd(e, a.displayname));
 		}
 		r.length && H(r.join("\n"));
 	});
 }
 async function sd(e) {
-	let t = Z(), n = e.filter((e) => e.type === i.Folder).length;
+	let t = Z(), n = e.filter((e) => e.type === c.Folder).length;
 	await er(e.length === 1 ? b("Delete “{name}”?", { name: e[0].displayname }) : b("Delete {count} items?", { count: e.length }), (n ? b("Folders are deleted with everything in them.") + " " : "") + b("The encrypted files go to Nextcloud's deleted files."), b("Delete")) && await nd(t, async () => {
 		let n = [];
 		for (let r of e) try {
@@ -3016,7 +3016,7 @@ function ef(e, t) {
 }
 function tf(e) {
 	let t = U.get(e.attributes?.cryptomatorVault);
-	if (e.type === i.Folder) {
+	if (e.type === c.Folder) {
 		let n = t?.dirs.get(e.basename);
 		return n ? {
 			type: "dir",
@@ -3110,7 +3110,7 @@ async function of(e) {
 	let n = null, r = null;
 	try {
 		let { getFilePickerBuilder: t } = await eo();
-		await t(e.length === 1 ? b("Export “{name}” decrypted to …", { name: e[0].displayname }) : b("Export {count} items decrypted to …", { count: e.length })).setMultiSelect(!1).allowDirectories(!0).setMimeTypeFilter(["httpd/unix-directory"]).setFilter((e) => e.type === i.Folder && !$(e.path)).setButtonFactory((e, t) => [{
+		await t(e.length === 1 ? b("Export “{name}” decrypted to …", { name: e[0].displayname }) : b("Export {count} items decrypted to …", { count: e.length })).setMultiSelect(!1).allowDirectories(!0).setMimeTypeFilter(["httpd/unix-directory"]).setFilter((e) => e.type === c.Folder && !$(e.path)).setButtonFactory((e, t) => [{
 			label: b("Copy here"),
 			variant: "secondary",
 			callback: () => {
@@ -3134,7 +3134,7 @@ async function of(e) {
 		return;
 	}
 	Q = !0;
-	let { vault: a } = t.vault, o = B(""), s = (...e) => [r.replace(/^\/+|\/+$/g, ""), ...e].filter(Boolean).join("/"), c = nr(b(n === "move" ? "Moving out of {vault}" : "Exporting from {vault}", { vault: t.vault.name })), l = {
+	let { vault: i } = t.vault, a = B(""), o = (...e) => [r.replace(/^\/+|\/+$/g, ""), ...e].filter(Boolean).join("/"), s = nr(b(n === "move" ? "Moving out of {vault}" : "Exporting from {vault}", { vault: t.vault.name })), l = {
 		text: b("Replace the file in your files with the one from the vault? Nextcloud keeps the old one among its versions."),
 		cancel: b("Cancel")
 	}, u = null, d = 0, f = 0, p = !1, m = [];
@@ -3146,28 +3146,28 @@ async function of(e) {
 				files: [],
 				folders: [],
 				complete: e !== null
-			}, i = async (e, t) => {
+			}, a = async (e, t) => {
 				n.folders.push(t);
-				for (let r of await a.list(e)) r.type === "dir" ? await i(r.dirId, [...t, r.name]) : r.type === "file" ? n.files.push({
+				for (let r of await i.list(e)) r.type === "dir" ? await a(r.dirId, [...t, r.name]) : r.type === "file" ? n.files.push({
 					entry: r,
 					dirs: t
 				}) : n.complete = !1;
 			};
-			e?.type === "dir" ? await i(e.dirId, [e.name]) : e?.type === "file" ? n.files.push({
+			e?.type === "dir" ? await a(e.dirId, [e.name]) : e?.type === "file" ? n.files.push({
 				entry: e,
 				dirs: []
 			}) : n.complete = !1, r.push(n);
 		}
-		let i = r.reduce((e, t) => e + t.files.length, 0), h = 0;
+		let c = r.reduce((e, t) => e + t.files.length, 0), h = 0;
 		for (let e of r) {
 			for (let t of e.folders) try {
-				await o.mkdir(s(...t), { existsOk: !0 });
+				await a.mkdir(o(...t), { existsOk: !0 });
 			} catch (n) {
-				e.complete = !1, m.push(t.join("/")), c.file(t.join("/") + "/").done(K(n), !0);
+				e.complete = !1, m.push(t.join("/")), s.file(t.join("/") + "/").done(K(n), !0);
 			}
 			for (let { entry: t, dirs: n } of e.files) {
-				let r = [...n, t.name].join("/"), f = c.file(r);
-				if (h++, c.stopped || p) {
+				let r = [...n, t.name].join("/"), f = s.file(r);
+				if (h++, s.stopped || p) {
 					e.complete = !1, f.done(b("Not exported"));
 					continue;
 				}
@@ -3182,13 +3182,13 @@ async function of(e) {
 				}, ee = (e, t, n) => f.phase(g[e], _[e][0] + _[e][1] * (n ? t / n : 1)), v = u === "replace-all";
 				try {
 					try {
-						await af(a, o, t, s(...n, t.name), v, ee);
+						await af(i, a, t, o(...n, t.name), v, ee);
 					} catch (e) {
 						if (e?.code !== "exists" || u === "skip-all") throw e;
-						let d = u === "replace-all" ? "replace" : await c.ask(r, i, l);
+						let d = u === "replace-all" ? "replace" : await s.ask(r, c, l);
 						if (d === "cancel") throw p = !0, Object.assign(/* @__PURE__ */ Error("cancelled"), { cancelled: !0 });
 						if (d.endsWith("-all") && (u = d), d.startsWith("skip")) throw Object.assign(/* @__PURE__ */ Error("skipped"), { skipped: !0 });
-						v = !0, await af(a, o, t, s(...n, t.name), v, ee);
+						v = !0, await af(i, a, t, o(...n, t.name), v, ee);
 					}
 					d++, f.done(b("Exported and checked"));
 				} catch (t) {
@@ -3198,16 +3198,16 @@ async function of(e) {
 					}
 					t?.skipped || t?.code === "exists" && u === "skip-all" ? f.done(b("Skipped")) : (m.push(r), f.done(K(t), !0));
 				}
-				c.progress(h / Math.max(i, 1));
+				s.progress(h / Math.max(c, 1));
 			}
 			if (n === "move") {
-				let n = c.file(b("“{name}” in the vault", { name: e.name }));
+				let n = s.file(b("“{name}” in the vault", { name: e.name }));
 				if (!e.complete) {
 					n.done(b("Kept in the vault: not all of it was exported"), !0);
 					continue;
 				}
 				try {
-					await a.removeEntry(t.dirId, e.name), f++, n.done(b("Removed from the vault"));
+					await i.removeEntry(t.dirId, e.name), f++, n.done(b("Removed from the vault"));
 				} catch (t) {
 					n.done(rd(t, e.name), !0);
 				}
@@ -3221,10 +3221,10 @@ async function of(e) {
 			written: d,
 			failed: m.length
 		}) : b("{written} exported and checked.", { written: d });
-		c.finish(e + (f ? " " + b("{removed} removed from the vault.", { removed: f }) : ""), m.length > 0), nl(t.vault.name);
+		s.finish(e + (f ? " " + b("{removed} removed from the vault.", { removed: f }) : ""), m.length > 0), nl(t.vault.name);
 	}
 }
-c({
+v({
 	id: "cryptomator-vaults-rename",
 	displayName: () => b("Rename"),
 	iconSvgInline: () => rs,
@@ -3233,7 +3233,7 @@ c({
 		return await ad(e[0]), null;
 	},
 	order: -700
-}), c({
+}), v({
 	id: "cryptomator-vaults-move",
 	displayName: () => b("Move …"),
 	iconSvgInline: () => is,
@@ -3245,7 +3245,7 @@ c({
 		return await od(e), e.map(() => null);
 	},
 	order: -690
-}), c({
+}), v({
 	id: "cryptomator-vaults-export",
 	displayName: () => b("Export to your files …"),
 	iconSvgInline: () => ss,
@@ -3257,7 +3257,7 @@ c({
 		return await of(e), e.map(() => null);
 	},
 	order: -680
-}), c({
+}), v({
 	id: "cryptomator-vaults-delete",
 	displayName: () => b("Delete"),
 	iconSvgInline: () => as,
@@ -3270,28 +3270,28 @@ c({
 	},
 	destructive: !0,
 	order: 100
-}), v({
+}), f({
 	id: "cryptomator-vaults-upload",
 	displayName: () => b("Upload files …"),
 	iconSvgInline: () => ts,
 	order: -2,
 	enabled: ({ view: e }) => q(e) && Z() !== null,
 	exec: async () => (du(), null)
-}), v({
+}), f({
 	id: "cryptomator-vaults-upload-folder",
 	displayName: () => b("Upload folder …"),
 	iconSvgInline: () => ts,
 	order: -1.5,
 	enabled: ({ view: e }) => q(e) && Z() !== null,
 	exec: async () => (du(!0), null)
-}), v({
+}), f({
 	id: "cryptomator-vaults-import",
 	displayName: () => b("Add from your files …"),
 	iconSvgInline: () => cs,
 	order: -1.2,
 	enabled: ({ view: e }) => q(e) && Z() !== null,
 	exec: async () => (await nf(), null)
-}), v({
+}), f({
 	id: "cryptomator-vaults-new-folder",
 	displayName: () => b("New folder …"),
 	iconSvgInline: () => ns,
@@ -3578,7 +3578,7 @@ async function em() {
 	let e = null;
 	try {
 		let { getFilePickerBuilder: t } = await eo();
-		await t(b("Where should the new vault go?")).startAt("/").setMultiSelect(!1).allowDirectories(!0).setMimeTypeFilter(["httpd/unix-directory"]).setFilter((e) => e.type === i.Folder && !$(e.path)).setButtonFactory((t, n) => [{
+		await t(b("Where should the new vault go?")).startAt("/").setMultiSelect(!1).allowDirectories(!0).setMimeTypeFilter(["httpd/unix-directory"]).setFilter((e) => e.type === c.Folder && !$(e.path)).setButtonFactory((t, n) => [{
 			label: b("Create the vault here"),
 			variant: "primary",
 			callback: () => {
@@ -3824,7 +3824,7 @@ for (let [e, t, n, r, i] of [
 		op,
 		-750
 	]
-]) c({
+]) v({
 	id: e,
 	displayName: t,
 	iconSvgInline: () => n,
@@ -3834,28 +3834,28 @@ for (let [e, t, n, r, i] of [
 	},
 	order: i
 });
-v({
+f({
 	id: "cryptomator-vaults-new",
 	displayName: () => b("New vault …"),
 	iconSvgInline: () => ns,
 	order: -.5,
 	enabled: ({ view: e }) => tl && q(e) && W.kind === "vaults",
 	exec: async () => (await em(), null)
-}), v({
+}), f({
 	id: "cryptomator-vaults-add",
 	displayName: () => b("Open a vault folder …"),
 	iconSvgInline: () => ls,
 	order: 0,
 	enabled: ({ view: e }) => q(e),
 	exec: async () => (await cl(), null)
-}), v({
+}), f({
 	id: "cryptomator-vaults-lock-all",
 	displayName: () => b("Lock all vaults"),
 	iconSvgInline: () => es,
 	order: 1,
 	enabled: ({ view: e }) => q(e) && [...U.values()].some((e) => e.vault?.unlocked),
 	exec: async () => (il(), null)
-}), m().register(new d({
+}), u().register(new _({
 	id: no,
 	name: b("Vaults"),
 	caption: b("Cryptomator vaults, unlocked in this browser"),
@@ -3889,53 +3889,53 @@ v({
 				source: io + "/",
 				root: ro,
 				owner: R(),
-				permissions: u.READ
+				permissions: r.READ
 			}),
 			contents: []
 		};
 		await sc(), t?.throwIfAborted();
 		let n = e.split("/").filter(Boolean);
 		if (n.length === 0) return el();
-		let r = U.get(n[0]);
-		if (!r) return lc("/"), el();
-		let i = r.vault?.unlocked || await dc(r, t);
-		if (t?.throwIfAborted(), !i) return W = {
+		let i = U.get(n[0]);
+		if (!i) return lc("/"), el();
+		let a = i.vault?.unlocked || await dc(i, t);
+		if (t?.throwIfAborted(), !a) return W = {
 			kind: "locked",
-			vault: r
+			vault: i
 		}, {
-			folder: G(e, r.name, r, { attributes: { cryptomatorVaultRoot: n.length === 1 } }, !1),
+			folder: G(e, i.name, i, { attributes: { cryptomatorVaultRoot: n.length === 1 } }, !1),
 			contents: []
 		};
-		let a = "", o = r.name;
+		let o = "", c = i.name;
 		if (n.length > 1) {
-			let t = r.dirs.get(n[n.length - 1]);
-			if (!t) return lc("/" + r.seg), {
-				folder: G(e, r.name, r),
+			let t = i.dirs.get(n[n.length - 1]);
+			if (!t) return lc("/" + i.seg), {
+				folder: G(e, i.name, i),
 				contents: []
 			};
-			a = t.dirId, o = t.name;
+			o = t.dirId, c = t.name;
 		}
-		let c = await r.vault.list(a).catch((e) => {
+		let l = await i.vault.list(o).catch((e) => {
 			throw t?.throwIfAborted(), e;
-		}), l = [];
-		for (let n of c) if (n.type === "dir") {
-			let i = "d" + await ec(r.seg + ":dir:" + n.dirId, 12);
-			t?.throwIfAborted(), r.dirs.set(i, {
+		}), u = [];
+		for (let n of l) if (n.type === "dir") {
+			let r = "d" + await ec(i.seg + ":dir:" + n.dirId, 12);
+			t?.throwIfAborted(), i.dirs.set(r, {
 				dirId: n.dirId,
 				name: n.name
-			}), l.push(G(e + "/" + i, n.name, r, { mtime: n.mtime }));
+			}), u.push(G(e + "/" + r, n.name, i, { mtime: n.mtime }));
 		} else {
-			let i = "f" + await ec(r.seg + ":file:" + n.path, 12);
-			t?.throwIfAborted(), r.entries.set(i, n), l.push(cc(e + "/" + i, n, r));
+			let r = "f" + await ec(i.seg + ":file:" + n.path, 12);
+			t?.throwIfAborted(), i.entries.set(r, n), u.push(cc(e + "/" + r, n, i));
 		}
 		return t?.throwIfAborted(), W = {
 			kind: "folder",
-			vault: r,
-			dirId: a,
+			vault: i,
+			dirId: o,
 			path: e
 		}, {
-			folder: G(e, o, r, void 0, n.length > 1),
-			contents: l
+			folder: G(e, c, i, void 0, n.length > 1),
+			contents: u
 		};
 	}
 })), eu();

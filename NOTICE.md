@@ -21,7 +21,7 @@ by `npm run notice`.
 | @nextcloud/event-bus       | 3.3.3   | GPL-3.0-or-later          |
 | @nextcloud/files           | 4.2.1   | AGPL-3.0-or-later         |
 | @nextcloud/initial-state   | 3.0.0   | GPL-3.0-or-later          |
-| @nextcloud/l10n            | 3.5.0   | GPL-3.0-or-later          |
+| @nextcloud/l10n            | 4.0.0   | GPL-3.0-or-later          |
 | @nextcloud/logger          | 3.0.3   | GPL-3.0-or-later          |
 | @nextcloud/paths           | 3.1.0   | GPL-3.0-or-later          |
 | @nextcloud/router          | 3.2.0   | GPL-3.0-or-later          |
