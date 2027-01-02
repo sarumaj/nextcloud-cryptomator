@@ -1,6 +1,6 @@
 import { i as e } from "./cryptomator_vaults-rolldown-runtime-BIlKYjNY.mjs";
-import { t } from "./cryptomator_vaults-zip-Cb7zHMXh.mjs";
-import { n, r, t as i } from "./cryptomator_vaults-sandbox-CllzWuqe.mjs";
+import { t } from "./cryptomator_vaults-zip-DavJCZBF.mjs";
+import { n as K, r as ce, t as i } from "./cryptomator_vaults-sandbox-CoR1pxIz.mjs";
 // src/office.js
 var a = /* @__PURE__ */ e(t()), o = {
 	a: "http://schemas.openxmlformats.org/drawingml/2006/main",
@@ -49,7 +49,7 @@ function _(e, t) {
 }
 function v(e) {
 	let t = document.implementation.createHTMLDocument("").createElement("div");
-	return t.innerHTML = e, i(t), r(d, t.innerHTML);
+	return t.innerHTML = e, i(t), ce(d, t.innerHTML);
 }
 var y = /* @__PURE__ */ new Set([
 	"srgbClr",
@@ -167,83 +167,82 @@ function M([e, t, n]) {
 		a(e - 1 / 3)
 	].map((e) => Math.round(e * 255));
 }
-function ee(e, t, n) {
-	if (!e) return null;
-	let r = null, i = 1;
-	switch (e.localName) {
-		case "srgbClr":
-			r = O(e.getAttribute("val") ?? "000000");
-			break;
-		case "sysClr":
-			r = O(e.getAttribute("lastClr") ?? (e.getAttribute("val") === "window" ? "FFFFFF" : "000000"));
-			break;
-		case "scrgbClr":
-			r = [
-				"r",
-				"g",
-				"b"
-			].map((t) => Math.round(Math.min(1, e.getAttribute(t) / 1e5) ** (1 / 2.2) * 255));
-			break;
-		case "hslClr":
-			r = M([
-				e.getAttribute("hue") / 216e5,
-				e.getAttribute("sat") / 1e5,
-				e.getAttribute("lum") / 1e5
-			]);
-			break;
-		case "prstClr": {
-			let t = {
-				black: "000000",
-				white: "FFFFFF",
-				red: "FF0000",
-				green: "008000",
-				blue: "0000FF",
-				yellow: "FFFF00",
-				gray: "808080",
-				grey: "808080"
-			}[e.getAttribute("val")];
-			r = t ? O(t) : null;
-			break;
-		}
-		case "schemeClr": {
-			let a = e.getAttribute("val");
-			if (a === "phClr") {
-				if (!n) return null;
-				r = n.rgb, i = n.alpha;
-			} else {
-				let e = t.theme.colors[t.map[a] ?? a];
-				r = e ? O(e) : null;
-			}
-		}
-	}
-	if (!r) return null;
-	for (let t of e.children) {
-		let e = t.getAttribute("val") / 1e5;
-		switch (t.localName) {
-			case "lumMod":
-			case "lumOff":
-			case "satMod": {
-				let n = j(r);
-				t.localName === "lumMod" ? n[2] = Math.min(1, n[2] * e) : t.localName === "lumOff" ? n[2] = Math.max(0, Math.min(1, n[2] + e)) : n[1] = Math.min(1, n[1] * e), r = M(n);
-				break;
-			}
-			case "tint":
-				r = r.map((t) => A(1 - (1 - k(t)) * e));
-				break;
-			case "shade":
-				r = r.map((t) => A(k(t) * e));
-				break;
-			case "alpha": i = e;
-		}
-	}
-	return {
-		rgb: r,
-		alpha: i,
-		toString: () => i < 1 ? "rgba(" + r.join(",") + "," + i.toFixed(3) + ")" : "rgb(" + r.join(",") + ")"
-	};
-}
 function N(e, t, n) {
-	return ee([...e?.children ?? []].find((e) => y.has(e.localName)), t, n);
+	return function(e, t, n) {
+		if (!e) return null;
+		let r = null, i = 1;
+		switch (e.localName) {
+			case "srgbClr":
+				r = O(e.getAttribute("val") ?? "000000");
+				break;
+			case "sysClr":
+				r = O(e.getAttribute("lastClr") ?? (e.getAttribute("val") === "window" ? "FFFFFF" : "000000"));
+				break;
+			case "scrgbClr":
+				r = [
+					"r",
+					"g",
+					"b"
+				].map((t) => Math.round(Math.min(1, e.getAttribute(t) / 1e5) ** (1 / 2.2) * 255));
+				break;
+			case "hslClr":
+				r = M([
+					e.getAttribute("hue") / 216e5,
+					e.getAttribute("sat") / 1e5,
+					e.getAttribute("lum") / 1e5
+				]);
+				break;
+			case "prstClr": {
+				let t = {
+					black: "000000",
+					white: "FFFFFF",
+					red: "FF0000",
+					green: "008000",
+					blue: "0000FF",
+					yellow: "FFFF00",
+					gray: "808080",
+					grey: "808080"
+				}[e.getAttribute("val")];
+				r = t ? O(t) : null;
+				break;
+			}
+			case "schemeClr": {
+				let a = e.getAttribute("val");
+				if (a === "phClr") {
+					if (!n) return null;
+					r = n.rgb, i = n.alpha;
+				} else {
+					let e = t.theme.colors[t.map[a] ?? a];
+					r = e ? O(e) : null;
+				}
+			}
+		}
+		if (!r) return null;
+		for (let t of e.children) {
+			let e = t.getAttribute("val") / 1e5;
+			switch (t.localName) {
+				case "lumMod":
+				case "lumOff":
+				case "satMod": {
+					let n = j(r);
+					t.localName === "lumMod" ? n[2] = Math.min(1, n[2] * e) : t.localName === "lumOff" ? n[2] = Math.max(0, Math.min(1, n[2] + e)) : n[1] = Math.min(1, n[1] * e), r = M(n);
+					break;
+				}
+				case "tint":
+					r = r.map((t) => A(1 - (1 - k(t)) * e));
+					break;
+				case "shade":
+					r = r.map((t) => A(k(t) * e));
+					break;
+				case "alpha": i = e;
+			}
+		}
+		return {
+			rgb: r,
+			alpha: i,
+			toString: () => i < 1 ? "rgba(" + r.join(",") + "," + i.toFixed(3) + ")" : "rgb(" + r.join(",") + ")"
+		};
+	}([...e?.children ?? []].find((e) => y.has(e.localName)), t, n);
 }
 function P(e) {
 	return [...e?.children ?? []].find((e) => b.has(e.localName)) ?? null;
@@ -274,7 +273,7 @@ function I(e, t, n) {
 		phClr: N(e, t)
 	} : null;
 }
-async function te(e, t) {
+async function ee(e, t) {
 	for (let n of e) {
 		let e = h(n.doc, o.p, "bg")[0];
 		if (!e) continue;
@@ -298,7 +297,7 @@ function L(e) {
 		idx: t.getAttribute("idx")
 	} : null;
 }
-function ne(e, t) {
+function te(e, t) {
 	let n = L(e);
 	if (!n) return [];
 	let r = [];
@@ -331,7 +330,7 @@ function R(e) {
 function z(e, t) {
 	return m(e, o.a, "lvl" + (t + 1) + "pPr");
 }
-function re(e, t, n, r) {
+function ne(e, t, n, r) {
 	let i = L(e)?.type, a = i === "title" || i === "ctrTitle" ? "titleStyle" : i && i !== "dt" && i !== "ftr" && i !== "sldNum" ? "bodyStyle" : "otherStyle";
 	return [
 		z(m(m(e, o.p, "txBody"), o.a, "lstStyle"), r),
@@ -356,44 +355,44 @@ function V(e) {
 function H(e, t) {
 	return V(e === "+mj-lt" ? t.theme.major : e === "+mn-lt" ? t.theme.minor : e);
 }
-function U(e, t, r, { color: i = null } = {}) {
+function U(e, t, n, { color: r = null } = {}) {
 	return p(e, o.a, "p").map((e) => {
-		let a = m(e, o.a, "pPr"), s = [a, ...r(+(a?.getAttribute("lvl") ?? 0))].filter(Boolean), l = (e) => {
-			for (let t of s) {
+		let i = m(e, o.a, "pPr"), a = [i, ...n(+(i?.getAttribute("lvl") ?? 0))].filter(Boolean), s = (e) => {
+			for (let t of a) {
 				let n = e(t);
 				if (n != null) return n;
 			}
 			return null;
-		}, u = (e) => l((t) => e(m(t, o.a, "defRPr"))), d = ["text-align:" + ({
+		}, l = (e) => s((t) => e(m(t, o.a, "defRPr"))), u = ["text-align:" + ({
 			ctr: "center",
 			r: "right",
 			just: "justify"
-		}[l((e) => e.getAttribute("algn"))] ?? "left"), "margin-left:" + c(+(l((e) => e.getAttribute("marL")) ?? 0) / x * t.scale)], f = l((e) => {
+		}[s((e) => e.getAttribute("algn"))] ?? "left"), "margin-left:" + c(+(s((e) => e.getAttribute("marL")) ?? 0) / x * t.scale)], d = s((e) => {
 			if (m(e, o.a, "buNone")) return "";
 			let t = m(e, o.a, "buChar")?.getAttribute("char");
 			return t ? S[t] ?? t : m(e, o.a, "buAutoNum") ? "•" : null;
-		}), p = 0, h = [...e.children].map((e) => {
+		}), f = 0, p = [...e.children].map((e) => {
 			if (e.localName === "br") return "<br>";
 			if (e.localName !== "r" && e.localName !== "fld") return "";
-			let r = m(e, o.a, "rPr"), a = (e) => r && e(r) !== null && e(r) !== void 0 ? e(r) : u(e), s = (a((e) => e?.getAttribute("sz")) ?? 1800) / 100;
-			p = Math.max(p, s);
-			let l = ["font-size:" + c(96 / 72 * s * t.scale)];
-			a((e) => e?.getAttribute("b")) === "1" && l.push("font-weight:bold"), a((e) => e?.getAttribute("i")) === "1" && l.push("font-style:italic"), (a((e) => e?.getAttribute("u")) ?? "none") !== "none" && l.push("text-decoration:underline");
-			let d = (e) => m(e, o.a, "solidFill") ? N(m(e, o.a, "solidFill"), t) : null, f = (r && d(r)) ?? (i ? null : u(d));
-			f && l.push("color:" + f);
-			let h = a((e) => m(e, o.a, "latin")?.getAttribute("typeface") ?? null);
-			return h && l.push("font-family:" + H(h, t) + "system-ui,sans-serif"), "<span style=\"" + l.join(";") + "\">" + n(m(e, o.a, "t")?.textContent ?? "") + "</span>";
-		}).join(""), g = h && f ? "<span style=\"display:inline-block;width:1.2em;margin-left:-1.2em\">" + n(f) + "</span>" : "";
-		return g && d.push("padding-left:1.2em"), "<p style=\"" + d.join(";") + "\">" + g + (h || "<span style=\"font-size:" + c((u((e) => e?.getAttribute("sz")) ?? 1800) / 100 * (96 / 72) * t.scale) + "\">&nbsp;</span>") + "</p>";
+			let n = m(e, o.a, "rPr"), i = (e) => n && e(n) !== null && e(n) !== void 0 ? e(n) : l(e), a = (i((e) => e?.getAttribute("sz")) ?? 1800) / 100;
+			f = Math.max(f, a);
+			let s = ["font-size:" + c(96 / 72 * a * t.scale)];
+			i((e) => e?.getAttribute("b")) === "1" && s.push("font-weight:bold"), i((e) => e?.getAttribute("i")) === "1" && s.push("font-style:italic"), (i((e) => e?.getAttribute("u")) ?? "none") !== "none" && s.push("text-decoration:underline");
+			let u = (e) => m(e, o.a, "solidFill") ? N(m(e, o.a, "solidFill"), t) : null, d = (n && u(n)) ?? (r ? null : l(u));
+			d && s.push("color:" + d);
+			let p = i((e) => m(e, o.a, "latin")?.getAttribute("typeface") ?? null);
+			return p && s.push("font-family:" + H(p, t) + "system-ui,sans-serif"), "<span style=\"" + s.join(";") + "\">" + K(m(e, o.a, "t")?.textContent ?? "") + "</span>";
+		}).join(""), h = p && d ? "<span style=\"display:inline-block;width:1.2em;margin-left:-1.2em\">" + K(d) + "</span>" : "";
+		return h && u.push("padding-left:1.2em"), "<p style=\"" + u.join(";") + "\">" + h + (p || "<span style=\"font-size:" + c((l((e) => e?.getAttribute("sz")) ?? 1800) / 100 * (96 / 72) * t.scale) + "\">&nbsp;</span>") + "</p>";
 	}).join("");
 }
-var ie = "{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}";
+var re = "{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}";
 function W(e, t) {
 	let n = e.theme.colors.accent1;
 	return n ? "rgb(" + O(n).map((e) => Math.round(t === 1 ? e : 255 - (255 - e) * t)).join(",") + ")" : null;
 }
-function ae(e, t) {
-	let n = m(e, o.a, "tblPr"), r = m(n, o.a, "tableStyleId")?.textContent?.trim(), i = (!r || r === ie) && t.theme.colors.accent1, a = n?.getAttribute("firstRow") === "1", s = n?.getAttribute("bandRow") === "1";
+function ie(e, t) {
+	let n = m(e, o.a, "tblPr"), r = m(n, o.a, "tableStyleId")?.textContent?.trim(), i = (!r || r === re) && t.theme.colors.accent1, a = n?.getAttribute("firstRow") === "1", s = n?.getAttribute("bandRow") === "1";
 	return "<table style=\"width:100%;height:100%\">" + p(e, o.a, "tr").map((e, n) => {
 		let r = a && n === 0, c = s && (a ? n - 1 : n) % 2 == 0;
 		return "<tr>" + p(e, o.a, "tc").map((e) => {
@@ -404,13 +403,13 @@ function ae(e, t) {
 		}).join("") + "</tr>";
 	}).join("") + "</table>";
 }
-function oe(e, t) {
+function ae(e, t) {
 	let n = m(m(e, o.p, "spPr"), o.a, "ln"), r = I(m(m(e, o.p, "style"), o.a, "lnRef"), t, "line"), i = P(n) ?? P(r?.entry);
 	if (!i || i.localName !== "solidFill") return "";
 	let a = N(i, t, P(n) ? null : r?.phClr), s = Math.max(1, +(n?.getAttribute("w") ?? r?.entry.getAttribute("w") ?? 9525) / x * t.scale), l = m(n, o.a, "prstDash")?.getAttribute("val") ?? m(r?.entry, o.a, "prstDash")?.getAttribute("val");
 	return a ? "border:" + c(s) + " " + (l && l !== "solid" ? "dashed" : "solid") + " " + a : "";
 }
-function se(e, t, n) {
+function oe(e, t, n) {
 	let r = m(m(e, o.p, "spPr"), o.a, "prstGeom")?.getAttribute("prst");
 	return r === "ellipse" ? ";border-radius:50%" : r === "roundRect" ? ";border-radius:" + c(Math.min(t.w, t.h) / 6 / x * n.scale) : "";
 }
@@ -426,7 +425,7 @@ async function G(e, t, n, { inherited: r = [], placeholders: i = !0, at: a = (e)
 		].includes(u.localName)) continue;
 		let e = L(u);
 		if (e && !i || h(u, o.p, "cNvPr")[0]?.getAttribute("hidden") === "1") continue;
-		let d = e ? ne(u, r) : [], f = R(u) ?? d.map(R).find(Boolean);
+		let d = e ? te(u, r) : [], f = R(u) ?? d.map(R).find(Boolean);
 		if (!f) continue;
 		let p = a(f), { width: _, height: v } = n, y = "left:" + l(p.x, _) + ";top:" + l(p.y, v) + ";width:" + l(p.w, _) + ";height:" + l(p.h, v);
 		if (p.rotation && (y += ";transform:rotate(" + p.rotation.toFixed(2) + "deg)"), u.localName === "grpSp") {
@@ -451,7 +450,7 @@ async function G(e, t, n, { inherited: r = [], placeholders: i = !0, at: a = (e)
 		}
 		if (u.localName === "graphicFrame") {
 			let e = h(u, o.a, "tbl")[0];
-			e && s.push("<div class=\"box\" style=\"" + y + "\">" + ae(e, n) + "</div>");
+			e && s.push("<div class=\"box\" style=\"" + y + "\">" + ie(e, n) + "</div>");
 			continue;
 		}
 		let b = [u, ...d].find((e) => P(m(e, o.p, "spPr"))), S = b ? await F(P(m(b, o.p, "spPr")), n, b === u ? t : null) : null;
@@ -459,7 +458,7 @@ async function G(e, t, n, { inherited: r = [], placeholders: i = !0, at: a = (e)
 			let e = I(m(m(u, o.p, "style"), o.a, "fillRef"), n, "fill");
 			S = e ? await F(e.entry, n, t, e.phClr) : null;
 		}
-		let C = oe(u, n), w = [y, "padding:0"];
+		let C = ae(u, n), w = [y, "padding:0"];
 		if (S && w.push("background:" + S), u.localName === "cxnSp") {
 			C && w.push(C.replace("border:", "border-top:"), "height:0"), s.push("<div class=\"box\" style=\"" + w.join(";") + "\"></div>");
 			continue;
@@ -485,12 +484,12 @@ async function G(e, t, n, { inherited: r = [], placeholders: i = !0, at: a = (e)
 			minor: "+mn-lt"
 		}[k?.getAttribute("idx")];
 		j && H(j, n) && w.push("font-family:" + H(j, n) + "system-ui,sans-serif");
-		let M = T ? U(T, n, (e) => re(u, d, n, e), { color: A }) : "";
-		s.push("<div class=\"box\" style=\"" + w.join(";") + se(u, p, n) + "\"><div>" + M + "</div></div>");
+		let M = T ? U(T, n, (e) => ne(u, d, n, e), { color: A }) : "";
+		s.push("<div class=\"box\" style=\"" + w.join(";") + oe(u, p, n) + "\"><div>" + M + "</div></div>");
 	}
 	return s;
 }
-async function ce(e) {
+async function n(e) {
 	let t = await a.default.loadAsync(e), n = await w(t, "ppt/presentation.xml"), r = n.doc, i = h(r, o.p, "sldSz")[0], c = +(i?.getAttribute("cx") ?? 12192e3), l = +(i?.getAttribute("cy") ?? 6858e3), u = s / (c / x), d = h(r, o.p, "defaultTextStyle")[0] ?? null, f = /* @__PURE__ */ new Map(), p = async (e) => (f.has(e) || f.set(e, await w(t, e)), f.get(e)), m = [];
 	for (let e of h(r, o.p, "sldId")) {
 		let r = await p(n.rels[e.getAttributeNS(o.r, "id")]?.target);
@@ -516,12 +515,12 @@ async function ce(e) {
 			master: a ?? { doc: null }
 		}, v = [i, a].filter(Boolean), y = (e) => h(e?.doc, o.p, "sld")[0]?.getAttribute("showMasterSp") !== "0" && h(e?.doc, o.p, "sldLayout")[0]?.getAttribute("showMasterSp") !== "0", b = [];
 		a && y(r) && y(i) && b.push(...await G(h(a.doc, o.p, "spTree")[0], a, _, { placeholders: !1 })), i && y(r) && b.push(...await G(h(i.doc, o.p, "spTree")[0], i, _, { placeholders: !1 })), b.push(...await G(h(r.doc, o.p, "spTree")[0], r, _, { inherited: v }));
-		let x = await te([r, ...v], _), S = f.colors[g.tx1 ?? "dk1"], C = H("+mn-lt", _);
+		let x = await ee([r, ...v], _), S = f.colors[g.tx1 ?? "dk1"], C = H("+mn-lt", _);
 		m.push("<div class=\"slide\" style=\"aspect-ratio:" + c + "/" + l + ";background:" + x + (S ? ";color:#" + S : "") + (C ? ";font-family:" + C + "system-ui,sans-serif" : "") + "\">" + b.join("") + "</div>");
 	}
 	return v(m.join(""));
 }
-var le = {
+var se = {
 	cm: 96 / 2.54,
 	mm: 96 / 25.4,
 	in: 96,
@@ -529,11 +528,11 @@ var le = {
 	pc: 16,
 	px: 1
 };
-function K(e) {
+function q(e) {
 	let t = /^(-?[\d.]+)([a-z]+)?$/.exec(e ?? "");
-	return t ? +t[1] * (le[t[2] ?? "px"] ?? 1) : 0;
+	return t ? +t[1] * (se[t[2] ?? "px"] ?? 1) : 0;
 }
-function q(e, t = (e) => e.toFixed(1) + "px") {
+function J(e, t = (e) => e.toFixed(1) + "px") {
 	let n = {};
 	for (let r of e) for (let e of h(r, o.style, "style")) {
 		let r = m(e, o.style, "text-properties"), i = [];
@@ -541,7 +540,7 @@ function q(e, t = (e) => e.toFixed(1) + "px") {
 			let e = r.getAttributeNS(o.fo, "font-weight");
 			(e === "bold" || +e >= 600) && i.push("font-weight:bold"), r.getAttributeNS(o.fo, "font-style") === "italic" && i.push("font-style:italic");
 			let n = r.getAttributeNS(o.fo, "font-size");
-			n && !n.endsWith("%") && i.push("font-size:" + t(K(n)));
+			n && !n.endsWith("%") && i.push("font-size:" + t(q(n)));
 			let a = r.getAttributeNS(o.fo, "color");
 			a && i.push("color:" + a), (r.getAttributeNS(o.style, "text-underline-style") || "none") !== "none" && i.push("text-decoration:underline");
 		}
@@ -559,93 +558,93 @@ function q(e, t = (e) => e.toFixed(1) + "px") {
 	}
 	return n;
 }
-async function J(e, t, r, i = 1) {
-	let a = [];
-	for (let s of e.childNodes) {
-		if (s.nodeType === 3) {
-			a.push(n(s.textContent));
+async function Y(e, t, n, r = 1) {
+	let i = [];
+	for (let a of e.childNodes) {
+		if (a.nodeType === 3) {
+			i.push(K(a.textContent));
 			continue;
 		}
-		if (s.nodeType !== 1) continue;
-		let e = r[s.getAttributeNS(o.text, "style-name")] ?? "", c = e ? " style=\"" + e + "\"" : "", l = () => J(s, t, r, i);
-		switch (s.namespaceURI === o.text || s.namespaceURI === o.table || s.namespaceURI === o.draw ? s.localName : "") {
+		if (a.nodeType !== 1) continue;
+		let e = n[a.getAttributeNS(o.text, "style-name")] ?? "", s = e ? " style=\"" + e + "\"" : "", c = () => Y(a, t, n, r);
+		switch (a.namespaceURI === o.text || a.namespaceURI === o.table || a.namespaceURI === o.draw ? a.localName : "") {
 			case "h": {
-				let e = Math.min(6, Math.max(1, +(s.getAttributeNS(o.text, "outline-level") || 1)));
-				a.push("<h" + e + c + ">" + await l() + "</h" + e + ">");
+				let e = Math.min(6, Math.max(1, +(a.getAttributeNS(o.text, "outline-level") || 1)));
+				i.push("<h" + e + s + ">" + await c() + "</h" + e + ">");
 				break;
 			}
 			case "p":
-				a.push("<p" + c + ">" + (await l() || "&nbsp;") + "</p>");
+				i.push("<p" + s + ">" + (await c() || "&nbsp;") + "</p>");
 				break;
 			case "span":
 			case "a":
-				a.push("<span" + c + ">" + await l() + "</span>");
+				i.push("<span" + s + ">" + await c() + "</span>");
 				break;
 			case "s":
-				a.push("&nbsp;".repeat(+(s.getAttributeNS(o.text, "c") || 1)));
+				i.push("&nbsp;".repeat(+(a.getAttributeNS(o.text, "c") || 1)));
 				break;
 			case "tab":
-				a.push("&emsp;");
+				i.push("&emsp;");
 				break;
 			case "line-break":
-				a.push("<br>");
+				i.push("<br>");
 				break;
 			case "list":
-				a.push("<ul>" + await l() + "</ul>");
+				i.push("<ul>" + await c() + "</ul>");
 				break;
 			case "list-item":
 			case "list-header": {
-				let e = [...s.children].some((e) => e.localName !== "list");
-				a.push((e ? "<li>" : "<li style=\"list-style:none\">") + await l() + "</li>");
+				let e = [...a.children].some((e) => e.localName !== "list");
+				i.push((e ? "<li>" : "<li style=\"list-style:none\">") + await c() + "</li>");
 				break;
 			}
 			case "table":
-				a.push("<table>" + await l() + "</table>");
+				i.push("<table>" + await c() + "</table>");
 				break;
 			case "table-row": {
-				let e = s.getAttributeNS(o.table, "default-cell-style-name"), n = [];
-				for (let a of s.children) {
-					if (a.namespaceURI !== o.table || a.localName !== "table-cell") continue;
-					let s = r[a.getAttributeNS(o.table, "style-name") || e] ?? "", c = +(a.getAttributeNS(o.table, "number-columns-spanned") || 1);
-					n.push("<td" + (c > 1 ? " colspan=\"" + c + "\"" : "") + (s ? " style=\"" + s + "\"" : "") + ">" + await J(a, t, r, i) + "</td>");
+				let e = a.getAttributeNS(o.table, "default-cell-style-name"), s = [];
+				for (let i of a.children) {
+					if (i.namespaceURI !== o.table || i.localName !== "table-cell") continue;
+					let a = n[i.getAttributeNS(o.table, "style-name") || e] ?? "", c = +(i.getAttributeNS(o.table, "number-columns-spanned") || 1);
+					s.push("<td" + (c > 1 ? " colspan=\"" + c + "\"" : "") + (a ? " style=\"" + a + "\"" : "") + ">" + await Y(i, t, n, r) + "</td>");
 				}
-				a.push("<tr>" + n.join("") + "</tr>");
+				i.push("<tr>" + s.join("") + "</tr>");
 				break;
 			}
 			case "table-cell":
-				a.push("<td>" + await l() + "</td>");
+				i.push("<td>" + await c() + "</td>");
 				break;
 			case "table-header-rows":
 			case "table-rows":
 			case "section":
 			case "text-box":
 			case "frame":
-				a.push(await l());
+				i.push(await c());
 				break;
 			case "image": {
-				let e = await g(t, s.getAttributeNS(o.xlink, "href") ?? "");
-				e && a.push("<img src=\"" + e + "\" alt=\"\">");
+				let e = await g(t, a.getAttributeNS(o.xlink, "href") ?? "");
+				e && i.push("<img src=\"" + e + "\" alt=\"\">");
 				break;
 			}
-			default: (s.namespaceURI === o.text || s.namespaceURI === o.draw) && a.push(await l());
+			default: (a.namespaceURI === o.text || a.namespaceURI === o.draw) && i.push(await c());
 		}
 	}
-	return a.join("");
+	return i.join("");
 }
-async function Y(e) {
+async function X(e) {
 	let t = await a.default.loadAsync(e), n = f(await t.file("content.xml").async("string")), r = t.file("styles.xml") ? f(await t.file("styles.xml").async("string")) : null;
 	return {
 		zip: t,
 		content: n,
 		styles: r,
-		css: q([r, n])
+		css: J([r, n])
 	};
 }
-async function ue(e) {
-	let { zip: t, content: n, css: r } = await Y(e), i = h(n, o.office, "text")[0];
-	return v("<div class=\"doc\">" + (i ? await J(i, t, r) : "") + "</div>");
+async function r(e) {
+	let { zip: t, content: n, css: r } = await X(e), i = h(n, o.office, "text")[0];
+	return v("<div class=\"doc\">" + (i ? await Y(i, t, r) : "") + "</div>");
 }
-function X(e, t) {
+function le(e, t) {
 	let n = (e, t) => {
 		let n = /* @__PURE__ */ new Map();
 		for (let r of p(e, o.style, "style")) r.getAttributeNS(o.style, "family") === t && n.set(r.getAttributeNS(o.style, "name"), r);
@@ -695,15 +694,15 @@ async function $(e, t, n, { masterPage: r = !1 } = {}) {
 		let e = a.getAttributeNS(o.svg, "x"), s = a.getAttributeNS(o.svg, "y");
 		if (e === null || s === null || r && a.hasAttributeNS(o.presentation, "class")) continue;
 		let { width: u, height: d, scale: f, find: p, styles: g } = n, _ = [
-			"left:" + l(K(e), u),
-			"top:" + l(K(s), d),
-			"width:" + l(K(a.getAttributeNS(o.svg, "width")), u),
-			"height:" + l(K(a.getAttributeNS(o.svg, "height")), d),
+			"left:" + l(q(e), u),
+			"top:" + l(q(s), d),
+			"width:" + l(q(a.getAttributeNS(o.svg, "width")), u),
+			"height:" + l(q(a.getAttributeNS(o.svg, "height")), d),
 			"font-size:" + c(18 * f * 96 / 72)
 		], v = a.getAttributeNS(o.draw, "style-name"), y = [...v ? p("graphic", v) : [], ...p("presentation", a.getAttributeNS(o.presentation, "style-name") ?? "")], b = a.localName === "frame" && !m(a, o.draw, "text-box"), x = b ? null : await Q(y, "graphic-properties", t, g);
 		x && _.push("background:" + x);
 		let S = (e, t) => Z(y, "text-properties", e, t), C = S(o.fo, "font-weight");
-		(C === "bold" || +C >= 600) && _.push("font-weight:bold"), S(o.fo, "font-style") === "italic" && _.push("font-style:italic"), S(o.fo, "color") && _.push("color:" + S(o.fo, "color")), S(o.fo, "font-size") && !S(o.fo, "font-size").endsWith("%") && (_[4] = "font-size:" + c(K(S(o.fo, "font-size")) * f));
+		(C === "bold" || +C >= 600) && _.push("font-weight:bold"), S(o.fo, "font-style") === "italic" && _.push("font-style:italic"), S(o.fo, "color") && _.push("color:" + S(o.fo, "color")), S(o.fo, "font-size") && !S(o.fo, "font-size").endsWith("%") && (_[4] = "font-size:" + c(q(S(o.fo, "font-size")) * f));
 		let w = S(o.style, "font-name"), T = w ? h(g, o.style, "font-face").find((e) => e.getAttributeNS(o.style, "name") === w)?.getAttributeNS(o.svg, "font-family") : null;
 		T && _.push("font-family:" + V(T.replace(/^'|'$/g, "")) + "system-ui,sans-serif");
 		let E = Z(y, "paragraph-properties", o.fo, "text-align");
@@ -721,11 +720,11 @@ async function $(e, t, n, { masterPage: r = !1 } = {}) {
 			"right",
 			"bottom",
 			"left"
-		].map((e) => c(K(Z(y, "graphic-properties", o.fo, "padding-" + e) || "0") * f));
+		].map((e) => c(q(Z(y, "graphic-properties", o.fo, "padding-" + e) || "0") * f));
 		_.push("padding:" + O.join(" "));
 		let k = b ? null : Z(y, "graphic-properties", o.draw, "stroke");
 		if (k && k !== "none") {
-			let e = Math.max(1, K(Z(y, "graphic-properties", o.svg, "stroke-width") || "0") * f);
+			let e = Math.max(1, q(Z(y, "graphic-properties", o.svg, "stroke-width") || "0") * f);
 			_.push("border:" + c(e) + " " + (k === "dash" ? "dashed" : "solid") + " " + (Z(y, "graphic-properties", o.svg, "stroke-color") || "#000"));
 		}
 		let A = (h(a, o.draw, "enhanced-geometry")[0]?.getAttributeNS(o.draw, "type") ?? "").replace(/^ooxml-/, "");
@@ -735,28 +734,28 @@ async function $(e, t, n, { masterPage: r = !1 } = {}) {
 			"round-rectangle",
 			"round-square"
 		].includes(A)) {
-			let e = Math.min(K(a.getAttributeNS(o.svg, "width")), K(a.getAttributeNS(o.svg, "height")));
+			let e = Math.min(q(a.getAttributeNS(o.svg, "width")), q(a.getAttributeNS(o.svg, "height")));
 			_.push("border-radius:" + c(e / 6 * f));
 		}
-		i.push("<div class=\"box\" style=\"" + _.join(";") + "\"><div>" + await J(a, t, n.css, f) + "</div></div>");
+		i.push("<div class=\"box\" style=\"" + _.join(";") + "\"><div>" + await Y(a, t, n.css, f) + "</div></div>");
 	}
 	return i;
 }
-async function de(e) {
-	let { zip: t, content: n, styles: r } = await Y(e), i = new Map(h(r, o.style, "master-page").map((e) => [e.getAttributeNS(o.style, "name"), e])), a = K("28cm"), l = K("15.75cm"), u = [...i.values()][0], d = u?.getAttributeNS(o.style, "page-layout-name"), f = m(h(r, o.style, "page-layout").find((e) => e.getAttributeNS(o.style, "name") === d), o.style, "page-layout-properties");
-	f && (a = K(f.getAttributeNS(o.fo, "page-width")) || a, l = K(f.getAttributeNS(o.fo, "page-height")) || l);
+async function ue(e) {
+	let { zip: t, content: n, styles: r } = await X(e), i = new Map(h(r, o.style, "master-page").map((e) => [e.getAttributeNS(o.style, "name"), e])), a = q("28cm"), l = q("15.75cm"), u = [...i.values()][0], d = u?.getAttributeNS(o.style, "page-layout-name"), f = m(h(r, o.style, "page-layout").find((e) => e.getAttributeNS(o.style, "name") === d), o.style, "page-layout-properties");
+	f && (a = q(f.getAttributeNS(o.fo, "page-width")) || a, l = q(f.getAttributeNS(o.fo, "page-height")) || l);
 	let p = s / a, g = {
 		width: a,
 		height: l,
 		scale: p,
 		styles: r,
-		css: q([r, n], (e) => c(e * p))
+		css: J([r, n], (e) => c(e * p))
 	}, _ = {
 		...g,
-		find: X(n, r)
+		find: le(n, r)
 	}, y = {
 		...g,
-		find: X(r, r)
+		find: le(r, r)
 	}, b = [];
 	for (let e of h(n, o.draw, "page")) {
 		let n = i.get(e.getAttributeNS(o.draw, "master-page-name")) ?? u, s = await Q(_.find("drawing-page", e.getAttributeNS(o.draw, "style-name") ?? ""), "drawing-page-properties", t, r) ?? await Q(y.find("drawing-page", n?.getAttributeNS(o.draw, "style-name") ?? ""), "drawing-page-properties", t, r) ?? "#fff", c = [...n ? await $(n, t, y, { masterPage: !0 }) : [], ...await $(e, t, _)];
@@ -764,4 +763,4 @@ async function de(e) {
 	}
 	return v(b.join(""));
 }
-export { de as odpPage, ue as odtPage, ce as pptxPage };
+export { ue as odpPage, r as odtPage, n as pptxPage };

@@ -1,61 +1,44 @@
 import { i as e } from "./cryptomator_vaults-rolldown-runtime-BIlKYjNY.mjs";
-import { t } from "./cryptomator_vaults-zip-Cb7zHMXh.mjs";
+import { t } from "./cryptomator_vaults-zip-DavJCZBF.mjs";
 // node_modules/docx-preview/dist/docx-preview.mjs
-var n = /* @__PURE__ */ e(t(), 1), r;
+var lr = /* @__PURE__ */ e(t(), 1), ur;
 {
-	let e = r ||= {};
+	let e = ur ||= {};
 	e.OfficeDocument = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument", e.FontTable = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable", e.Image = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image", e.Numbering = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering", e.Styles = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles", e.StylesWithEffects = "http://schemas.microsoft.com/office/2007/relationships/stylesWithEffects", e.Theme = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme", e.Settings = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings", e.WebSettings = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/webSettings", e.Hyperlink = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", e.Footnotes = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes", e.Endnotes = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/endnotes", e.Footer = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer", e.Header = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/header", e.ExtendedProperties = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties", e.CoreProperties = "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties", e.CustomProperties = "http://schemas.openxmlformats.org/package/2006/relationships/metadata/custom-properties", e.Comments = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments", e.CommentsExtended = "http://schemas.microsoft.com/office/2011/relationships/commentsExtended", e.AltChunk = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/aFChunk";
 }
-function i(e, t) {
-	return t.elements(e).map((e) => ({
-		id: t.attr(e, "Id"),
-		type: t.attr(e, "Type"),
-		target: t.attr(e, "Target"),
-		targetMode: t.attr(e, "TargetMode")
-	}));
-}
-function a(e) {
-	return e?.replace(/[ .]+/g, "-").replace(/[&]+/g, "and").toLowerCase();
-}
-function o(e) {
+function i(e) {
 	return /^[^"'].*\s.*[^"']$/.test(e) ? `'${e}'` : e;
 }
-function s(e) {
+function a(e) {
 	let t = e.lastIndexOf("/") + 1;
 	return [t == 0 ? "" : e.substring(0, t), t == 0 ? e : e.substring(t)];
 }
-function c(e, t) {
+function o(e, t) {
 	try {
 		return new URL(e, "http://docx/" + t).toString().substring(12);
 	} catch {
 		return `${t}${e}`;
 	}
 }
-function l(e, t) {
+function s(e, t) {
 	return e.reduce((e, n) => (e[t(n)] = n, e), {});
 }
-function u(e) {
-	return new Promise((t, n) => {
-		let r = new FileReader();
-		r.onloadend = () => t(r.result), r.onerror = () => n(), r.readAsDataURL(e);
-	});
-}
-function d(e) {
+function c(e) {
 	return e && typeof e == "object" && !Array.isArray(e);
 }
-function f(e) {
+function l(e) {
 	return typeof e == "string" || e instanceof String;
 }
-function p(e, ...t) {
+function u(e, ...t) {
 	if (!t.length) return e;
 	let n = t.shift();
-	if (d(e) && d(n)) for (let t in n) d(n[t]) ? p(e[t] ?? (e[t] = {}), n[t]) : e[t] = n[t];
-	return p(e, ...t);
+	if (c(e) && c(n)) for (let t in n) c(n[t]) ? u(e[t] ?? (e[t] = {}), n[t]) : e[t] = n[t];
+	return u(e, ...t);
 }
-function m(e) {
+function d(e) {
 	return Array.isArray(e) ? e : [e];
 }
-var h = { wordml: "http://schemas.openxmlformats.org/wordprocessingml/2006/main" }, g = {
+var f = { wordml: "http://schemas.openxmlformats.org/wordprocessingml/2006/main" }, p = {
 	Dxa: {
 		mul: .05,
 		unit: "pt"
@@ -83,14 +66,14 @@ var h = { wordml: "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 		unit: "%"
 	}
 };
-function _(e, t = g.Dxa) {
+function m(e, t = p.Dxa) {
 	if (e == null || /.+(p[xt]|[%])$/.test(e)) return e;
 	var n = parseInt(e) * t.mul;
 	return t.min && t.max && (n = function(e, t, n) {
 		return t > e ? t : n < e ? n : e;
 	}(n, t.min, t.max)), `${n.toFixed(2)}${t.unit}`;
 }
-function v(e, t = !1) {
+function h(e, t = !1) {
 	switch (e) {
 		case "1": return !0;
 		case "0": return !1;
@@ -101,20 +84,20 @@ function v(e, t = !1) {
 		default: return t;
 	}
 }
-function y(e, t, n) {
-	if (e.namespaceURI != h.wordml) return !1;
+function g(e, t, n) {
+	if (e.namespaceURI != f.wordml) return !1;
 	switch (e.localName) {
 		case "color":
 			t.color = n.attr(e, "val");
 			break;
 		case "sz":
-			t.fontSize = n.lengthAttr(e, "val", g.FontSize);
+			t.fontSize = n.lengthAttr(e, "val", p.FontSize);
 			break;
 		default: return !1;
 	}
 	return !0;
 }
-function b(e, t = !1) {
+function _(e, t = !1) {
 	var n;
 	t && (e = e.replace(/<[?].*[?]>/, "")), e = (n = e).charCodeAt(0) === 65279 ? n.substring(1) : n;
 	let r = new DOMParser().parseFromString(e, "application/xml"), i = function(e) {
@@ -123,10 +106,7 @@ function b(e, t = !1) {
 	if (i) throw Error(i);
 	return r;
 }
-function x(e) {
-	return new XMLSerializer().serializeToString(e);
-}
-var S = class {
+var v = class {
 	elements(e, t = null) {
 		let n = [];
 		for (let r = 0, i = e.childNodes.length; r < i; r++) {
@@ -169,12 +149,12 @@ var S = class {
 		return r ? parseFloat(r) : n;
 	}
 	boolAttr(e, t, n = null) {
-		return v(this.attr(e, t), n);
+		return h(this.attr(e, t), n);
 	}
-	lengthAttr(e, t, n = g.Dxa) {
-		return _(this.attr(e, t), n);
+	lengthAttr(e, t, n = p.Dxa) {
+		return m(this.attr(e, t), n);
 	}
-}, C = new S(), w = class {
+}, y = new v(), b = class {
 	constructor(e, t) {
 		this._package = e, this.path = t;
 	}
@@ -184,70 +164,62 @@ var S = class {
 		this._package.options.keepOrigin && (this._xmlDocument = t), this.parseXml(t.firstElementChild);
 	}
 	save() {
-		this._package.update(this.path, x(this._xmlDocument));
+		this._package.update(this.path, function(e) {
+			return new XMLSerializer().serializeToString(e);
+		}(this._xmlDocument));
 	}
 	parseXml(e) {}
-}, T = {
+}, x = {
 	embedRegular: "regular",
 	embedBold: "bold",
 	embedItalic: "italic",
 	embedBoldItalic: "boldItalic"
 };
-function E(e, t) {
-	return t.elements(e).map((e) => D(e, t));
-}
-function D(e, t) {
-	let n = {
-		name: t.attr(e, "name"),
-		embedFontRefs: []
-	};
-	for (let r of t.elements(e)) switch (r.localName) {
-		case "family":
-			n.family = t.attr(r, "val");
-			break;
-		case "altName":
-			n.altName = t.attr(r, "val");
-			break;
-		case "embedRegular":
-		case "embedBold":
-		case "embedItalic":
-		case "embedBoldItalic": n.embedFontRefs.push(O(r, t));
-	}
-	return n;
-}
-function O(e, t) {
+function S(e, t) {
 	return {
 		id: t.attr(e, "id"),
 		key: t.attr(e, "fontKey"),
-		type: T[e.localName]
+		type: x[e.localName]
 	};
 }
-var k = class extends w {
+var C = class extends b {
 	parseXml(e) {
-		this.fonts = E(e, this._package.xmlParser);
+		this.fonts = function(e, t) {
+			return t.elements(e).map((e) => function(e, t) {
+				let n = {
+					name: t.attr(e, "name"),
+					embedFontRefs: []
+				};
+				for (let r of t.elements(e)) switch (r.localName) {
+					case "family":
+						n.family = t.attr(r, "val");
+						break;
+					case "altName":
+						n.altName = t.attr(r, "val");
+						break;
+					case "embedRegular":
+					case "embedBold":
+					case "embedItalic":
+					case "embedBoldItalic": n.embedFontRefs.push(S(r, t));
+				}
+				return n;
+			}(e, t));
+		}(e, this._package.xmlParser);
 	}
-};
-function A(e, t) {
-	return t.elements(e).map((e) => ({
-		extension: t.attr(e, "Extension"),
-		partName: t.attr(e, "PartName"),
-		contentType: t.attr(e, "ContentType")
-	}));
-}
-var j = class e {
+}, w = class e {
 	constructor(e, t) {
-		this._zip = e, this.options = t, this.xmlParser = new S();
+		this._zip = e, this.options = t, this.xmlParser = new v();
 	}
 	get(e) {
-		let t = M(e);
+		let t = e.startsWith("/") ? e.substr(1) : e;
 		return this._zip.files[t] ?? this._zip.files[t.replace(/\//g, "\\")];
 	}
 	update(e, t) {
 		this._zip.file(e, t);
 	}
-	static async load(t, r) {
-		let i = await n.default.loadAsync(t);
-		return new e(i, r);
+	static async load(t, n) {
+		let r = await lr.default.loadAsync(t);
+		return new e(r, n);
 	}
 	save(e = "blob") {
 		return this._zip.generateAsync({ type: e });
@@ -258,24 +230,33 @@ var j = class e {
 	async loadRelationships(e = null) {
 		let t = "_rels/.rels";
 		if (e != null) {
-			let [n, r] = s(e);
+			let [n, r] = a(e);
 			t = `${n}_rels/${r}.rels`;
 		}
 		let n = await this.load(t);
-		return n ? i(this.parseXmlDocument(n).firstElementChild, this.xmlParser) : null;
+		return n ? function(e, t) {
+			return t.elements(e).map((e) => ({
+				id: t.attr(e, "Id"),
+				type: t.attr(e, "Type"),
+				target: t.attr(e, "Target"),
+				targetMode: t.attr(e, "TargetMode")
+			}));
+		}(this.parseXmlDocument(n).firstElementChild, this.xmlParser) : null;
 	}
 	async loadContentTypes() {
 		let e = await this.load("[Content_Types].xml");
-		return e ? A(this.parseXmlDocument(e).firstElementChild, this.xmlParser) : [];
+		return e ? function(e, t) {
+			return t.elements(e).map((e) => ({
+				extension: t.attr(e, "Extension"),
+				partName: t.attr(e, "PartName"),
+				contentType: t.attr(e, "ContentType")
+			}));
+		}(this.parseXmlDocument(e).firstElementChild, this.xmlParser) : [];
 	}
 	parseXmlDocument(e) {
-		return b(e, this.options.trimXmlDeclaration);
+		return _(e, this.options.trimXmlDeclaration);
 	}
-};
-function M(e) {
-	return e.startsWith("/") ? e.substr(1) : e;
-}
-var N = class extends w {
+}, T = class extends b {
 	constructor(e, t, n) {
 		super(e, t), this._documentParser = n;
 	}
@@ -283,38 +264,38 @@ var N = class extends w {
 		this.body = this._documentParser.parseDocumentFile(e);
 	}
 };
-function P(e, t) {
+function E(e, t) {
 	return {
 		type: t.attr(e, "val"),
 		color: t.attr(e, "color"),
-		size: t.lengthAttr(e, "sz", g.Border),
-		offset: t.lengthAttr(e, "space", g.Point),
+		size: t.lengthAttr(e, "sz", p.Border),
+		offset: t.lengthAttr(e, "space", p.Point),
 		frame: t.boolAttr(e, "frame"),
 		shadow: t.boolAttr(e, "shadow")
 	};
 }
-function ee(e, t) {
+function D(e, t) {
 	var n = {};
 	for (let r of t.elements(e)) switch (r.localName) {
 		case "left":
-			n.left = P(r, t);
+			n.left = E(r, t);
 			break;
 		case "top":
-			n.top = P(r, t);
+			n.top = E(r, t);
 			break;
 		case "right":
-			n.right = P(r, t);
+			n.right = E(r, t);
 			break;
-		case "bottom": n.bottom = P(r, t);
+		case "bottom": n.bottom = E(r, t);
 	}
 	return n;
 }
-var F;
+var O;
 {
-	let e = F ||= {};
+	let e = O ||= {};
 	e.Continuous = "continuous", e.NextPage = "nextPage", e.NextColumn = "nextColumn", e.EvenPage = "evenPage", e.OddPage = "oddPage";
 }
-function te(e, t = C) {
+function k(e, t = y) {
 	var n = {};
 	for (let r of t.elements(e)) switch (r.localName) {
 		case "pgSz":
@@ -339,25 +320,25 @@ function te(e, t = C) {
 			};
 			break;
 		case "cols":
-			n.columns = I(r, t);
+			n.columns = A(r, t);
 			break;
 		case "headerReference":
-			(n.headerRefs ??= []).push(R(r, t));
+			(n.headerRefs ??= []).push(M(r, t));
 			break;
 		case "footerReference":
-			(n.footerRefs ??= []).push(R(r, t));
+			(n.footerRefs ??= []).push(M(r, t));
 			break;
 		case "titlePg":
 			n.titlePage = t.boolAttr(r, "val", !0);
 			break;
 		case "pgBorders":
-			n.pageBorders = ee(r, t);
+			n.pageBorders = D(r, t);
 			break;
-		case "pgNumType": n.pageNumber = L(r, t);
+		case "pgNumType": n.pageNumber = j(r, t);
 	}
 	return n;
 }
-function I(e, t) {
+function A(e, t) {
 	return {
 		numberOfColumns: t.intAttr(e, "num"),
 		space: t.lengthAttr(e, "space"),
@@ -369,7 +350,7 @@ function I(e, t) {
 		}))
 	};
 }
-function L(e, t) {
+function j(e, t) {
 	return {
 		chapSep: t.attr(e, "chapSep"),
 		chapStyle: t.attr(e, "chapStyle"),
@@ -377,13 +358,13 @@ function L(e, t) {
 		start: t.intAttr(e, "start")
 	};
 }
-function R(e, t) {
+function M(e, t) {
 	return {
 		id: t.attr(e, "id"),
 		type: t.attr(e, "type")
 	};
 }
-function ne(e, t) {
+function N(e, t) {
 	return {
 		before: t.lengthAttr(e, "before"),
 		after: t.lengthAttr(e, "after"),
@@ -391,33 +372,33 @@ function ne(e, t) {
 		lineRule: t.attr(e, "lineRule")
 	};
 }
-function re(e, t) {
+function P(e, t) {
 	let n = {};
-	for (let r of t.elements(e)) ie(r, n, t);
+	for (let r of t.elements(e)) ee(r, n, t);
 	return n;
 }
-function ie(e, t, n) {
-	return !!y(e, t, n);
+function ee(e, t, n) {
+	return !!g(e, t, n);
 }
-function ae(e, t) {
+function F(e, t) {
 	let n = {};
-	for (let r of t.elements(e)) z(r, n, t);
+	for (let r of t.elements(e)) te(r, n, t);
 	return n;
 }
-function z(e, t, n) {
-	if (e.namespaceURI != h.wordml) return !1;
-	if (y(e, t, n)) return !0;
+function te(e, t, n) {
+	if (e.namespaceURI != f.wordml) return !1;
+	if (g(e, t, n)) return !0;
 	switch (e.localName) {
 		case "tabs":
-			t.tabs = oe(e, n);
+			t.tabs = ne(e, n);
 			break;
 		case "sectPr":
-			t.sectionProps = te(e, n);
+			t.sectionProps = k(e, n);
 			break;
 		case "numPr":
-			t.numbering = se(e, n);
+			t.numbering = I(e, n);
 			break;
-		case "spacing": return t.lineSpacing = ne(e, n), !1;
+		case "spacing": return t.lineSpacing = N(e, n), !1;
 		case "textAlignment": return t.textAlignment = n.attr(e, "val"), !1;
 		case "keepLines":
 			t.keepLines = n.boolAttr(e, "val", !0);
@@ -435,20 +416,20 @@ function z(e, t, n) {
 			t.styleName = n.attr(e, "val");
 			break;
 		case "rPr":
-			t.runProps = re(e, n);
+			t.runProps = P(e, n);
 			break;
 		default: return !1;
 	}
 	return !0;
 }
-function oe(e, t) {
+function ne(e, t) {
 	return t.elements(e, "tab").map((e) => ({
 		position: t.lengthAttr(e, "pos"),
 		leader: t.attr(e, "leader"),
 		style: t.attr(e, "val")
 	}));
 }
-function se(e, t) {
+function I(e, t) {
 	var n = {};
 	for (let r of t.elements(e)) switch (r.localName) {
 		case "numId":
@@ -458,24 +439,7 @@ function se(e, t) {
 	}
 	return n;
 }
-function ce(e, t) {
-	let n = {
-		numberings: [],
-		abstractNumberings: [],
-		bulletPictures: []
-	};
-	for (let r of t.elements(e)) switch (r.localName) {
-		case "num":
-			n.numberings.push(B(r, t));
-			break;
-		case "abstractNum":
-			n.abstractNumberings.push(le(r, t));
-			break;
-		case "numPicBullet": n.bulletPictures.push(fe(r, t));
-	}
-	return n;
-}
-function B(e, t) {
+function L(e, t) {
 	let n = {
 		id: t.attr(e, "numId"),
 		overrides: []
@@ -484,11 +448,11 @@ function B(e, t) {
 		case "abstractNumId":
 			n.abstractId = t.attr(r, "val");
 			break;
-		case "lvlOverride": n.overrides.push(de(r, t));
+		case "lvlOverride": n.overrides.push(ie(r, t));
 	}
 	return n;
 }
-function le(e, t) {
+function re(e, t) {
 	let n = {
 		id: t.attr(e, "abstractNumId"),
 		levels: []
@@ -506,11 +470,11 @@ function le(e, t) {
 		case "styleLink":
 			n.styleLink = t.attr(r, "val");
 			break;
-		case "lvl": n.levels.push(ue(r, t));
+		case "lvl": n.levels.push(R(r, t));
 	}
 	return n;
 }
-function ue(e, t) {
+function R(e, t) {
 	let n = { level: t.intAttr(e, "ilvl") };
 	for (let r of t.elements(e)) switch (r.localName) {
 		case "start":
@@ -535,23 +499,23 @@ function ue(e, t) {
 			n.paragraphStyle = t.attr(r, "val");
 			break;
 		case "pPr":
-			n.paragraphProps = ae(r, t);
+			n.paragraphProps = F(r, t);
 			break;
-		case "rPr": n.runProps = re(r, t);
+		case "rPr": n.runProps = P(r, t);
 	}
 	return n;
 }
-function de(e, t) {
+function ie(e, t) {
 	let n = { level: t.intAttr(e, "ilvl") };
 	for (let r of t.elements(e)) switch (r.localName) {
 		case "startOverride":
 			n.start = t.intAttr(r, "val");
 			break;
-		case "lvl": n.numberingLevel = ue(r, t);
+		case "lvl": n.numberingLevel = R(r, t);
 	}
 	return n;
 }
-function fe(e, t) {
+function ae(e, t) {
 	var n = t.element(e, "pict"), r = n && t.element(n, "shape"), i = r && t.element(r, "imagedata");
 	return i ? {
 		id: t.attr(e, "numPicBulletId"),
@@ -559,136 +523,139 @@ function fe(e, t) {
 		style: t.attr(r, "style")
 	} : null;
 }
-var pe = class extends w {
+var z = class extends b {
 	constructor(e, t, n) {
 		super(e, t), this._documentParser = n;
 	}
 	parseXml(e) {
-		Object.assign(this, ce(e, this._package.xmlParser)), this.domNumberings = this._documentParser.parseNumberingFile(e);
+		Object.assign(this, function(e, t) {
+			let n = {
+				numberings: [],
+				abstractNumberings: [],
+				bulletPictures: []
+			};
+			for (let r of t.elements(e)) switch (r.localName) {
+				case "num":
+					n.numberings.push(L(r, t));
+					break;
+				case "abstractNum":
+					n.abstractNumberings.push(re(r, t));
+					break;
+				case "numPicBullet": n.bulletPictures.push(ae(r, t));
+			}
+			return n;
+		}(e, this._package.xmlParser)), this.domNumberings = this._documentParser.parseNumberingFile(e);
 	}
-}, me = class extends w {
+}, oe = class extends b {
 	constructor(e, t, n) {
 		super(e, t), this._documentParser = n;
 	}
 	parseXml(e) {
 		this.styles = this._documentParser.parseStylesFile(e);
 	}
-}, V;
+}, B;
 {
-	let e = V ||= {};
+	let e = B ||= {};
 	e.Document = "document", e.Paragraph = "paragraph", e.Run = "run", e.Break = "break", e.NoBreakHyphen = "noBreakHyphen", e.Table = "table", e.Row = "row", e.Cell = "cell", e.Hyperlink = "hyperlink", e.SmartTag = "smartTag", e.Drawing = "drawing", e.Image = "image", e.Text = "text", e.Tab = "tab", e.Symbol = "symbol", e.BookmarkStart = "bookmarkStart", e.BookmarkEnd = "bookmarkEnd", e.Footer = "footer", e.Header = "header", e.FootnoteReference = "footnoteReference", e.EndnoteReference = "endnoteReference", e.Footnote = "footnote", e.Endnote = "endnote", e.SimpleField = "simpleField", e.ComplexField = "complexField", e.Instruction = "instruction", e.VmlPicture = "vmlPicture", e.MmlMath = "mmlMath", e.MmlMathParagraph = "mmlMathParagraph", e.MmlFraction = "mmlFraction", e.MmlFunction = "mmlFunction", e.MmlFunctionName = "mmlFunctionName", e.MmlNumerator = "mmlNumerator", e.MmlDenominator = "mmlDenominator", e.MmlRadical = "mmlRadical", e.MmlBase = "mmlBase", e.MmlDegree = "mmlDegree", e.MmlSuperscript = "mmlSuperscript", e.MmlSubscript = "mmlSubscript", e.MmlPreSubSuper = "mmlPreSubSuper", e.MmlSubArgument = "mmlSubArgument", e.MmlSuperArgument = "mmlSuperArgument", e.MmlNary = "mmlNary", e.MmlDelimiter = "mmlDelimiter", e.MmlRun = "mmlRun", e.MmlEquationArray = "mmlEquationArray", e.MmlLimit = "mmlLimit", e.MmlLimitLower = "mmlLimitLower", e.MmlMatrix = "mmlMatrix", e.MmlMatrixRow = "mmlMatrixRow", e.MmlBox = "mmlBox", e.MmlBar = "mmlBar", e.MmlGroupChar = "mmlGroupChar", e.VmlElement = "vmlElement", e.Inserted = "inserted", e.Deleted = "deleted", e.DeletedText = "deletedText", e.Comment = "comment", e.CommentReference = "commentReference", e.CommentRangeStart = "commentRangeStart", e.CommentRangeEnd = "commentRangeEnd", e.AltChunk = "altChunk";
 }
-var he = class {
+var se = class {
 	constructor() {
 		this.children = [], this.cssStyle = {};
 	}
-}, ge = class extends he {
+}, V = class extends se {
 	constructor() {
-		super(...arguments), this.type = V.Header;
+		super(...arguments), this.type = B.Header;
 	}
-}, _e = class extends he {
+}, ce = class extends se {
 	constructor() {
-		super(...arguments), this.type = V.Footer;
+		super(...arguments), this.type = B.Footer;
 	}
-}, ve = class extends w {
+}, le = class extends b {
 	constructor(e, t, n) {
 		super(e, t), this._documentParser = n;
 	}
 	parseXml(e) {
 		this.rootElement = this.createRootElement(), this.rootElement.children = this._documentParser.parseBodyElements(e);
 	}
-}, ye = class extends ve {
+}, ue = class extends le {
 	createRootElement() {
-		return new ge();
+		return new V();
 	}
-}, be = class extends ve {
+}, de = class extends le {
 	createRootElement() {
-		return new _e();
+		return new ce();
 	}
 };
-function xe(e, t) {
-	let n = {};
-	for (let r of t.elements(e)) switch (r.localName) {
-		case "Template":
-			n.template = r.textContent;
-			break;
-		case "Pages":
-			n.pages = Se(r.textContent);
-			break;
-		case "Words":
-			n.words = Se(r.textContent);
-			break;
-		case "Characters":
-			n.characters = Se(r.textContent);
-			break;
-		case "Application":
-			n.application = r.textContent;
-			break;
-		case "Lines":
-			n.lines = Se(r.textContent);
-			break;
-		case "Paragraphs":
-			n.paragraphs = Se(r.textContent);
-			break;
-		case "Company":
-			n.company = r.textContent;
-			break;
-		case "AppVersion": n.appVersion = r.textContent;
-	}
-	return n;
-}
-function Se(e) {
+function fe(e) {
 	if (e !== void 0) return parseInt(e);
 }
-var Ce = class extends w {
+var pe = class extends b {
 	parseXml(e) {
-		this.props = xe(e, this._package.xmlParser);
+		this.props = function(e, t) {
+			let n = {};
+			for (let r of t.elements(e)) switch (r.localName) {
+				case "Template":
+					n.template = r.textContent;
+					break;
+				case "Pages":
+					n.pages = fe(r.textContent);
+					break;
+				case "Words":
+					n.words = fe(r.textContent);
+					break;
+				case "Characters":
+					n.characters = fe(r.textContent);
+					break;
+				case "Application":
+					n.application = r.textContent;
+					break;
+				case "Lines":
+					n.lines = fe(r.textContent);
+					break;
+				case "Paragraphs":
+					n.paragraphs = fe(r.textContent);
+					break;
+				case "Company":
+					n.company = r.textContent;
+					break;
+				case "AppVersion": n.appVersion = r.textContent;
+			}
+			return n;
+		}(e, this._package.xmlParser);
 	}
-};
-function we(e, t) {
-	let n = {};
-	for (let r of t.elements(e)) switch (r.localName) {
-		case "title":
-			n.title = r.textContent;
-			break;
-		case "description":
-			n.description = r.textContent;
-			break;
-		case "subject":
-			n.subject = r.textContent;
-			break;
-		case "creator":
-			n.creator = r.textContent;
-			break;
-		case "keywords":
-			n.keywords = r.textContent;
-			break;
-		case "language":
-			n.language = r.textContent;
-			break;
-		case "lastModifiedBy":
-			n.lastModifiedBy = r.textContent;
-			break;
-		case "revision": r.textContent && (n.revision = parseInt(r.textContent));
-	}
-	return n;
-}
-var Te = class extends w {
+}, me = class extends b {
 	parseXml(e) {
-		this.props = we(e, this._package.xmlParser);
+		this.props = function(e, t) {
+			let n = {};
+			for (let r of t.elements(e)) switch (r.localName) {
+				case "title":
+					n.title = r.textContent;
+					break;
+				case "description":
+					n.description = r.textContent;
+					break;
+				case "subject":
+					n.subject = r.textContent;
+					break;
+				case "creator":
+					n.creator = r.textContent;
+					break;
+				case "keywords":
+					n.keywords = r.textContent;
+					break;
+				case "language":
+					n.language = r.textContent;
+					break;
+				case "lastModifiedBy":
+					n.lastModifiedBy = r.textContent;
+					break;
+				case "revision": r.textContent && (n.revision = parseInt(r.textContent));
+			}
+			return n;
+		}(e, this._package.xmlParser);
 	}
-}, Ee = class {};
-function et(e, t) {
-	var n = new Ee(), r = t.element(e, "themeElements");
-	for (let e of t.elements(r)) switch (e.localName) {
-		case "clrScheme":
-			n.colorScheme = tt(e, t);
-			break;
-		case "fontScheme": n.fontScheme = nt(e, t);
-	}
-	return n;
-}
-function tt(e, t) {
+}, he = class {};
+function ge(e, t) {
 	var n = {
 		name: t.attr(e, "name"),
 		colors: {}
@@ -699,77 +666,67 @@ function tt(e, t) {
 	}
 	return n;
 }
-function nt(e, t) {
+function _e(e, t) {
 	var n = { name: t.attr(e, "name") };
 	for (let r of t.elements(e)) switch (r.localName) {
 		case "majorFont":
-			n.majorFont = rt(r, t);
+			n.majorFont = et(r, t);
 			break;
-		case "minorFont": n.minorFont = rt(r, t);
+		case "minorFont": n.minorFont = et(r, t);
 	}
 	return n;
 }
-function rt(e, t) {
+function et(e, t) {
 	return {
 		latinTypeface: t.elementAttr(e, "latin", "typeface"),
 		eaTypeface: t.elementAttr(e, "ea", "typeface"),
 		csTypeface: t.elementAttr(e, "cs", "typeface")
 	};
 }
-var it = class extends w {
+var tt = class extends b {
 	constructor(e, t) {
 		super(e, t);
 	}
 	parseXml(e) {
-		this.theme = et(e, this._package.xmlParser);
+		this.theme = function(e, t) {
+			var n = new he(), r = t.element(e, "themeElements");
+			for (let e of t.elements(r)) switch (e.localName) {
+				case "clrScheme":
+					n.colorScheme = ge(e, t);
+					break;
+				case "fontScheme": n.fontScheme = _e(e, t);
+			}
+			return n;
+		}(e, this._package.xmlParser);
 	}
-}, at = class {}, ot = class extends at {
+}, nt = class {}, rt = class extends nt {
 	constructor() {
-		super(...arguments), this.type = V.Footnote;
+		super(...arguments), this.type = B.Footnote;
 	}
-}, st = class extends at {
+}, it = class extends nt {
 	constructor() {
-		super(...arguments), this.type = V.Endnote;
+		super(...arguments), this.type = B.Endnote;
 	}
-}, ct = class extends w {
+}, at = class extends b {
 	constructor(e, t, n) {
 		super(e, t), this._documentParser = n;
 	}
-}, lt = class extends ct {
+}, ot = class extends at {
 	constructor(e, t, n) {
 		super(e, t, n);
 	}
 	parseXml(e) {
-		this.notes = this._documentParser.parseNotes(e, "footnote", ot);
+		this.notes = this._documentParser.parseNotes(e, "footnote", rt);
 	}
-}, ut = class extends ct {
+}, st = class extends at {
 	constructor(e, t, n) {
 		super(e, t, n);
 	}
 	parseXml(e) {
-		this.notes = this._documentParser.parseNotes(e, "endnote", st);
+		this.notes = this._documentParser.parseNotes(e, "endnote", it);
 	}
 };
-function dt(e, t) {
-	var n = {};
-	for (let r of t.elements(e)) switch (r.localName) {
-		case "defaultTabStop":
-			n.defaultTabStop = t.lengthAttr(r, "val");
-			break;
-		case "footnotePr":
-			n.footnoteProps = ft(r, t);
-			break;
-		case "endnotePr":
-			n.endnoteProps = ft(r, t);
-			break;
-		case "autoHyphenation":
-			n.autoHyphenation = t.boolAttr(r, "val");
-			break;
-		case "evenAndOddHeaders": n.evenAndOddHeaders = t.boolAttr(r, "val", !0);
-	}
-	return n;
-}
-function ft(e, t) {
+function ct(e, t) {
 	var n = { defaultNoteIds: [] };
 	for (let r of t.elements(e)) switch (r.localName) {
 		case "numFmt":
@@ -780,37 +737,53 @@ function ft(e, t) {
 	}
 	return n;
 }
-var pt = class extends w {
+var lt = class extends b {
 	constructor(e, t) {
 		super(e, t);
 	}
 	parseXml(e) {
-		this.settings = dt(e, this._package.xmlParser);
+		this.settings = function(e, t) {
+			var n = {};
+			for (let r of t.elements(e)) switch (r.localName) {
+				case "defaultTabStop":
+					n.defaultTabStop = t.lengthAttr(r, "val");
+					break;
+				case "footnotePr":
+					n.footnoteProps = ct(r, t);
+					break;
+				case "endnotePr":
+					n.endnoteProps = ct(r, t);
+					break;
+				case "autoHyphenation":
+					n.autoHyphenation = t.boolAttr(r, "val");
+					break;
+				case "evenAndOddHeaders": n.evenAndOddHeaders = t.boolAttr(r, "val", !0);
+			}
+			return n;
+		}(e, this._package.xmlParser);
 	}
-};
-function mt(e, t) {
-	return t.elements(e, "property").map((e) => {
-		let n = e.firstChild;
-		return {
-			formatId: t.attr(e, "fmtid"),
-			name: t.attr(e, "name"),
-			type: n.nodeName,
-			value: n.textContent
-		};
-	});
-}
-var ht = class extends w {
+}, ut = class extends b {
 	parseXml(e) {
-		this.props = mt(e, this._package.xmlParser);
+		this.props = function(e, t) {
+			return t.elements(e, "property").map((e) => {
+				let n = e.firstChild;
+				return {
+					formatId: t.attr(e, "fmtid"),
+					name: t.attr(e, "name"),
+					type: n.nodeName,
+					value: n.textContent
+				};
+			});
+		}(e, this._package.xmlParser);
 	}
-}, gt = class extends w {
+}, dt = class extends b {
 	constructor(e, t, n) {
 		super(e, t), this._documentParser = n;
 	}
 	parseXml(e) {
-		this.comments = this._documentParser.parseComments(e), this.commentMap = l(this.comments, (e) => e.id);
+		this.comments = this._documentParser.parseComments(e), this.commentMap = s(this.comments, (e) => e.id);
 	}
-}, _t = class extends w {
+}, ft = class extends b {
 	constructor(e, t) {
 		super(e, t), this.comments = [];
 	}
@@ -821,32 +794,32 @@ var ht = class extends w {
 			paraIdParent: t.attr(n, "paraIdParent"),
 			done: t.boolAttr(n, "done")
 		});
-		this.commentMap = l(this.comments, (e) => e.paraId);
+		this.commentMap = s(this.comments, (e) => e.paraId);
 	}
-}, vt = [
+}, pt = [
 	{
-		type: r.OfficeDocument,
+		type: ur.OfficeDocument,
 		target: "word/document.xml"
 	},
 	{
-		type: r.ExtendedProperties,
+		type: ur.ExtendedProperties,
 		target: "docProps/app.xml"
 	},
 	{
-		type: r.CoreProperties,
+		type: ur.CoreProperties,
 		target: "docProps/core.xml"
 	},
 	{
-		type: r.CustomProperties,
+		type: ur.CustomProperties,
 		target: "docProps/custom.xml"
 	}
-], yt = class e {
+], mt = class e {
 	constructor() {
 		this.parts = [], this.partsMap = {}, this.contentTypes = [];
 	}
 	static async load(t, n, r) {
 		var i = new e();
-		return i._options = r, i._parser = n, i._package = await j.load(t, r), i.rels = await i._package.loadRelationships(), i.contentTypes = await i._package.loadContentTypes(), await Promise.all(vt.map((e) => {
+		return i._options = r, i._parser = n, i._package = await w.load(t, r), i.rels = await i._package.loadRelationships(), i.contentTypes = await i._package.loadContentTypes(), await Promise.all(pt.map((e) => {
 			let t = i.rels.find((t) => t.type === e.type) ?? e;
 			return i.loadRelationshipPart(t.target, t.type);
 		})), i;
@@ -859,54 +832,54 @@ var ht = class extends w {
 		if (!this._package.get(e)) return null;
 		let n = null;
 		switch (t) {
-			case r.OfficeDocument:
-				this.documentPart = n = new N(this._package, e, this._parser);
+			case ur.OfficeDocument:
+				this.documentPart = n = new T(this._package, e, this._parser);
 				break;
-			case r.FontTable:
-				this.fontTablePart = n = new k(this._package, e);
+			case ur.FontTable:
+				this.fontTablePart = n = new C(this._package, e);
 				break;
-			case r.Numbering:
-				this.numberingPart = n = new pe(this._package, e, this._parser);
+			case ur.Numbering:
+				this.numberingPart = n = new z(this._package, e, this._parser);
 				break;
-			case r.Styles:
-				this.stylesPart = n = new me(this._package, e, this._parser);
+			case ur.Styles:
+				this.stylesPart = n = new oe(this._package, e, this._parser);
 				break;
-			case r.Theme:
-				this.themePart = n = new it(this._package, e);
+			case ur.Theme:
+				this.themePart = n = new tt(this._package, e);
 				break;
-			case r.Footnotes:
-				this.footnotesPart = n = new lt(this._package, e, this._parser);
+			case ur.Footnotes:
+				this.footnotesPart = n = new ot(this._package, e, this._parser);
 				break;
-			case r.Endnotes:
-				this.endnotesPart = n = new ut(this._package, e, this._parser);
+			case ur.Endnotes:
+				this.endnotesPart = n = new st(this._package, e, this._parser);
 				break;
-			case r.Footer:
-				n = new be(this._package, e, this._parser);
+			case ur.Footer:
+				n = new de(this._package, e, this._parser);
 				break;
-			case r.Header:
-				n = new ye(this._package, e, this._parser);
+			case ur.Header:
+				n = new ue(this._package, e, this._parser);
 				break;
-			case r.CoreProperties:
-				this.corePropsPart = n = new Te(this._package, e);
+			case ur.CoreProperties:
+				this.corePropsPart = n = new me(this._package, e);
 				break;
-			case r.ExtendedProperties:
-				this.extendedPropsPart = n = new Ce(this._package, e);
+			case ur.ExtendedProperties:
+				this.extendedPropsPart = n = new pe(this._package, e);
 				break;
-			case r.CustomProperties:
-				n = new ht(this._package, e);
+			case ur.CustomProperties:
+				n = new ut(this._package, e);
 				break;
-			case r.Settings:
-				this.settingsPart = n = new pt(this._package, e);
+			case ur.Settings:
+				this.settingsPart = n = new lt(this._package, e);
 				break;
-			case r.Comments:
-				this.commentsPart = n = new gt(this._package, e, this._parser);
+			case ur.Comments:
+				this.commentsPart = n = new dt(this._package, e, this._parser);
 				break;
-			case r.CommentsExtended: this.commentsExtendedPart = n = new _t(this._package, e);
+			case ur.CommentsExtended: this.commentsExtendedPart = n = new ft(this._package, e);
 		}
 		if (n == null) return Promise.resolve(null);
 		if (this.partsMap[e] = n, this.parts.push(n), await n.load(), n.rels?.length > 0) {
-			let [e] = s(n.path);
-			await Promise.all(n.rels.map((t) => this.loadRelationshipPart(c(t.target, e), t.type)));
+			let [e] = a(n.path);
+			await Promise.all(n.rels.map((t) => this.loadRelationshipPart(o(t.target, e), t.type)));
 		}
 		return n;
 	}
@@ -922,7 +895,12 @@ var ht = class extends w {
 		let n = this.getPathById(this.fontTablePart, e);
 		if (!n) return null;
 		let r = await this._package.load(n, "uint8array");
-		return r && this.blobToURL(new Blob([bt(r, t)]), n);
+		return r && this.blobToURL(new Blob([function(e, t) {
+			let n = t.replace(/{|}|-/g, ""), r = Array(16);
+			for (let e = 0; e < 16; e++) r[16 - e - 1] = parseInt(n.substring(e * 2, e * 2 + 2), 16);
+			for (let t = 0; t < 32; t++) e[t] = e[t] ^ r[t % 16];
+			return e;
+		}(r, t)]), n);
 	}
 	async loadAltChunk(e, t) {
 		let n = this.getPathById(t ?? this.documentPart, e);
@@ -934,46 +912,45 @@ var ht = class extends w {
 			let n = this.contentTypes.find((e) => e.partName === t || e.extension && t.endsWith(`.${e.extension}`));
 			e = n ? new Blob([e], { type: n.contentType }) : e;
 		}
-		return this._options.useBase64URL ? u(e) : URL.createObjectURL(e);
+		return this._options.useBase64URL ? function(e) {
+			return new Promise((t, n) => {
+				let r = new FileReader();
+				r.onloadend = () => t(r.result), r.onerror = () => n(), r.readAsDataURL(e);
+			});
+		}(e) : URL.createObjectURL(e);
 	}
 	findPartByRelId(e, t = null) {
 		var n = (t.rels ?? this.rels).find((t) => t.id == e);
-		let r = t ? s(t.path)[0] : "";
-		return n ? this.partsMap[c(n.target, r)] : null;
+		let r = t ? a(t.path)[0] : "";
+		return n ? this.partsMap[o(n.target, r)] : null;
 	}
 	getPathById(e, t) {
-		let n = e.rels.find((e) => e.id == t), [r] = s(e.path);
-		return n ? c(n.target, r) : null;
+		let n = e.rels.find((e) => e.id == t), [r] = a(e.path);
+		return n ? o(n.target, r) : null;
 	}
 };
-function bt(e, t) {
-	let n = t.replace(/{|}|-/g, ""), r = Array(16);
-	for (let e = 0; e < 16; e++) r[16 - e - 1] = parseInt(n.substring(e * 2, e * 2 + 2), 16);
-	for (let t = 0; t < 32; t++) e[t] = e[t] ^ r[t % 16];
-	return e;
-}
-function xt(e, t) {
+function ht(e, t) {
 	return {
-		type: V.BookmarkStart,
+		type: B.BookmarkStart,
 		id: t.attr(e, "id"),
 		name: t.attr(e, "name"),
 		colFirst: t.intAttr(e, "colFirst"),
 		colLast: t.intAttr(e, "colLast")
 	};
 }
-function St(e, t) {
+function gt(e, t) {
 	return {
-		type: V.BookmarkEnd,
+		type: B.BookmarkEnd,
 		id: t.attr(e, "id")
 	};
 }
-var Ct = class extends he {
+var _t = class extends se {
 	constructor() {
-		super(...arguments), this.type = V.VmlElement, this.attrs = {};
+		super(...arguments), this.type = B.VmlElement, this.attrs = {};
 	}
 };
-function wt(e, t) {
-	var n = new Ct();
+function en(e, t) {
+	var n = new _t();
 	switch (e.localName) {
 		case "rect":
 			n.tagName = "rect", Object.assign(n.attrs, {
@@ -1003,7 +980,7 @@ function wt(e, t) {
 			break;
 		default: return null;
 	}
-	for (let t of C.attrs(e)) switch (t.localName) {
+	for (let t of y.attrs(e)) switch (t.localName) {
 		case "style":
 			n.cssStyleText = t.value;
 			break;
@@ -1011,104 +988,104 @@ function wt(e, t) {
 			n.attrs.fill = t.value;
 			break;
 		case "from":
-			let [e, r] = en(t.value);
+			let [e, r] = rn(t.value);
 			Object.assign(n.attrs, {
 				x1: e,
 				y1: r
 			});
 			break;
 		case "to":
-			let [i, a] = en(t.value);
+			let [i, a] = rn(t.value);
 			Object.assign(n.attrs, {
 				x2: i,
 				y2: a
 			});
 	}
-	for (let r of C.elements(e)) switch (r.localName) {
+	for (let r of y.elements(e)) switch (r.localName) {
 		case "stroke":
-			Object.assign(n.attrs, Tt(r));
+			Object.assign(n.attrs, tn(r));
 			break;
 		case "fill":
-			Object.assign(n.attrs, Et());
+			Object.assign(n.attrs, nn());
 			break;
 		case "imagedata":
 			n.tagName = "image", Object.assign(n.attrs, {
 				width: "100%",
 				height: "100%"
 			}), n.imageHref = {
-				id: C.attr(r, "id"),
-				title: C.attr(r, "title")
+				id: y.attr(r, "id"),
+				title: y.attr(r, "title")
 			};
 			break;
 		case "txbxContent":
 			n.children.push(...t.parseBodyElements(r));
 			break;
 		default:
-			let e = wt(r, t);
+			let e = en(r, t);
 			e && n.children.push(e);
 	}
 	return n;
 }
-function Tt(e) {
+function tn(e) {
 	return {
-		stroke: C.attr(e, "color"),
-		"stroke-width": C.lengthAttr(e, "weight", g.Emu) ?? "1px"
+		stroke: y.attr(e, "color"),
+		"stroke-width": y.lengthAttr(e, "weight", p.Emu) ?? "1px"
 	};
 }
-function Et(e) {
+function nn(e) {
 	return {};
 }
-function en(e) {
+function rn(e) {
 	return e.split(",");
 }
-var tn = class extends he {
+var an = class extends se {
 	constructor() {
-		super(...arguments), this.type = V.Comment;
+		super(...arguments), this.type = B.Comment;
 	}
-}, nn = class extends he {
+}, on = class extends se {
 	constructor(e) {
-		super(), this.id = e, this.type = V.CommentReference;
+		super(), this.id = e, this.type = B.CommentReference;
 	}
-}, rn = class extends he {
+}, sn = class extends se {
 	constructor(e) {
-		super(), this.id = e, this.type = V.CommentRangeStart;
+		super(), this.id = e, this.type = B.CommentRangeStart;
 	}
-}, an = class extends he {
+}, cn = class extends se {
 	constructor(e) {
-		super(), this.id = e, this.type = V.CommentRangeEnd;
+		super(), this.id = e, this.type = B.CommentRangeEnd;
 	}
-}, on = {
+}, ln = {
 	shd: "inherit",
 	color: "black",
 	borderColor: "black",
 	highlight: "transparent"
-}, sn = [], cn = {
-	oMath: V.MmlMath,
-	oMathPara: V.MmlMathParagraph,
-	f: V.MmlFraction,
-	func: V.MmlFunction,
-	fName: V.MmlFunctionName,
-	num: V.MmlNumerator,
-	den: V.MmlDenominator,
-	rad: V.MmlRadical,
-	deg: V.MmlDegree,
-	e: V.MmlBase,
-	sSup: V.MmlSuperscript,
-	sSub: V.MmlSubscript,
-	sPre: V.MmlPreSubSuper,
-	sup: V.MmlSuperArgument,
-	sub: V.MmlSubArgument,
-	d: V.MmlDelimiter,
-	nary: V.MmlNary,
-	eqArr: V.MmlEquationArray,
-	lim: V.MmlLimit,
-	limLow: V.MmlLimitLower,
-	m: V.MmlMatrix,
-	mr: V.MmlMatrixRow,
-	box: V.MmlBox,
-	bar: V.MmlBar,
-	groupChr: V.MmlGroupChar
-}, ln = class {
+}, un = [], dn = {
+	oMath: B.MmlMath,
+	oMathPara: B.MmlMathParagraph,
+	f: B.MmlFraction,
+	func: B.MmlFunction,
+	fName: B.MmlFunctionName,
+	num: B.MmlNumerator,
+	den: B.MmlDenominator,
+	rad: B.MmlRadical,
+	deg: B.MmlDegree,
+	e: B.MmlBase,
+	sSup: B.MmlSuperscript,
+	sSub: B.MmlSubscript,
+	sPre: B.MmlPreSubSuper,
+	sup: B.MmlSuperArgument,
+	sub: B.MmlSubArgument,
+	d: B.MmlDelimiter,
+	nary: B.MmlNary,
+	eqArr: B.MmlEquationArray,
+	lim: B.MmlLimit,
+	limLow: B.MmlLimitLower,
+	m: B.MmlMatrix,
+	mr: B.MmlMatrixRow,
+	box: B.MmlBox,
+	bar: B.MmlBar,
+	groupChr: B.MmlGroupChar
+}, fn = class {
 	constructor(e) {
 		this.options = {
 			ignoreWidth: !1,
@@ -1118,36 +1095,36 @@ var tn = class extends he {
 	}
 	parseNotes(e, t, n) {
 		var r = [];
-		for (let i of C.elements(e, t)) {
+		for (let i of y.elements(e, t)) {
 			let e = new n();
-			e.id = C.attr(i, "id"), e.noteType = C.attr(i, "type"), e.children = this.parseBodyElements(i), r.push(e);
+			e.id = y.attr(i, "id"), e.noteType = y.attr(i, "type"), e.children = this.parseBodyElements(i), r.push(e);
 		}
 		return r;
 	}
 	parseComments(e) {
 		var t = [];
-		for (let n of C.elements(e, "comment")) {
-			let e = new tn();
-			e.id = C.attr(n, "id"), e.author = C.attr(n, "author"), e.initials = C.attr(n, "initials"), e.date = C.attr(n, "date"), e.children = this.parseBodyElements(n), t.push(e);
+		for (let n of y.elements(e, "comment")) {
+			let e = new an();
+			e.id = y.attr(n, "id"), e.author = y.attr(n, "author"), e.initials = y.attr(n, "initials"), e.date = y.attr(n, "date"), e.children = this.parseBodyElements(n), t.push(e);
 		}
 		return t;
 	}
 	parseDocumentFile(e) {
-		var t = C.element(e, "body"), n = C.element(e, "background"), r = C.element(t, "sectPr");
+		var t = y.element(e, "body"), n = y.element(e, "background"), r = y.element(t, "sectPr");
 		return {
-			type: V.Document,
+			type: B.Document,
 			children: this.parseBodyElements(t),
-			props: r ? te(r, C) : {},
+			props: r ? k(r, y) : {},
 			cssStyle: n ? this.parseBackground(n) : {}
 		};
 	}
 	parseBackground(e) {
-		var t = {}, n = dn.colorAttr(e, "color");
+		var t = {}, n = mn.colorAttr(e, "color");
 		return n && (t["background-color"] = n), t;
 	}
 	parseBodyElements(e) {
 		var t = [];
-		for (let n of C.elements(e)) switch (n.localName) {
+		for (let n of y.elements(e)) switch (n.localName) {
 			case "p":
 				t.push(this.parseParagraph(n));
 				break;
@@ -1163,7 +1140,7 @@ var tn = class extends he {
 	}
 	parseStylesFile(e) {
 		var t = [];
-		for (let n of C.elements(e)) switch (n.localName) {
+		for (let n of y.elements(e)) switch (n.localName) {
 			case "style":
 				t.push(this.parseStyle(n));
 				break;
@@ -1179,16 +1156,16 @@ var tn = class extends he {
 			basedOn: null,
 			styles: []
 		};
-		for (let i of C.elements(e)) switch (i.localName) {
+		for (let i of y.elements(e)) switch (i.localName) {
 			case "rPrDefault":
-				var n = C.element(i, "rPr");
+				var n = y.element(i, "rPr");
 				n && t.styles.push({
 					target: "span",
 					values: this.parseDefaultProperties(n, {})
 				});
 				break;
 			case "pPrDefault":
-				var r = C.element(i, "pPr");
+				var r = y.element(i, "pPr");
 				r && t.styles.push({
 					target: "p",
 					values: this.parseDefaultProperties(r, {})
@@ -1198,15 +1175,15 @@ var tn = class extends he {
 	}
 	parseStyle(e) {
 		var t = {
-			id: C.attr(e, "styleId"),
-			isDefault: C.boolAttr(e, "default"),
+			id: y.attr(e, "styleId"),
+			isDefault: y.boolAttr(e, "default"),
 			name: null,
 			target: null,
 			basedOn: null,
 			styles: [],
 			linked: null
 		};
-		switch (C.attr(e, "type")) {
+		switch (y.attr(e, "type")) {
 			case "paragraph":
 				t.target = "p";
 				break;
@@ -1215,33 +1192,33 @@ var tn = class extends he {
 				break;
 			case "character": t.target = "span";
 		}
-		for (let n of C.elements(e)) switch (n.localName) {
+		for (let n of y.elements(e)) switch (n.localName) {
 			case "basedOn":
-				t.basedOn = C.attr(n, "val");
+				t.basedOn = y.attr(n, "val");
 				break;
 			case "name":
-				t.name = C.attr(n, "val");
+				t.name = y.attr(n, "val");
 				break;
 			case "link":
-				t.linked = C.attr(n, "val");
+				t.linked = y.attr(n, "val");
 				break;
 			case "next":
-				t.next = C.attr(n, "val");
+				t.next = y.attr(n, "val");
 				break;
 			case "aliases":
-				t.aliases = C.attr(n, "val").split(",");
+				t.aliases = y.attr(n, "val").split(",");
 				break;
 			case "pPr":
 				t.styles.push({
 					target: "p",
 					values: this.parseDefaultProperties(n, {})
-				}), t.paragraphProps = ae(n, C);
+				}), t.paragraphProps = F(n, y);
 				break;
 			case "rPr":
 				t.styles.push({
 					target: "span",
 					values: this.parseDefaultProperties(n, {})
-				}), t.runProps = re(n, C);
+				}), t.runProps = P(n, y);
 				break;
 			case "tblPr":
 			case "tcPr":
@@ -1265,7 +1242,7 @@ var tn = class extends he {
 		return t;
 	}
 	parseTableStyle(e) {
-		var t = [], n = C.attr(e, "type"), r = "", i = "";
+		var t = [], n = y.attr(e, "type"), r = "", i = "";
 		switch (n) {
 			case "firstRow":
 				i = ".first-row", r = "tr.first-row td";
@@ -1293,7 +1270,7 @@ var tn = class extends he {
 				break;
 			default: return [];
 		}
-		for (let n of C.elements(e)) switch (n.localName) {
+		for (let n of y.elements(e)) switch (n.localName) {
 			case "pPr":
 				t.push({
 					target: `${r} p`,
@@ -1319,7 +1296,7 @@ var tn = class extends he {
 	}
 	parseNumberingFile(e) {
 		let t = [], n = [], r = [];
-		for (let i of C.elements(e)) switch (i.localName) {
+		for (let i of y.elements(e)) switch (i.localName) {
 			case "abstractNum":
 				t.push(...this.parseAbstractNumbering(i, r));
 				break;
@@ -1327,8 +1304,8 @@ var tn = class extends he {
 				r.push(this.parseNumberingPicBullet(i));
 				break;
 			case "num": n.push({
-				numId: C.attr(i, "numId"),
-				abstractNumId: C.elementAttr(i, "abstractNumId", "val")
+				numId: y.attr(i, "numId"),
+				abstractNumId: y.elementAttr(i, "abstractNumId", "val")
 			});
 		}
 		return n.flatMap((e) => t.filter((t) => e.abstractNumId == t.id).map((t) => ({
@@ -1337,16 +1314,16 @@ var tn = class extends he {
 		})));
 	}
 	parseNumberingPicBullet(e) {
-		var t = C.element(e, "pict"), n = t && C.element(t, "shape"), r = n && C.element(n, "imagedata");
+		var t = y.element(e, "pict"), n = t && y.element(t, "shape"), r = n && y.element(n, "imagedata");
 		return r ? {
-			id: C.intAttr(e, "numPicBulletId"),
-			src: C.attr(r, "id"),
-			style: C.attr(n, "style")
+			id: y.intAttr(e, "numPicBulletId"),
+			src: y.attr(r, "id"),
+			style: y.attr(n, "style")
 		} : null;
 	}
 	parseAbstractNumbering(e, t) {
-		var n = [], r = C.attr(e, "abstractNumId");
-		for (let i of C.elements(e)) switch (i.localName) {
+		var n = [], r = y.attr(e, "abstractNumId");
+		for (let i of y.elements(e)) switch (i.localName) {
 			case "lvl": n.push(this.parseNumberingLevel(r, i, t));
 		}
 		return n;
@@ -1354,16 +1331,16 @@ var tn = class extends he {
 	parseNumberingLevel(e, t, n) {
 		var r = {
 			id: e,
-			level: C.intAttr(t, "ilvl"),
+			level: y.intAttr(t, "ilvl"),
 			start: 1,
 			pStyleName: void 0,
 			pStyle: {},
 			rStyle: {},
 			suff: "tab"
 		};
-		for (let e of C.elements(t)) switch (e.localName) {
+		for (let e of y.elements(t)) switch (e.localName) {
 			case "start":
-				r.start = C.intAttr(e, "val");
+				r.start = y.intAttr(e, "val");
 				break;
 			case "pPr":
 				this.parseDefaultProperties(e, r.pStyle);
@@ -1372,48 +1349,48 @@ var tn = class extends he {
 				this.parseDefaultProperties(e, r.rStyle);
 				break;
 			case "lvlPicBulletId":
-				var i = C.intAttr(e, "val");
+				var i = y.intAttr(e, "val");
 				r.bullet = n.find((e) => e?.id == i);
 				break;
 			case "lvlText":
-				r.levelText = C.attr(e, "val");
+				r.levelText = y.attr(e, "val");
 				break;
 			case "pStyle":
-				r.pStyleName = C.attr(e, "val");
+				r.pStyleName = y.attr(e, "val");
 				break;
 			case "numFmt":
-				r.format = C.attr(e, "val");
+				r.format = y.attr(e, "val");
 				break;
-			case "suff": r.suff = C.attr(e, "val");
+			case "suff": r.suff = y.attr(e, "val");
 		}
 		return r;
 	}
 	parseSdt(e, t) {
-		let n = C.element(e, "sdtContent");
+		let n = y.element(e, "sdtContent");
 		return n ? t(n) : [];
 	}
 	parseChange(e, t, n) {
 		return {
 			type: e,
 			children: n(t)?.children ?? [],
-			id: C.attr(t, "id"),
-			author: C.attr(t, "author"),
-			date: C.attr(t, "date")
+			id: y.attr(t, "id"),
+			author: y.attr(t, "author"),
+			date: y.attr(t, "date")
 		};
 	}
 	parseAltChunk(e) {
 		return {
-			type: V.AltChunk,
+			type: B.AltChunk,
 			children: [],
-			id: C.attr(e, "id")
+			id: y.attr(e, "id")
 		};
 	}
 	parseParagraph(e) {
 		var t = {
-			type: V.Paragraph,
+			type: B.Paragraph,
 			children: []
 		};
-		for (let n of C.elements(e)) switch (n.localName) {
+		for (let n of y.elements(e)) switch (n.localName) {
 			case "pPr":
 				this.parseParagraphProperties(n, t);
 				break;
@@ -1427,16 +1404,16 @@ var tn = class extends he {
 				t.children.push(this.parseSmartTag(n, t));
 				break;
 			case "bookmarkStart":
-				t.children.push(xt(n, C));
+				t.children.push(ht(n, y));
 				break;
 			case "bookmarkEnd":
-				t.children.push(St(n, C));
+				t.children.push(gt(n, y));
 				break;
 			case "commentRangeStart":
-				t.children.push(new rn(C.attr(n, "id")));
+				t.children.push(new sn(y.attr(n, "id")));
 				break;
 			case "commentRangeEnd":
-				t.children.push(new an(C.attr(n, "id")));
+				t.children.push(new cn(y.attr(n, "id")));
 				break;
 			case "oMath":
 			case "oMathPara":
@@ -1446,21 +1423,21 @@ var tn = class extends he {
 				t.children.push(...this.parseSdt(n, (e) => this.parseParagraph(e).children));
 				break;
 			case "ins":
-				t.children.push(this.parseChange(V.Inserted, n, (e) => this.parseParagraph(e)));
+				t.children.push(this.parseChange(B.Inserted, n, (e) => this.parseParagraph(e)));
 				break;
-			case "del": t.children.push(this.parseChange(V.Deleted, n, (e) => this.parseParagraph(e)));
+			case "del": t.children.push(this.parseChange(B.Deleted, n, (e) => this.parseParagraph(e)));
 		}
 		return t;
 	}
 	parseParagraphProperties(e, t) {
 		this.parseDefaultProperties(e, t.cssStyle = {}, null, (e) => {
-			if (z(e, t, C)) return !0;
+			if (te(e, t, y)) return !0;
 			switch (e.localName) {
 				case "pStyle":
-					t.styleName = C.attr(e, "val");
+					t.styleName = y.attr(e, "val");
 					break;
 				case "cnfStyle":
-					t.className = fn.classNameOfCnfStyle(e);
+					t.className = hn.classNameOfCnfStyle(e);
 					break;
 				case "framePr":
 					this.parseFrame(e, t);
@@ -1472,28 +1449,28 @@ var tn = class extends he {
 		});
 	}
 	parseFrame(e, t) {
-		C.attr(e, "dropCap") == "drop" && (t.cssStyle.float = "left");
+		y.attr(e, "dropCap") == "drop" && (t.cssStyle.float = "left");
 	}
 	parseHyperlink(e, t) {
 		var n = {
-			type: V.Hyperlink,
+			type: B.Hyperlink,
 			parent: t,
 			children: []
 		};
-		n.anchor = C.attr(e, "anchor"), n.id = C.attr(e, "id");
-		for (let t of C.elements(e)) switch (t.localName) {
+		n.anchor = y.attr(e, "anchor"), n.id = y.attr(e, "id");
+		for (let t of y.elements(e)) switch (t.localName) {
 			case "r": n.children.push(this.parseRun(t, n));
 		}
 		return n;
 	}
 	parseSmartTag(e, t) {
 		var n = {
-			type: V.SmartTag,
+			type: B.SmartTag,
 			parent: t,
 			children: []
-		}, r = C.attr(e, "uri"), i = C.attr(e, "element");
+		}, r = y.attr(e, "uri"), i = y.attr(e, "element");
 		r && (n.uri = r), i && (n.element = i);
-		for (let t of C.elements(e)) switch (t.localName) {
+		for (let t of y.elements(e)) switch (t.localName) {
 			case "r":
 				n.children.push(this.parseRun(t, n));
 				break;
@@ -1503,83 +1480,83 @@ var tn = class extends he {
 	}
 	parseRun(e, t) {
 		var n = {
-			type: V.Run,
+			type: B.Run,
 			parent: t,
 			children: []
 		};
-		for (let t of C.elements(e)) switch (t = this.checkAlternateContent(t), t?.localName) {
+		for (let t of y.elements(e)) switch (t = this.checkAlternateContent(t), t?.localName) {
 			case "t":
 				n.children.push({
-					type: V.Text,
+					type: B.Text,
 					text: t.textContent
 				});
 				break;
 			case "delText":
 				n.children.push({
-					type: V.DeletedText,
+					type: B.DeletedText,
 					text: t.textContent
 				});
 				break;
 			case "commentReference":
-				n.children.push(new nn(C.attr(t, "id")));
+				n.children.push(new on(y.attr(t, "id")));
 				break;
 			case "fldSimple":
 				n.children.push({
-					type: V.SimpleField,
-					instruction: C.attr(t, "instr"),
-					lock: C.boolAttr(t, "lock", !1),
-					dirty: C.boolAttr(t, "dirty", !1)
+					type: B.SimpleField,
+					instruction: y.attr(t, "instr"),
+					lock: y.boolAttr(t, "lock", !1),
+					dirty: y.boolAttr(t, "dirty", !1)
 				});
 				break;
 			case "instrText":
 				n.fieldRun = !0, n.children.push({
-					type: V.Instruction,
+					type: B.Instruction,
 					text: t.textContent
 				});
 				break;
 			case "fldChar":
 				n.fieldRun = !0, n.children.push({
-					type: V.ComplexField,
-					charType: C.attr(t, "fldCharType"),
-					lock: C.boolAttr(t, "lock", !1),
-					dirty: C.boolAttr(t, "dirty", !1)
+					type: B.ComplexField,
+					charType: y.attr(t, "fldCharType"),
+					lock: y.boolAttr(t, "lock", !1),
+					dirty: y.boolAttr(t, "dirty", !1)
 				});
 				break;
 			case "noBreakHyphen":
-				n.children.push({ type: V.NoBreakHyphen });
+				n.children.push({ type: B.NoBreakHyphen });
 				break;
 			case "br":
 				n.children.push({
-					type: V.Break,
-					break: C.attr(t, "type") || "textWrapping"
+					type: B.Break,
+					break: y.attr(t, "type") || "textWrapping"
 				});
 				break;
 			case "lastRenderedPageBreak":
 				n.children.push({
-					type: V.Break,
+					type: B.Break,
 					break: "lastRenderedPageBreak"
 				});
 				break;
 			case "sym":
 				n.children.push({
-					type: V.Symbol,
-					font: o(C.attr(t, "font")),
-					char: C.hexAttr(t, "char")
+					type: B.Symbol,
+					font: i(y.attr(t, "font")),
+					char: y.hexAttr(t, "char")
 				});
 				break;
 			case "tab":
-				n.children.push({ type: V.Tab });
+				n.children.push({ type: B.Tab });
 				break;
 			case "footnoteReference":
 				n.children.push({
-					type: V.FootnoteReference,
-					id: C.attr(t, "id")
+					type: B.FootnoteReference,
+					id: y.attr(t, "id")
 				});
 				break;
 			case "endnoteReference":
 				n.children.push({
-					type: V.EndnoteReference,
-					id: C.attr(t, "id")
+					type: B.EndnoteReference,
+					id: y.attr(t, "id")
 				});
 				break;
 			case "drawing":
@@ -1595,35 +1572,35 @@ var tn = class extends he {
 	}
 	parseMathElement(e) {
 		let t = `${e.localName}Pr`, n = {
-			type: cn[e.localName],
+			type: dn[e.localName],
 			children: []
 		};
-		for (let i of C.elements(e)) if (cn[i.localName]) n.children.push(this.parseMathElement(i));
+		for (let i of y.elements(e)) if (dn[i.localName]) n.children.push(this.parseMathElement(i));
 		else if (i.localName == "r") {
 			var r = this.parseRun(i);
-			r.type = V.MmlRun, n.children.push(r);
+			r.type = B.MmlRun, n.children.push(r);
 		} else i.localName == t && (n.props = this.parseMathProperies(i));
 		return n;
 	}
 	parseMathProperies(e) {
 		let t = {};
-		for (let n of C.elements(e)) switch (n.localName) {
+		for (let n of y.elements(e)) switch (n.localName) {
 			case "chr":
-				t.char = C.attr(n, "val");
+				t.char = y.attr(n, "val");
 				break;
 			case "vertJc":
-				t.verticalJustification = C.attr(n, "val");
+				t.verticalJustification = y.attr(n, "val");
 				break;
 			case "pos":
-				t.position = C.attr(n, "val");
+				t.position = y.attr(n, "val");
 				break;
 			case "degHide":
-				t.hideDegree = C.boolAttr(n, "val");
+				t.hideDegree = y.boolAttr(n, "val");
 				break;
 			case "begChr":
-				t.beginChar = C.attr(n, "val");
+				t.beginChar = y.attr(n, "val");
 				break;
-			case "endChr": t.endChar = C.attr(n, "val");
+			case "endChr": t.endChar = y.attr(n, "val");
 		}
 		return t;
 	}
@@ -1631,10 +1608,10 @@ var tn = class extends he {
 		this.parseDefaultProperties(e, t.cssStyle = {}, null, (e) => {
 			switch (e.localName) {
 				case "rStyle":
-					t.styleName = C.attr(e, "val");
+					t.styleName = y.attr(e, "val");
 					break;
 				case "vertAlign":
-					t.verticalAlign = fn.valueOfVertAlign(e, !0);
+					t.verticalAlign = hn.valueOfVertAlign(e, !0);
 					break;
 				default: return !1;
 			}
@@ -1643,38 +1620,38 @@ var tn = class extends he {
 	}
 	parseVmlPicture(e) {
 		let t = {
-			type: V.VmlPicture,
+			type: B.VmlPicture,
 			children: []
 		};
-		for (let n of C.elements(e)) {
-			let e = wt(n, this);
+		for (let n of y.elements(e)) {
+			let e = en(n, this);
 			e && t.children.push(e);
 		}
 		return t;
 	}
 	checkAlternateContent(e) {
 		if (e.localName != "AlternateContent") return e;
-		var t = C.element(e, "Choice");
+		var t = y.element(e, "Choice");
 		if (t) {
-			var n = C.attr(t, "Requires"), r = e.lookupNamespaceURI(n);
-			if (sn.includes(r)) return t.firstElementChild;
+			var n = y.attr(t, "Requires"), r = e.lookupNamespaceURI(n);
+			if (un.includes(r)) return t.firstElementChild;
 		}
-		return C.element(e, "Fallback")?.firstElementChild;
+		return y.element(e, "Fallback")?.firstElementChild;
 	}
 	parseDrawing(e) {
-		for (var t of C.elements(e)) switch (t.localName) {
+		for (var t of y.elements(e)) switch (t.localName) {
 			case "inline":
 			case "anchor": return this.parseDrawingWrapper(t);
 		}
 	}
 	parseDrawingWrapper(e) {
 		var t = {
-			type: V.Drawing,
+			type: B.Drawing,
 			children: [],
 			cssStyle: {}
 		}, n = e.localName == "anchor";
-		let r = null, i = C.boolAttr(e, "simplePos");
-		C.boolAttr(e, "behindDoc");
+		let r = null, i = y.boolAttr(e, "simplePos");
+		y.boolAttr(e, "behindDoc");
 		let a = {
 			relative: "page",
 			align: "left",
@@ -1684,19 +1661,19 @@ var tn = class extends he {
 			align: "top",
 			offset: "0"
 		};
-		for (var s of C.elements(e)) switch (s.localName) {
+		for (var s of y.elements(e)) switch (s.localName) {
 			case "simplePos":
-				i && (a.offset = C.lengthAttr(s, "x", g.Emu), o.offset = C.lengthAttr(s, "y", g.Emu));
+				i && (a.offset = y.lengthAttr(s, "x", p.Emu), o.offset = y.lengthAttr(s, "y", p.Emu));
 				break;
 			case "extent":
-				t.cssStyle.width = C.lengthAttr(s, "cx", g.Emu), t.cssStyle.height = C.lengthAttr(s, "cy", g.Emu);
+				t.cssStyle.width = y.lengthAttr(s, "cx", p.Emu), t.cssStyle.height = y.lengthAttr(s, "cy", p.Emu);
 				break;
 			case "positionH":
 			case "positionV":
 				if (!i) {
 					let e = s.localName == "positionH" ? a : o;
-					var c = C.element(s, "align"), l = C.element(s, "posOffset");
-					e.relative = C.attr(s, "relativeFrom") ?? e.relative, c && (e.align = c.textContent), l && (e.offset = _(l.textContent, g.Emu));
+					var c = y.element(s, "align"), l = y.element(s, "posOffset");
+					e.relative = y.attr(s, "relativeFrom") ?? e.relative, c && (e.align = c.textContent), l && (e.offset = m(l.textContent, p.Emu));
 				}
 				break;
 			case "wrapTopAndBottom":
@@ -1712,42 +1689,42 @@ var tn = class extends he {
 		return r == "wrapTopAndBottom" ? (t.cssStyle.display = "block", a.align && (t.cssStyle["text-align"] = a.align, t.cssStyle.width = "100%")) : r == "wrapNone" ? (t.cssStyle.display = "block", t.cssStyle.position = "relative", t.cssStyle.width = "0px", t.cssStyle.height = "0px", a.offset && (t.cssStyle.left = a.offset), o.offset && (t.cssStyle.top = o.offset)) : n && (a.align == "left" || a.align == "right") && (t.cssStyle.float = a.align), t;
 	}
 	parseGraphic(e) {
-		var t = C.element(e, "graphicData");
-		for (let e of C.elements(t)) switch (e.localName) {
+		var t = y.element(e, "graphicData");
+		for (let e of y.elements(t)) switch (e.localName) {
 			case "pic": return this.parsePicture(e);
 		}
 		return null;
 	}
 	parsePicture(e) {
 		var t = {
-			type: V.Image,
+			type: B.Image,
 			src: "",
 			cssStyle: {}
-		}, n = C.element(e, "blipFill"), r = C.element(n, "blip"), i = C.element(n, "srcRect");
-		t.src = C.attr(r, "embed"), i && (t.srcRect = [
-			C.intAttr(i, "l", 0) / 1e5,
-			C.intAttr(i, "t", 0) / 1e5,
-			C.intAttr(i, "r", 0) / 1e5,
-			C.intAttr(i, "b", 0) / 1e5
+		}, n = y.element(e, "blipFill"), r = y.element(n, "blip"), i = y.element(n, "srcRect");
+		t.src = y.attr(r, "embed"), i && (t.srcRect = [
+			y.intAttr(i, "l", 0) / 1e5,
+			y.intAttr(i, "t", 0) / 1e5,
+			y.intAttr(i, "r", 0) / 1e5,
+			y.intAttr(i, "b", 0) / 1e5
 		]);
-		var a = C.element(e, "spPr"), o = C.element(a, "xfrm");
+		var a = y.element(e, "spPr"), o = y.element(a, "xfrm");
 		if (t.cssStyle.position = "relative", o) {
-			t.rotation = C.intAttr(o, "rot", 0) / 6e4;
-			for (var s of C.elements(o)) switch (s.localName) {
+			t.rotation = y.intAttr(o, "rot", 0) / 6e4;
+			for (var s of y.elements(o)) switch (s.localName) {
 				case "ext":
-					t.cssStyle.width = C.lengthAttr(s, "cx", g.Emu), t.cssStyle.height = C.lengthAttr(s, "cy", g.Emu);
+					t.cssStyle.width = y.lengthAttr(s, "cx", p.Emu), t.cssStyle.height = y.lengthAttr(s, "cy", p.Emu);
 					break;
-				case "off": t.cssStyle.left = C.lengthAttr(s, "x", g.Emu), t.cssStyle.top = C.lengthAttr(s, "y", g.Emu);
+				case "off": t.cssStyle.left = y.lengthAttr(s, "x", p.Emu), t.cssStyle.top = y.lengthAttr(s, "y", p.Emu);
 			}
 		}
 		return t;
 	}
 	parseTable(e) {
 		var t = {
-			type: V.Table,
+			type: B.Table,
 			children: []
 		};
-		for (let n of C.elements(e)) switch (n.localName) {
+		for (let n of y.elements(e)) switch (n.localName) {
 			case "tr":
 				t.children.push(this.parseTableRow(n));
 				break;
@@ -1760,8 +1737,8 @@ var tn = class extends he {
 	}
 	parseTableColumns(e) {
 		var t = [];
-		for (let n of C.elements(e)) switch (n.localName) {
-			case "gridCol": t.push({ width: C.lengthAttr(n, "w") });
+		for (let n of y.elements(e)) switch (n.localName) {
+			case "gridCol": t.push({ width: y.lengthAttr(n, "w") });
 		}
 		return t;
 	}
@@ -1769,19 +1746,19 @@ var tn = class extends he {
 		switch (t.cssStyle = {}, t.cellStyle = {}, this.parseDefaultProperties(e, t.cssStyle, t.cellStyle, (e) => {
 			switch (e.localName) {
 				case "tblStyle":
-					t.styleName = C.attr(e, "val");
+					t.styleName = y.attr(e, "val");
 					break;
 				case "tblLook":
-					t.className = fn.classNameOftblLook(e);
+					t.className = hn.classNameOftblLook(e);
 					break;
 				case "tblpPr":
 					this.parseTablePosition(e, t);
 					break;
 				case "tblStyleColBandSize":
-					t.colBandSize = C.intAttr(e, "val");
+					t.colBandSize = y.intAttr(e, "val");
 					break;
 				case "tblStyleRowBandSize":
-					t.rowBandSize = C.intAttr(e, "val");
+					t.rowBandSize = y.intAttr(e, "val");
 					break;
 				case "hidden":
 					t.cssStyle.display = "none";
@@ -1797,15 +1774,15 @@ var tn = class extends he {
 		}
 	}
 	parseTablePosition(e, t) {
-		var n = C.lengthAttr(e, "topFromText"), r = C.lengthAttr(e, "bottomFromText"), i = C.lengthAttr(e, "rightFromText"), a = C.lengthAttr(e, "leftFromText");
-		t.cssStyle.float = "left", t.cssStyle["margin-bottom"] = fn.addSize(t.cssStyle["margin-bottom"], r), t.cssStyle["margin-left"] = fn.addSize(t.cssStyle["margin-left"], a), t.cssStyle["margin-right"] = fn.addSize(t.cssStyle["margin-right"], i), t.cssStyle["margin-top"] = fn.addSize(t.cssStyle["margin-top"], n);
+		var n = y.lengthAttr(e, "topFromText"), r = y.lengthAttr(e, "bottomFromText"), i = y.lengthAttr(e, "rightFromText"), a = y.lengthAttr(e, "leftFromText");
+		t.cssStyle.float = "left", t.cssStyle["margin-bottom"] = hn.addSize(t.cssStyle["margin-bottom"], r), t.cssStyle["margin-left"] = hn.addSize(t.cssStyle["margin-left"], a), t.cssStyle["margin-right"] = hn.addSize(t.cssStyle["margin-right"], i), t.cssStyle["margin-top"] = hn.addSize(t.cssStyle["margin-top"], n);
 	}
 	parseTableRow(e) {
 		var t = {
-			type: V.Row,
+			type: B.Row,
 			children: []
 		};
-		for (let n of C.elements(e)) switch (n.localName) {
+		for (let n of y.elements(e)) switch (n.localName) {
 			case "tc":
 				t.children.push(this.parseTableCell(n));
 				break;
@@ -1818,16 +1795,16 @@ var tn = class extends he {
 		t.cssStyle = this.parseDefaultProperties(e, {}, null, (e) => {
 			switch (e.localName) {
 				case "cnfStyle":
-					t.className = fn.classNameOfCnfStyle(e);
+					t.className = hn.classNameOfCnfStyle(e);
 					break;
 				case "tblHeader":
-					t.isHeader = C.boolAttr(e, "val");
+					t.isHeader = y.boolAttr(e, "val");
 					break;
 				case "gridBefore":
-					t.gridBefore = C.intAttr(e, "val");
+					t.gridBefore = y.intAttr(e, "val");
 					break;
 				case "gridAfter":
-					t.gridAfter = C.intAttr(e, "val");
+					t.gridAfter = y.intAttr(e, "val");
 					break;
 				default: return !1;
 			}
@@ -1836,10 +1813,10 @@ var tn = class extends he {
 	}
 	parseTableCell(e) {
 		var t = {
-			type: V.Cell,
+			type: B.Cell,
 			children: []
 		};
-		for (let n of C.elements(e)) switch (n.localName) {
+		for (let n of y.elements(e)) switch (n.localName) {
 			case "tbl":
 				t.children.push(this.parseTable(n));
 				break;
@@ -1854,13 +1831,13 @@ var tn = class extends he {
 		t.cssStyle = this.parseDefaultProperties(e, {}, null, (e) => {
 			switch (e.localName) {
 				case "gridSpan":
-					t.span = C.intAttr(e, "val", null);
+					t.span = y.intAttr(e, "val", null);
 					break;
 				case "vMerge":
-					t.verticalMerge = C.attr(e, "val") ?? "continue";
+					t.verticalMerge = y.attr(e, "val") ?? "continue";
 					break;
 				case "cnfStyle":
-					t.className = fn.classNameOfCnfStyle(e);
+					t.className = hn.classNameOfCnfStyle(e);
 					break;
 				default: return !1;
 			}
@@ -1882,57 +1859,57 @@ var tn = class extends he {
 				transform: "none"
 			}
 		};
-		for (let r of C.elements(e)) if (r.localName === "textDirection") {
-			let e = n[C.attr(r, "val")] || { writingMode: "horizontal-tb" };
+		for (let r of y.elements(e)) if (r.localName === "textDirection") {
+			let e = n[y.attr(r, "val")] || { writingMode: "horizontal-tb" };
 			t.cssStyle["writing-mode"] = e.writingMode, t.cssStyle.transform = e.transform;
 		}
 	}
 	parseDefaultProperties(e, t = null, n = null, r = null) {
 		t ||= {};
-		for (let i of C.elements(e)) if (!r?.(i)) switch (i.localName) {
+		for (let i of y.elements(e)) if (!r?.(i)) switch (i.localName) {
 			case "jc":
-				t["text-align"] = fn.valueOfJc(i);
+				t["text-align"] = hn.valueOfJc(i);
 				break;
 			case "textAlignment":
-				t["vertical-align"] = fn.valueOfTextAlignment(i);
+				t["vertical-align"] = hn.valueOfTextAlignment(i);
 				break;
 			case "color":
-				t.color = dn.colorAttr(i, "val", null, on.color);
+				t.color = mn.colorAttr(i, "val", null, ln.color);
 				break;
 			case "sz":
-				t["font-size"] = t["min-height"] = C.lengthAttr(i, "val", g.FontSize);
+				t["font-size"] = t["min-height"] = y.lengthAttr(i, "val", p.FontSize);
 				break;
 			case "shd":
-				t["background-color"] = dn.colorAttr(i, "fill", null, on.shd);
+				t["background-color"] = mn.colorAttr(i, "fill", null, ln.shd);
 				break;
 			case "highlight":
-				t["background-color"] = dn.colorAttr(i, "val", null, on.highlight);
+				t["background-color"] = mn.colorAttr(i, "val", null, ln.highlight);
 				break;
 			case "vertAlign": break;
 			case "position":
-				t.verticalAlign = C.lengthAttr(i, "val", g.FontSize);
+				t.verticalAlign = y.lengthAttr(i, "val", p.FontSize);
 				break;
 			case "tcW": if (this.options.ignoreWidth) break;
 			case "tblW":
-				t.width = fn.valueOfSize(i, "w");
+				t.width = hn.valueOfSize(i, "w");
 				break;
 			case "trHeight":
 				this.parseTrHeight(i, t);
 				break;
 			case "strike":
-				t["text-decoration"] = C.boolAttr(i, "val", !0) ? "line-through" : "none";
+				t["text-decoration"] = y.boolAttr(i, "val", !0) ? "line-through" : "none";
 				break;
 			case "b":
-				t["font-weight"] = C.boolAttr(i, "val", !0) ? "bold" : "normal";
+				t["font-weight"] = y.boolAttr(i, "val", !0) ? "bold" : "normal";
 				break;
 			case "i":
-				t["font-style"] = C.boolAttr(i, "val", !0) ? "italic" : "normal";
+				t["font-style"] = y.boolAttr(i, "val", !0) ? "italic" : "normal";
 				break;
 			case "caps":
-				t["text-transform"] = C.boolAttr(i, "val", !0) ? "uppercase" : "none";
+				t["text-transform"] = y.boolAttr(i, "val", !0) ? "uppercase" : "none";
 				break;
 			case "smallCaps":
-				t["font-variant"] = C.boolAttr(i, "val", !0) ? "small-caps" : "none";
+				t["font-variant"] = y.boolAttr(i, "val", !0) ? "small-caps" : "none";
 				break;
 			case "u":
 				this.parseUnderline(i, t);
@@ -1948,19 +1925,19 @@ var tn = class extends he {
 				this.parseBorderProperties(i, n || t);
 				break;
 			case "tblCellSpacing":
-				t["border-spacing"] = fn.valueOfMargin(i), t["border-collapse"] = "separate";
+				t["border-spacing"] = hn.valueOfMargin(i), t["border-collapse"] = "separate";
 				break;
 			case "pBdr":
 				this.parseBorderProperties(i, t);
 				break;
 			case "bdr":
-				t.border = fn.valueOfBorder(i);
+				t.border = hn.valueOfBorder(i);
 				break;
 			case "tcBorders":
 				this.parseBorderProperties(i, t);
 				break;
 			case "vanish":
-				C.boolAttr(i, "val", !0) && (t.display = "none");
+				y.boolAttr(i, "val", !0) && (t.display = "none");
 				break;
 			case "kern":
 			case "noWrap": break;
@@ -1969,26 +1946,26 @@ var tn = class extends he {
 				this.parseMarginProperties(i, n || t);
 				break;
 			case "tblLayout":
-				t["table-layout"] = fn.valueOfTblLayout(i);
+				t["table-layout"] = hn.valueOfTblLayout(i);
 				break;
 			case "vAlign":
-				t["vertical-align"] = fn.valueOfTextAlignment(i);
+				t["vertical-align"] = hn.valueOfTextAlignment(i);
 				break;
 			case "spacing":
 				e.localName == "pPr" && this.parseSpacing(i, t);
 				break;
 			case "wordWrap":
-				C.boolAttr(i, "val") && (t["overflow-wrap"] = "break-word");
+				y.boolAttr(i, "val") && (t["overflow-wrap"] = "break-word");
 				break;
 			case "suppressAutoHyphens":
-				t.hyphens = C.boolAttr(i, "val", !0) ? "none" : "auto";
+				t.hyphens = y.boolAttr(i, "val", !0) ? "none" : "auto";
 				break;
 			case "lang":
-				t.$lang = C.attr(i, "val");
+				t.$lang = y.attr(i, "val");
 				break;
 			case "rtl":
 			case "bidi":
-				C.boolAttr(i, "val", !0) && (t.direction = "rtl");
+				y.boolAttr(i, "val", !0) && (t.direction = "rtl");
 				break;
 			case "bCs":
 			case "iCs":
@@ -2010,7 +1987,7 @@ var tn = class extends he {
 		return t;
 	}
 	parseUnderline(e, t) {
-		var n = C.attr(e, "val");
+		var n = y.attr(e, "val");
 		if (n != null) {
 			switch (n) {
 				case "dash":
@@ -2044,24 +2021,24 @@ var tn = class extends he {
 					break;
 				case "none": t["text-decoration"] = "none";
 			}
-			var r = dn.colorAttr(e, "color");
+			var r = mn.colorAttr(e, "color");
 			r && (t["text-decoration-color"] = r);
 		}
 	}
 	parseFont(e, t) {
 		var n = [
-			C.attr(e, "ascii"),
-			fn.themeValue(e, "asciiTheme"),
-			C.attr(e, "eastAsia")
-		].filter((e) => e).map((e) => o(e));
+			y.attr(e, "ascii"),
+			hn.themeValue(e, "asciiTheme"),
+			y.attr(e, "eastAsia")
+		].filter((e) => e).map((e) => i(e));
 		n.length > 0 && (t["font-family"] = [...new Set(n)].join(", "));
 	}
 	parseIndentation(e, t) {
-		var n = C.lengthAttr(e, "firstLine"), r = C.lengthAttr(e, "hanging"), i = C.lengthAttr(e, "left"), a = C.lengthAttr(e, "start"), o = C.lengthAttr(e, "right"), s = C.lengthAttr(e, "end");
+		var n = y.lengthAttr(e, "firstLine"), r = y.lengthAttr(e, "hanging"), i = y.lengthAttr(e, "left"), a = y.lengthAttr(e, "start"), o = y.lengthAttr(e, "right"), s = y.lengthAttr(e, "end");
 		n && (t["text-indent"] = n), r && (t["text-indent"] = `-${r}`), (i || a) && (t["margin-inline-start"] = i || a), (o || s) && (t["margin-inline-end"] = o || s);
 	}
 	parseSpacing(e, t) {
-		var n = C.lengthAttr(e, "before"), r = C.lengthAttr(e, "after"), i = C.intAttr(e, "line", null), a = C.attr(e, "lineRule");
+		var n = y.lengthAttr(e, "before"), r = y.lengthAttr(e, "after"), i = y.intAttr(e, "line", null), a = y.attr(e, "lineRule");
 		if (n && (t["margin-top"] = n), r && (t["margin-bottom"] = r), i !== null) switch (a) {
 			case "auto":
 				t["line-height"] = `${(i / 240).toFixed(2)}`;
@@ -2073,39 +2050,39 @@ var tn = class extends he {
 		}
 	}
 	parseMarginProperties(e, t) {
-		for (let n of C.elements(e)) switch (n.localName) {
+		for (let n of y.elements(e)) switch (n.localName) {
 			case "left":
-				t["padding-left"] = fn.valueOfMargin(n);
+				t["padding-left"] = hn.valueOfMargin(n);
 				break;
 			case "right":
-				t["padding-right"] = fn.valueOfMargin(n);
+				t["padding-right"] = hn.valueOfMargin(n);
 				break;
 			case "top":
-				t["padding-top"] = fn.valueOfMargin(n);
+				t["padding-top"] = hn.valueOfMargin(n);
 				break;
-			case "bottom": t["padding-bottom"] = fn.valueOfMargin(n);
+			case "bottom": t["padding-bottom"] = hn.valueOfMargin(n);
 		}
 	}
 	parseTrHeight(e, t) {
-		C.attr(e, "hRule"), t.height = C.lengthAttr(e, "val");
+		y.attr(e, "hRule"), t.height = y.lengthAttr(e, "val");
 	}
 	parseBorderProperties(e, t) {
-		for (let n of C.elements(e)) switch (n.localName) {
+		for (let n of y.elements(e)) switch (n.localName) {
 			case "start":
 			case "left":
-				t["border-left"] = fn.valueOfBorder(n);
+				t["border-left"] = hn.valueOfBorder(n);
 				break;
 			case "end":
 			case "right":
-				t["border-right"] = fn.valueOfBorder(n);
+				t["border-right"] = hn.valueOfBorder(n);
 				break;
 			case "top":
-				t["border-top"] = fn.valueOfBorder(n);
+				t["border-top"] = hn.valueOfBorder(n);
 				break;
-			case "bottom": t["border-bottom"] = fn.valueOfBorder(n);
+			case "bottom": t["border-bottom"] = hn.valueOfBorder(n);
 		}
 	}
-}, un = [
+}, pn = [
 	"black",
 	"blue",
 	"cyan",
@@ -2123,37 +2100,36 @@ var tn = class extends he {
 	"red",
 	"white",
 	"yellow"
-], dn = class {
+], mn = class {
 	static colorAttr(e, t, n = null, r = "black") {
-		var i = C.attr(e, t);
-		if (i) return i == "auto" ? r : un.includes(i) ? i : `#${i}`;
-		var a = C.attr(e, "themeColor");
+		var i = y.attr(e, t);
+		if (i) return i == "auto" ? r : pn.includes(i) ? i : `#${i}`;
+		var a = y.attr(e, "themeColor");
 		return a ? `var(--docx-${a}-color)` : n;
 	}
-}, fn = class e {
+}, hn = class e {
 	static themeValue(e, t) {
-		var n = C.attr(e, t);
+		var n = y.attr(e, t);
 		return n ? `var(--docx-${n}-font)` : null;
 	}
 	static valueOfSize(e, t) {
-		var n = g.Dxa;
-		switch (C.attr(e, "type")) {
-			case "dxa": break;
+		var n = p.Dxa;
+		switch (y.attr(e, "type")) {
 			case "pct":
-				n = g.Percent;
+				n = p.Percent;
 				break;
 			case "auto": return "auto";
 		}
-		return C.lengthAttr(e, t, n);
+		return y.lengthAttr(e, t, n);
 	}
 	static valueOfMargin(e) {
-		return C.lengthAttr(e, "w");
+		return y.lengthAttr(e, "w");
 	}
 	static valueOfBorder(t) {
-		var n = e.parseBorderType(C.attr(t, "val"));
+		var n = e.parseBorderType(y.attr(t, "val"));
 		if (n == "none") return "none";
-		var r = dn.colorAttr(t, "color");
-		return `${C.lengthAttr(t, "sz", g.Border)} ${n} ${r == "auto" ? on.borderColor : r}`;
+		var r = mn.colorAttr(t, "color");
+		return `${y.lengthAttr(t, "sz", p.Border)} ${n} ${r == "auto" ? ln.borderColor : r}`;
 	}
 	static parseBorderType(e) {
 		switch (e) {
@@ -2187,10 +2163,10 @@ var tn = class extends he {
 		return "solid";
 	}
 	static valueOfTblLayout(e) {
-		return C.attr(e, "val") == "fixed" ? "fixed" : "auto";
+		return y.attr(e, "val") == "fixed" ? "fixed" : "auto";
 	}
 	static classNameOfCnfStyle(e) {
-		let t = C.attr(e, "val"), n = [
+		let t = y.attr(e, "val"), n = [
 			"first-row",
 			"last-row",
 			"first-col",
@@ -2219,10 +2195,10 @@ var tn = class extends he {
 			"lastRowLastColumn",
 			"lastRowFirstColumn"
 		];
-		return n.filter((t, n) => C.boolAttr(e, r[n])).join(" ");
+		return n.filter((t, n) => y.boolAttr(e, r[n])).join(" ");
 	}
 	static valueOfJc(e) {
-		var t = C.attr(e, "val");
+		var t = y.attr(e, "val");
 		switch (t) {
 			case "start":
 			case "left": return "left";
@@ -2234,7 +2210,7 @@ var tn = class extends he {
 		return t;
 	}
 	static valueOfVertAlign(e, t = !1) {
-		var n = C.attr(e, "val");
+		var n = y.attr(e, "val");
 		switch (n) {
 			case "subscript": return "sub";
 			case "superscript": return t ? "sup" : "super";
@@ -2242,7 +2218,7 @@ var tn = class extends he {
 		return t ? null : n;
 	}
 	static valueOfTextAlignment(e) {
-		var t = C.attr(e, "val");
+		var t = y.attr(e, "val");
 		switch (t) {
 			case "auto":
 			case "baseline": return "baseline";
@@ -2256,28 +2232,28 @@ var tn = class extends he {
 		return e == null ? t : t == null ? e : `calc(${e} + ${t})`;
 	}
 	static classNameOftblLook(e) {
-		let t = C.hexAttr(e, "val", 0), n = "";
-		return (C.boolAttr(e, "firstRow") || t & 32) && (n += " first-row"), (C.boolAttr(e, "lastRow") || t & 64) && (n += " last-row"), (C.boolAttr(e, "firstColumn") || t & 128) && (n += " first-col"), (C.boolAttr(e, "lastColumn") || t & 256) && (n += " last-col"), (C.boolAttr(e, "noHBand") || t & 512) && (n += " no-hband"), (C.boolAttr(e, "noVBand") || t & 1024) && (n += " no-vband"), n.trim();
+		let t = y.hexAttr(e, "val", 0), n = "";
+		return (y.boolAttr(e, "firstRow") || t & 32) && (n += " first-row"), (y.boolAttr(e, "lastRow") || t & 64) && (n += " last-row"), (y.boolAttr(e, "firstColumn") || t & 128) && (n += " first-col"), (y.boolAttr(e, "lastColumn") || t & 256) && (n += " last-col"), (y.boolAttr(e, "noHBand") || t & 512) && (n += " no-hband"), (y.boolAttr(e, "noVBand") || t & 1024) && (n += " no-vband"), n.trim();
 	}
-}, pn = {
+}, gn = {
 	pos: 0,
 	leader: "none",
 	style: "left"
-}, mn = 50;
-function hn(e = document.body) {
+}, _n = 50;
+function er(e = document.body) {
 	let t = document.createElement("div");
 	t.style.width = "100pt", e.appendChild(t);
 	let n = 100 / t.offsetWidth;
 	return e.removeChild(t), n;
 }
-function gn(e, t, n, r = .75) {
+function tr(e, t, n, r = .75) {
 	let i = e.closest("p"), a = e.getBoundingClientRect(), o = i.getBoundingClientRect(), s = getComputedStyle(i), c = t?.length > 0 ? t.map((e) => ({
-		pos: _n(e.position),
+		pos: nr(e.position),
 		leader: e.leader,
 		style: e.style
-	})).sort((e, t) => e.pos - t.pos) : [pn], l = c[c.length - 1], u = o.width * r, d = _n(n), f = l.pos + d;
-	if (f < u) for (; f < u && c.length < mn; f += d) c.push({
-		...pn,
+	})).sort((e, t) => e.pos - t.pos) : [gn], l = c[c.length - 1], u = o.width * r, d = nr(n), f = l.pos + d;
+	if (f < u) for (; f < u && c.length < _n; f += d) c.push({
+		...gn,
 		pos: f
 	});
 	let p = parseFloat(s.marginLeft), m = o.left + p, h = (a.left - m) * r, g = c.find((e) => e.style != "clear" && e.pos > h);
@@ -2299,38 +2275,38 @@ function gn(e, t, n, r = .75) {
 		case "underscore": e.style.textDecoration = "underline";
 	}
 }
-function _n(e) {
+function nr(e) {
 	return parseFloat(e);
 }
-var vn;
+var rr;
 {
-	let e = vn ||= {};
+	let e = rr ||= {};
 	e.html = "http://www.w3.org/1999/xhtml", e.svg = "http://www.w3.org/2000/svg", e.mathML = "http://www.w3.org/1998/Math/MathML";
 }
-function yn(e) {
-	if (f(e)) return document.createTextNode(e);
+function ir(e) {
+	if (l(e)) return document.createTextNode(e);
 	if (e instanceof Node) return e;
 	let { ns: t, tagName: n, className: r, style: i, children: a, ...o } = e;
 	if (n === "#fragment") {
 		let e = document.createDocumentFragment();
-		return a && a.forEach((t) => e.appendChild(yn(t))), e;
+		return a && a.forEach((t) => e.appendChild(ir(t))), e;
 	}
 	if (n === "#comment") return document.createComment(a ? a[0] : "");
 	let s = t ? document.createElementNS(t, n) : document.createElement(n);
-	if (r && s.setAttribute("class", r), i && (f(i) ? s.setAttribute("style", i) : Object.assign(s.style, i)), o) for (let [e, t] of Object.entries(o)) t !== void 0 && (s[e] = t);
-	return a && a.forEach((e) => s.appendChild(yn(e))), s;
+	if (r && s.setAttribute("class", r), i && (l(i) ? s.setAttribute("style", i) : Object.assign(s.style, i)), o) for (let [e, t] of Object.entries(o)) t !== void 0 && (s[e] = t);
+	return a && a.forEach((e) => s.appendChild(ir(e))), s;
 }
-function bn(...e) {
+function ar(...e) {
 	return e.filter(Boolean).join(" ");
 }
-var xn = class {
+var or = class {
 	constructor() {
-		this.className = "docx", this.styleMap = {}, this.currentPart = null, this.tableVerticalMerges = [], this.currentVerticalMerge = null, this.tableCellPositions = [], this.currentCellPosition = null, this.footnoteMap = {}, this.endnoteMap = {}, this.currentEndnoteIds = [], this.usedHederFooterParts = [], this.currentTabs = [], this.commentMap = {}, this.tasks = [], this.postRenderTasks = [], this.h = yn;
+		this.className = "docx", this.styleMap = {}, this.currentPart = null, this.tableVerticalMerges = [], this.currentVerticalMerge = null, this.tableCellPositions = [], this.currentCellPosition = null, this.footnoteMap = {}, this.endnoteMap = {}, this.currentEndnoteIds = [], this.usedHederFooterParts = [], this.currentTabs = [], this.commentMap = {}, this.tasks = [], this.postRenderTasks = [], this.h = ir;
 	}
 	async render(e, t) {
-		this.document = e, this.options = t, this.className = t.className, this.rootSelector = t.inWrapper ? `.${this.className}-wrapper` : ":root", this.h = t.h ?? yn, this.styleMap = null, this.tasks = [], this.options.renderComments && globalThis.Highlight && (this.commentHighlight = new Highlight());
+		this.document = e, this.options = t, this.className = t.className, this.rootSelector = t.inWrapper ? `.${this.className}-wrapper` : ":root", this.h = t.h ?? ir, this.styleMap = null, this.tasks = [], this.options.renderComments && globalThis.Highlight && (this.commentHighlight = new Highlight());
 		let n = [...this.renderDefaultStyle()];
-		e.themePart && n.push(...this.renderTheme(e.themePart)), e.stylesPart != null && (this.styleMap = this.processStyles(e.stylesPart.styles), n.push(...this.renderStyles(e.stylesPart.styles))), e.numberingPart && (this.prodessNumberings(e.numberingPart.domNumberings), n.push(...await this.renderNumbering(e.numberingPart.domNumberings))), e.footnotesPart && (this.footnoteMap = l(e.footnotesPart.notes, (e) => e.id)), e.endnotesPart && (this.endnoteMap = l(e.endnotesPart.notes, (e) => e.id)), e.settingsPart && (this.defaultTabSize = e.settingsPart.settings?.defaultTabStop), !t.ignoreFonts && e.fontTablePart && n.push(...await this.renderFontTable(e.fontTablePart));
+		e.themePart && n.push(...this.renderTheme(e.themePart)), e.stylesPart != null && (this.styleMap = this.processStyles(e.stylesPart.styles), n.push(...this.renderStyles(e.stylesPart.styles))), e.numberingPart && (this.prodessNumberings(e.numberingPart.domNumberings), n.push(...await this.renderNumbering(e.numberingPart.domNumberings))), e.footnotesPart && (this.footnoteMap = s(e.footnotesPart.notes, (e) => e.id)), e.endnotesPart && (this.endnoteMap = s(e.endnotesPart.notes, (e) => e.id)), e.settingsPart && (this.defaultTabSize = e.settingsPart.settings?.defaultTabStop), !t.ignoreFonts && e.fontTablePart && n.push(...await this.renderFontTable(e.fontTablePart));
 		var r = this.renderSections(e.documentPart.body);
 		return this.options.inWrapper ? n.push(this.renderWrapper(r)) : n.push(...r), this.commentHighlight && t.renderComments && CSS.highlights.set(`${this.className}-comments`, this.commentHighlight), this.postRenderTasks.forEach((e) => e()), await Promise.allSettled(this.tasks), this.refreshTabStops(), n;
 	}
@@ -2351,16 +2327,16 @@ var xn = class {
 	async renderFontTable(e) {
 		let t = [];
 		for (let n of e.fonts) for (let e of n.embedFontRefs) try {
-			let r = await this.document.loadFont(e.id, e.key), i = {
-				"font-family": o(n.name),
+			let r = await this.document.loadFont(e.id, e.key), a = {
+				"font-family": i(n.name),
 				src: `url(${r})`
 			};
-			(e.type == "bold" || e.type == "boldItalic") && (i["font-weight"] = "bold"), (e.type == "italic" || e.type == "boldItalic") && (i["font-style"] = "italic"), t.push(this.h({
+			(e.type == "bold" || e.type == "boldItalic") && (a["font-weight"] = "bold"), (e.type == "italic" || e.type == "boldItalic") && (a["font-style"] = "italic"), t.push(this.h({
 				tagName: "#comment",
 				children: [`docxjs ${n.name} font`]
 			})), t.push(this.h({
 				tagName: "style",
-				children: [this.styleToString("@font-face", i)]
+				children: [this.styleToString("@font-face", a)]
 			}));
 		} catch {
 			this.options.debug && console.warn(`Can't load font with id ${e.id} and key ${e.key}`);
@@ -2368,14 +2344,16 @@ var xn = class {
 		return t;
 	}
 	processStyleName(e) {
-		return e ? `${this.className}_${a(e)}` : this.className;
+		return e ? `${this.className}_${function(e) {
+			return e?.replace(/[ .]+/g, "-").replace(/[&]+/g, "and").toLowerCase();
+		}(e)}` : this.className;
 	}
 	processStyles(e) {
-		let t = l(e.filter((e) => e.id != null), (e) => e.id);
+		let t = s(e.filter((e) => e.id != null), (e) => e.id);
 		for (let r of e.filter((e) => e.basedOn)) {
 			var n = t[r.basedOn];
 			if (n) {
-				r.paragraphProps = p(r.paragraphProps, n.paragraphProps), r.runProps = p(r.runProps, n.runProps);
+				r.paragraphProps = u(r.paragraphProps, n.paragraphProps), r.runProps = u(r.runProps, n.runProps);
 				for (let e of n.styles) {
 					let t = r.styles.find((t) => t.target == e.target);
 					t ? this.copyStyleProperties(e.values, t.values) : r.styles.push({
@@ -2395,7 +2373,7 @@ var xn = class {
 		}
 	}
 	processElement(e) {
-		if (e.children) for (var t of e.children) t.parent = e, t.type == V.Table ? this.processTable(t) : this.processElement(t);
+		if (e.children) for (var t of e.children) t.parent = e, t.type == B.Table ? this.processTable(t) : this.processElement(t);
 	}
 	processTable(e) {
 		for (var t of e.children) for (var n of t.children) n.cssStyle = this.copyStyleProperties(e.cellStyle, n.cssStyle, [
@@ -2461,11 +2439,11 @@ var xn = class {
 		if (s) {
 			this.currentPart = s, this.usedHederFooterParts.includes(s.path) || (this.processElement(s.rootElement), this.usedHederFooterParts.push(s.path));
 			let [e] = this.renderElements([s.rootElement], i);
-			t?.pageMargins && (s.rootElement.type === V.Header ? (e.style.marginTop = `calc(${t.pageMargins.header} - ${t.pageMargins.top})`, e.style.minHeight = `calc(${t.pageMargins.top} - ${t.pageMargins.header})`) : s.rootElement.type === V.Footer && (e.style.marginBottom = `calc(${t.pageMargins.footer} - ${t.pageMargins.bottom})`, e.style.minHeight = `calc(${t.pageMargins.bottom} - ${t.pageMargins.footer})`)), this.currentPart = null;
+			t?.pageMargins && (s.rootElement.type === B.Header ? (e.style.marginTop = `calc(${t.pageMargins.header} - ${t.pageMargins.top})`, e.style.minHeight = `calc(${t.pageMargins.top} - ${t.pageMargins.header})`) : s.rootElement.type === B.Footer && (e.style.marginBottom = `calc(${t.pageMargins.footer} - ${t.pageMargins.bottom})`, e.style.minHeight = `calc(${t.pageMargins.bottom} - ${t.pageMargins.footer})`)), this.currentPart = null;
 		}
 	}
 	isPageBreakElement(e) {
-		return e.type == V.Break ? e.break == "lastRenderedPageBreak" ? !this.options.ignoreLastRenderedPageBreak : e.break == "page" : !1;
+		return e.type == B.Break ? e.break == "lastRenderedPageBreak" ? !this.options.ignoreLastRenderedPageBreak : e.break == "page" : !1;
 	}
 	isPageBreakSection(e, t) {
 		return !e || !t ? !1 : e.pageSize?.orientation != t.pageSize?.orientation || e.pageSize?.width != t.pageSize?.width || e.pageSize?.height != t.pageSize?.height;
@@ -2477,7 +2455,7 @@ var xn = class {
 			pageBreak: !1
 		}, r = [n];
 		for (let t of e) {
-			if (t.type == V.Paragraph) {
+			if (t.type == B.Paragraph) {
 				let e = t, a = this.findStyle(e.styleName);
 				(e.pageBreakBefore || a?.paragraphProps?.pageBreakBefore) && (n.sectProps = i, n.pageBreak = !0, n = {
 					sectProps: null,
@@ -2485,7 +2463,7 @@ var xn = class {
 					pageBreak: !1
 				}, r.push(n));
 			}
-			if (n.elements.push(t), t.type == V.Paragraph) {
+			if (n.elements.push(t), t.type == B.Paragraph) {
 				let e = t;
 				var i = e.sectionProps, a = -1, o = -1;
 				if (this.options.breakPages && e.children && (a = e.children.findIndex((e) => (o = e.children?.findIndex(this.isPageBreakElement.bind(this)) ?? -1) != -1)), (i || a != -1) && (n.sectProps = i, n.pageBreak = a != -1, n = {
@@ -2598,7 +2576,7 @@ section.${e}>footer { z-index: 1; }
 	}
 	renderStyles(e) {
 		var t = "";
-		let n = this.styleMap, r = l(e.filter((e) => e.isDefault), (e) => e.target);
+		let n = this.styleMap, r = s(e.filter((e) => e.isDefault), (e) => e.target);
 		for (let s of e) {
 			var i = s.styles;
 			if (s.linked) {
@@ -2627,71 +2605,71 @@ section.${e}>footer { z-index: 1; }
 	}
 	renderElement(e) {
 		switch (e.type) {
-			case V.Paragraph: return this.renderParagraph(e);
-			case V.BookmarkStart: return this.renderBookmarkStart(e);
-			case V.BookmarkEnd: return null;
-			case V.Run: return this.renderRun(e);
-			case V.Table: return this.renderTable(e);
-			case V.Row: return this.renderTableRow(e);
-			case V.Cell: return this.renderTableCell(e);
-			case V.Hyperlink: return this.renderHyperlink(e);
-			case V.SmartTag: return this.renderSmartTag(e);
-			case V.Drawing: return this.renderDrawing(e);
-			case V.Image: return this.renderImage(e);
-			case V.Text:
-			case V.Text: return this.renderText(e);
-			case V.DeletedText: return this.renderDeletedText(e);
-			case V.Tab: return this.renderTab(e);
-			case V.Symbol: return this.renderSymbol(e);
-			case V.Break: return this.renderBreak(e);
-			case V.Footer: return this.renderContainer(e, "footer");
-			case V.Header: return this.renderContainer(e, "header");
-			case V.Footnote:
-			case V.Endnote: return this.renderContainer(e, "li");
-			case V.FootnoteReference: return this.renderFootnoteReference(e);
-			case V.EndnoteReference: return this.renderEndnoteReference(e);
-			case V.NoBreakHyphen: return this.h({ tagName: "wbr" });
-			case V.VmlPicture: return this.renderVmlPicture(e);
-			case V.VmlElement: return this.renderVmlElement(e);
-			case V.MmlMath: return this.renderContainerNS(e, vn.mathML, "math", { xmlns: vn.mathML });
-			case V.MmlMathParagraph: return this.renderContainer(e, "span");
-			case V.MmlFraction: return this.renderContainerNS(e, vn.mathML, "mfrac");
-			case V.MmlBase: return this.renderContainerNS(e, vn.mathML, e.parent.type == V.MmlMatrixRow ? "mtd" : "mrow");
-			case V.MmlNumerator:
-			case V.MmlDenominator:
-			case V.MmlFunction:
-			case V.MmlLimit:
-			case V.MmlBox: return this.renderContainerNS(e, vn.mathML, "mrow");
-			case V.MmlGroupChar: return this.renderMmlGroupChar(e);
-			case V.MmlLimitLower: return this.renderContainerNS(e, vn.mathML, "munder");
-			case V.MmlMatrix: return this.renderContainerNS(e, vn.mathML, "mtable");
-			case V.MmlMatrixRow: return this.renderContainerNS(e, vn.mathML, "mtr");
-			case V.MmlRadical: return this.renderMmlRadical(e);
-			case V.MmlSuperscript: return this.renderContainerNS(e, vn.mathML, "msup");
-			case V.MmlSubscript: return this.renderContainerNS(e, vn.mathML, "msub");
-			case V.MmlDegree:
-			case V.MmlSuperArgument:
-			case V.MmlSubArgument: return this.renderContainerNS(e, vn.mathML, "mn");
-			case V.MmlFunctionName: return this.renderContainerNS(e, vn.mathML, "ms");
-			case V.MmlDelimiter: return this.renderMmlDelimiter(e);
-			case V.MmlRun: return this.renderMmlRun(e);
-			case V.MmlNary: return this.renderMmlNary(e);
-			case V.MmlPreSubSuper: return this.renderMmlPreSubSuper(e);
-			case V.MmlBar: return this.renderMmlBar(e);
-			case V.MmlEquationArray: return this.renderMllList(e);
-			case V.Inserted: return this.renderInserted(e);
-			case V.Deleted: return this.renderDeleted(e);
-			case V.CommentRangeStart: return this.renderCommentRangeStart(e);
-			case V.CommentRangeEnd: return this.renderCommentRangeEnd(e);
-			case V.CommentReference: return this.renderCommentReference(e);
-			case V.AltChunk: return this.renderAltChunk(e);
+			case B.Paragraph: return this.renderParagraph(e);
+			case B.BookmarkStart: return this.renderBookmarkStart(e);
+			case B.BookmarkEnd: return null;
+			case B.Run: return this.renderRun(e);
+			case B.Table: return this.renderTable(e);
+			case B.Row: return this.renderTableRow(e);
+			case B.Cell: return this.renderTableCell(e);
+			case B.Hyperlink: return this.renderHyperlink(e);
+			case B.SmartTag: return this.renderSmartTag(e);
+			case B.Drawing: return this.renderDrawing(e);
+			case B.Image: return this.renderImage(e);
+			case B.Text:
+			case B.Text: return this.renderText(e);
+			case B.DeletedText: return this.renderDeletedText(e);
+			case B.Tab: return this.renderTab(e);
+			case B.Symbol: return this.renderSymbol(e);
+			case B.Break: return this.renderBreak(e);
+			case B.Footer: return this.renderContainer(e, "footer");
+			case B.Header: return this.renderContainer(e, "header");
+			case B.Footnote:
+			case B.Endnote: return this.renderContainer(e, "li");
+			case B.FootnoteReference: return this.renderFootnoteReference(e);
+			case B.EndnoteReference: return this.renderEndnoteReference(e);
+			case B.NoBreakHyphen: return this.h({ tagName: "wbr" });
+			case B.VmlPicture: return this.renderVmlPicture(e);
+			case B.VmlElement: return this.renderVmlElement(e);
+			case B.MmlMath: return this.renderContainerNS(e, rr.mathML, "math", { xmlns: rr.mathML });
+			case B.MmlMathParagraph: return this.renderContainer(e, "span");
+			case B.MmlFraction: return this.renderContainerNS(e, rr.mathML, "mfrac");
+			case B.MmlBase: return this.renderContainerNS(e, rr.mathML, e.parent.type == B.MmlMatrixRow ? "mtd" : "mrow");
+			case B.MmlNumerator:
+			case B.MmlDenominator:
+			case B.MmlFunction:
+			case B.MmlLimit:
+			case B.MmlBox: return this.renderContainerNS(e, rr.mathML, "mrow");
+			case B.MmlGroupChar: return this.renderMmlGroupChar(e);
+			case B.MmlLimitLower: return this.renderContainerNS(e, rr.mathML, "munder");
+			case B.MmlMatrix: return this.renderContainerNS(e, rr.mathML, "mtable");
+			case B.MmlMatrixRow: return this.renderContainerNS(e, rr.mathML, "mtr");
+			case B.MmlRadical: return this.renderMmlRadical(e);
+			case B.MmlSuperscript: return this.renderContainerNS(e, rr.mathML, "msup");
+			case B.MmlSubscript: return this.renderContainerNS(e, rr.mathML, "msub");
+			case B.MmlDegree:
+			case B.MmlSuperArgument:
+			case B.MmlSubArgument: return this.renderContainerNS(e, rr.mathML, "mn");
+			case B.MmlFunctionName: return this.renderContainerNS(e, rr.mathML, "ms");
+			case B.MmlDelimiter: return this.renderMmlDelimiter(e);
+			case B.MmlRun: return this.renderMmlRun(e);
+			case B.MmlNary: return this.renderMmlNary(e);
+			case B.MmlPreSubSuper: return this.renderMmlPreSubSuper(e);
+			case B.MmlBar: return this.renderMmlBar(e);
+			case B.MmlEquationArray: return this.renderMllList(e);
+			case B.Inserted: return this.renderInserted(e);
+			case B.Deleted: return this.renderDeleted(e);
+			case B.CommentRangeStart: return this.renderCommentRangeStart(e);
+			case B.CommentRangeEnd: return this.renderCommentRangeEnd(e);
+			case B.CommentReference: return this.renderCommentReference(e);
+			case B.AltChunk: return this.renderAltChunk(e);
 		}
 		return null;
 	}
 	renderElements(e, t) {
 		if (e == null) return null;
 		var n = e.flatMap((e) => this.renderElement(e)).filter((e) => e != null);
-		return t && n.forEach((e) => t.appendChild(f(e) ? document.createTextNode(e) : e)), n;
+		return t && n.forEach((e) => t.appendChild(l(e) ? document.createTextNode(e) : e)), n;
 	}
 	renderContainer(e, t, n) {
 		return this.h({
@@ -2709,14 +2687,14 @@ section.${e}>footer { z-index: 1; }
 		});
 	}
 	renderParagraph(e) {
-		var t = this.toHTML(e, vn.html, "p");
+		var t = this.toHTML(e, rr.html, "p");
 		let n = this.findStyle(e.styleName);
 		e.tabs ??= n?.paragraphProps?.tabs;
 		let r = e.numbering ?? n?.paragraphProps?.numbering;
 		return r && t.classList.add(this.numberingClass(r.id, r.level)), t;
 	}
 	renderHyperlink(e) {
-		let t = this.toH(e, vn.html, "a");
+		let t = this.toH(e, rr.html, "a");
 		return t.href = "", e.id && (t.href = this.document.documentPart.rels.find((t) => t.id == e.id && t.targetMode === "External")?.target ?? t.href), e.anchor && (t.href += `#${e.anchor}`), this.h(t);
 	}
 	renderSmartTag(e) {
@@ -2785,11 +2763,11 @@ section.${e}>footer { z-index: 1; }
 		})), t;
 	}
 	renderDrawing(e) {
-		var t = this.toHTML(e, vn.html, "div");
+		var t = this.toHTML(e, rr.html, "div");
 		return t.style.display = "inline-block", t.style.position = "relative", t.style.textIndent = "0px", t;
 	}
 	renderImage(e) {
-		let t = this.toHTML(e, vn.html, "img", []), n = e.cssStyle?.transform;
+		let t = this.toHTML(e, rr.html, "img", []), n = e.cssStyle?.transform;
 		if (e.srcRect && e.srcRect.some((e) => e != 0)) {
 			var [r, i, a, o] = e.srcRect;
 			n = `scale(${1 / (1 - r - a)}, ${1 / (1 - i - o)})`, t.style["clip-path"] = `rect(${(100 * i).toFixed(2)}% ${(100 * (1 - a)).toFixed(2)}% ${(100 * (1 - o)).toFixed(2)}% ${(100 * r).toFixed(2)}%)`;
@@ -2842,7 +2820,10 @@ section.${e}>footer { z-index: 1; }
 		});
 		if (this.options.experimental) {
 			t.className = this.tabStopClass();
-			var n = Sn(e, V.Paragraph)?.tabs;
+			var n = function(e, t) {
+				for (var n = e.parent; n != null && n.type != t;) n = n.parent;
+				return n;
+			}(e, B.Paragraph)?.tabs;
 			this.currentTabs.push({
 				stops: n,
 				span: t
@@ -2863,7 +2844,7 @@ section.${e}>footer { z-index: 1; }
 			tagName: e.verticalAlign,
 			children: this.renderElements(e.children)
 		})]);
-		let n = this.toHTML(e, vn.html, "span", t);
+		let n = this.toHTML(e, rr.html, "span", t);
 		return e.id && (n.id = e.id), n;
 	}
 	renderTable(e) {
@@ -2872,7 +2853,7 @@ section.${e}>footer { z-index: 1; }
 			row: 0
 		};
 		let t = [];
-		return e.columns && t.push(this.renderTableColumns(e.columns)), t.push(...this.renderElements(e.children)), this.currentVerticalMerge = this.tableVerticalMerges.pop(), this.currentCellPosition = this.tableCellPositions.pop(), this.toHTML(e, vn.html, "table", t);
+		return e.columns && t.push(this.renderTableColumns(e.columns)), t.push(...this.renderElements(e.children)), this.currentVerticalMerge = this.tableVerticalMerges.pop(), this.currentCellPosition = this.tableCellPositions.pop(), this.toHTML(e, rr.html, "table", t);
 	}
 	renderTableColumns(e) {
 		let t = e.map((e) => this.h({
@@ -2887,7 +2868,7 @@ section.${e}>footer { z-index: 1; }
 	renderTableRow(e) {
 		this.currentCellPosition.col = 0;
 		let t = [];
-		return e.gridBefore && t.push(this.renderTableCellPlaceholder(e.gridBefore)), t.push(...this.renderElements(e.children)), e.gridAfter && t.push(this.renderTableCellPlaceholder(e.gridAfter)), this.currentCellPosition.row++, this.toHTML(e, vn.html, "tr", t);
+		return e.gridBefore && t.push(this.renderTableCellPlaceholder(e.gridBefore)), t.push(...this.renderElements(e.children)), e.gridAfter && t.push(this.renderTableCellPlaceholder(e.gridAfter)), this.currentCellPosition.row++, this.toHTML(e, rr.html, "tr", t);
 	}
 	renderTableCellPlaceholder(e) {
 		return this.h({
@@ -2897,7 +2878,7 @@ section.${e}>footer { z-index: 1; }
 		});
 	}
 	renderTableCell(e) {
-		let t = this.toHTML(e, vn.html, "td"), n = this.currentCellPosition.col;
+		let t = this.toHTML(e, rr.html, "td"), n = this.currentCellPosition.col;
 		return e.verticalMerge ? e.verticalMerge == "restart" ? (this.currentVerticalMerge[n] = t, t.rowSpan = 1) : this.currentVerticalMerge[n] && (this.currentVerticalMerge[n].rowSpan += 1, t.style.display = "none") : this.currentVerticalMerge[n] = null, e.span && (t.colSpan = e.span), this.currentCellPosition.col += t.colSpan, t;
 	}
 	renderVmlPicture(e) {
@@ -2905,7 +2886,7 @@ section.${e}>footer { z-index: 1; }
 	}
 	renderVmlElement(e) {
 		var t = this.h({
-			ns: vn.svg,
+			ns: rr.svg,
 			tagName: "svg",
 			style: e.cssStyleText
 		});
@@ -2918,13 +2899,13 @@ section.${e}>footer { z-index: 1; }
 	renderVmlChildElement(e) {
 		let t = this.createSvgElement(e.tagName);
 		Object.entries(e.attrs).forEach(([e, n]) => t.setAttribute(e, n));
-		for (let n of e.children) n.type == V.VmlElement ? t.appendChild(this.renderVmlChildElement(n)) : t.appendChild(...m(this.renderElement(n)));
+		for (let n of e.children) n.type == B.VmlElement ? t.appendChild(this.renderVmlChildElement(n)) : t.appendChild(...d(this.renderElement(n)));
 		return t;
 	}
 	renderMmlRadical(e) {
-		let t = e.children.find((e) => e.type == V.MmlBase);
+		let t = e.children.find((e) => e.type == B.MmlBase);
 		if (e.props?.hideDegree) return this.createMathMLElement("msqrt", null, this.renderElements([t]));
-		let n = e.children.find((e) => e.type == V.MmlDegree);
+		let n = e.children.find((e) => e.type == B.MmlDegree);
 		return this.createMathMLElement("mroot", null, this.renderElements([t, n]));
 	}
 	renderMmlDelimiter(e) {
@@ -2932,23 +2913,23 @@ section.${e}>footer { z-index: 1; }
 		return t.push(this.createMathMLElement("mo", null, [e.props.beginChar ?? "("])), t.push(...this.renderElements(e.children)), t.push(this.createMathMLElement("mo", null, [e.props.endChar ?? ")"])), this.createMathMLElement("mrow", null, t);
 	}
 	renderMmlNary(e) {
-		let t = [], n = l(e.children, (e) => e.type), r = n[V.MmlSuperArgument], i = n[V.MmlSubArgument], a = r ? this.createMathMLElement("mo", null, m(this.renderElement(r))) : null, o = i ? this.createMathMLElement("mo", null, m(this.renderElement(i))) : null, s = this.createMathMLElement("mo", null, [e.props?.char ?? "∫"]);
+		let t = [], n = s(e.children, (e) => e.type), r = n[B.MmlSuperArgument], i = n[B.MmlSubArgument], a = r ? this.createMathMLElement("mo", null, d(this.renderElement(r))) : null, o = i ? this.createMathMLElement("mo", null, d(this.renderElement(i))) : null, c = this.createMathMLElement("mo", null, [e.props?.char ?? "∫"]);
 		return a || o ? t.push(this.createMathMLElement("munderover", null, [
-			s,
+			c,
 			o,
 			a
-		])) : a ? t.push(this.createMathMLElement("mover", null, [s, a])) : o ? t.push(this.createMathMLElement("munder", null, [s, o])) : t.push(s), t.push(...this.renderElements(n[V.MmlBase].children)), this.createMathMLElement("mrow", null, t);
+		])) : a ? t.push(this.createMathMLElement("mover", null, [c, a])) : o ? t.push(this.createMathMLElement("munder", null, [c, o])) : t.push(c), t.push(...this.renderElements(n[B.MmlBase].children)), this.createMathMLElement("mrow", null, t);
 	}
 	renderMmlPreSubSuper(e) {
-		let t = [], n = l(e.children, (e) => e.type), r = n[V.MmlSuperArgument], i = n[V.MmlSubArgument], a = r ? this.createMathMLElement("mo", null, m(this.renderElement(r))) : null, o = i ? this.createMathMLElement("mo", null, m(this.renderElement(i))) : null, s = this.createMathMLElement("mo", null);
+		let t = [], n = s(e.children, (e) => e.type), r = n[B.MmlSuperArgument], i = n[B.MmlSubArgument], a = r ? this.createMathMLElement("mo", null, d(this.renderElement(r))) : null, o = i ? this.createMathMLElement("mo", null, d(this.renderElement(i))) : null, c = this.createMathMLElement("mo", null);
 		return t.push(this.createMathMLElement("msubsup", null, [
-			s,
+			c,
 			o,
 			a
-		])), t.push(...this.renderElements(n[V.MmlBase].children)), this.createMathMLElement("mrow", null, t);
+		])), t.push(...this.renderElements(n[B.MmlBase].children)), this.createMathMLElement("mrow", null, t);
 	}
 	renderMmlGroupChar(e) {
-		let t = e.props.verticalJustification === "bot" ? "mover" : "munder", n = this.renderContainerNS(e, vn.mathML, t);
+		let t = e.props.verticalJustification === "bot" ? "mover" : "munder", n = this.renderContainerNS(e, rr.mathML, t);
 		return e.props.char && n.appendChild(this.createMathMLElement("mo", null, [e.props.char])), n;
 	}
 	renderMmlBar(e) {
@@ -2959,21 +2940,21 @@ section.${e}>footer { z-index: 1; }
 				break;
 			case "bottom": t.textDecoration = "underline";
 		}
-		return this.renderContainerNS(e, vn.mathML, "mrow", { style: t });
+		return this.renderContainerNS(e, rr.mathML, "mrow", { style: t });
 	}
 	renderMmlRun(e) {
-		return this.toHTML(e, vn.mathML, "ms");
+		return this.toHTML(e, rr.mathML, "ms");
 	}
 	renderMllList(e) {
 		let t = this.renderElements(e.children).map((e) => this.createMathMLElement("mtr", null, [this.createMathMLElement("mtd", null, [e])]));
-		return this.toHTML(e, vn.mathML, "mtable", t);
+		return this.toHTML(e, rr.mathML, "mtable", t);
 	}
 	toH(e, t, n, r = null) {
 		let { $lang: i, ...a } = e.cssStyle ?? {};
 		return {
 			ns: t,
 			tagName: n,
-			className: bn(e.className, e.styleName && this.processStyleName(e.styleName)),
+			className: ar(e.className, e.styleName && this.processStyleName(e.styleName)),
 			lang: i,
 			style: a,
 			children: r ?? this.renderElements(e.children)
@@ -3050,8 +3031,8 @@ section.${e}>footer { z-index: 1; }
 	}
 	refreshTabStops() {
 		this.options.experimental && setTimeout(() => {
-			let e = hn();
-			for (let t of this.currentTabs) gn(t.span, t.stops, this.defaultTabSize, e);
+			let e = er();
+			for (let t of this.currentTabs) tr(t.span, t.stops, this.defaultTabSize, e);
 		}, 500);
 	}
 	createElementNS(e, t, n, r) {
@@ -3063,23 +3044,18 @@ section.${e}>footer { z-index: 1; }
 		});
 	}
 	createElement(e, t, n) {
-		return this.createElementNS(vn.html, e, t, n);
+		return this.createElementNS(rr.html, e, t, n);
 	}
 	createMathMLElement(e, t, n) {
-		return this.createElementNS(vn.mathML, e, t, n);
+		return this.createElementNS(rr.mathML, e, t, n);
 	}
 	createSvgElement(e, t, n) {
-		return this.createElementNS(vn.svg, e, t, n);
+		return this.createElementNS(rr.svg, e, t, n);
 	}
 	later(e) {
 		this.postRenderTasks.push(e);
 	}
-};
-function Sn(e, t) {
-	for (var n = e.parent; n != null && n.type != t;) n = n.parent;
-	return n;
-}
-var Cn = {
+}, sr = {
 	ignoreHeight: !1,
 	ignoreWidth: !1,
 	ignoreFonts: !1,
@@ -3099,31 +3075,31 @@ var Cn = {
 	renderChanges: !1,
 	renderComments: !1,
 	renderAltChunks: !0,
-	h: yn
+	h: ir
 };
-async function wn(e, t) {
+async function cr(e, t) {
 	let n = {
-		...Cn,
+		...sr,
 		...t
 	};
-	return await new xn().render(e, n);
+	return await new or().render(e, n);
 }
-async function Tn(e, t, n, r) {
+async function n(e, t, n, r) {
 	let i = await function(e, t) {
 		let n = {
-			...Cn,
+			...sr,
 			...t
 		};
-		return yt.load(e, new ln(n), n);
-	}(e, r), a = await wn(i, r);
+		return mt.load(e, new fn(n), n);
+	}(e, r), a = await cr(i, r);
 	n ??= t, n.innerHTML = "", t.innerHTML = "";
 	for (let e of a) (e.nodeName === "STYLE" ? n : t).appendChild(e);
 	return i;
 }
 // node_modules/xlsx/xlsx.mjs
-var En = {};
-En.version = "0.20.3";
-var er = 1200, tr = [
+var r = {};
+r.version = "0.20.3";
+var dr = 1200, fr = [
 	874,
 	932,
 	936,
@@ -3139,7 +3115,7 @@ var er = 1200, tr = [
 	1257,
 	1258,
 	1e4
-], nr = {
+], pr = {
 	0: 1252,
 	1: 65001,
 	2: 65001,
@@ -3160,49 +3136,49 @@ var er = 1200, tr = [
 	238: 1250,
 	255: 1252,
 	69: 6969
-}, rr = function(e) {
-	tr.indexOf(e) != -1 && (nr[0] = e);
-}, ir = function(e) {
-	er = e, rr(e);
+}, mr = function(e) {
+	fr.indexOf(e) != -1 && (pr[0] = e);
+}, hr = function(e) {
+	dr = e, mr(e);
 };
-function ar() {
-	ir(1200), rr(1252);
+function gr() {
+	hr(1200), mr(1252);
 }
-function or(e) {
+function _r(e) {
 	for (var t = [], n = 0, r = e.length; n < r; ++n) t[n] = e.charCodeAt(n);
 	return t;
 }
-function sr(e) {
+function ei(e) {
 	for (var t = [], n = 0; n < e.length >> 1; ++n) t[n] = String.fromCharCode(e.charCodeAt(2 * n) + (e.charCodeAt(2 * n + 1) << 8));
 	return t.join("");
 }
-function cr(e) {
+function ti(e) {
 	for (var t = [], n = 0; n < e.length >> 1; ++n) t[n] = String.fromCharCode(e.charCodeAt(2 * n + 1) + (e.charCodeAt(2 * n) << 8));
 	return t.join("");
 }
-var lr = function(e) {
+var ni = function(e) {
 	var t = e.charCodeAt(0), n = e.charCodeAt(1);
-	return t == 255 && n == 254 ? sr(e.slice(2)) : t == 254 && n == 255 ? cr(e.slice(2)) : t == 65279 ? e.slice(1) : e;
-}, ur = function(e) {
+	return t == 255 && n == 254 ? ei(e.slice(2)) : t == 254 && n == 255 ? ti(e.slice(2)) : t == 65279 ? e.slice(1) : e;
+}, ri = function(e) {
 	return String.fromCharCode(e);
-}, dr = function(e) {
+}, ii = function(e) {
 	return String.fromCharCode(e);
-}, fr = null, pr = !0, mr = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
-function hr(e) {
-	for (var t = "", n = 0, r = 0, i = 0, a = 0, o = 0, s = 0, c = 0, l = 0; l < e.length;) n = e.charCodeAt(l++), a = n >> 2, r = e.charCodeAt(l++), o = (n & 3) << 4 | r >> 4, i = e.charCodeAt(l++), s = (r & 15) << 2 | i >> 6, c = i & 63, isNaN(r) ? s = c = 64 : isNaN(i) && (c = 64), t += mr.charAt(a) + mr.charAt(o) + mr.charAt(s) + mr.charAt(c);
+}, ai = null, oi = !0, si = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+function ci(e) {
+	for (var t = "", n = 0, r = 0, i = 0, a = 0, o = 0, s = 0, c = 0, l = 0; l < e.length;) n = e.charCodeAt(l++), a = n >> 2, r = e.charCodeAt(l++), o = (n & 3) << 4 | r >> 4, i = e.charCodeAt(l++), s = (r & 15) << 2 | i >> 6, c = i & 63, isNaN(r) ? s = c = 64 : isNaN(i) && (c = 64), t += si.charAt(a) + si.charAt(o) + si.charAt(s) + si.charAt(c);
 	return t;
 }
-function gr(e) {
+function li(e) {
 	var t = "", n = 0, r = 0, i = 0, a = 0, o = 0, s = 0, c = 0;
 	if (e.slice(0, 5) == "data:") {
 		var l = e.slice(0, 1024).indexOf(";base64,");
 		l > -1 && (e = e.slice(l + 8));
 	}
 	e = e.replace(/[^\w\+\/\=]/g, "");
-	for (var l = 0; l < e.length;) a = mr.indexOf(e.charAt(l++)), o = mr.indexOf(e.charAt(l++)), n = a << 2 | o >> 4, t += String.fromCharCode(n), s = mr.indexOf(e.charAt(l++)), r = (o & 15) << 4 | s >> 2, s !== 64 && (t += String.fromCharCode(r)), c = mr.indexOf(e.charAt(l++)), i = (s & 3) << 6 | c, c !== 64 && (t += String.fromCharCode(i));
+	for (var l = 0; l < e.length;) a = si.indexOf(e.charAt(l++)), o = si.indexOf(e.charAt(l++)), n = a << 2 | o >> 4, t += String.fromCharCode(n), s = si.indexOf(e.charAt(l++)), r = (o & 15) << 4 | s >> 2, s !== 64 && (t += String.fromCharCode(r)), c = si.indexOf(e.charAt(l++)), i = (s & 3) << 6 | c, c !== 64 && (t += String.fromCharCode(i));
 	return t;
 }
-var H = typeof Buffer < "u" && typeof process < "u" && process.versions !== void 0 && !!process.versions.node, _r = /*#__PURE__*/ (function() {
+var H = typeof Buffer < "u" && typeof process < "u" && process.versions !== void 0 && !!process.versions.node, ui = /*#__PURE__*/ (function() {
 	if (typeof Buffer < "u") {
 		var e = !Buffer.from;
 		if (!e) try {
@@ -3215,85 +3191,70 @@ var H = typeof Buffer < "u" && typeof process < "u" && process.versions !== void
 		} : Buffer.from.bind(Buffer);
 	}
 	return function() {};
-})(), vr = /*#__PURE__*/ (function() {
+})(), di = /*#__PURE__*/ (function() {
 	if (typeof Buffer > "u") return !1;
-	var e = _r([65, 0]);
+	var e = ui([65, 0]);
 	return e ? e.toString("utf16le").length == 1 : !1;
 })();
-function yr(e) {
+function fi(e) {
 	return H ? Buffer.alloc ? Buffer.alloc(e) : new Buffer(e) : typeof Uint8Array < "u" ? new Uint8Array(e) : Array(e);
 }
-function br(e) {
+function pi(e) {
 	return H ? Buffer.allocUnsafe ? Buffer.allocUnsafe(e) : new Buffer(e) : typeof Uint8Array < "u" ? new Uint8Array(e) : Array(e);
 }
-var xr = function(e) {
-	return H ? _r(e, "binary") : e.split("").map(function(e) {
+var mi = function(e) {
+	return H ? ui(e, "binary") : e.split("").map(function(e) {
 		return e.charCodeAt(0) & 255;
 	});
 };
-function Sr(e) {
+function hi(e) {
 	if (Array.isArray(e)) return e.map(function(e) {
 		return String.fromCharCode(e);
 	}).join("");
 	for (var t = [], n = 0; n < e.length; ++n) t[n] = String.fromCharCode(e[n]);
 	return t.join("");
 }
-function Cr(e) {
+function gi(e) {
 	if (typeof ArrayBuffer > "u") throw Error("Unsupported");
-	if (e instanceof ArrayBuffer) return Cr(new Uint8Array(e));
+	if (e instanceof ArrayBuffer) return gi(new Uint8Array(e));
 	for (var t = Array(e.length), n = 0; n < e.length; ++n) t[n] = e[n];
 	return t;
 }
-var wr = H ? function(e) {
+var _i = H ? function(e) {
 	return Buffer.concat(e.map(function(e) {
-		return Buffer.isBuffer(e) ? e : _r(e);
+		return Buffer.isBuffer(e) ? e : ui(e);
 	}));
 } : function(e) {
 	if (typeof Uint8Array < "u") {
 		var t = 0, n = 0;
 		for (t = 0; t < e.length; ++t) n += e[t].length;
 		var r = new Uint8Array(n), i = 0;
-		for (n = t = 0; t < e.length; n += i, ++t) i = e[t].length, e[t] instanceof Uint8Array ? r.set(e[t], n) : typeof e[t] == "string" ? r.set(new Uint8Array(xr(e[t])), n) : r.set(new Uint8Array(e[t]), n);
+		for (n = t = 0; t < e.length; n += i, ++t) i = e[t].length, e[t] instanceof Uint8Array ? r.set(e[t], n) : typeof e[t] == "string" ? r.set(new Uint8Array(mi(e[t])), n) : r.set(new Uint8Array(e[t]), n);
 		return r;
 	}
 	return [].concat.apply([], e.map(function(e) {
 		return Array.isArray(e) ? e : [].slice.call(e);
 	}));
-};
-function Tr(e) {
-	for (var t = [], n = 0, r = e.length + 250, i = yr(e.length + 255), a = 0; a < e.length; ++a) {
-		var o = e.charCodeAt(a);
-		if (o < 128) i[n++] = o;
-		else if (o < 2048) i[n++] = 192 | o >> 6 & 31, i[n++] = 128 | o & 63;
-		else if (o >= 55296 && o < 57344) {
-			o = (o & 1023) + 64;
-			var s = e.charCodeAt(++a) & 1023;
-			i[n++] = 240 | o >> 8 & 7, i[n++] = 128 | o >> 2 & 63, i[n++] = 128 | s >> 6 & 15 | (o & 3) << 4, i[n++] = 128 | s & 63;
-		} else i[n++] = 224 | o >> 12 & 15, i[n++] = 128 | o >> 6 & 63, i[n++] = 128 | o & 63;
-		n > r && (t.push(i.slice(0, n)), n = 0, i = yr(65535), r = 65530);
-	}
-	return t.push(i.slice(0, n)), wr(t);
-}
-var Er = /\u0000/g, ei = /[\u0001-\u0006]/g;
-function ti(e) {
+}, ea = /\u0000/g, ta = /[\u0001-\u0006]/g;
+function na(e) {
 	for (var t = "", n = e.length - 1; n >= 0;) t += e.charAt(n--);
 	return t;
 }
-function ni(e, t) {
+function ra(e, t) {
 	var n = "" + e;
 	return n.length >= t ? n : G("0", t - n.length) + n;
 }
-function ri(e, t) {
+function ia(e, t) {
 	var n = "" + e;
 	return n.length >= t ? n : G(" ", t - n.length) + n;
 }
-function ii(e, t) {
+function aa(e, t) {
 	var n = "" + e;
 	return n.length >= t ? n : n + G(" ", t - n.length);
 }
-var ai = 2 ** 32;
-function oi(e, t) {
-	return e > ai || e < -ai ? function(e, t) {
+var oa = 2 ** 32;
+function sa(e, t) {
+	return e > oa || e < -oa ? function(e, t) {
 		var n = "" + Math.round(e);
 		return n.length >= t ? n : G("0", t - n.length) + n;
 	}(e, t) : function(e, t) {
@@ -3301,10 +3262,10 @@ function oi(e, t) {
 		return n.length >= t ? n : G("0", t - n.length) + n;
 	}(Math.round(e), t);
 }
-function si(e, t) {
+function ca(e, t) {
 	return t ||= 0, e.length >= 7 + t && (e.charCodeAt(t) | 32) == 103 && (e.charCodeAt(t + 1) | 32) == 101 && (e.charCodeAt(t + 2) | 32) == 110 && (e.charCodeAt(t + 3) | 32) == 101 && (e.charCodeAt(t + 4) | 32) == 114 && (e.charCodeAt(t + 5) | 32) == 97 && (e.charCodeAt(t + 6) | 32) == 108;
 }
-var ci = [
+var la = [
 	["Sun", "Sunday"],
 	["Mon", "Monday"],
 	["Tue", "Tuesday"],
@@ -3312,7 +3273,7 @@ var ci = [
 	["Thu", "Thursday"],
 	["Fri", "Friday"],
 	["Sat", "Saturday"]
-], li = [
+], ua = [
 	[
 		"J",
 		"Jan",
@@ -3373,11 +3334,7 @@ var ci = [
 		"Dec",
 		"December"
 	]
-];
-function ui(e) {
-	return e ||= {}, e[0] = "General", e[1] = "0", e[2] = "0.00", e[3] = "#,##0", e[4] = "#,##0.00", e[9] = "0%", e[10] = "0.00%", e[11] = "0.00E+00", e[12] = "# ?/?", e[13] = "# ??/??", e[14] = "m/d/yy", e[15] = "d-mmm-yy", e[16] = "d-mmm", e[17] = "mmm-yy", e[18] = "h:mm AM/PM", e[19] = "h:mm:ss AM/PM", e[20] = "h:mm", e[21] = "h:mm:ss", e[22] = "m/d/yy h:mm", e[37] = "#,##0 ;(#,##0)", e[38] = "#,##0 ;[Red](#,##0)", e[39] = "#,##0.00;(#,##0.00)", e[40] = "#,##0.00;[Red](#,##0.00)", e[45] = "mm:ss", e[46] = "[h]:mm:ss", e[47] = "mmss.0", e[48] = "##0.0E+0", e[49] = "@", e[56] = "\"上午/下午 \"hh\"時\"mm\"分\"ss\"秒 \"", e;
-}
-var U = {
+], U = {
 	0: "General",
 	1: "0",
 	2: "0.00",
@@ -3407,7 +3364,7 @@ var U = {
 	48: "##0.0E+0",
 	49: "@",
 	56: "\"上午/下午 \"hh\"時\"mm\"分\"ss\"秒 \""
-}, di = {
+}, da = {
 	5: 37,
 	6: 38,
 	7: 39,
@@ -3450,7 +3407,7 @@ var U = {
 	80: 46,
 	81: 47,
 	82: 0
-}, fi = {
+}, fa = {
 	5: "\"$\"#,##0_);\\(\"$\"#,##0\\)",
 	63: "\"$\"#,##0_);\\(\"$\"#,##0\\)",
 	6: "\"$\"#,##0_);[Red]\\(\"$\"#,##0\\)",
@@ -3464,7 +3421,7 @@ var U = {
 	43: "_(* #,##0.00_);_(* \\(#,##0.00\\);_(* \"-\"??_);_(@_)",
 	44: "_(\"$\"* #,##0.00_);_(\"$\"* \\(#,##0.00\\);_(\"$\"* \"-\"??_);_(@_)"
 };
-function pi(e, t, n) {
+function pa(e, t, n) {
 	for (var r = e < 0 ? -1 : 1, i = e * r, a = 0, o = 1, s = 0, c = 1, l = 0, u = 0, d = Math.floor(i); l < t && (d = Math.floor(i), s = d * o + a, u = d * l + c, !(i - d < 5e-8));) i = 1 / (i - d), a = o, o = s, c = l, l = u;
 	if (u > t && (l > t ? (u = c, s = a) : (u = l, s = o)), !n) return [
 		0,
@@ -3478,18 +3435,17 @@ function pi(e, t, n) {
 		u
 	];
 }
-function mi(e) {
-	var t = e.toPrecision(16);
-	if (t.indexOf("e") > -1) {
-		var n = t.slice(0, t.indexOf("e"));
-		return (n = n.indexOf(".") > -1 ? n.slice(0, n.slice(0, 2) == "0." ? 17 : 16) : n.slice(0, 15) + G("0", n.length - 15)) + t.slice(t.indexOf("e"));
-	}
-	var r = t.indexOf(".") > -1 ? t.slice(0, t.slice(0, 2) == "0." ? 17 : 16) : t.slice(0, 15) + G("0", t.length - 15);
-	return Number(r);
-}
-function hi(e, t, n) {
+function ma(e, t, n) {
 	if (e > 2958465 || e < 0) return null;
-	e = mi(e);
+	e = function(e) {
+		var t = e.toPrecision(16);
+		if (t.indexOf("e") > -1) {
+			var n = t.slice(0, t.indexOf("e"));
+			return (n = n.indexOf(".") > -1 ? n.slice(0, n.slice(0, 2) == "0." ? 17 : 16) : n.slice(0, 15) + G("0", n.length - 15)) + t.slice(t.indexOf("e"));
+		}
+		var r = t.indexOf(".") > -1 ? t.slice(0, t.slice(0, 2) == "0." ? 17 : 16) : t.slice(0, 15) + G("0", t.length - 15);
+		return Number(r);
+	}(e);
 	var r = e | 0, i = Math.floor(86400 * (e - r)), a = 0, o = [], s = {
 		D: r,
 		T: i,
@@ -3522,7 +3478,7 @@ function hi(e, t, n) {
 	], a = 6;
 	else {
 		r > 60 && --r;
-		var c = new Date(1900, 0, 1);
+		var c = /* @__PURE__ */ new Date(1900, 0, 1);
 		c.setDate(c.getDate() + r - 1), o = [
 			c.getFullYear(),
 			c.getMonth() + 1,
@@ -3535,34 +3491,34 @@ function hi(e, t, n) {
 	}
 	return s.y = o[0], s.m = o[1], s.d = o[2], s.S = i % 60, i = Math.floor(i / 60), s.M = i % 60, i = Math.floor(i / 60), s.H = i, s.q = a, s;
 }
-function gi(e) {
+function ha(e) {
 	return e.indexOf(".") == -1 ? e : e.replace(/(?:\.0*|(\.\d*[1-9])0+)$/, "$1");
 }
-function _i(e) {
+function ga(e) {
 	var t;
 	if (!isFinite(e)) return isNaN(e) ? "#NUM!" : "#DIV/0!";
 	var n = Math.floor(Math.log(Math.abs(e)) * Math.LOG10E);
-	return gi((t = (n >= -4 && n <= -1 ? e.toPrecision(10 + n) : Math.abs(n) <= 9 ? function(e) {
-		var t = e < 0 ? 12 : 11, n = gi(e.toFixed(12));
+	return ha((t = (n >= -4 && n <= -1 ? e.toPrecision(10 + n) : Math.abs(n) <= 9 ? function(e) {
+		var t = e < 0 ? 12 : 11, n = ha(e.toFixed(12));
 		return n.length <= t || (n = e.toPrecision(10)).length <= t ? n : e.toExponential(5);
 	}(e) : n === 10 ? e.toFixed(10).substr(0, 12) : function(e) {
-		var t = gi(e.toFixed(11));
+		var t = ha(e.toFixed(11));
 		return t.length > (e < 0 ? 12 : 11) || t === "0" || t === "-0" ? e.toPrecision(6) : t;
 	}(e)).toUpperCase()).indexOf("E") == -1 ? t : t.replace(/(?:\.0*|(\.\d*[1-9])0+)[Ee]/, "$1E").replace(/(E[+-])(\d)$/, "$10$2"));
 }
-function vi(e, t) {
+function _a(e, t) {
 	switch (typeof e) {
 		case "string": return e;
 		case "boolean": return e ? "TRUE" : "FALSE";
-		case "number": return (e | 0) === e ? e.toString(10) : _i(e);
+		case "number": return (e | 0) === e ? e.toString(10) : ga(e);
 		case "undefined": return "";
 		case "object":
 			if (e == null) return "";
-			if (e instanceof Date) return ha(14, io(e, t && t.date1904), t);
+			if (e instanceof Date) return ns(14, hs(e, t && t.date1904), t);
 	}
 	throw Error("unsupported value in General format: " + e);
 }
-function yi(e, t, n, r) {
+function eo(e, t, n, r) {
 	var i = "", a = 0, o = 0, s = n.y, c, l = 0;
 	switch (e) {
 		case 98: s = n.y + 543;
@@ -3581,9 +3537,9 @@ function yi(e, t, n, r) {
 				case 2:
 					c = n.m, l = t.length;
 					break;
-				case 3: return li[n.m - 1][1];
-				case 5: return li[n.m - 1][0];
-				default: return li[n.m - 1][2];
+				case 3: return ua[n.m - 1][1];
+				case 5: return ua[n.m - 1][0];
+				default: return ua[n.m - 1][2];
 			}
 			break;
 		case 100:
@@ -3592,8 +3548,8 @@ function yi(e, t, n, r) {
 				case 2:
 					c = n.d, l = t.length;
 					break;
-				case 3: return ci[n.q][0];
-				default: return ci[n.q][1];
+				case 3: return la[n.q][0];
+				default: return la[n.q][1];
 			}
 			break;
 		case 104:
@@ -3625,7 +3581,7 @@ function yi(e, t, n, r) {
 			break;
 		case 115:
 			if (t != "s" && t != "ss" && t != ".0" && t != ".00" && t != ".000") throw "bad second format: " + t;
-			return n.u === 0 && (t == "s" || t == "ss") ? ni(n.S, t.length) : (o = r >= 2 ? r === 3 ? 1e3 : 100 : r === 1 ? 10 : 1, (a = Math.round(o * (n.S + n.u))) >= 60 * o && (a = 0), t === "s" ? a === 0 ? "0" : "" + a / o : (i = ni(a, 2 + r), t === "ss" ? i.substr(0, 2) : "." + i.substr(2, t.length - 1)));
+			return n.u === 0 && (t == "s" || t == "ss") ? ra(n.S, t.length) : (o = r >= 2 ? r === 3 ? 1e3 : 100 : r === 1 ? 10 : 1, (a = Math.round(o * (n.S + n.u))) >= 60 * o && (a = 0), t === "s" ? a === 0 ? "0" : "" + a / o : (i = ra(a, 2 + r), t === "ss" ? i.substr(0, 2) : "." + i.substr(2, t.length - 1)));
 		case 90:
 			switch (t) {
 				case "[h]":
@@ -3646,19 +3602,19 @@ function yi(e, t, n, r) {
 			break;
 		case 101: c = s, l = 1;
 	}
-	return l > 0 ? ni(c, l) : "";
+	return l > 0 ? ra(c, l) : "";
 }
-function bi(e) {
+function to(e) {
 	if (e.length <= 3) return e;
 	for (var t = e.length % 3, n = e.substr(0, t); t != e.length; t += 3) n += (n.length > 0 ? "," : "") + e.substr(t, 3);
 	return n;
 }
-var xi = /%/g;
-function Si(e, t) {
+var no = /%/g;
+function ro(e, t) {
 	var n, r = e.indexOf("E") - e.indexOf(".") - 1;
 	if (e.match(/^#+0.0E\+0$/)) {
 		if (t == 0) return "0.0E+0";
-		if (t < 0) return "-" + Si(e, -t);
+		if (t < 0) return "-" + ro(e, -t);
 		var i = e.indexOf(".");
 		i === -1 && (i = e.indexOf("E"));
 		var a = Math.floor(Math.log(t) * Math.LOG10E) % i;
@@ -3673,13 +3629,8 @@ function Si(e, t) {
 	} else n = t.toExponential(r);
 	return e.match(/E\+00$/) && n.match(/e[+-]\d$/) && (n = n.substr(0, n.length - 1) + "0" + n.charAt(n.length - 1)), e.match(/E\-/) && n.match(/e\+/) && (n = n.replace(/e\+/, "e")), n.replace("e", "E");
 }
-var Ci = /# (\?+)( ?)\/( ?)(\d+)/;
-function wi(e, t, n) {
-	var r = parseInt(e[4], 10), i = Math.round(t * r), a = Math.floor(i / r), o = i - a * r, s = r;
-	return n + (a === 0 ? "" : "" + a) + " " + (o === 0 ? G(" ", e[1].length + 1 + e[4].length) : ri(o, e[1].length) + e[2] + "/" + e[3] + ni(s, e[4].length));
-}
-var Ti = /^#*0*\.([0#]+)/, Ei = /\)[^)]*[0#]/, ea = /\(###\) ###\\?-####/;
-function ta(e) {
+var io = /# (\?+)( ?)\/( ?)(\d+)/, ao = /^#*0*\.([0#]+)/, oo = /\)[^)]*[0#]/, so = /\(###\) ###\\?-####/;
+function co(e) {
 	for (var t = "", n, r = 0; r != e.length; ++r) switch (n = e.charCodeAt(r)) {
 		case 35: break;
 		case 63:
@@ -3692,76 +3643,79 @@ function ta(e) {
 	}
 	return t;
 }
-function na(e, t) {
+function lo(e, t) {
 	var n = 10 ** t;
 	return "" + Math.round(e * n) / n;
 }
-function ra(e, t) {
+function uo(e, t) {
 	var n = e - Math.floor(e), r = 10 ** t;
 	return t < ("" + Math.round(n * r)).length ? 0 : Math.round(n * r);
 }
-function ia(e, t, n) {
-	if (e.charCodeAt(0) === 40 && !t.match(Ei)) {
+function fo(e, t, n) {
+	if (e.charCodeAt(0) === 40 && !t.match(oo)) {
 		var r = t.replace(/\( */, "").replace(/ \)/, "").replace(/\)/, "");
-		return n >= 0 ? ia("n", r, n) : "(" + ia("n", r, -n) + ")";
+		return n >= 0 ? fo("n", r, n) : "(" + fo("n", r, -n) + ")";
 	}
 	if (t.charCodeAt(t.length - 1) === 44) return function(e, t, n) {
 		for (var r = t.length - 1; t.charCodeAt(r - 1) === 44;) --r;
-		return sa(e, t.substr(0, r), n / 10 ** (3 * (t.length - r)));
+		return ho(e, t.substr(0, r), n / 10 ** (3 * (t.length - r)));
 	}(e, t, n);
 	if (t.indexOf("%") !== -1) return function(e, t, n) {
-		var r = t.replace(xi, ""), i = t.length - r.length;
-		return sa(e, r, n * 10 ** (2 * i)) + G("%", i);
+		var r = t.replace(no, ""), i = t.length - r.length;
+		return ho(e, r, n * 10 ** (2 * i)) + G("%", i);
 	}(e, t, n);
-	if (t.indexOf("E") !== -1) return Si(t, n);
-	if (t.charCodeAt(0) === 36) return "$" + ia(e, t.substr(t.charAt(1) == " " ? 2 : 1), n);
+	if (t.indexOf("E") !== -1) return ro(t, n);
+	if (t.charCodeAt(0) === 36) return "$" + fo(e, t.substr(t.charAt(1) == " " ? 2 : 1), n);
 	var i, a, o, s, c = Math.abs(n), l = n < 0 ? "-" : "";
-	if (t.match(/^00+$/)) return l + oi(c, t.length);
-	if (t.match(/^[#?]+$/)) return (i = oi(n, 0)) === "0" && (i = ""), i.length > t.length ? i : ta(t.substr(0, t.length - i.length)) + i;
-	if (a = t.match(Ci)) return wi(a, c, l);
-	if (t.match(/^#+0+$/)) return l + oi(c, t.length - t.indexOf("0"));
-	if (a = t.match(Ti)) return i = na(n, a[1].length).replace(/^([^\.]+)$/, "$1." + ta(a[1])).replace(/\.$/, "." + ta(a[1])).replace(/\.(\d*)$/, function(e, t) {
-		return "." + t + G("0", ta(a[1]).length - t.length);
+	if (t.match(/^00+$/)) return l + sa(c, t.length);
+	if (t.match(/^[#?]+$/)) return (i = sa(n, 0)) === "0" && (i = ""), i.length > t.length ? i : co(t.substr(0, t.length - i.length)) + i;
+	if (a = t.match(io)) return function(e, t, n) {
+		var r = parseInt(e[4], 10), i = Math.round(t * r), a = Math.floor(i / r), o = i - a * r;
+		return n + (a === 0 ? "" : "" + a) + " " + (o === 0 ? G(" ", e[1].length + 1 + e[4].length) : ia(o, e[1].length) + e[2] + "/" + e[3] + ra(r, e[4].length));
+	}(a, c, l);
+	if (t.match(/^#+0+$/)) return l + sa(c, t.length - t.indexOf("0"));
+	if (a = t.match(ao)) return i = lo(n, a[1].length).replace(/^([^\.]+)$/, "$1." + co(a[1])).replace(/\.$/, "." + co(a[1])).replace(/\.(\d*)$/, function(e, t) {
+		return "." + t + G("0", co(a[1]).length - t.length);
 	}), t.indexOf("0.") === -1 ? i.replace(/^0\./, ".") : i;
-	if (t = t.replace(/^#+([0.])/, "$1"), a = t.match(/^(0*)\.(#*)$/)) return l + na(c, a[2].length).replace(/\.(\d*[1-9])0*$/, ".$1").replace(/^(-?\d*)$/, "$1.").replace(/^0\./, a[1].length ? "0." : ".");
-	if (a = t.match(/^#{1,3},##0(\.?)$/)) return l + bi(oi(c, 0));
-	if (a = t.match(/^#,##0\.([#0]*0)$/)) return n < 0 ? "-" + ia(e, t, -n) : bi("" + (Math.floor(n) + function(e, t) {
+	if (t = t.replace(/^#+([0.])/, "$1"), a = t.match(/^(0*)\.(#*)$/)) return l + lo(c, a[2].length).replace(/\.(\d*[1-9])0*$/, ".$1").replace(/^(-?\d*)$/, "$1.").replace(/^0\./, a[1].length ? "0." : ".");
+	if (a = t.match(/^#{1,3},##0(\.?)$/)) return l + to(sa(c, 0));
+	if (a = t.match(/^#,##0\.([#0]*0)$/)) return n < 0 ? "-" + fo(e, t, -n) : to("" + (Math.floor(n) + function(e, t) {
 		return +(t < ("" + Math.round((e - Math.floor(e)) * 10 ** t)).length);
-	}(n, a[1].length))) + "." + ni(ra(n, a[1].length), a[1].length);
-	if (a = t.match(/^#,#*,#0/)) return ia(e, t.replace(/^#,#*,/, ""), n);
-	if (a = t.match(/^([0#]+)(\\?-([0#]+))+$/)) return i = ti(ia(e, t.replace(/[\\-]/g, ""), n)), o = 0, ti(ti(t.replace(/\\/g, "")).replace(/[0#]/g, function(e) {
+	}(n, a[1].length))) + "." + ra(uo(n, a[1].length), a[1].length);
+	if (a = t.match(/^#,#*,#0/)) return fo(e, t.replace(/^#,#*,/, ""), n);
+	if (a = t.match(/^([0#]+)(\\?-([0#]+))+$/)) return i = na(fo(e, t.replace(/[\\-]/g, ""), n)), o = 0, na(na(t.replace(/\\/g, "")).replace(/[0#]/g, function(e) {
 		return o < i.length ? i.charAt(o++) : e === "0" ? "0" : "";
 	}));
-	if (t.match(ea)) return i = ia(e, "##########", n), "(" + i.substr(0, 3) + ") " + i.substr(3, 3) + "-" + i.substr(6);
+	if (t.match(so)) return i = fo(e, "##########", n), "(" + i.substr(0, 3) + ") " + i.substr(3, 3) + "-" + i.substr(6);
 	var u = "";
-	if (a = t.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)) return o = Math.min(a[4].length, 7), s = pi(c, 10 ** o - 1, !1), i = "" + l, (u = sa("n", a[1], s[1])).charAt(u.length - 1) == " " && (u = u.substr(0, u.length - 1) + "0"), i += u + a[2] + "/" + a[3], (u = ii(s[2], o)).length < a[4].length && (u = ta(a[4].substr(a[4].length - u.length)) + u), i += u;
-	if (a = t.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/)) return o = Math.min(Math.max(a[1].length, a[4].length), 7), s = pi(c, 10 ** o - 1, !0), l + (s[0] || (s[1] ? "" : "0")) + " " + (s[1] ? ri(s[1], o) + a[2] + "/" + a[3] + ii(s[2], o) : G(" ", 2 * o + 1 + a[2].length + a[3].length));
-	if (a = t.match(/^[#0?]+$/)) return i = oi(n, 0), t.length <= i.length ? i : ta(t.substr(0, t.length - i.length)) + i;
+	if (a = t.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)) return o = Math.min(a[4].length, 7), s = pa(c, 10 ** o - 1, !1), i = "" + l, (u = ho("n", a[1], s[1])).charAt(u.length - 1) == " " && (u = u.substr(0, u.length - 1) + "0"), i += u + a[2] + "/" + a[3], (u = aa(s[2], o)).length < a[4].length && (u = co(a[4].substr(a[4].length - u.length)) + u), i += u;
+	if (a = t.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/)) return o = Math.min(Math.max(a[1].length, a[4].length), 7), s = pa(c, 10 ** o - 1, !0), l + (s[0] || (s[1] ? "" : "0")) + " " + (s[1] ? ia(s[1], o) + a[2] + "/" + a[3] + aa(s[2], o) : G(" ", 2 * o + 1 + a[2].length + a[3].length));
+	if (a = t.match(/^[#0?]+$/)) return i = sa(n, 0), t.length <= i.length ? i : co(t.substr(0, t.length - i.length)) + i;
 	if (a = t.match(/^([#0?]+)\.([#0]+)$/)) {
 		i = "" + n.toFixed(Math.min(a[2].length, 10)).replace(/([^0])0+$/, "$1"), o = i.indexOf(".");
 		var d = t.indexOf(".") - o, f = t.length - i.length - d;
-		return ta(t.substr(0, d) + i + t.substr(t.length - f));
+		return co(t.substr(0, d) + i + t.substr(t.length - f));
 	}
-	if (a = t.match(/^00,000\.([#0]*0)$/)) return o = ra(n, a[1].length), n < 0 ? "-" + ia(e, t, -n) : bi(n < 0x7fffffff && n > -0x80000000 ? "" + (n >= 0 ? n | 0 : n - 1 | 0) : "" + Math.floor(n)).replace(/^\d,\d{3}$/, "0$&").replace(/^\d*$/, function(e) {
-		return "00," + (e.length < 3 ? ni(0, 3 - e.length) : "") + e;
-	}) + "." + ni(o, a[1].length);
+	if (a = t.match(/^00,000\.([#0]*0)$/)) return o = uo(n, a[1].length), n < 0 ? "-" + fo(e, t, -n) : to(n < 0x7fffffff && n > -0x80000000 ? "" + (n >= 0 ? n | 0 : n - 1 | 0) : "" + Math.floor(n)).replace(/^\d,\d{3}$/, "0$&").replace(/^\d*$/, function(e) {
+		return "00," + (e.length < 3 ? ra(0, 3 - e.length) : "") + e;
+	}) + "." + ra(o, a[1].length);
 	switch (t) {
-		case "###,##0.00": return ia(e, "#,##0.00", n);
+		case "###,##0.00": return fo(e, "#,##0.00", n);
 		case "###,###":
 		case "##,###":
 		case "#,###":
-			var p = bi(oi(c, 0));
+			var p = to(sa(c, 0));
 			return p === "0" ? "" : l + p;
-		case "###,###.00": return ia(e, "###,##0.00", n).replace(/^0\./, ".");
-		case "#,###.00": return ia(e, "#,##0.00", n).replace(/^0\./, ".");
+		case "###,###.00": return fo(e, "###,##0.00", n).replace(/^0\./, ".");
+		case "#,###.00": return fo(e, "#,##0.00", n).replace(/^0\./, ".");
 	}
 	throw Error("unsupported format |" + t + "|");
 }
-function aa(e, t) {
+function po(e, t) {
 	var n, r = e.indexOf("E") - e.indexOf(".") - 1;
 	if (e.match(/^#+0.0E\+0$/)) {
 		if (t == 0) return "0.0E+0";
-		if (t < 0) return "-" + aa(e, -t);
+		if (t < 0) return "-" + po(e, -t);
 		var i = e.indexOf(".");
 		i === -1 && (i = e.indexOf("E"));
 		var a = Math.floor(Math.log(t) * Math.LOG10E) % i;
@@ -3775,84 +3729,69 @@ function aa(e, t) {
 	} else n = t.toExponential(r);
 	return e.match(/E\+00$/) && n.match(/e[+-]\d$/) && (n = n.substr(0, n.length - 1) + "0" + n.charAt(n.length - 1)), e.match(/E\-/) && n.match(/e\+/) && (n = n.replace(/e\+/, "e")), n.replace("e", "E");
 }
-function oa(e, t, n) {
-	if (e.charCodeAt(0) === 40 && !t.match(Ei)) {
+function mo(e, t, n) {
+	if (e.charCodeAt(0) === 40 && !t.match(oo)) {
 		var r = t.replace(/\( */, "").replace(/ \)/, "").replace(/\)/, "");
-		return n >= 0 ? oa("n", r, n) : "(" + oa("n", r, -n) + ")";
+		return n >= 0 ? mo("n", r, n) : "(" + mo("n", r, -n) + ")";
 	}
 	if (t.charCodeAt(t.length - 1) === 44) return function(e, t, n) {
 		for (var r = t.length - 1; t.charCodeAt(r - 1) === 44;) --r;
-		return sa(e, t.substr(0, r), n / 10 ** (3 * (t.length - r)));
+		return ho(e, t.substr(0, r), n / 10 ** (3 * (t.length - r)));
 	}(e, t, n);
 	if (t.indexOf("%") !== -1) return function(e, t, n) {
-		var r = t.replace(xi, ""), i = t.length - r.length;
-		return sa(e, r, n * 10 ** (2 * i)) + G("%", i);
+		var r = t.replace(no, ""), i = t.length - r.length;
+		return ho(e, r, n * 10 ** (2 * i)) + G("%", i);
 	}(e, t, n);
-	if (t.indexOf("E") !== -1) return aa(t, n);
-	if (t.charCodeAt(0) === 36) return "$" + oa(e, t.substr(t.charAt(1) == " " ? 2 : 1), n);
+	if (t.indexOf("E") !== -1) return po(t, n);
+	if (t.charCodeAt(0) === 36) return "$" + mo(e, t.substr(t.charAt(1) == " " ? 2 : 1), n);
 	var i, a, o, s, c = Math.abs(n), l = n < 0 ? "-" : "";
-	if (t.match(/^00+$/)) return l + ni(c, t.length);
-	if (t.match(/^[#?]+$/)) return i = "" + n, n === 0 && (i = ""), i.length > t.length ? i : ta(t.substr(0, t.length - i.length)) + i;
-	if (a = t.match(Ci)) return function(e, t, n) {
+	if (t.match(/^00+$/)) return l + ra(c, t.length);
+	if (t.match(/^[#?]+$/)) return i = "" + n, n === 0 && (i = ""), i.length > t.length ? i : co(t.substr(0, t.length - i.length)) + i;
+	if (a = t.match(io)) return function(e, t, n) {
 		return n + (t === 0 ? "" : "" + t) + G(" ", e[1].length + 2 + e[4].length);
 	}(a, c, l);
-	if (t.match(/^#+0+$/)) return l + ni(c, t.length - t.indexOf("0"));
-	if (a = t.match(Ti)) return i = ("" + n).replace(/^([^\.]+)$/, "$1." + ta(a[1])).replace(/\.$/, "." + ta(a[1])), i = i.replace(/\.(\d*)$/, function(e, t) {
-		return "." + t + G("0", ta(a[1]).length - t.length);
+	if (t.match(/^#+0+$/)) return l + ra(c, t.length - t.indexOf("0"));
+	if (a = t.match(ao)) return i = ("" + n).replace(/^([^\.]+)$/, "$1." + co(a[1])).replace(/\.$/, "." + co(a[1])), i = i.replace(/\.(\d*)$/, function(e, t) {
+		return "." + t + G("0", co(a[1]).length - t.length);
 	}), t.indexOf("0.") === -1 ? i.replace(/^0\./, ".") : i;
 	if (t = t.replace(/^#+([0.])/, "$1"), a = t.match(/^(0*)\.(#*)$/)) return l + ("" + c).replace(/\.(\d*[1-9])0*$/, ".$1").replace(/^(-?\d*)$/, "$1.").replace(/^0\./, a[1].length ? "0." : ".");
-	if (a = t.match(/^#{1,3},##0(\.?)$/)) return l + bi("" + c);
-	if (a = t.match(/^#,##0\.([#0]*0)$/)) return n < 0 ? "-" + oa(e, t, -n) : bi("" + n) + "." + G("0", a[1].length);
-	if (a = t.match(/^#,#*,#0/)) return oa(e, t.replace(/^#,#*,/, ""), n);
-	if (a = t.match(/^([0#]+)(\\?-([0#]+))+$/)) return i = ti(oa(e, t.replace(/[\\-]/g, ""), n)), o = 0, ti(ti(t.replace(/\\/g, "")).replace(/[0#]/g, function(e) {
+	if (a = t.match(/^#{1,3},##0(\.?)$/)) return l + to("" + c);
+	if (a = t.match(/^#,##0\.([#0]*0)$/)) return n < 0 ? "-" + mo(e, t, -n) : to("" + n) + "." + G("0", a[1].length);
+	if (a = t.match(/^#,#*,#0/)) return mo(e, t.replace(/^#,#*,/, ""), n);
+	if (a = t.match(/^([0#]+)(\\?-([0#]+))+$/)) return i = na(mo(e, t.replace(/[\\-]/g, ""), n)), o = 0, na(na(t.replace(/\\/g, "")).replace(/[0#]/g, function(e) {
 		return o < i.length ? i.charAt(o++) : e === "0" ? "0" : "";
 	}));
-	if (t.match(ea)) return i = oa(e, "##########", n), "(" + i.substr(0, 3) + ") " + i.substr(3, 3) + "-" + i.substr(6);
+	if (t.match(so)) return i = mo(e, "##########", n), "(" + i.substr(0, 3) + ") " + i.substr(3, 3) + "-" + i.substr(6);
 	var u = "";
-	if (a = t.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)) return o = Math.min(a[4].length, 7), s = pi(c, 10 ** o - 1, !1), i = "" + l, (u = sa("n", a[1], s[1])).charAt(u.length - 1) == " " && (u = u.substr(0, u.length - 1) + "0"), i += u + a[2] + "/" + a[3], (u = ii(s[2], o)).length < a[4].length && (u = ta(a[4].substr(a[4].length - u.length)) + u), i += u;
-	if (a = t.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/)) return o = Math.min(Math.max(a[1].length, a[4].length), 7), s = pi(c, 10 ** o - 1, !0), l + (s[0] || (s[1] ? "" : "0")) + " " + (s[1] ? ri(s[1], o) + a[2] + "/" + a[3] + ii(s[2], o) : G(" ", 2 * o + 1 + a[2].length + a[3].length));
-	if (a = t.match(/^[#0?]+$/)) return i = "" + n, t.length <= i.length ? i : ta(t.substr(0, t.length - i.length)) + i;
+	if (a = t.match(/^([#0?]+)( ?)\/( ?)([#0?]+)/)) return o = Math.min(a[4].length, 7), s = pa(c, 10 ** o - 1, !1), i = "" + l, (u = ho("n", a[1], s[1])).charAt(u.length - 1) == " " && (u = u.substr(0, u.length - 1) + "0"), i += u + a[2] + "/" + a[3], (u = aa(s[2], o)).length < a[4].length && (u = co(a[4].substr(a[4].length - u.length)) + u), i += u;
+	if (a = t.match(/^# ([#0?]+)( ?)\/( ?)([#0?]+)/)) return o = Math.min(Math.max(a[1].length, a[4].length), 7), s = pa(c, 10 ** o - 1, !0), l + (s[0] || (s[1] ? "" : "0")) + " " + (s[1] ? ia(s[1], o) + a[2] + "/" + a[3] + aa(s[2], o) : G(" ", 2 * o + 1 + a[2].length + a[3].length));
+	if (a = t.match(/^[#0?]+$/)) return i = "" + n, t.length <= i.length ? i : co(t.substr(0, t.length - i.length)) + i;
 	if (a = t.match(/^([#0]+)\.([#0]+)$/)) {
 		i = "" + n.toFixed(Math.min(a[2].length, 10)).replace(/([^0])0+$/, "$1"), o = i.indexOf(".");
 		var d = t.indexOf(".") - o, f = t.length - i.length - d;
-		return ta(t.substr(0, d) + i + t.substr(t.length - f));
+		return co(t.substr(0, d) + i + t.substr(t.length - f));
 	}
-	if (a = t.match(/^00,000\.([#0]*0)$/)) return n < 0 ? "-" + oa(e, t, -n) : bi("" + n).replace(/^\d,\d{3}$/, "0$&").replace(/^\d*$/, function(e) {
-		return "00," + (e.length < 3 ? ni(0, 3 - e.length) : "") + e;
-	}) + "." + ni(0, a[1].length);
+	if (a = t.match(/^00,000\.([#0]*0)$/)) return n < 0 ? "-" + mo(e, t, -n) : to("" + n).replace(/^\d,\d{3}$/, "0$&").replace(/^\d*$/, function(e) {
+		return "00," + (e.length < 3 ? ra(0, 3 - e.length) : "") + e;
+	}) + "." + ra(0, a[1].length);
 	switch (t) {
 		case "###,###":
 		case "##,###":
 		case "#,###":
-			var p = bi("" + c);
+			var p = to("" + c);
 			return p === "0" ? "" : l + p;
-		default: if (t.match(/\.[0#?]*$/)) return oa(e, t.slice(0, t.lastIndexOf(".")), n) + ta(t.slice(t.lastIndexOf(".")));
+		default: if (t.match(/\.[0#?]*$/)) return mo(e, t.slice(0, t.lastIndexOf(".")), n) + co(t.slice(t.lastIndexOf(".")));
 	}
 	throw Error("unsupported format |" + t + "|");
 }
-function sa(e, t, n) {
-	return (n | 0) === n ? oa(e, t, n) : ia(e, t, n);
+function ho(e, t, n) {
+	return (n | 0) === n ? mo(e, t, n) : fo(e, t, n);
 }
-function ca(e) {
-	for (var t = [], n = !1, r = 0, i = 0; r < e.length; ++r) switch (e.charCodeAt(r)) {
-		case 34:
-			n = !n;
-			break;
-		case 95:
-		case 42:
-		case 92:
-			++r;
-			break;
-		case 59: t[t.length] = e.substr(i, r - i), i = r + 1;
-	}
-	if (t[t.length] = e.substr(i), n === !0) throw Error("Format |" + e + "| unterminated string ");
-	return t;
-}
-var la = /\[[HhMmSs\u0E0A\u0E19\u0E17]*\]/;
-function ua(e) {
+var go = /\[[HhMmSs\u0E0A\u0E19\u0E17]*\]/;
+function _o(e) {
 	for (var t = 0, n = "", r = ""; t < e.length;) switch (n = e.charAt(t)) {
 		case "G":
-			si(e, t) && (t += 6), t++;
+			ca(e, t) && (t += 6), t++;
 			break;
 		case "\"":
 			for (; e.charCodeAt(++t) !== 34 && t < e.length;);
@@ -3888,7 +3827,7 @@ function ua(e) {
 			break;
 		case "[":
 			for (r = n; e.charAt(t++) !== "]" && t < e.length;) r += e.charAt(t);
-			if (r.match(la)) return !0;
+			if (r.match(go)) return !0;
 			break;
 		case ".":
 		case "0":
@@ -3920,263 +3859,8 @@ function ua(e) {
 	}
 	return !1;
 }
-function da(e, t, n, r) {
-	for (var i = [], a = "", o = 0, s = "", c = "t", l, u, d, f = "H"; o < e.length;) switch (s = e.charAt(o)) {
-		case "G":
-			if (!si(e, o)) throw Error("unrecognized character " + s + " in " + e);
-			i[i.length] = {
-				t: "G",
-				v: "General"
-			}, o += 7;
-			break;
-		case "\"":
-			for (a = ""; (d = e.charCodeAt(++o)) !== 34 && o < e.length;) a += String.fromCharCode(d);
-			i[i.length] = {
-				t: "t",
-				v: a
-			}, ++o;
-			break;
-		case "\\":
-			var p = e.charAt(++o), m = p === "(" || p === ")" ? p : "t";
-			i[i.length] = {
-				t: m,
-				v: p
-			}, ++o;
-			break;
-		case "_":
-			i[i.length] = {
-				t: "t",
-				v: " "
-			}, o += 2;
-			break;
-		case "@":
-			i[i.length] = {
-				t: "T",
-				v: t
-			}, ++o;
-			break;
-		case "B":
-		case "b": if (e.charAt(o + 1) === "1" || e.charAt(o + 1) === "2") {
-			if (l == null && (l = hi(t, n, e.charAt(o + 1) === "2")) == null) return "";
-			i[i.length] = {
-				t: "X",
-				v: e.substr(o, 2)
-			}, c = s, o += 2;
-			break;
-		}
-		case "M":
-		case "D":
-		case "Y":
-		case "H":
-		case "S":
-		case "E": s = s.toLowerCase();
-		case "m":
-		case "d":
-		case "y":
-		case "h":
-		case "s":
-		case "e":
-		case "g":
-			if (t < 0 || l == null && (l = hi(t, n)) == null) return "";
-			for (a = s; ++o < e.length && e.charAt(o).toLowerCase() === s;) a += s;
-			s === "m" && c.toLowerCase() === "h" && (s = "M"), s === "h" && (s = f), i[i.length] = {
-				t: s,
-				v: a
-			}, c = s;
-			break;
-		case "A":
-		case "a":
-		case "上":
-			var h = {
-				t: s,
-				v: s
-			};
-			if (l ??= hi(t, n), e.substr(o, 3).toUpperCase() === "A/P" ? (l != null && (h.v = l.H >= 12 ? e.charAt(o + 2) : s), h.t = "T", f = "h", o += 3) : e.substr(o, 5).toUpperCase() === "AM/PM" ? (l != null && (h.v = l.H >= 12 ? "PM" : "AM"), h.t = "T", o += 5, f = "h") : e.substr(o, 5).toUpperCase() === "上午/下午" ? (l != null && (h.v = l.H >= 12 ? "下午" : "上午"), h.t = "T", o += 5, f = "h") : (h.t = "t", ++o), l == null && h.t === "T") return "";
-			i[i.length] = h, c = s;
-			break;
-		case "[":
-			for (a = s; e.charAt(o++) !== "]" && o < e.length;) a += e.charAt(o);
-			if (a.slice(-1) !== "]") throw "unterminated \"[\" block: |" + a + "|";
-			if (a.match(la)) {
-				if (l == null && (l = hi(t, n)) == null) return "";
-				i[i.length] = {
-					t: "Z",
-					v: a.toLowerCase()
-				}, c = a.charAt(1);
-			} else a.indexOf("$") > -1 && (a = (a.match(/\$([^-\[\]]*)/) || [])[1] || "$", ua(e) || (i[i.length] = {
-				t: "t",
-				v: a
-			}));
-			break;
-		case ".": if (l != null) {
-			for (a = s; ++o < e.length && (s = e.charAt(o)) === "0";) a += s;
-			i[i.length] = {
-				t: "s",
-				v: a
-			};
-			break;
-		}
-		case "0":
-		case "#":
-			for (a = s; ++o < e.length && "0#?.,E+-%".indexOf(s = e.charAt(o)) > -1;) a += s;
-			i[i.length] = {
-				t: "n",
-				v: a
-			};
-			break;
-		case "?":
-			for (a = s; e.charAt(++o) === s;) a += s;
-			i[i.length] = {
-				t: s,
-				v: a
-			}, c = s;
-			break;
-		case "*":
-			++o, (e.charAt(o) == " " || e.charAt(o) == "*") && ++o;
-			break;
-		case "(":
-		case ")":
-			i[i.length] = {
-				t: r === 1 ? "t" : s,
-				v: s
-			}, ++o;
-			break;
-		case "1":
-		case "2":
-		case "3":
-		case "4":
-		case "5":
-		case "6":
-		case "7":
-		case "8":
-		case "9":
-			for (a = s; o < e.length && "0123456789".indexOf(e.charAt(++o)) > -1;) a += e.charAt(o);
-			i[i.length] = {
-				t: "D",
-				v: a
-			};
-			break;
-		case " ":
-			i[i.length] = {
-				t: s,
-				v: s
-			}, ++o;
-			break;
-		case "$":
-			i[i.length] = {
-				t: "t",
-				v: "$"
-			}, ++o;
-			break;
-		default:
-			if (",$-+/():!^&'~{}<>=€acfijklopqrtuvwxzP".indexOf(s) == -1) throw Error("unrecognized character " + s + " in " + e);
-			i[i.length] = {
-				t: "t",
-				v: s
-			}, ++o;
-	}
-	var g = 0, _ = 0, v;
-	for (o = i.length - 1, c = "t"; o >= 0; --o) switch (i[o].t) {
-		case "h":
-		case "H":
-			i[o].t = f, c = "h", g < 1 && (g = 1);
-			break;
-		case "s": (v = i[o].v.match(/\.0+$/)) && (_ = Math.max(_, v[0].length - 1), g = 4), g < 3 && (g = 3);
-		case "d":
-		case "y":
-		case "e":
-			c = i[o].t;
-			break;
-		case "M":
-			c = i[o].t, g < 2 && (g = 2);
-			break;
-		case "m":
-			c === "s" && (i[o].t = "M", g < 2 && (g = 2));
-			break;
-		case "X": break;
-		case "Z": g < 1 && i[o].v.match(/[Hh]/) && (g = 1), g < 2 && i[o].v.match(/[Mm]/) && (g = 2), g < 3 && i[o].v.match(/[Ss]/) && (g = 3);
-	}
-	var y;
-	switch (g) {
-		case 0: break;
-		case 1:
-		case 2:
-		case 3:
-			l.u >= .5 && (l.u = 0, ++l.S), l.S >= 60 && (l.S = 0, ++l.M), l.M >= 60 && (l.M = 0, ++l.H), l.H >= 24 && (l.H = 0, ++l.D, y = hi(l.D), y.u = l.u, y.S = l.S, y.M = l.M, y.H = l.H, l = y);
-			break;
-		case 4:
-			switch (_) {
-				case 1:
-					l.u = Math.round(l.u * 10) / 10;
-					break;
-				case 2:
-					l.u = Math.round(l.u * 100) / 100;
-					break;
-				case 3: l.u = Math.round(l.u * 1e3) / 1e3;
-			}
-			l.u >= 1 && (l.u = 0, ++l.S), l.S >= 60 && (l.S = 0, ++l.M), l.M >= 60 && (l.M = 0, ++l.H), l.H >= 24 && (l.H = 0, ++l.D, y = hi(l.D), y.u = l.u, y.S = l.S, y.M = l.M, y.H = l.H, l = y);
-	}
-	var b = "", x;
-	for (o = 0; o < i.length; ++o) switch (i[o].t) {
-		case "t":
-		case "T":
-		case " ":
-		case "D": break;
-		case "X":
-			i[o].v = "", i[o].t = ";";
-			break;
-		case "d":
-		case "m":
-		case "y":
-		case "h":
-		case "H":
-		case "M":
-		case "s":
-		case "e":
-		case "b":
-		case "Z":
-			i[o].v = yi(i[o].t.charCodeAt(0), i[o].v, l, _), i[o].t = "t";
-			break;
-		case "n":
-		case "?":
-			for (x = o + 1; i[x] != null && ((s = i[x].t) === "?" || s === "D" || (s === " " || s === "t") && i[x + 1] != null && (i[x + 1].t === "?" || i[x + 1].t === "t" && i[x + 1].v === "/") || i[o].t === "(" && (s === " " || s === "n" || s === ")") || s === "t" && (i[x].v === "/" || i[x].v === " " && i[x + 1] != null && i[x + 1].t == "?"));) i[o].v += i[x].v, i[x] = {
-				v: "",
-				t: ";"
-			}, ++x;
-			b += i[o].v, o = x - 1;
-			break;
-		case "G": i[o].t = "t", i[o].v = vi(t, n);
-	}
-	var S = "", C, w;
-	if (b.length > 0) {
-		b.charCodeAt(0) == 40 ? (C = t < 0 && b.charCodeAt(0) === 45 ? -t : t, w = sa("n", b, C)) : (C = t < 0 && r > 1 ? -t : t, w = sa("n", b, C), C < 0 && i[0] && i[0].t == "t" && (w = w.substr(1), i[0].v = "-" + i[0].v)), x = w.length - 1;
-		var T = i.length;
-		for (o = 0; o < i.length; ++o) if (i[o] != null && i[o].t != "t" && i[o].v.indexOf(".") > -1) {
-			T = o;
-			break;
-		}
-		var E = i.length;
-		if (T === i.length && w.indexOf("E") === -1) {
-			for (o = i.length - 1; o >= 0; --o) i[o] != null && "n?".indexOf(i[o].t) != -1 && (x >= i[o].v.length - 1 ? (x -= i[o].v.length, i[o].v = w.substr(x + 1, i[o].v.length)) : x < 0 ? i[o].v = "" : (i[o].v = w.substr(0, x + 1), x = -1), i[o].t = "t", E = o);
-			x >= 0 && E < i.length && (i[E].v = w.substr(0, x + 1) + i[E].v);
-		} else if (T !== i.length && w.indexOf("E") === -1) {
-			for (x = w.indexOf(".") - 1, o = T; o >= 0; --o) if (i[o] != null && "n?".indexOf(i[o].t) != -1) {
-				for (u = i[o].v.indexOf(".") > -1 && o === T ? i[o].v.indexOf(".") - 1 : i[o].v.length - 1, S = i[o].v.substr(u + 1); u >= 0; --u) x >= 0 && (i[o].v.charAt(u) === "0" || i[o].v.charAt(u) === "#") && (S = w.charAt(x--) + S);
-				i[o].v = S, i[o].t = "t", E = o;
-			}
-			for (x >= 0 && E < i.length && (i[E].v = w.substr(0, x + 1) + i[E].v), x = w.indexOf(".") + 1, o = T; o < i.length; ++o) if (!(i[o] == null || "n?(".indexOf(i[o].t) == -1 && o !== T)) {
-				for (u = i[o].v.indexOf(".") > -1 && o === T ? i[o].v.indexOf(".") + 1 : 0, S = i[o].v.substr(0, u); u < i[o].v.length; ++u) x < w.length && (S += w.charAt(x++));
-				i[o].v = S, i[o].t = "t", E = o;
-			}
-		}
-	}
-	for (o = 0; o < i.length; ++o) i[o] != null && "n?".indexOf(i[o].t) > -1 && (C = r > 1 && t < 0 && o > 0 && i[o - 1].v === "-" ? -t : t, i[o].v = sa(i[o].t, i[o].v, C), i[o].t = "t");
-	var D = "";
-	for (o = 0; o !== i.length; ++o) i[o] != null && (D += i[o].v);
-	return D;
-}
-var fa = /\[(=|>[=]?|<[>=]?)(-?\d+(?:\.\d*)?)\]/;
-function pa(e, t) {
+var es = /\[(=|>[=]?|<[>=]?)(-?\d+(?:\.\d*)?)\]/;
+function ts(e, t) {
 	if (t == null) return !1;
 	var n = parseFloat(t[2]);
 	switch (t[1]) {
@@ -4199,93 +3883,344 @@ function pa(e, t) {
 	}
 	return !1;
 }
-function ma(e, t) {
-	var n = ca(e), r = n.length, i = n[r - 1].indexOf("@");
-	if (r < 4 && i > -1 && --r, n.length > 4) throw Error("cannot find right format for |" + n.join("|") + "|");
-	if (typeof t != "number") return [4, n.length === 4 || i > -1 ? n[n.length - 1] : "@"];
-	switch (typeof t == "number" && !isFinite(t) && (t = 0), n.length) {
-		case 1:
-			n = i > -1 ? [
-				"General",
-				"General",
-				"General",
-				n[0]
-			] : [
-				n[0],
-				n[0],
-				n[0],
-				"@"
-			];
-			break;
-		case 2:
-			n = i > -1 ? [
-				n[0],
-				n[0],
-				n[0],
-				n[1]
-			] : [
-				n[0],
-				n[1],
-				n[0],
-				"@"
-			];
-			break;
-		case 3: n = i > -1 ? [
-			n[0],
-			n[1],
-			n[0],
-			n[2]
-		] : [
-			n[0],
-			n[1],
-			n[2],
-			"@"
-		];
-	}
-	var a = t > 0 ? n[0] : t < 0 ? n[1] : n[2];
-	if (n[0].indexOf("[") === -1 && n[1].indexOf("[") === -1) return [r, a];
-	if (n[0].match(/\[[=<>]/) != null || n[1].match(/\[[=<>]/) != null) {
-		var o = n[0].match(fa), s = n[1].match(fa);
-		return pa(t, o) ? [r, n[0]] : pa(t, s) ? [r, n[1]] : [r, n[o != null && s != null ? 2 : 1]];
-	}
-	return [r, a];
-}
-function ha(e, t, n) {
+function ns(e, t, n) {
 	n ??= {};
 	var r = "";
 	switch (typeof e) {
 		case "string":
 			r = e == "m/d/yy" && n.dateNF ? n.dateNF : e;
 			break;
-		case "number": r = e == 14 && n.dateNF ? n.dateNF : (n.table == null ? U : n.table)[e], r ??= n.table && n.table[di[e]] || U[di[e]], r ??= fi[e] || "General";
+		case "number": r = e == 14 && n.dateNF ? n.dateNF : (n.table == null ? U : n.table)[e], r ??= n.table && n.table[da[e]] || U[da[e]], r ??= fa[e] || "General";
 	}
-	if (si(r, 0)) return vi(t, n);
-	t instanceof Date && (t = io(t, n.date1904));
-	var i = ma(r, t);
-	if (si(i[1])) return vi(t, n);
+	if (ca(r, 0)) return _a(t, n);
+	t instanceof Date && (t = hs(t, n.date1904));
+	var i = function(e, t) {
+		var n = function(e) {
+			for (var t = [], n = !1, r = 0, i = 0; r < e.length; ++r) switch (e.charCodeAt(r)) {
+				case 34:
+					n = !n;
+					break;
+				case 95:
+				case 42:
+				case 92:
+					++r;
+					break;
+				case 59: t[t.length] = e.substr(i, r - i), i = r + 1;
+			}
+			if (t[t.length] = e.substr(i), n === !0) throw Error("Format |" + e + "| unterminated string ");
+			return t;
+		}(e), r = n.length, i = n[r - 1].indexOf("@");
+		if (r < 4 && i > -1 && --r, n.length > 4) throw Error("cannot find right format for |" + n.join("|") + "|");
+		if (typeof t != "number") return [4, n.length === 4 || i > -1 ? n[n.length - 1] : "@"];
+		switch (typeof t == "number" && !isFinite(t) && (t = 0), n.length) {
+			case 1:
+				n = i > -1 ? [
+					"General",
+					"General",
+					"General",
+					n[0]
+				] : [
+					n[0],
+					n[0],
+					n[0],
+					"@"
+				];
+				break;
+			case 2:
+				n = i > -1 ? [
+					n[0],
+					n[0],
+					n[0],
+					n[1]
+				] : [
+					n[0],
+					n[1],
+					n[0],
+					"@"
+				];
+				break;
+			case 3: n = i > -1 ? [
+				n[0],
+				n[1],
+				n[0],
+				n[2]
+			] : [
+				n[0],
+				n[1],
+				n[2],
+				"@"
+			];
+		}
+		var a = t > 0 ? n[0] : t < 0 ? n[1] : n[2];
+		if (n[0].indexOf("[") === -1 && n[1].indexOf("[") === -1) return [r, a];
+		if (n[0].match(/\[[=<>]/) != null || n[1].match(/\[[=<>]/) != null) {
+			var o = n[0].match(es), s = n[1].match(es);
+			return ts(t, o) ? [r, n[0]] : ts(t, s) ? [r, n[1]] : [r, n[o != null && s != null ? 2 : 1]];
+		}
+		return [r, a];
+	}(r, t);
+	if (ca(i[1])) return _a(t, n);
 	if (t === !0) t = "TRUE";
 	else if (t === !1) t = "FALSE";
 	else if (t === "" || t == null) return "";
 	else if (isNaN(t) && i[1].indexOf("0") > -1) return "#NUM!";
 	else if (!isFinite(t) && i[1].indexOf("0") > -1) return "#DIV/0!";
-	return da(i[1], t, n, i[0]);
-}
-function ga(e, t) {
-	if (typeof t != "number") {
-		t = +t || -1;
-		for (var n = 0; n < 392; ++n) if (U[n] == null) t < 0 && (t = n);
-		else if (U[n] == e) {
-			t = n;
-			break;
+	return function(e, t, n, r) {
+		for (var i = [], a = "", o = 0, s = "", c = "t", l, u, d, f = "H"; o < e.length;) switch (s = e.charAt(o)) {
+			case "G":
+				if (!ca(e, o)) throw Error("unrecognized character " + s + " in " + e);
+				i[i.length] = {
+					t: "G",
+					v: "General"
+				}, o += 7;
+				break;
+			case "\"":
+				for (a = ""; (d = e.charCodeAt(++o)) !== 34 && o < e.length;) a += String.fromCharCode(d);
+				i[i.length] = {
+					t: "t",
+					v: a
+				}, ++o;
+				break;
+			case "\\":
+				var p = e.charAt(++o), m = p === "(" || p === ")" ? p : "t";
+				i[i.length] = {
+					t: m,
+					v: p
+				}, ++o;
+				break;
+			case "_":
+				i[i.length] = {
+					t: "t",
+					v: " "
+				}, o += 2;
+				break;
+			case "@":
+				i[i.length] = {
+					t: "T",
+					v: t
+				}, ++o;
+				break;
+			case "B":
+			case "b": if (e.charAt(o + 1) === "1" || e.charAt(o + 1) === "2") {
+				if (l == null && (l = ma(t, n, e.charAt(o + 1) === "2")) == null) return "";
+				i[i.length] = {
+					t: "X",
+					v: e.substr(o, 2)
+				}, c = s, o += 2;
+				break;
+			}
+			case "M":
+			case "D":
+			case "Y":
+			case "H":
+			case "S":
+			case "E": s = s.toLowerCase();
+			case "m":
+			case "d":
+			case "y":
+			case "h":
+			case "s":
+			case "e":
+			case "g":
+				if (t < 0 || l == null && (l = ma(t, n)) == null) return "";
+				for (a = s; ++o < e.length && e.charAt(o).toLowerCase() === s;) a += s;
+				s === "m" && c.toLowerCase() === "h" && (s = "M"), s === "h" && (s = f), i[i.length] = {
+					t: s,
+					v: a
+				}, c = s;
+				break;
+			case "A":
+			case "a":
+			case "上":
+				var h = {
+					t: s,
+					v: s
+				};
+				if (l ??= ma(t, n), e.substr(o, 3).toUpperCase() === "A/P" ? (l != null && (h.v = l.H >= 12 ? e.charAt(o + 2) : s), h.t = "T", f = "h", o += 3) : e.substr(o, 5).toUpperCase() === "AM/PM" ? (l != null && (h.v = l.H >= 12 ? "PM" : "AM"), h.t = "T", o += 5, f = "h") : e.substr(o, 5).toUpperCase() === "上午/下午" ? (l != null && (h.v = l.H >= 12 ? "下午" : "上午"), h.t = "T", o += 5, f = "h") : (h.t = "t", ++o), l == null && h.t === "T") return "";
+				i[i.length] = h, c = s;
+				break;
+			case "[":
+				for (a = s; e.charAt(o++) !== "]" && o < e.length;) a += e.charAt(o);
+				if (a.slice(-1) !== "]") throw "unterminated \"[\" block: |" + a + "|";
+				if (a.match(go)) {
+					if (l == null && (l = ma(t, n)) == null) return "";
+					i[i.length] = {
+						t: "Z",
+						v: a.toLowerCase()
+					}, c = a.charAt(1);
+				} else a.indexOf("$") > -1 && (a = (a.match(/\$([^-\[\]]*)/) || [])[1] || "$", _o(e) || (i[i.length] = {
+					t: "t",
+					v: a
+				}));
+				break;
+			case ".": if (l != null) {
+				for (a = s; ++o < e.length && (s = e.charAt(o)) === "0";) a += s;
+				i[i.length] = {
+					t: "s",
+					v: a
+				};
+				break;
+			}
+			case "0":
+			case "#":
+				for (a = s; ++o < e.length && "0#?.,E+-%".indexOf(s = e.charAt(o)) > -1;) a += s;
+				i[i.length] = {
+					t: "n",
+					v: a
+				};
+				break;
+			case "?":
+				for (a = s; e.charAt(++o) === s;) a += s;
+				i[i.length] = {
+					t: s,
+					v: a
+				}, c = s;
+				break;
+			case "*":
+				++o, (e.charAt(o) == " " || e.charAt(o) == "*") && ++o;
+				break;
+			case "(":
+			case ")":
+				i[i.length] = {
+					t: r === 1 ? "t" : s,
+					v: s
+				}, ++o;
+				break;
+			case "1":
+			case "2":
+			case "3":
+			case "4":
+			case "5":
+			case "6":
+			case "7":
+			case "8":
+			case "9":
+				for (a = s; o < e.length && "0123456789".indexOf(e.charAt(++o)) > -1;) a += e.charAt(o);
+				i[i.length] = {
+					t: "D",
+					v: a
+				};
+				break;
+			case " ":
+				i[i.length] = {
+					t: s,
+					v: s
+				}, ++o;
+				break;
+			case "$":
+				i[i.length] = {
+					t: "t",
+					v: "$"
+				}, ++o;
+				break;
+			default:
+				if (",$-+/():!^&'~{}<>=€acfijklopqrtuvwxzP".indexOf(s) == -1) throw Error("unrecognized character " + s + " in " + e);
+				i[i.length] = {
+					t: "t",
+					v: s
+				}, ++o;
 		}
-		t < 0 && (t = 391);
-	}
-	return U[t] = e, t;
+		var g = 0, _ = 0, v;
+		for (o = i.length - 1, c = "t"; o >= 0; --o) switch (i[o].t) {
+			case "h":
+			case "H":
+				i[o].t = f, c = "h", g < 1 && (g = 1);
+				break;
+			case "s": (v = i[o].v.match(/\.0+$/)) && (_ = Math.max(_, v[0].length - 1), g = 4), g < 3 && (g = 3);
+			case "d":
+			case "y":
+			case "e":
+				c = i[o].t;
+				break;
+			case "M":
+				c = i[o].t, g < 2 && (g = 2);
+				break;
+			case "m":
+				c === "s" && (i[o].t = "M", g < 2 && (g = 2));
+				break;
+			case "Z": g < 1 && i[o].v.match(/[Hh]/) && (g = 1), g < 2 && i[o].v.match(/[Mm]/) && (g = 2), g < 3 && i[o].v.match(/[Ss]/) && (g = 3);
+		}
+		var y;
+		switch (g) {
+			case 1:
+			case 2:
+			case 3:
+				l.u >= .5 && (l.u = 0, ++l.S), l.S >= 60 && (l.S = 0, ++l.M), l.M >= 60 && (l.M = 0, ++l.H), l.H >= 24 && (l.H = 0, ++l.D, y = ma(l.D), y.u = l.u, y.S = l.S, y.M = l.M, y.H = l.H, l = y);
+				break;
+			case 4:
+				switch (_) {
+					case 1:
+						l.u = Math.round(l.u * 10) / 10;
+						break;
+					case 2:
+						l.u = Math.round(l.u * 100) / 100;
+						break;
+					case 3: l.u = Math.round(l.u * 1e3) / 1e3;
+				}
+				l.u >= 1 && (l.u = 0, ++l.S), l.S >= 60 && (l.S = 0, ++l.M), l.M >= 60 && (l.M = 0, ++l.H), l.H >= 24 && (l.H = 0, ++l.D, y = ma(l.D), y.u = l.u, y.S = l.S, y.M = l.M, y.H = l.H, l = y);
+		}
+		var b = "", x;
+		for (o = 0; o < i.length; ++o) switch (i[o].t) {
+			case "X":
+				i[o].v = "", i[o].t = ";";
+				break;
+			case "d":
+			case "m":
+			case "y":
+			case "h":
+			case "H":
+			case "M":
+			case "s":
+			case "e":
+			case "b":
+			case "Z":
+				i[o].v = eo(i[o].t.charCodeAt(0), i[o].v, l, _), i[o].t = "t";
+				break;
+			case "n":
+			case "?":
+				for (x = o + 1; i[x] != null && ((s = i[x].t) === "?" || s === "D" || (s === " " || s === "t") && i[x + 1] != null && (i[x + 1].t === "?" || i[x + 1].t === "t" && i[x + 1].v === "/") || i[o].t === "(" && (s === " " || s === "n" || s === ")") || s === "t" && (i[x].v === "/" || i[x].v === " " && i[x + 1] != null && i[x + 1].t == "?"));) i[o].v += i[x].v, i[x] = {
+					v: "",
+					t: ";"
+				}, ++x;
+				b += i[o].v, o = x - 1;
+				break;
+			case "G": i[o].t = "t", i[o].v = _a(t, n);
+		}
+		var S = "", C, w;
+		if (b.length > 0) {
+			b.charCodeAt(0) == 40 ? (C = t < 0 && b.charCodeAt(0) === 45 ? -t : t, w = ho("n", b, C)) : (C = t < 0 && r > 1 ? -t : t, w = ho("n", b, C), C < 0 && i[0] && i[0].t == "t" && (w = w.substr(1), i[0].v = "-" + i[0].v)), x = w.length - 1;
+			var T = i.length;
+			for (o = 0; o < i.length; ++o) if (i[o] != null && i[o].t != "t" && i[o].v.indexOf(".") > -1) {
+				T = o;
+				break;
+			}
+			var E = i.length;
+			if (T === i.length && w.indexOf("E") === -1) {
+				for (o = i.length - 1; o >= 0; --o) i[o] != null && "n?".indexOf(i[o].t) != -1 && (x >= i[o].v.length - 1 ? (x -= i[o].v.length, i[o].v = w.substr(x + 1, i[o].v.length)) : x < 0 ? i[o].v = "" : (i[o].v = w.substr(0, x + 1), x = -1), i[o].t = "t", E = o);
+				x >= 0 && E < i.length && (i[E].v = w.substr(0, x + 1) + i[E].v);
+			} else if (T !== i.length && w.indexOf("E") === -1) {
+				for (x = w.indexOf(".") - 1, o = T; o >= 0; --o) if (i[o] != null && "n?".indexOf(i[o].t) != -1) {
+					for (u = i[o].v.indexOf(".") > -1 && o === T ? i[o].v.indexOf(".") - 1 : i[o].v.length - 1, S = i[o].v.substr(u + 1); u >= 0; --u) x >= 0 && (i[o].v.charAt(u) === "0" || i[o].v.charAt(u) === "#") && (S = w.charAt(x--) + S);
+					i[o].v = S, i[o].t = "t", E = o;
+				}
+				for (x >= 0 && E < i.length && (i[E].v = w.substr(0, x + 1) + i[E].v), x = w.indexOf(".") + 1, o = T; o < i.length; ++o) if (!(i[o] == null || "n?(".indexOf(i[o].t) == -1 && o !== T)) {
+					for (u = i[o].v.indexOf(".") > -1 && o === T ? i[o].v.indexOf(".") + 1 : 0, S = i[o].v.substr(0, u); u < i[o].v.length; ++u) x < w.length && (S += w.charAt(x++));
+					i[o].v = S, i[o].t = "t", E = o;
+				}
+			}
+		}
+		for (o = 0; o < i.length; ++o) i[o] != null && "n?".indexOf(i[o].t) > -1 && (C = r > 1 && t < 0 && o > 0 && i[o - 1].v === "-" ? -t : t, i[o].v = ho(i[o].t, i[o].v, C), i[o].t = "t");
+		var D = "";
+		for (o = 0; o !== i.length; ++o) i[o] != null && (D += i[o].v);
+		return D;
+	}(i[1], t, n, i[0]);
 }
-function _a() {
-	U = ui();
+function rs() {
+	U = function(e) {
+		return e ||= {}, e[0] = "General", e[1] = "0", e[2] = "0.00", e[3] = "#,##0", e[4] = "#,##0.00", e[9] = "0%", e[10] = "0.00%", e[11] = "0.00E+00", e[12] = "# ?/?", e[13] = "# ??/??", e[14] = "m/d/yy", e[15] = "d-mmm-yy", e[16] = "d-mmm", e[17] = "mmm-yy", e[18] = "h:mm AM/PM", e[19] = "h:mm:ss AM/PM", e[20] = "h:mm", e[21] = "h:mm:ss", e[22] = "m/d/yy h:mm", e[37] = "#,##0 ;(#,##0)", e[38] = "#,##0 ;[Red](#,##0)", e[39] = "#,##0.00;(#,##0.00)", e[40] = "#,##0.00;[Red](#,##0.00)", e[45] = "mm:ss", e[46] = "[h]:mm:ss", e[47] = "mmss.0", e[48] = "##0.0E+0", e[49] = "@", e[56] = "\"上午/下午 \"hh\"時\"mm\"分\"ss\"秒 \"", e;
+	}();
 }
-var va = {
+var is = {
 	5: "\"$\"#,##0_);\\(\"$\"#,##0\\)",
 	6: "\"$\"#,##0_);[Red]\\(\"$\"#,##0\\)",
 	7: "\"$\"#,##0.00_);\\(\"$\"#,##0.00\\)",
@@ -4340,37 +4275,22 @@ var va = {
 	79: "mm:ss",
 	80: "[h]:mm:ss",
 	81: "mmss.0"
-}, ya = /[dD]+|[mM]+|[yYeE]+|[Hh]+|[Ss]+/g;
-function ba(e, t, n) {
-	var r = -1, i = -1, a = -1, o = -1, s = -1, c = -1;
-	(t.match(ya) || []).forEach(function(e, t) {
-		var l = parseInt(n[t + 1], 10);
-		switch (e.toLowerCase().charAt(0)) {
-			case "y":
-				r = l;
+}, as = /[dD]+|[mM]+|[yYeE]+|[Hh]+|[Ss]+/g, os = { "d.m": "d\\.m" };
+function ss(e, t) {
+	return function(e, t) {
+		if (typeof t != "number") {
+			t = +t || -1;
+			for (var n = 0; n < 392; ++n) if (U[n] == null) t < 0 && (t = n);
+			else if (U[n] == e) {
+				t = n;
 				break;
-			case "d":
-				a = l;
-				break;
-			case "h":
-				o = l;
-				break;
-			case "s":
-				c = l;
-				break;
-			case "m": o >= 0 ? s = l : i = l;
+			}
+			t < 0 && (t = 391);
 		}
-	}), ya.lastIndex = 0, c >= 0 && s == -1 && i >= 0 && (s = i, i = -1);
-	var l = ("" + (r >= 0 ? r : (/* @__PURE__ */ new Date()).getFullYear())).slice(-4) + "-" + ("00" + (i >= 1 ? i : 1)).slice(-2) + "-" + ("00" + (a >= 1 ? a : 1)).slice(-2);
-	l.length == 7 && (l = "0" + l), l.length == 8 && (l = "20" + l);
-	var u = ("00" + (o >= 0 ? o : 0)).slice(-2) + ":" + ("00" + (s >= 0 ? s : 0)).slice(-2) + ":" + ("00" + (c >= 0 ? c : 0)).slice(-2);
-	return o == -1 && s == -1 && c == -1 ? l : r == -1 && i == -1 && a == -1 ? u : l + "T" + u;
+		return U[t] = e, t;
+	}(os[e] || e, t);
 }
-var xa = { "d.m": "d\\.m" };
-function Sa(e, t) {
-	return ga(xa[e] || e, t);
-}
-var Ca = /*#__PURE__*/ (function() {
+var cs = /*#__PURE__*/ (function() {
 	var e = {};
 	e.version = "1.2.0";
 	var t = function() {
@@ -4423,17 +4343,7 @@ var Ca = /*#__PURE__*/ (function() {
 		r = r << 4 | t.getMonth() + 1, r = r << 5 | t.getDate(), e.write_shift(2, r);
 	}
 	function a(e) {
-		var t = e.read_shift(2) & 65535, n = e.read_shift(2) & 65535, r = /* @__PURE__ */ new Date(), i = n & 31;
-		n >>>= 5;
-		var a = n & 15;
-		n >>>= 4, r.setMilliseconds(0), r.setFullYear(n + 1980), r.setMonth(a - 1), r.setDate(i);
-		var o = t & 31;
-		t >>>= 5;
-		var s = t & 63;
-		return t >>>= 6, r.setHours(t), r.setMinutes(s), r.setSeconds(o << 1), r;
-	}
-	function o(e) {
-		iu(e, 0);
+		dp(e, 0);
 		for (var t = {}, n = 0; e.l <= e.length - 4;) {
 			var r = e.read_shift(2), i = e.read_shift(2), a = e.l + i, o = {};
 			switch (r) {
@@ -4448,99 +4358,148 @@ var Ca = /*#__PURE__*/ (function() {
 		}
 		return t;
 	}
-	var s;
-	function c() {
-		return s ||= wa;
+	var o;
+	function s() {
+		return o ||= ls;
 	}
-	function l(e, t) {
-		if (e[0] == 80 && e[1] == 75) return Ee(e, t);
-		if ((e[0] | 32) == 109 && (e[1] | 32) == 105) return ct(e, t);
+	function c(e, t) {
+		if (e[0] == 80 && e[1] == 75) return et(e, t);
+		if ((e[0] | 32) == 109 && (e[1] | 32) == 105) return function(e, t) {
+			if (C(e.slice(0, 13)).toLowerCase() != "mime-version:") throw Error("Unsupported MAD header");
+			var n = t && t.root || "", r = (H && Buffer.isBuffer(e) ? e.toString("binary") : C(e)).split("\r\n"), i = 0, a = "";
+			for (i = 0; i < r.length; ++i) if (a = r[i], /^Content-Location:/i.test(a) && (a = a.slice(a.indexOf("file")), n ||= a.slice(0, a.lastIndexOf("/") + 1), a.slice(0, n.length) != n)) for (; n.length > 0 && (n = n.slice(0, n.length - 1), n = n.slice(0, n.lastIndexOf("/") + 1), a.slice(0, n.length) != n););
+			var o = (r[1] || "").match(/boundary="(.*?)"/);
+			if (!o) throw Error("MAD cannot find boundary");
+			var s = "--" + (o[1] || ""), c = {
+				FileIndex: [],
+				FullPaths: []
+			};
+			m(c);
+			var l, u = 0;
+			for (i = 0; i < r.length; ++i) {
+				var d = r[i];
+				(d === s || d === s + "--") && (u++ && st(c, r.slice(l, i), n), l = i);
+			}
+			return c;
+		}(e, t);
 		if (e.length < 512) throw Error("CFB file size " + e.length + " < 512");
-		var n = 3, r = 512, i = 0, a = 0, o = 0, s = 0, c = 0, l = [], p = e.slice(0, 512);
-		iu(p, 0);
-		var h = u(p);
-		switch (n = h[0]) {
+		var n = 3, r = 512, i = 0, a = 0, o = 0, s = 0, c = 0, p = [], h = e.slice(0, 512);
+		dp(h, 0);
+		var g = function(e) {
+			if (e[e.l] == 80 && e[e.l + 1] == 75) return [0, 0];
+			e.chk(y, "Header Signature: "), e.l += 16;
+			var t = e.read_shift(2, "u");
+			return [e.read_shift(2, "u"), t];
+		}(h);
+		switch (n = g[0]) {
 			case 3:
 				r = 512;
 				break;
 			case 4:
 				r = 4096;
 				break;
-			case 0: if (h[1] == 0) return Ee(e, t);
+			case 0: if (g[1] == 0) return et(e, t);
 			default: throw Error("Major Version: Expected 3 or 4 saw " + n);
 		}
-		r !== 512 && (p = e.slice(0, r), iu(p, 28));
-		var v = e.slice(0, r);
-		d(p, n);
-		var y = p.read_shift(4, "i");
-		if (n === 3 && y !== 0) throw Error("# Directory Sectors: Expected 0 saw " + y);
-		p.l += 4, o = p.read_shift(4, "i"), p.l += 4, p.chk("00100000", "Mini Stream Cutoff Size: "), s = p.read_shift(4, "i"), i = p.read_shift(4, "i"), c = p.read_shift(4, "i"), a = p.read_shift(4, "i");
-		for (var b = -1, x = 0; x < 109 && !((b = p.read_shift(4, "i")) < 0); ++x) l[x] = b;
-		var S = function(e, t) {
+		r !== 512 && (h = e.slice(0, r), dp(h, 28));
+		var _ = e.slice(0, r);
+		(function(e, t) {
+			var n = 9;
+			switch (e.l += 2, n = e.read_shift(2)) {
+				case 9:
+					if (t != 3) throw Error("Sector Shift: Expected 9 saw " + n);
+					break;
+				case 12:
+					if (t != 4) throw Error("Sector Shift: Expected 12 saw " + n);
+					break;
+				default: throw Error("Sector Shift: Expected 9 or 12 saw " + n);
+			}
+			e.chk("0600", "Mini Sector Shift: "), e.chk("000000000000", "Reserved: ");
+		})(h, n);
+		var b = h.read_shift(4, "i");
+		if (n === 3 && b !== 0) throw Error("# Directory Sectors: Expected 0 saw " + b);
+		h.l += 4, o = h.read_shift(4, "i"), h.l += 4, h.chk("00100000", "Mini Stream Cutoff Size: "), s = h.read_shift(4, "i"), i = h.read_shift(4, "i"), c = h.read_shift(4, "i"), a = h.read_shift(4, "i");
+		for (var x = -1, S = 0; S < 109 && !((x = h.read_shift(4, "i")) < 0); ++S) p[S] = x;
+		var w = function(e, t) {
 			for (var n = Math.ceil(e.length / t) - 1, r = [], i = 1; i < n; ++i) r[i - 1] = e.slice(i * t, (i + 1) * t);
 			return r[n - 1] = e.slice(n * t), r;
 		}(e, r);
-		m(c, a, S, r, l);
-		var C = g(S, o, l, r);
-		o < C.length && (C[o].name = "!Directory"), i > 0 && s !== T && (C[s].name = "!MiniFAT"), C[l[0]].name = "!FAT", C.fat_addrs = l, C.ssz = r;
-		var w = {}, E = [], D = [], O = [];
-		_(o, C, S, E, i, w, D, s), f(D, O, E), E.shift();
-		var k = {
-			FileIndex: D,
-			FullPaths: O
+		u(c, a, w, r, p);
+		var T = function(e, t, n, r) {
+			var i = e.length, a = [], o = [], s = [], c = [], l = r - 1, u = 0, d = 0, f = 0, p = 0;
+			for (u = 0; u < i; ++u) if (s = [], (f = u + t) >= i && (f -= i), !o[f]) {
+				c = [];
+				var m = [];
+				for (d = f; d >= 0;) {
+					m[d] = !0, o[d] = !0, s[s.length] = d, c.push(e[d]);
+					var h = n[Math.floor(d * 4 / r)];
+					if (p = d * 4 & l, r < 4 + p) throw Error("FAT boundary crossed: " + d + " 4 " + r);
+					if (!e[h] || (d = rp(e[h], p), m[d])) break;
+				}
+				a[f] = {
+					nodes: s,
+					data: md([c])
+				};
+			}
+			return a;
+		}(w, o, p, r);
+		o < T.length && (T[o].name = "!Directory"), i > 0 && s !== v && (T[s].name = "!MiniFAT"), T[p[0]].name = "!FAT", T.fat_addrs = p, T.ssz = r;
+		var E = {}, D = [], O = [], k = [];
+		(function(e, t, n, r, i, a, o, s) {
+			for (var c = 0, u = r.length ? 2 : 0, p = t[e].data, m = 0, h = 0, g; m < p.length; m += 128) {
+				var _ = p.slice(m, m + 128);
+				dp(_, 64), h = _.read_shift(2), g = gd(_, 0, h - u), r.push(g);
+				var y = {
+					name: g,
+					type: _.read_shift(1),
+					color: _.read_shift(1),
+					L: _.read_shift(4, "i"),
+					R: _.read_shift(4, "i"),
+					C: _.read_shift(4, "i"),
+					clsid: _.read_shift(16),
+					state: _.read_shift(4, "i"),
+					start: 0,
+					size: 0
+				};
+				_.read_shift(2) + _.read_shift(2) + _.read_shift(2) + _.read_shift(2) !== 0 && (y.ct = f(_, _.l - 8)), _.read_shift(2) + _.read_shift(2) + _.read_shift(2) + _.read_shift(2) !== 0 && (y.mt = f(_, _.l - 8)), y.start = _.read_shift(4, "i"), y.size = _.read_shift(4, "i"), y.size < 0 && y.start < 0 && (y.size = y.type = 0, y.start = v, y.name = ""), y.type === 5 ? (c = y.start, i > 0 && c !== v && (t[c].name = "!StreamData")) : y.size >= 4096 ? (y.storage = "fat", t[y.start] === void 0 && (t[y.start] = d(n, y.start, t.fat_addrs, t.ssz)), t[y.start].name = y.name, y.content = t[y.start].data.slice(0, y.size)) : (y.storage = "minifat", y.size < 0 ? y.size = 0 : c !== v && y.start !== v && t[c] && (y.content = l(y, t[c].data, (t[s] || {}).data))), y.content && dp(y.content, 0), a[g] = y, o.push(y);
+			}
+		})(o, T, w, D, i, E, O, s), function(e, t, n) {
+			for (var r = 0, i = 0, a = 0, o = 0, s = 0, c = n.length, l = [], u = []; r < c; ++r) l[r] = u[r] = r, t[r] = n[r];
+			for (; s < u.length; ++s) r = u[s], i = e[r].L, a = e[r].R, o = e[r].C, l[r] === r && (i !== -1 && l[i] !== i && (l[r] = l[i]), a !== -1 && l[a] !== a && (l[r] = l[a])), o !== -1 && (l[o] = r), i !== -1 && r != l[r] && (l[i] = l[r], u.lastIndexOf(i) < s && u.push(i)), a !== -1 && r != l[r] && (l[a] = l[r], u.lastIndexOf(a) < s && u.push(a));
+			for (r = 1; r < c; ++r) l[r] === r && (a !== -1 && l[a] !== a ? l[r] = l[a] : i !== -1 && l[i] !== i && (l[r] = l[i]));
+			for (r = 1; r < c; ++r) if (e[r].type !== 0) {
+				if ((s = r) != l[s]) do
+					s = l[s], t[r] = t[s] + "/" + t[r];
+				while (s !== 0 && l[s] !== -1 && s != l[s]);
+				l[r] = -1;
+			}
+			for (t[0] += "/", r = 1; r < c; ++r) e[r].type !== 2 && (t[r] += "/");
+		}(O, k, D), D.shift();
+		var A = {
+			FileIndex: O,
+			FullPaths: k
 		};
-		return t && t.raw && (k.raw = {
-			header: v,
-			sectors: S
-		}), k;
+		return t && t.raw && (A.raw = {
+			header: _,
+			sectors: w
+		}), A;
 	}
-	function u(e) {
-		if (e[e.l] == 80 && e[e.l + 1] == 75) return [0, 0];
-		e.chk(E, "Header Signature: "), e.l += 16;
-		var t = e.read_shift(2, "u");
-		return [e.read_shift(2, "u"), t];
+	function l(e, t, n) {
+		for (var r = e.start, i = e.size, a = [], o = r; n && i > 0 && o >= 0;) a.push(t.slice(o * _, o * _ + _)), i -= _, o = rp(n, o * 4);
+		return a.length === 0 ? pp(0) : _i(a).slice(0, e.size);
 	}
-	function d(e, t) {
-		var n = 9;
-		switch (e.l += 2, n = e.read_shift(2)) {
-			case 9:
-				if (t != 3) throw Error("Sector Shift: Expected 9 saw " + n);
-				break;
-			case 12:
-				if (t != 4) throw Error("Sector Shift: Expected 12 saw " + n);
-				break;
-			default: throw Error("Sector Shift: Expected 9 or 12 saw " + n);
-		}
-		e.chk("0600", "Mini Sector Shift: "), e.chk("000000000000", "Reserved: ");
-	}
-	function f(e, t, n) {
-		for (var r = 0, i = 0, a = 0, o = 0, s = 0, c = n.length, l = [], u = []; r < c; ++r) l[r] = u[r] = r, t[r] = n[r];
-		for (; s < u.length; ++s) r = u[s], i = e[r].L, a = e[r].R, o = e[r].C, l[r] === r && (i !== -1 && l[i] !== i && (l[r] = l[i]), a !== -1 && l[a] !== a && (l[r] = l[a])), o !== -1 && (l[o] = r), i !== -1 && r != l[r] && (l[i] = l[r], u.lastIndexOf(i) < s && u.push(i)), a !== -1 && r != l[r] && (l[a] = l[r], u.lastIndexOf(a) < s && u.push(a));
-		for (r = 1; r < c; ++r) l[r] === r && (a !== -1 && l[a] !== a ? l[r] = l[a] : i !== -1 && l[i] !== i && (l[r] = l[i]));
-		for (r = 1; r < c; ++r) if (e[r].type !== 0) {
-			if ((s = r) != l[s]) do
-				s = l[s], t[r] = t[s] + "/" + t[r];
-			while (s !== 0 && l[s] !== -1 && s != l[s]);
-			l[r] = -1;
-		}
-		for (t[0] += "/", r = 1; r < c; ++r) e[r].type !== 2 && (t[r] += "/");
-	}
-	function p(e, t, n) {
-		for (var r = e.start, i = e.size, a = [], o = r; n && i > 0 && o >= 0;) a.push(t.slice(o * w, o * w + w)), i -= w, o = Cl(n, o * 4);
-		return a.length === 0 ? ou(0) : wr(a).slice(0, e.size);
-	}
-	function m(e, t, n, r, i) {
-		var a = T;
-		if (e === T) {
+	function u(e, t, n, r, i) {
+		var a = v;
+		if (e === v) {
 			if (t !== 0) throw Error("DIFAT chain shorter than expected");
 		} else if (e !== -1) {
 			var o = n[e], s = (r >>> 2) - 1;
 			if (!o) return;
-			for (var c = 0; c < s && (a = Cl(o, c * 4)) !== T; ++c) i.push(a);
-			t >= 1 && m(Cl(o, r - 4), t - 1, n, r, i);
+			for (var c = 0; c < s && (a = rp(o, c * 4)) !== v; ++c) i.push(a);
+			t >= 1 && u(rp(o, r - 4), t - 1, n, r, i);
 		}
 	}
-	function h(e, t, n, r, i) {
+	function d(e, t, n, r, i) {
 		var a = [], o = [];
 		i ||= [];
 		var s = r - 1, c = 0, l = 0;
@@ -4549,81 +4508,43 @@ var Ca = /*#__PURE__*/ (function() {
 			var u = n[Math.floor(c * 4 / r)];
 			if (l = c * 4 & s, r < 4 + l) throw Error("FAT boundary crossed: " + c + " 4 " + r);
 			if (!e[u]) break;
-			c = Cl(e[u], l);
+			c = rp(e[u], l);
 		}
 		return {
 			nodes: a,
-			data: Ec([o])
+			data: md([o])
 		};
 	}
-	function g(e, t, n, r) {
-		var i = e.length, a = [], o = [], s = [], c = [], l = r - 1, u = 0, d = 0, f = 0, p = 0;
-		for (u = 0; u < i; ++u) if (s = [], (f = u + t) >= i && (f -= i), !o[f]) {
-			c = [];
-			var m = [];
-			for (d = f; d >= 0;) {
-				m[d] = !0, o[d] = !0, s[s.length] = d, c.push(e[d]);
-				var h = n[Math.floor(d * 4 / r)];
-				if (p = d * 4 & l, r < 4 + p) throw Error("FAT boundary crossed: " + d + " 4 " + r);
-				if (!e[h] || (d = Cl(e[h], p), m[d])) break;
-			}
-			a[f] = {
-				nodes: s,
-				data: Ec([c])
-			};
-		}
-		return a;
+	function f(e, t) {
+		return /* @__PURE__ */ new Date((np(e, t + 4) / 1e7 * 2 ** 32 + np(e, t) / 1e7 - 0x2b6109100) * 1e3);
 	}
-	function _(e, t, n, r, i, a, o, s) {
-		for (var c = 0, l = r.length ? 2 : 0, u = t[e].data, d = 0, f = 0, m; d < u.length; d += 128) {
-			var g = u.slice(d, d + 128);
-			iu(g, 64), f = g.read_shift(2), m = tl(g, 0, f - l), r.push(m);
-			var _ = {
-				name: m,
-				type: g.read_shift(1),
-				color: g.read_shift(1),
-				L: g.read_shift(4, "i"),
-				R: g.read_shift(4, "i"),
-				C: g.read_shift(4, "i"),
-				clsid: g.read_shift(16),
-				state: g.read_shift(4, "i"),
-				start: 0,
-				size: 0
-			};
-			g.read_shift(2) + g.read_shift(2) + g.read_shift(2) + g.read_shift(2) !== 0 && (_.ct = v(g, g.l - 8)), g.read_shift(2) + g.read_shift(2) + g.read_shift(2) + g.read_shift(2) !== 0 && (_.mt = v(g, g.l - 8)), _.start = g.read_shift(4, "i"), _.size = g.read_shift(4, "i"), _.size < 0 && _.start < 0 && (_.size = _.type = 0, _.start = T, _.name = ""), _.type === 5 ? (c = _.start, i > 0 && c !== T && (t[c].name = "!StreamData")) : _.size >= 4096 ? (_.storage = "fat", t[_.start] === void 0 && (t[_.start] = h(n, _.start, t.fat_addrs, t.ssz)), t[_.start].name = _.name, _.content = t[_.start].data.slice(0, _.size)) : (_.storage = "minifat", _.size < 0 ? _.size = 0 : c !== T && _.start !== T && t[c] && (_.content = p(_, t[c].data, (t[s] || {}).data))), _.content && iu(_.content, 0), a[m] = _, o.push(_);
-		}
+	function p(e, t) {
+		return s(), c(o.readFileSync(e), t);
 	}
-	function v(e, t) {
-		return /* @__PURE__ */ new Date((Sl(e, t + 4) / 1e7 * 2 ** 32 + Sl(e, t) / 1e7 - 0x2b6109100) * 1e3);
-	}
-	function y(e, t) {
-		return c(), l(s.readFileSync(e), t);
-	}
-	function b(e, t) {
+	function m(e, t) {
 		var n = t || {}, r = n.root || "Root Entry";
 		if (e.FullPaths ||= [], e.FileIndex ||= [], e.FullPaths.length !== e.FileIndex.length) throw Error("inconsistent CFB structure");
 		e.FullPaths.length === 0 && (e.FullPaths[0] = r + "/", e.FileIndex[0] = {
 			name: r,
 			type: 5
-		}), n.CLSID && (e.FileIndex[0].clsid = n.CLSID), x(e);
+		}), n.CLSID && (e.FileIndex[0].clsid = n.CLSID), function(e) {
+			var t = "\u0001Sh33tJ5";
+			if (!W.find(e, "/" + t)) {
+				var n = pp(4);
+				n[0] = 55, n[1] = n[3] = 50, n[2] = 54, e.FileIndex.push({
+					name: t,
+					type: 2,
+					content: n,
+					size: 4,
+					L: 69,
+					R: 69,
+					C: 69
+				}), e.FullPaths.push(e.FullPaths[0] + t), h(e);
+			}
+		}(e);
 	}
-	function x(e) {
-		var t = "\u0001Sh33tJ5";
-		if (!W.find(e, "/" + t)) {
-			var n = ou(4);
-			n[0] = 55, n[1] = n[3] = 50, n[2] = 54, e.FileIndex.push({
-				name: t,
-				type: 2,
-				content: n,
-				size: 4,
-				L: 69,
-				R: 69,
-				C: 69
-			}), e.FullPaths.push(e.FullPaths[0] + t), S(e);
-		}
-	}
-	function S(e, i) {
-		b(e);
+	function h(e, i) {
+		m(e);
 		for (var a = !1, o = !1, s = e.FullPaths.length - 1; s >= 0; --s) {
 			var c = e.FileIndex[s];
 			switch (c.type) {
@@ -4639,7 +4560,7 @@ var Ca = /*#__PURE__*/ (function() {
 			}
 		}
 		if (a || i) {
-			var l = new Date(1987, 1, 19), u = 0, d = Object.create ? Object.create(null) : {}, f = [];
+			var l = /* @__PURE__ */ new Date(1987, 1, 19), u = 0, d = Object.create ? Object.create(null) : {}, f = [];
 			for (s = 0; s < e.FullPaths.length; ++s) d[e.FullPaths[s]] = !0, e.FileIndex[s].type !== 0 && f.push([e.FullPaths[s], e.FileIndex[s]]);
 			for (s = 0; s < f.length; ++s) {
 				var p = n(f[s][0]);
@@ -4648,7 +4569,7 @@ var Ca = /*#__PURE__*/ (function() {
 					f.push([p, {
 						name: r(p).replace("/", ""),
 						type: 1,
-						clsid: O,
+						clsid: x,
 						ct: l,
 						mt: l,
 						content: null
@@ -4659,20 +4580,54 @@ var Ca = /*#__PURE__*/ (function() {
 				return t(e[0], n[0]);
 			}), e.FullPaths = [], e.FileIndex = [], s = 0; s < f.length; ++s) e.FullPaths[s] = f[s][0], e.FileIndex[s] = f[s][1];
 			for (s = 0; s < f.length; ++s) {
-				var m = e.FileIndex[s], h = e.FullPaths[s];
-				if (m.name = r(h).replace("/", ""), m.L = m.R = m.C = -(m.color = 1), m.size = m.content ? m.content.length : 0, m.start = 0, m.clsid = m.clsid || O, s === 0) m.C = f.length > 1 ? 1 : -1, m.size = 0, m.type = 5;
-				else if (h.slice(-1) == "/") {
-					for (u = s + 1; u < f.length && n(e.FullPaths[u]) != h; ++u);
-					for (m.C = u >= f.length ? -1 : u, u = s + 1; u < f.length && n(e.FullPaths[u]) != n(h); ++u);
-					m.R = u >= f.length ? -1 : u, m.type = 1;
-				} else n(e.FullPaths[s + 1] || "") == n(h) && (m.R = s + 1), m.type = 2;
+				var h = e.FileIndex[s], g = e.FullPaths[s];
+				if (h.name = r(g).replace("/", ""), h.L = h.R = h.C = -(h.color = 1), h.size = h.content ? h.content.length : 0, h.start = 0, h.clsid = h.clsid || x, s === 0) h.C = f.length > 1 ? 1 : -1, h.size = 0, h.type = 5;
+				else if (g.slice(-1) == "/") {
+					for (u = s + 1; u < f.length && n(e.FullPaths[u]) != g; ++u);
+					for (h.C = u >= f.length ? -1 : u, u = s + 1; u < f.length && n(e.FullPaths[u]) != n(g); ++u);
+					h.R = u >= f.length ? -1 : u, h.type = 1;
+				} else n(e.FullPaths[s + 1] || "") == n(g) && (h.R = s + 1), h.type = 2;
 			}
 		}
 	}
-	function C(e, t) {
+	function g(e, t) {
 		var n = t || {};
-		if (n.fileType == "mad") return lt(e, n);
-		if (S(e), n.fileType === "zip") return tt(e, n);
+		if (n.fileType == "mad") return function(e, t) {
+			var n = t || {}, r = n.boundary || "SheetJS";
+			r = "------=" + r;
+			for (var i = [
+				"MIME-Version: 1.0",
+				"Content-Type: multipart/related; boundary=\"" + r.slice(2) + "\"",
+				"",
+				"",
+				""
+			], a = e.FullPaths[0], o = a, s = e.FileIndex[0], c = 1; c < e.FullPaths.length; ++c) if (o = e.FullPaths[c].slice(a.length), (s = e.FileIndex[c]).size && s.content && o != "\u0001Sh33tJ5") {
+				o = o.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7E-\xFF]/g, function(e) {
+					return "_x" + e.charCodeAt(0).toString(16) + "_";
+				}).replace(/[\u0080-\uFFFF]/g, function(e) {
+					return "_u" + e.charCodeAt(0).toString(16) + "_";
+				});
+				for (var l = s.content, u = H && Buffer.isBuffer(l) ? l.toString("binary") : C(l), d = 0, f = Math.min(1024, u.length), p = 0, m = 0; m <= f; ++m) (p = u.charCodeAt(m)) >= 32 && p < 128 && ++d;
+				var h = d >= f * 4 / 5;
+				i.push(r), i.push("Content-Location: " + (n.root || "file:///C:/SheetJS/") + o), i.push("Content-Transfer-Encoding: " + (h ? "quoted-printable" : "base64")), i.push("Content-Type: " + rt(s, o)), i.push(""), i.push(h ? at(u) : it(u));
+			}
+			return i.push(r + "--\r\n"), i.join("\r\n");
+		}(e, n);
+		if (h(e), n.fileType === "zip") return function(e, t) {
+			var n = t || {}, r = [], a = [], o = pp(1), s = n.compression ? 8 : 0, c = 0, l = 0, u = 0, d = 0, f = e.FullPaths[0], p = f, m = e.FileIndex[0], h = [], g = 0;
+			for (c = 1; c < e.FullPaths.length; ++c) if (p = e.FullPaths[c].slice(f.length), !(!(m = e.FileIndex[c]).size || !m.content || Array.isArray(m.content) && m.content.length == 0 || p == "\u0001Sh33tJ5")) {
+				var _ = u, v = pp(p.length);
+				for (l = 0; l < p.length; ++l) v.write_shift(1, p.charCodeAt(l) & 127);
+				v = v.slice(0, v.l), h[d] = typeof m.content == "string" ? cs.bstr(m.content, 0) : cs.buf(m.content, 0);
+				var y = typeof m.content == "string" ? mi(m.content) : m.content;
+				s == 8 && (y = E(y)), (o = pp(30)).write_shift(4, 67324752), o.write_shift(2, 20), o.write_shift(2, 0), o.write_shift(2, s), m.mt ? i(o, m.mt) : o.write_shift(4, 0), o.write_shift(-4, h[d]), o.write_shift(4, y.length), o.write_shift(4, m.content.length), o.write_shift(2, v.length), o.write_shift(2, 0), u += o.length, r.push(o), u += v.length, r.push(v), u += y.length, r.push(y), (o = pp(46)).write_shift(4, 33639248), o.write_shift(2, 0), o.write_shift(2, 20), o.write_shift(2, 0), o.write_shift(2, s), o.write_shift(4, 0), o.write_shift(-4, h[d]), o.write_shift(4, y.length), o.write_shift(4, m.content.length), o.write_shift(2, v.length), o.write_shift(2, 0), o.write_shift(2, 0), o.write_shift(2, 0), o.write_shift(2, 0), o.write_shift(4, 0), o.write_shift(4, _), g += o.l, a.push(o), g += v.length, a.push(v), ++d;
+			}
+			return (o = pp(22)).write_shift(4, 0x6054b50), o.write_shift(2, 0), o.write_shift(2, 0), o.write_shift(2, d), o.write_shift(2, d), o.write_shift(4, g), o.write_shift(4, u), o.write_shift(2, 0), _i([
+				_i(r),
+				_i(a),
+				o
+			]);
+		}(e, n);
 		var r = (function(e) {
 			for (var t = 0, n = 0, r = 0; r < e.FileIndex.length; ++r) {
 				var i = e.FileIndex[r];
@@ -4693,59 +4648,59 @@ var Ca = /*#__PURE__*/ (function() {
 				0
 			];
 			return e.FileIndex[0].size = t << 6, f[7] = (e.FileIndex[0].start = f[0] + f[1] + f[2] + f[3] + f[4] + f[5]) + (f[6] + 7 >> 3), f;
-		})(e), i = ou(r[7] << 9), a = 0, o = 0;
-		for (a = 0; a < 8; ++a) i.write_shift(1, D[a]);
-		for (a = 0; a < 8; ++a) i.write_shift(2, 0);
-		for (i.write_shift(2, 62), i.write_shift(2, 3), i.write_shift(2, 65534), i.write_shift(2, 9), i.write_shift(2, 6), a = 0; a < 3; ++a) i.write_shift(2, 0);
-		for (i.write_shift(4, 0), i.write_shift(4, r[2]), i.write_shift(4, r[0] + r[1] + r[2] + r[3] - 1), i.write_shift(4, 0), i.write_shift(4, 4096), i.write_shift(4, r[3] ? r[0] + r[1] + r[2] - 1 : T), i.write_shift(4, r[3]), i.write_shift(-4, r[1] ? r[0] - 1 : T), i.write_shift(4, r[1]), a = 0; a < 109; ++a) i.write_shift(-4, a < r[2] ? r[1] + a : -1);
-		if (r[1]) for (o = 0; o < r[1]; ++o) {
-			for (; a < 236 + o * 127; ++a) i.write_shift(-4, a < r[2] ? r[1] + a : -1);
-			i.write_shift(-4, o === r[1] - 1 ? T : o + 1);
+		})(e), a = pp(r[7] << 9), o = 0, s = 0;
+		for (o = 0; o < 8; ++o) a.write_shift(1, b[o]);
+		for (o = 0; o < 8; ++o) a.write_shift(2, 0);
+		for (a.write_shift(2, 62), a.write_shift(2, 3), a.write_shift(2, 65534), a.write_shift(2, 9), a.write_shift(2, 6), o = 0; o < 3; ++o) a.write_shift(2, 0);
+		for (a.write_shift(4, 0), a.write_shift(4, r[2]), a.write_shift(4, r[0] + r[1] + r[2] + r[3] - 1), a.write_shift(4, 0), a.write_shift(4, 4096), a.write_shift(4, r[3] ? r[0] + r[1] + r[2] - 1 : v), a.write_shift(4, r[3]), a.write_shift(-4, r[1] ? r[0] - 1 : v), a.write_shift(4, r[1]), o = 0; o < 109; ++o) a.write_shift(-4, o < r[2] ? r[1] + o : -1);
+		if (r[1]) for (s = 0; s < r[1]; ++s) {
+			for (; o < 236 + s * 127; ++o) a.write_shift(-4, o < r[2] ? r[1] + o : -1);
+			a.write_shift(-4, s === r[1] - 1 ? v : s + 1);
 		}
-		var s = function(e) {
-			for (o += e; a < o - 1; ++a) i.write_shift(-4, a + 1);
-			e && (++a, i.write_shift(-4, T));
+		var c = function(e) {
+			for (s += e; o < s - 1; ++o) a.write_shift(-4, o + 1);
+			e && (++o, a.write_shift(-4, v));
 		};
-		for (o = a = 0, o += r[1]; a < o; ++a) i.write_shift(-4, k.DIFSECT);
-		for (o += r[2]; a < o; ++a) i.write_shift(-4, k.FATSECT);
-		s(r[3]), s(r[4]);
-		for (var c = 0, l = 0, u = e.FileIndex[0]; c < e.FileIndex.length; ++c) (u = e.FileIndex[c]).content && ((l = u.content.length) < 4096 || (u.start = o, s(l + 511 >> 9)));
-		for (s(r[6] + 7 >> 3); i.l & 511;) i.write_shift(-4, k.ENDOFCHAIN);
-		for (c = o = a = 0; c < e.FileIndex.length; ++c) (u = e.FileIndex[c]).content && (!(l = u.content.length) || l >= 4096 || (u.start = o, s(l + 63 >> 6)));
-		for (; i.l & 511;) i.write_shift(-4, k.ENDOFCHAIN);
-		for (a = 0; a < r[4] << 2; ++a) {
-			var d = e.FullPaths[a];
-			if (!d || d.length === 0) {
-				for (c = 0; c < 17; ++c) i.write_shift(4, 0);
-				for (c = 0; c < 3; ++c) i.write_shift(4, -1);
-				for (c = 0; c < 12; ++c) i.write_shift(4, 0);
+		for (s = o = 0, s += r[1]; o < s; ++o) a.write_shift(-4, S.DIFSECT);
+		for (s += r[2]; o < s; ++o) a.write_shift(-4, S.FATSECT);
+		c(r[3]), c(r[4]);
+		for (var l = 0, u = 0, d = e.FileIndex[0]; l < e.FileIndex.length; ++l) (d = e.FileIndex[l]).content && ((u = d.content.length) < 4096 || (d.start = s, c(u + 511 >> 9)));
+		for (c(r[6] + 7 >> 3); a.l & 511;) a.write_shift(-4, S.ENDOFCHAIN);
+		for (l = s = o = 0; l < e.FileIndex.length; ++l) (d = e.FileIndex[l]).content && (!(u = d.content.length) || u >= 4096 || (d.start = s, c(u + 63 >> 6)));
+		for (; a.l & 511;) a.write_shift(-4, S.ENDOFCHAIN);
+		for (o = 0; o < r[4] << 2; ++o) {
+			var f = e.FullPaths[o];
+			if (!f || f.length === 0) {
+				for (l = 0; l < 17; ++l) a.write_shift(4, 0);
+				for (l = 0; l < 3; ++l) a.write_shift(4, -1);
+				for (l = 0; l < 12; ++l) a.write_shift(4, 0);
 			} else {
-				u = e.FileIndex[a], a === 0 && (u.start = u.size ? u.start - 1 : T);
-				var f = a === 0 && n.root || u.name;
-				if (f.length > 31 && (console.error("Name " + f + " will be truncated to " + f.slice(0, 31)), f = f.slice(0, 31)), l = 2 * (f.length + 1), i.write_shift(64, f, "utf16le"), i.write_shift(2, l), i.write_shift(1, u.type), i.write_shift(1, u.color), i.write_shift(-4, u.L), i.write_shift(-4, u.R), i.write_shift(-4, u.C), u.clsid) i.write_shift(16, u.clsid, "hex");
-				else for (c = 0; c < 4; ++c) i.write_shift(4, 0);
-				i.write_shift(4, u.state || 0), i.write_shift(4, 0), i.write_shift(4, 0), i.write_shift(4, 0), i.write_shift(4, 0), i.write_shift(4, u.start), i.write_shift(4, u.size), i.write_shift(4, 0);
+				d = e.FileIndex[o], o === 0 && (d.start = d.size ? d.start - 1 : v);
+				var p = o === 0 && n.root || d.name;
+				if (p.length > 31 && (console.error("Name " + p + " will be truncated to " + p.slice(0, 31)), p = p.slice(0, 31)), u = 2 * (p.length + 1), a.write_shift(64, p, "utf16le"), a.write_shift(2, u), a.write_shift(1, d.type), a.write_shift(1, d.color), a.write_shift(-4, d.L), a.write_shift(-4, d.R), a.write_shift(-4, d.C), d.clsid) a.write_shift(16, d.clsid, "hex");
+				else for (l = 0; l < 4; ++l) a.write_shift(4, 0);
+				a.write_shift(4, d.state || 0), a.write_shift(4, 0), a.write_shift(4, 0), a.write_shift(4, 0), a.write_shift(4, 0), a.write_shift(4, d.start), a.write_shift(4, d.size), a.write_shift(4, 0);
 			}
 		}
-		for (a = 1; a < e.FileIndex.length; ++a) if ((u = e.FileIndex[a]).size >= 4096) {
-			if (i.l = u.start + 1 << 9, H && Buffer.isBuffer(u.content)) u.content.copy(i, i.l, 0, u.size), i.l += u.size + 511 & -512;
+		for (o = 1; o < e.FileIndex.length; ++o) if ((d = e.FileIndex[o]).size >= 4096) {
+			if (a.l = d.start + 1 << 9, H && Buffer.isBuffer(d.content)) d.content.copy(a, a.l, 0, d.size), a.l += d.size + 511 & -512;
 			else {
-				for (c = 0; c < u.size; ++c) i.write_shift(1, u.content[c]);
-				for (; c & 511; ++c) i.write_shift(1, 0);
+				for (l = 0; l < d.size; ++l) a.write_shift(1, d.content[l]);
+				for (; l & 511; ++l) a.write_shift(1, 0);
 			}
 		}
-		for (a = 1; a < e.FileIndex.length; ++a) if ((u = e.FileIndex[a]).size > 0 && u.size < 4096) {
-			if (H && Buffer.isBuffer(u.content)) u.content.copy(i, i.l, 0, u.size), i.l += u.size + 63 & -64;
+		for (o = 1; o < e.FileIndex.length; ++o) if ((d = e.FileIndex[o]).size > 0 && d.size < 4096) {
+			if (H && Buffer.isBuffer(d.content)) d.content.copy(a, a.l, 0, d.size), a.l += d.size + 63 & -64;
 			else {
-				for (c = 0; c < u.size; ++c) i.write_shift(1, u.content[c]);
-				for (; c & 63; ++c) i.write_shift(1, 0);
+				for (l = 0; l < d.size; ++l) a.write_shift(1, d.content[l]);
+				for (; l & 63; ++l) a.write_shift(1, 0);
 			}
 		}
-		if (H) i.l = i.length;
-		else for (; i.l < i.length;) i.write_shift(1, 0);
-		return i;
+		if (H) a.l = a.length;
+		else for (; a.l < a.length;) a.write_shift(1, 0);
+		return a;
 	}
-	var w = 64, T = -2, E = "d0cf11e0a1b11ae1", D = [
+	var _ = 64, v = -2, y = "d0cf11e0a1b11ae1", b = [
 		208,
 		207,
 		17,
@@ -4754,17 +4709,17 @@ var Ca = /*#__PURE__*/ (function() {
 		177,
 		26,
 		225
-	], O = "00000000000000000000000000000000", k = {
+	], x = "00000000000000000000000000000000", S = {
 		MAXREGSECT: -6,
 		DIFSECT: -4,
 		FATSECT: -3,
-		ENDOFCHAIN: T,
+		ENDOFCHAIN: v,
 		FREESECT: -1,
-		HEADER_SIGNATURE: E,
+		HEADER_SIGNATURE: y,
 		HEADER_MINOR_VERSION: "3e00",
 		MAXREGSID: -6,
 		NOSTREAM: -1,
-		HEADER_CLSID: O,
+		HEADER_CLSID: x,
 		EntryTypes: [
 			"unknown",
 			"storage",
@@ -4774,20 +4729,20 @@ var Ca = /*#__PURE__*/ (function() {
 			"root"
 		]
 	};
-	function A(e) {
+	function C(e) {
 		for (var t = Array(e.length), n = 0; n < e.length; ++n) t[n] = String.fromCharCode(e[n]);
 		return t.join("");
 	}
-	var j;
-	function M(e, t) {
-		if (!j) return we(e, t);
-		var n = new j.InflateRaw(), r = n._processChunk(e.slice(e.l), n._finishFlushFlag);
+	var w;
+	function T(e, t) {
+		if (!w) return ge(e, t);
+		var n = new w.InflateRaw(), r = n._processChunk(e.slice(e.l), n._finishFlushFlag);
 		return e.l += n.bytesRead, r;
 	}
-	function N(e) {
-		return j ? j.deflateRawSync(e) : ge(e);
+	function E(e) {
+		return w ? w.deflateRawSync(e) : le(e);
 	}
-	var P = [
+	var D = [
 		16,
 		17,
 		18,
@@ -4807,7 +4762,7 @@ var Ca = /*#__PURE__*/ (function() {
 		14,
 		1,
 		15
-	], ee = [
+	], O = [
 		3,
 		4,
 		5,
@@ -4837,7 +4792,7 @@ var Ca = /*#__PURE__*/ (function() {
 		195,
 		227,
 		258
-	], F = [
+	], k = [
 		1,
 		2,
 		3,
@@ -4869,61 +4824,61 @@ var Ca = /*#__PURE__*/ (function() {
 		16385,
 		24577
 	];
-	function te(e) {
+	function A(e) {
 		var t = (e << 1 | e << 11) & 139536 | (e << 5 | e << 15) & 558144;
 		return (t >> 16 | t >> 8 | t) & 255;
 	}
-	for (var I = typeof Uint8Array < "u", L = I ? /* @__PURE__ */ new Uint8Array(256) : [], R = 0; R < 256; ++R) L[R] = te(R);
-	function ne(e, t) {
-		var n = L[e & 255];
-		return t <= 8 ? n >>> 8 - t : (n = n << 8 | L[e >> 8 & 255], t <= 16 ? n >>> 16 - t : (n = n << 8 | L[e >> 16 & 255]) >>> 24 - t);
+	for (var j = typeof Uint8Array < "u", M = j ? /* @__PURE__ */ new Uint8Array(256) : [], N = 0; N < 256; ++N) M[N] = A(N);
+	function P(e, t) {
+		var n = M[e & 255];
+		return t <= 8 ? n >>> 8 - t : (n = n << 8 | M[e >> 8 & 255], t <= 16 ? n >>> 16 - t : (n = n << 8 | M[e >> 16 & 255]) >>> 24 - t);
 	}
-	function re(e, t) {
+	function ee(e, t) {
 		var n = t & 7, r = t >>> 3;
 		return (e[r] | (n <= 6 ? 0 : e[r + 1] << 8)) >>> n & 3;
 	}
-	function ie(e, t) {
+	function F(e, t) {
 		var n = t & 7, r = t >>> 3;
 		return (e[r] | (n <= 5 ? 0 : e[r + 1] << 8)) >>> n & 7;
 	}
-	function ae(e, t) {
+	function te(e, t) {
 		var n = t & 7, r = t >>> 3;
 		return (e[r] | (n <= 3 ? 0 : e[r + 1] << 8)) >>> n & 31;
 	}
-	function z(e, t) {
+	function ne(e, t) {
 		var n = t & 7, r = t >>> 3;
 		return (e[r] | (n <= 1 ? 0 : e[r + 1] << 8)) >>> n & 127;
 	}
-	function oe(e, t, n) {
+	function I(e, t, n) {
 		var r = t & 7, i = t >>> 3, a = (1 << n) - 1, o = e[i] >>> r;
 		return n < 8 - r || (o |= e[i + 1] << 8 - r, n < 16 - r) || (o |= e[i + 2] << 16 - r, n < 24 - r) ? o & a : (o |= e[i + 3] << 24 - r) & a;
 	}
-	function se(e, t, n) {
+	function L(e, t, n) {
 		var r = t & 7, i = t >>> 3;
 		return r <= 5 ? e[i] |= (n & 7) << r : (e[i] |= n << r & 255, e[i + 1] = (n & 7) >> 8 - r), t + 3;
 	}
-	function ce(e, t, n) {
+	function re(e, t, n) {
 		var r = t & 7, i = t >>> 3;
 		return n = (n & 1) << r, e[i] |= n, t + 1;
 	}
-	function B(e, t, n) {
+	function R(e, t, n) {
 		var r = t & 7, i = t >>> 3;
 		return n <<= r, e[i] |= n & 255, n >>>= 8, e[i + 1] = n, t + 8;
 	}
-	function le(e, t, n) {
+	function ie(e, t, n) {
 		var r = t & 7, i = t >>> 3;
 		return n <<= r, e[i] |= n & 255, n >>>= 8, e[i + 1] = n & 255, e[i + 2] = n >>> 8, t + 16;
 	}
-	function ue(e, t) {
+	function ae(e, t) {
 		var n = e.length, r = 2 * n > t ? 2 * n : t + 5, i = 0;
 		if (n >= t) return e;
 		if (H) {
-			var a = br(r);
+			var a = pi(r);
 			if (e.copy) e.copy(a);
 			else for (; i < e.length; ++i) a[i] = e[i];
 			return a;
 		}
-		if (I) {
+		if (j) {
 			var o = new Uint8Array(r);
 			if (o.set) o.set(e);
 			else for (; i < n; ++i) o[i] = e[i];
@@ -4931,98 +4886,96 @@ var Ca = /*#__PURE__*/ (function() {
 		}
 		return e.length = r, e;
 	}
-	function de(e) {
+	function z(e) {
 		for (var t = Array(e), n = 0; n < e; ++n) t[n] = 0;
 		return t;
 	}
-	function fe(e, t, n) {
-		var r = 1, i = 0, a = 0, o = 0, s = 0, c = e.length, l = I ? /* @__PURE__ */ new Uint16Array(32) : de(32);
+	function oe(e, t, n) {
+		var r = 1, i = 0, a = 0, o = 0, s = 0, c = e.length, l = j ? /* @__PURE__ */ new Uint16Array(32) : z(32);
 		for (a = 0; a < 32; ++a) l[a] = 0;
 		for (a = c; a < n; ++a) e[a] = 0;
 		c = e.length;
-		var u = I ? new Uint16Array(c) : de(c);
+		var u = j ? new Uint16Array(c) : z(c);
 		for (a = 0; a < c; ++a) l[i = e[a]]++, r < i && (r = i), u[a] = 0;
 		for (l[0] = 0, a = 1; a <= r; ++a) l[a + 16] = s = s + l[a - 1] << 1;
 		for (a = 0; a < c; ++a) (s = e[a]) != 0 && (u[a] = l[s + 16]++);
 		var d = 0;
-		for (a = 0; a < c; ++a) if ((d = e[a]) != 0) for (s = ne(u[a], r) >> r - d, o = (1 << r + 4 - d) - 1; o >= 0; --o) t[s | o << d] = d & 15 | a << 4;
+		for (a = 0; a < c; ++a) if ((d = e[a]) != 0) for (s = P(u[a], r) >> r - d, o = (1 << r + 4 - d) - 1; o >= 0; --o) t[s | o << d] = d & 15 | a << 4;
 		return r;
 	}
-	var pe = I ? /* @__PURE__ */ new Uint16Array(512) : de(512), me = I ? /* @__PURE__ */ new Uint16Array(32) : de(32);
-	if (!I) {
-		for (var V = 0; V < 512; ++V) pe[V] = 0;
-		for (V = 0; V < 32; ++V) me[V] = 0;
+	var B = j ? /* @__PURE__ */ new Uint16Array(512) : z(512), se = j ? /* @__PURE__ */ new Uint16Array(32) : z(32);
+	if (!j) {
+		for (var V = 0; V < 512; ++V) B[V] = 0;
+		for (V = 0; V < 32; ++V) se[V] = 0;
 	}
 	(function() {
 		for (var e = [], t = 0; t < 32; t++) e.push(5);
-		fe(e, me, 32);
+		oe(e, se, 32);
 		var n = [];
 		for (t = 0; t <= 143; t++) n.push(8);
 		for (; t <= 255; t++) n.push(9);
 		for (; t <= 279; t++) n.push(7);
 		for (; t <= 287; t++) n.push(8);
-		fe(n, pe, 288);
+		oe(n, B, 288);
 	})();
-	var he = /*#__PURE__*/ (function() {
-		for (var e = I ? /* @__PURE__ */ new Uint8Array(32768) : [], t = 0, n = 0; t < F.length - 1; ++t) for (; n < F[t + 1]; ++n) e[n] = t;
+	var ce = /*#__PURE__*/ (function() {
+		for (var e = j ? /* @__PURE__ */ new Uint8Array(32768) : [], t = 0, n = 0; t < k.length - 1; ++t) for (; n < k[t + 1]; ++n) e[n] = t;
 		for (; n < 32768; ++n) e[n] = 29;
-		var r = I ? /* @__PURE__ */ new Uint8Array(259) : [];
-		for (n = t = 0; t < ee.length - 1; ++t) for (; n < ee[t + 1]; ++n) r[n] = t;
-		function i(e, t) {
-			for (var n = 0; n < e.length;) {
-				var r = Math.min(65535, e.length - n), i = n + r == e.length;
-				for (t.write_shift(1, +i), t.write_shift(2, r), t.write_shift(2, ~r & 65535); r-- > 0;) t[t.l++] = e[n++];
-			}
-			return t.l;
-		}
-		function a(t, n) {
-			for (var i = 0, a = 0, o = I ? /* @__PURE__ */ new Uint16Array(32768) : []; a < t.length;) {
-				var s = Math.min(65535, t.length - a);
-				if (s < 10) {
-					for ((i = se(n, i, +(a + s == t.length))) & 7 && (i += 8 - (i & 7)), n.l = i / 8 | 0, n.write_shift(2, s), n.write_shift(2, ~s & 65535); s-- > 0;) n[n.l++] = t[a++];
-					i = n.l * 8;
-				} else {
-					i = se(n, i, +(a + s == t.length) + 2);
-					for (var c = 0; s-- > 0;) {
-						var l = t[a];
-						c = (c << 5 ^ l) & 32767;
-						var u = -1, d = 0;
-						if ((u = o[c]) && ((u |= a & -32768) > a && (u -= 32768), u < a)) for (; t[u + d] == t[a + d] && d < 250;) ++d;
-						if (d > 2) {
-							(l = r[d]) <= 22 ? i = B(n, i, L[l + 1] >> 1) - 1 : (B(n, i, 3), i += 5, B(n, i, L[l - 23] >> 5), i += 3);
-							var f = l < 8 ? 0 : l - 4 >> 2;
-							f > 0 && (le(n, i, d - ee[l]), i += f), l = e[a - u], i = B(n, i, L[l] >> 3), i -= 3;
-							var p = l < 4 ? 0 : l - 2 >> 1;
-							p > 0 && (le(n, i, a - u - F[l]), i += p);
-							for (var m = 0; m < d; ++m) o[c] = a & 32767, c = (c << 5 ^ t[a]) & 32767, ++a;
-							s -= d - 1;
-						} else l <= 143 ? l += 48 : i = ce(n, i, 1), i = B(n, i, L[l]), o[c] = a & 32767, ++a;
-					}
-					i = B(n, i, 0) - 1;
+		var r = j ? /* @__PURE__ */ new Uint8Array(259) : [];
+		for (n = t = 0; t < O.length - 1; ++t) for (; n < O[t + 1]; ++n) r[n] = t;
+		return function(t, n) {
+			return t.length < 8 ? function(e, t) {
+				for (var n = 0; n < e.length;) {
+					var r = Math.min(65535, e.length - n), i = n + r == e.length;
+					for (t.write_shift(1, +i), t.write_shift(2, r), t.write_shift(2, ~r & 65535); r-- > 0;) t[t.l++] = e[n++];
 				}
-			}
-			return n.l = (i + 7) / 8 | 0, n.l;
-		}
-		return function(e, t) {
-			return e.length < 8 ? i(e, t) : a(e, t);
+				return t.l;
+			}(t, n) : function(t, n) {
+				for (var i = 0, a = 0, o = j ? /* @__PURE__ */ new Uint16Array(32768) : []; a < t.length;) {
+					var s = Math.min(65535, t.length - a);
+					if (s < 10) {
+						for ((i = L(n, i, +(a + s == t.length))) & 7 && (i += 8 - (i & 7)), n.l = i / 8 | 0, n.write_shift(2, s), n.write_shift(2, ~s & 65535); s-- > 0;) n[n.l++] = t[a++];
+						i = n.l * 8;
+					} else {
+						i = L(n, i, +(a + s == t.length) + 2);
+						for (var c = 0; s-- > 0;) {
+							var l = t[a];
+							c = (c << 5 ^ l) & 32767;
+							var u = -1, d = 0;
+							if ((u = o[c]) && ((u |= a & -32768) > a && (u -= 32768), u < a)) for (; t[u + d] == t[a + d] && d < 250;) ++d;
+							if (d > 2) {
+								(l = r[d]) <= 22 ? i = R(n, i, M[l + 1] >> 1) - 1 : (R(n, i, 3), i += 5, R(n, i, M[l - 23] >> 5), i += 3);
+								var f = l < 8 ? 0 : l - 4 >> 2;
+								f > 0 && (ie(n, i, d - O[l]), i += f), l = e[a - u], i = R(n, i, M[l] >> 3), i -= 3;
+								var p = l < 4 ? 0 : l - 2 >> 1;
+								p > 0 && (ie(n, i, a - u - k[l]), i += p);
+								for (var m = 0; m < d; ++m) o[c] = a & 32767, c = (c << 5 ^ t[a]) & 32767, ++a;
+								s -= d - 1;
+							} else l <= 143 ? l += 48 : i = re(n, i, 1), i = R(n, i, M[l]), o[c] = a & 32767, ++a;
+						}
+						i = R(n, i, 0) - 1;
+					}
+				}
+				return n.l = (i + 7) / 8 | 0, n.l;
+			}(t, n);
 		};
 	})();
-	function ge(e) {
-		var t = ou(50 + Math.floor(e.length * 1.1)), n = he(e, t);
+	function le(e) {
+		var t = pp(50 + Math.floor(e.length * 1.1)), n = ce(e, t);
 		return t.slice(0, n);
 	}
-	var _e = I ? /* @__PURE__ */ new Uint16Array(32768) : de(32768), ve = I ? /* @__PURE__ */ new Uint16Array(32768) : de(32768), ye = I ? /* @__PURE__ */ new Uint16Array(128) : de(128), be = 1, xe = 1;
-	function Se(e, t) {
-		var n = ae(e, t) + 257;
+	var ue = j ? /* @__PURE__ */ new Uint16Array(32768) : z(32768), de = j ? /* @__PURE__ */ new Uint16Array(32768) : z(32768), fe = j ? /* @__PURE__ */ new Uint16Array(128) : z(128), pe = 1, me = 1;
+	function he(e, t) {
+		var n = te(e, t) + 257;
 		t += 5;
-		var r = ae(e, t) + 1;
+		var r = te(e, t) + 1;
 		t += 5;
 		var i = function(e, t) {
 			var n = t & 7, r = t >>> 3;
 			return (e[r] | (n <= 4 ? 0 : e[r + 1] << 8)) >>> n & 15;
 		}(e, t) + 4;
 		t += 4;
-		for (var a = 0, o = I ? /* @__PURE__ */ new Uint8Array(19) : de(19), s = [
+		for (var a = 0, o = j ? /* @__PURE__ */ new Uint8Array(19) : z(19), s = [
 			0,
 			0,
 			0,
@@ -5042,131 +4995,123 @@ var Ca = /*#__PURE__*/ (function() {
 			0,
 			0,
 			0
-		], c = 1, l = I ? /* @__PURE__ */ new Uint8Array(8) : de(8), u = I ? /* @__PURE__ */ new Uint8Array(8) : de(8), d = o.length, f = 0; f < i; ++f) o[P[f]] = a = ie(e, t), c < a && (c = a), l[a]++, t += 3;
+		], c = 1, l = j ? /* @__PURE__ */ new Uint8Array(8) : z(8), u = j ? /* @__PURE__ */ new Uint8Array(8) : z(8), d = o.length, f = 0; f < i; ++f) o[D[f]] = a = F(e, t), c < a && (c = a), l[a]++, t += 3;
 		var p = 0;
 		for (l[0] = 0, f = 1; f <= c; ++f) u[f] = p = p + l[f - 1] << 1;
 		for (f = 0; f < d; ++f) (p = o[f]) != 0 && (s[f] = u[p]++);
 		var m = 0;
 		for (f = 0; f < d; ++f) if ((m = o[f]) != 0) {
-			p = L[s[f]] >> 8 - m;
-			for (var h = (1 << 7 - m) - 1; h >= 0; --h) ye[p | h << m] = m & 7 | f << 3;
+			p = M[s[f]] >> 8 - m;
+			for (var h = (1 << 7 - m) - 1; h >= 0; --h) fe[p | h << m] = m & 7 | f << 3;
 		}
 		var g = [];
-		for (c = 1; g.length < n + r;) switch (p = ye[z(e, t)], t += p & 7, p >>>= 3) {
+		for (c = 1; g.length < n + r;) switch (p = fe[ne(e, t)], t += p & 7, p >>>= 3) {
 			case 16:
-				for (a = 3 + re(e, t), t += 2, p = g[g.length - 1]; a-- > 0;) g.push(p);
+				for (a = 3 + ee(e, t), t += 2, p = g[g.length - 1]; a-- > 0;) g.push(p);
 				break;
 			case 17:
-				for (a = 3 + ie(e, t), t += 3; a-- > 0;) g.push(0);
+				for (a = 3 + F(e, t), t += 3; a-- > 0;) g.push(0);
 				break;
 			case 18:
-				for (a = 11 + z(e, t), t += 7; a-- > 0;) g.push(0);
+				for (a = 11 + ne(e, t), t += 7; a-- > 0;) g.push(0);
 				break;
 			default: g.push(p), c < p && (c = p);
 		}
 		var _ = g.slice(0, n), v = g.slice(n);
 		for (f = n; f < 286; ++f) _[f] = 0;
 		for (f = r; f < 30; ++f) v[f] = 0;
-		return be = fe(_, _e, 286), xe = fe(v, ve, 30), t;
+		return pe = oe(_, ue, 286), me = oe(v, de, 30), t;
 	}
-	function Ce(e, t) {
-		if (e[0] == 3 && !(e[1] & 3)) return [yr(t), 2];
-		for (var n = 0, r = 0, i = br(t || 1 << 18), a = 0, o = i.length >>> 0, s = 0, c = 0; !(r & 1);) {
-			if (r = ie(e, n), n += 3, r >>> 1) r >> 1 == 1 ? (s = 9, c = 5) : (n = Se(e, n), s = be, c = xe);
-			else {
-				n & 7 && (n += 8 - (n & 7));
-				var l = e[n >>> 3] | e[(n >>> 3) + 1] << 8;
-				if (n += 32, l > 0) for (!t && o < a + l && (i = ue(i, a + l), o = i.length); l-- > 0;) i[a++] = e[n >>> 3], n += 8;
-				continue;
-			}
-			for (;;) {
-				!t && o < a + 32767 && (i = ue(i, a + 32767), o = i.length);
-				var u = oe(e, n, s), d = r >>> 1 == 1 ? pe[u] : _e[u];
-				if (n += d & 15, !((d >>>= 4) >>> 8 & 255)) i[a++] = d;
-				else if (d == 256) break;
+	function ge(e, t) {
+		var n = function(e, t) {
+			if (e[0] == 3 && !(e[1] & 3)) return [fi(t), 2];
+			for (var n = 0, r = 0, i = pi(t || 1 << 18), a = 0, o = i.length >>> 0, s = 0, c = 0; !(r & 1);) {
+				if (r = F(e, n), n += 3, r >>> 1) r >> 1 == 1 ? (s = 9, c = 5) : (n = he(e, n), s = pe, c = me);
 				else {
-					d -= 257;
-					var f = d < 8 ? 0 : d - 4 >> 2;
-					f > 5 && (f = 0);
-					var p = a + ee[d];
-					f > 0 && (p += oe(e, n, f), n += f), u = oe(e, n, c), d = r >>> 1 == 1 ? me[u] : ve[u], n += d & 15, d >>>= 4;
-					var m = d < 4 ? 0 : d - 2 >> 1, h = F[d];
-					for (m > 0 && (h += oe(e, n, m), n += m), !t && o < p && (i = ue(i, p + 100), o = i.length); a < p;) i[a] = i[a - h], ++a;
+					n & 7 && (n += 8 - (n & 7));
+					var l = e[n >>> 3] | e[(n >>> 3) + 1] << 8;
+					if (n += 32, l > 0) for (!t && o < a + l && (i = ae(i, a + l), o = i.length); l-- > 0;) i[a++] = e[n >>> 3], n += 8;
+					continue;
+				}
+				for (;;) {
+					!t && o < a + 32767 && (i = ae(i, a + 32767), o = i.length);
+					var u = I(e, n, s), d = r >>> 1 == 1 ? B[u] : ue[u];
+					if (n += d & 15, !((d >>>= 4) >>> 8 & 255)) i[a++] = d;
+					else if (d == 256) break;
+					else {
+						d -= 257;
+						var f = d < 8 ? 0 : d - 4 >> 2;
+						f > 5 && (f = 0);
+						var p = a + O[d];
+						f > 0 && (p += I(e, n, f), n += f), u = I(e, n, c), d = r >>> 1 == 1 ? se[u] : de[u], n += d & 15, d >>>= 4;
+						var m = d < 4 ? 0 : d - 2 >> 1, h = k[d];
+						for (m > 0 && (h += I(e, n, m), n += m), !t && o < p && (i = ae(i, p + 100), o = i.length); a < p;) i[a] = i[a - h], ++a;
+					}
 				}
 			}
-		}
-		return t ? [i, n + 7 >>> 3] : [i.slice(0, a), n + 7 >>> 3];
-	}
-	function we(e, t) {
-		var n = Ce(e.slice(e.l || 0), t);
+			return t ? [i, n + 7 >>> 3] : [i.slice(0, a), n + 7 >>> 3];
+		}(e.slice(e.l || 0), t);
 		return e.l += n[1], n[0];
 	}
-	function Te(e, t) {
+	function _e(e, t) {
 		if (e) typeof console < "u" && console.error(t);
 		else throw Error(t);
 	}
-	function Ee(e, t) {
-		var n = e;
-		iu(n, 0);
-		var r = {
+	function et(e, t) {
+		dp(e, 0);
+		var n = {
 			FileIndex: [],
 			FullPaths: []
 		};
-		b(r, { root: t.root });
-		for (var i = n.length - 4; (n[i] != 80 || n[i + 1] != 75 || n[i + 2] != 5 || n[i + 3] != 6) && i >= 0;) --i;
-		n.l = i + 4, n.l += 4;
-		var a = n.read_shift(2);
-		for (n.l += 6, n.l = n.read_shift(4), i = 0; i < a; ++i) {
-			n.l += 20;
-			var s = n.read_shift(4), c = n.read_shift(4), l = n.read_shift(2), u = n.read_shift(2), d = n.read_shift(2);
-			n.l += 8;
-			var f = n.read_shift(4), p = o(n.slice(n.l + l, n.l + l + u));
-			n.l += l + u + d;
-			var m = n.l;
-			n.l = f + 4, p && p[1] && ((p[1] || {}).usz && (c = p[1].usz), (p[1] || {}).csz && (s = p[1].csz)), et(n, s, c, r, p), n.l = m;
+		m(n, { root: t.root });
+		for (var r = e.length - 4; (e[r] != 80 || e[r + 1] != 75 || e[r + 2] != 5 || e[r + 3] != 6) && r >= 0;) --r;
+		e.l = r + 4, e.l += 4;
+		var i = e.read_shift(2);
+		for (e.l += 6, e.l = e.read_shift(4), r = 0; r < i; ++r) {
+			e.l += 20;
+			var o = e.read_shift(4), s = e.read_shift(4), c = e.read_shift(2), l = e.read_shift(2), u = e.read_shift(2);
+			e.l += 8;
+			var d = e.read_shift(4), f = a(e.slice(e.l + c, e.l + c + l));
+			e.l += c + l + u;
+			var p = e.l;
+			e.l = d + 4, f && f[1] && ((f[1] || {}).usz && (s = f[1].usz), (f[1] || {}).csz && (o = f[1].csz)), tt(e, o, s, n, f), e.l = p;
 		}
-		return r;
+		return n;
 	}
-	function et(e, t, n, r, i) {
+	function tt(e, t, n, r, i) {
 		e.l += 2;
-		var s = e.read_shift(2), c = e.read_shift(2), l = a(e);
-		if (s & 8257) throw Error("Unsupported ZIP encryption");
-		for (var u = e.read_shift(4), d = e.read_shift(4), f = e.read_shift(4), p = e.read_shift(2), m = e.read_shift(2), h = "", g = 0; g < p; ++g) h += String.fromCharCode(e[e.l++]);
-		if (m) {
-			var _ = o(e.slice(e.l, e.l + m));
-			(_[21589] || {}).mt && (l = _[21589].mt), (_[1] || {}).usz && (f = _[1].usz), (_[1] || {}).csz && (d = _[1].csz), i && ((i[21589] || {}).mt && (l = i[21589].mt), (i[1] || {}).usz && (f = i[1].usz), (i[1] || {}).csz && (d = i[1].csz));
+		var o = e.read_shift(2), s = e.read_shift(2), c = function(e) {
+			var t = e.read_shift(2) & 65535, n = e.read_shift(2) & 65535, r = /* @__PURE__ */ new Date(), i = n & 31;
+			n >>>= 5;
+			var a = n & 15;
+			n >>>= 4, r.setMilliseconds(0), r.setFullYear(n + 1980), r.setMonth(a - 1), r.setDate(i);
+			var o = t & 31;
+			t >>>= 5;
+			var s = t & 63;
+			return t >>>= 6, r.setHours(t), r.setMinutes(s), r.setSeconds(o << 1), r;
+		}(e);
+		if (o & 8257) throw Error("Unsupported ZIP encryption");
+		for (var l = e.read_shift(4), u = e.read_shift(4), d = e.read_shift(4), f = e.read_shift(2), p = e.read_shift(2), m = "", h = 0; h < f; ++h) m += String.fromCharCode(e[e.l++]);
+		if (p) {
+			var g = a(e.slice(e.l, e.l + p));
+			(g[21589] || {}).mt && (c = g[21589].mt), (g[1] || {}).usz && (d = g[1].usz), (g[1] || {}).csz && (u = g[1].csz), i && ((i[21589] || {}).mt && (c = i[21589].mt), (i[1] || {}).usz && (d = i[1].usz), (i[1] || {}).csz && (u = i[1].csz));
 		}
-		e.l += m;
-		var v = e.slice(e.l, e.l + d);
-		switch (c) {
+		e.l += p;
+		var _ = e.slice(e.l, e.l + u);
+		switch (s) {
 			case 8:
-				v = M(e, f);
+				_ = T(e, d);
 				break;
 			case 0:
-				e.l += d;
+				e.l += u;
 				break;
-			default: throw Error("Unsupported ZIP Compression method " + c);
+			default: throw Error("Unsupported ZIP Compression method " + s);
 		}
-		var y = !1;
-		s & 8 && (e.read_shift(4) == 0x8074b50 && (e.read_shift(4), y = !0), d = e.read_shift(4), f = e.read_shift(4)), d != t && Te(y, "Bad compressed size: " + t + " != " + d), f != n && Te(y, "Bad uncompressed size: " + n + " != " + f), ut(r, h, v, {
+		var v = !1;
+		o & 8 && (e.read_shift(4) == 0x8074b50 && (e.read_shift(4), v = !0), u = e.read_shift(4), d = e.read_shift(4)), u != t && _e(v, "Bad compressed size: " + t + " != " + u), d != n && _e(v, "Bad uncompressed size: " + n + " != " + d), ct(r, m, _, {
 			unsafe: !0,
-			mt: l
+			mt: c
 		});
-	}
-	function tt(e, t) {
-		var n = t || {}, r = [], a = [], o = ou(1), s = n.compression ? 8 : 0, c = 0, l = 0, u = 0, d = 0, f = e.FullPaths[0], p = f, m = e.FileIndex[0], h = [], g = 0;
-		for (c = 1; c < e.FullPaths.length; ++c) if (p = e.FullPaths[c].slice(f.length), !(!(m = e.FileIndex[c]).size || !m.content || Array.isArray(m.content) && m.content.length == 0 || p == "\u0001Sh33tJ5")) {
-			var _ = u, v = ou(p.length);
-			for (l = 0; l < p.length; ++l) v.write_shift(1, p.charCodeAt(l) & 127);
-			v = v.slice(0, v.l), h[d] = typeof m.content == "string" ? Ca.bstr(m.content, 0) : Ca.buf(m.content, 0);
-			var y = typeof m.content == "string" ? xr(m.content) : m.content;
-			s == 8 && (y = N(y)), (o = ou(30)).write_shift(4, 67324752), o.write_shift(2, 20), o.write_shift(2, 0), o.write_shift(2, s), m.mt ? i(o, m.mt) : o.write_shift(4, 0), o.write_shift(-4, h[d]), o.write_shift(4, y.length), o.write_shift(4, m.content.length), o.write_shift(2, v.length), o.write_shift(2, 0), u += o.length, r.push(o), u += v.length, r.push(v), u += y.length, r.push(y), (o = ou(46)).write_shift(4, 33639248), o.write_shift(2, 0), o.write_shift(2, 20), o.write_shift(2, 0), o.write_shift(2, s), o.write_shift(4, 0), o.write_shift(-4, h[d]), o.write_shift(4, y.length), o.write_shift(4, m.content.length), o.write_shift(2, v.length), o.write_shift(2, 0), o.write_shift(2, 0), o.write_shift(2, 0), o.write_shift(2, 0), o.write_shift(4, 0), o.write_shift(4, _), g += o.l, a.push(o), g += v.length, a.push(v), ++d;
-		}
-		return (o = ou(22)).write_shift(4, 0x6054b50), o.write_shift(2, 0), o.write_shift(2, 0), o.write_shift(2, d), o.write_shift(2, d), o.write_shift(4, g), o.write_shift(4, u), o.write_shift(2, 0), wr([
-			wr(r),
-			wr(a),
-			o
-		]);
 	}
 	var nt = {
 		htm: "text/html",
@@ -5184,7 +5129,7 @@ var Ca = /*#__PURE__*/ (function() {
 		return r && nt[r[1]] || t && (r = (n = t).match(/[\.\\]([^\.\\])+$/)) && nt[r[1]] ? nt[r[1]] : "application/octet-stream";
 	}
 	function it(e) {
-		for (var t = hr(e), n = [], r = 0; r < t.length; r += 76) n.push(t.slice(r, r + 76));
+		for (var t = ci(e), n = [], r = 0; r < t.length; r += 76) n.push(t.slice(r, r + 76));
 		return n.join("\r\n") + "\r\n";
 	}
 	function at(e) {
@@ -5211,7 +5156,7 @@ var Ca = /*#__PURE__*/ (function() {
 		for (var i = 0; i < t.length; ++i) t[i] = t[i].replace(/[=][0-9A-Fa-f]{2}/g, function(e) {
 			return String.fromCharCode(parseInt(e.slice(1), 16));
 		});
-		return xr(t.join("\r\n"));
+		return mi(t.join("\r\n"));
 	}
 	function st(e, t, n) {
 		for (var r = "", i = "", a = "", o, s = 0; s < 10; ++s) {
@@ -5230,58 +5175,19 @@ var Ca = /*#__PURE__*/ (function() {
 		}
 		switch (++s, i.toLowerCase()) {
 			case "base64":
-				o = xr(gr(t.slice(s).join("")));
+				o = mi(li(t.slice(s).join("")));
 				break;
 			case "quoted-printable":
 				o = ot(t.slice(s));
 				break;
 			default: throw Error("Unsupported Content-Transfer-Encoding " + i);
 		}
-		var u = ut(e, r.slice(n.length), o, { unsafe: !0 });
+		var u = ct(e, r.slice(n.length), o, { unsafe: !0 });
 		a && (u.ctype = a);
 	}
-	function ct(e, t) {
-		if (A(e.slice(0, 13)).toLowerCase() != "mime-version:") throw Error("Unsupported MAD header");
-		var n = t && t.root || "", r = (H && Buffer.isBuffer(e) ? e.toString("binary") : A(e)).split("\r\n"), i = 0, a = "";
-		for (i = 0; i < r.length; ++i) if (a = r[i], /^Content-Location:/i.test(a) && (a = a.slice(a.indexOf("file")), n ||= a.slice(0, a.lastIndexOf("/") + 1), a.slice(0, n.length) != n)) for (; n.length > 0 && (n = n.slice(0, n.length - 1), n = n.slice(0, n.lastIndexOf("/") + 1), a.slice(0, n.length) != n););
-		var o = (r[1] || "").match(/boundary="(.*?)"/);
-		if (!o) throw Error("MAD cannot find boundary");
-		var s = "--" + (o[1] || ""), c = {
-			FileIndex: [],
-			FullPaths: []
-		};
-		b(c);
-		var l, u = 0;
-		for (i = 0; i < r.length; ++i) {
-			var d = r[i];
-			(d === s || d === s + "--") && (u++ && st(c, r.slice(l, i), n), l = i);
-		}
-		return c;
-	}
-	function lt(e, t) {
-		var n = t || {}, r = n.boundary || "SheetJS";
-		r = "------=" + r;
-		for (var i = [
-			"MIME-Version: 1.0",
-			"Content-Type: multipart/related; boundary=\"" + r.slice(2) + "\"",
-			"",
-			"",
-			""
-		], a = e.FullPaths[0], o = a, s = e.FileIndex[0], c = 1; c < e.FullPaths.length; ++c) if (o = e.FullPaths[c].slice(a.length), (s = e.FileIndex[c]).size && s.content && o != "\u0001Sh33tJ5") {
-			o = o.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7E-\xFF]/g, function(e) {
-				return "_x" + e.charCodeAt(0).toString(16) + "_";
-			}).replace(/[\u0080-\uFFFF]/g, function(e) {
-				return "_u" + e.charCodeAt(0).toString(16) + "_";
-			});
-			for (var l = s.content, u = H && Buffer.isBuffer(l) ? l.toString("binary") : A(l), d = 0, f = Math.min(1024, u.length), p = 0, m = 0; m <= f; ++m) (p = u.charCodeAt(m)) >= 32 && p < 128 && ++d;
-			var h = d >= f * 4 / 5;
-			i.push(r), i.push("Content-Location: " + (n.root || "file:///C:/SheetJS/") + o), i.push("Content-Transfer-Encoding: " + (h ? "quoted-printable" : "base64")), i.push("Content-Type: " + rt(s, o)), i.push(""), i.push(h ? at(u) : it(u));
-		}
-		return i.push(r + "--\r\n"), i.join("\r\n");
-	}
-	function ut(e, t, n, i) {
+	function ct(e, t, n, i) {
 		var a = i && i.unsafe;
-		a || b(e);
+		a || m(e);
 		var o = !a && W.find(e, t);
 		if (!o) {
 			var s = e.FullPaths[0];
@@ -5302,39 +5208,39 @@ var Ca = /*#__PURE__*/ (function() {
 		t.charCodeAt(0) === 47 ? (i = !0, t = n[0].slice(0, -1) + t) : i = t.indexOf("/") !== -1;
 		var a = t.toUpperCase(), o = i === !0 ? n.indexOf(a) : r.indexOf(a);
 		if (o !== -1) return e.FileIndex[o];
-		var s = !a.match(ei);
-		for (a = a.replace(Er, ""), s && (a = a.replace(ei, "!")), o = 0; o < n.length; ++o) if ((s ? n[o].replace(ei, "!") : n[o]).replace(Er, "") == a || (s ? r[o].replace(ei, "!") : r[o]).replace(Er, "") == a) return e.FileIndex[o];
+		var s = !a.match(ta);
+		for (a = a.replace(ea, ""), s && (a = a.replace(ta, "!")), o = 0; o < n.length; ++o) if ((s ? n[o].replace(ta, "!") : n[o]).replace(ea, "") == a || (s ? r[o].replace(ta, "!") : r[o]).replace(ea, "") == a) return e.FileIndex[o];
 		return null;
 	}, e.read = function(e, t) {
 		var n = t && t.type;
 		switch (n || H && Buffer.isBuffer(e) && (n = "buffer"), n || "base64") {
-			case "file": return y(e, t);
-			case "base64": return l(xr(gr(e)), t);
-			case "binary": return l(xr(e), t);
+			case "file": return p(e, t);
+			case "base64": return c(mi(li(e)), t);
+			case "binary": return c(mi(e), t);
 		}
-		return l(e, t);
-	}, e.parse = l, e.write = function(e, t) {
-		var n = C(e, t);
+		return c(e, t);
+	}, e.parse = c, e.write = function(e, t) {
+		var n = g(e, t);
 		switch (t && t.type || "buffer") {
-			case "file": return c(), s.writeFileSync(t.filename, n), n;
-			case "binary": return typeof n == "string" ? n : A(n);
-			case "base64": return hr(typeof n == "string" ? n : A(n));
-			case "buffer": if (H) return Buffer.isBuffer(n) ? n : _r(n);
-			case "array": return typeof n == "string" ? xr(n) : n;
+			case "file": return s(), o.writeFileSync(t.filename, n), n;
+			case "binary": return typeof n == "string" ? n : C(n);
+			case "base64": return ci(typeof n == "string" ? n : C(n));
+			case "buffer": if (H) return Buffer.isBuffer(n) ? n : ui(n);
+			case "array": return typeof n == "string" ? mi(n) : n;
 		}
 		return n;
 	}, e.writeFile = function(e, t, n) {
-		c();
-		var r = C(e, n);
-		s.writeFileSync(t, r);
+		s();
+		var r = g(e, n);
+		o.writeFileSync(t, r);
 	}, e.utils = {
 		cfb_new: function(e) {
 			var t = {};
-			return b(t, e), t;
+			return m(t, e), t;
 		},
-		cfb_add: ut,
+		cfb_add: ct,
 		cfb_del: function(e, t) {
-			b(e);
+			m(e);
 			var n = W.find(e, t);
 			if (n) {
 				for (var r = 0; r < e.FileIndex.length; ++r) if (e.FileIndex[r] == n) return e.FileIndex.splice(r, 1), e.FullPaths.splice(r, 1), !0;
@@ -5342,7 +5248,7 @@ var Ca = /*#__PURE__*/ (function() {
 			return !1;
 		},
 		cfb_mov: function(e, t, n) {
-			b(e);
+			m(e);
 			var i = W.find(e, t);
 			if (i) {
 				for (var a = 0; a < e.FileIndex.length; ++a) if (e.FileIndex[a] == i) return e.FileIndex[a].name = r(n), e.FullPaths[a] = n, !0;
@@ -5350,57 +5256,45 @@ var Ca = /*#__PURE__*/ (function() {
 			return !1;
 		},
 		cfb_gc: function(e) {
-			S(e, !0);
+			h(e, !0);
 		},
-		ReadShift: Tl,
-		CheckField: ru,
-		prep_blob: iu,
-		bconcat: wr,
+		ReadShift: ap,
+		CheckField: up,
+		prep_blob: dp,
+		bconcat: _i,
 		use_zlib: function(e) {
 			try {
 				var t = new e.InflateRaw();
-				if (t._processChunk(new Uint8Array([3, 0]), t._finishFlushFlag), t.bytesRead) j = e;
+				if (t._processChunk(new Uint8Array([3, 0]), t._finishFlushFlag), t.bytesRead) w = e;
 				else throw Error("zlib does not expose bytesRead");
 			} catch (e) {
 				console.error("cannot use native zlib: " + (e.message || e));
 			}
 		},
-		_deflateRaw: ge,
-		_inflateRaw: we,
-		consts: k
+		_deflateRaw: le,
+		_inflateRaw: ge,
+		consts: S
 	}, e;
-})(), wa;
-function Ta(e) {
-	if (typeof Deno < "u") return Deno.readFileSync(e);
-	if (typeof $ < "u" && typeof File < "u" && typeof Folder < "u") try {
-		var t = File(e);
-		t.open("r"), t.encoding = "binary";
-		var n = t.read();
-		return t.close(), n;
-	} catch (e) {
-		if (!e.message || e.message.indexOf("onstruct") == -1) throw e;
-	}
-	throw Error("Cannot access file " + e);
-}
-function Ea(e) {
+})(), ls;
+function us(e) {
 	for (var t = Object.keys(e), n = [], r = 0; r < t.length; ++r) Object.prototype.hasOwnProperty.call(e, t[r]) && n.push(t[r]);
 	return n;
 }
-function eo(e) {
-	for (var t = [], n = Ea(e), r = 0; r !== n.length; ++r) t[e[n[r]]] = n[r];
+function ds(e) {
+	for (var t = [], n = us(e), r = 0; r !== n.length; ++r) t[e[n[r]]] = n[r];
 	return t;
 }
-var to = /*#__PURE__*/ Date.UTC(1899, 11, 30, 0, 0, 0), no = /*#__PURE__*/ Date.UTC(1899, 11, 31, 0, 0, 0), ro = /*#__PURE__*/ Date.UTC(1904, 0, 1, 0, 0, 0);
-function io(e, t) {
-	var n = (/* @__PURE__ */ e.getTime() - to) / 864e5;
+var fs = /*#__PURE__*/ Date.UTC(1899, 11, 30, 0, 0, 0), ps = /*#__PURE__*/ Date.UTC(1899, 11, 31, 0, 0, 0), ms = /*#__PURE__*/ Date.UTC(1904, 0, 1, 0, 0, 0);
+function hs(e, t) {
+	var n = (/*#__PURE__*/ e.getTime() - fs) / 864e5;
 	return t ? (n -= 1462) < -1402 ? n - 1 : n : n < 60 ? n - 1 : n;
 }
-function ao(e) {
+function gs(e) {
 	if (e >= 60 && e < 61) return e;
 	var t = /* @__PURE__ */ new Date();
-	return t.setTime((e > 60 ? e : e + 1) * 24 * 60 * 60 * 1e3 + to), t;
+	return t.setTime((e > 60 ? e : e + 1) * 24 * 60 * 60 * 1e3 + fs), t;
 }
-function oo(e) {
+function _s(e) {
 	var t = 0, n = 0, r = !1, i = e.match(/P([0-9\.]+Y)?([0-9\.]+M)?([0-9\.]+D)?T([0-9\.]+H)?([0-9\.]+M)?([0-9\.]+S)?/);
 	if (!i) throw Error("|" + e + "| is not an ISO8601 Duration");
 	for (var a = 1; a != i.length; ++a) if (i[a]) {
@@ -5415,24 +5309,24 @@ function oo(e) {
 	}
 	return t;
 }
-var so = /^(\d+):(\d+)(:\d+)?(\.\d+)?$/, co = /^(\d+)-(\d+)-(\d+)$/, lo = /^(\d+)-(\d+)-(\d+)[T ](\d+):(\d+)(:\d+)?(\.\d+)?$/;
-function uo(e, t) {
+var ec = /^(\d+):(\d+)(:\d+)?(\.\d+)?$/, tc = /^(\d+)-(\d+)-(\d+)$/, nc = /^(\d+)-(\d+)-(\d+)[T ](\d+):(\d+)(:\d+)?(\.\d+)?$/;
+function rc(e, t) {
 	if (e instanceof Date) return e;
-	var n = e.match(so);
-	return n ? new Date((t ? ro : no) + ((parseInt(n[1], 10) * 60 + parseInt(n[2], 10)) * 60 + (n[3] ? parseInt(n[3].slice(1), 10) : 0)) * 1e3 + (n[4] ? parseInt((n[4] + "000").slice(1, 4), 10) : 0)) : (n = e.match(co)) ? new Date(Date.UTC(+n[1], n[2] - 1, +n[3], 0, 0, 0, 0)) : (n = e.match(lo)) ? new Date(Date.UTC(+n[1], n[2] - 1, +n[3], +n[4], +n[5], n[6] && parseInt(n[6].slice(1), 10) || 0, n[7] && parseInt((n[7] + "0000").slice(1, 4), 10) || 0)) : new Date(e);
+	var n = e.match(ec);
+	return n ? new Date((t ? ms : ps) + ((parseInt(n[1], 10) * 60 + parseInt(n[2], 10)) * 60 + (n[3] ? parseInt(n[3].slice(1), 10) : 0)) * 1e3 + (n[4] ? parseInt((n[4] + "000").slice(1, 4), 10) : 0)) : (n = e.match(tc)) ? new Date(Date.UTC(+n[1], n[2] - 1, +n[3], 0, 0, 0, 0)) : (n = e.match(nc)) ? new Date(Date.UTC(+n[1], n[2] - 1, +n[3], +n[4], +n[5], n[6] && parseInt(n[6].slice(1), 10) || 0, n[7] && parseInt((n[7] + "0000").slice(1, 4), 10) || 0)) : new Date(e);
 }
-function fo(e, t) {
+function ic(e, t) {
 	if (H && Buffer.isBuffer(e)) {
-		if (t && vr) {
-			if (e[0] == 255 && e[1] == 254) return fc(e.slice(2).toString("utf16le"));
-			if (e[1] == 254 && e[2] == 255) return fc(cr(e.slice(2).toString("binary")));
+		if (t && di) {
+			if (e[0] == 255 && e[1] == 254) return td(e.slice(2).toString("utf16le"));
+			if (e[1] == 254 && e[2] == 255) return td(ti(e.slice(2).toString("binary")));
 		}
 		return e.toString("binary");
 	}
 	if (typeof TextDecoder < "u") try {
 		if (t) {
-			if (e[0] == 255 && e[1] == 254) return fc(new TextDecoder("utf-16le").decode(e.slice(2)));
-			if (e[0] == 254 && e[1] == 255) return fc(new TextDecoder("utf-16be").decode(e.slice(2)));
+			if (e[0] == 255 && e[1] == 254) return td(new TextDecoder("utf-16le").decode(e.slice(2)));
+			if (e[0] == 254 && e[1] == 255) return td(new TextDecoder("utf-16be").decode(e.slice(2)));
 		}
 		var n = {
 			"€": "",
@@ -5481,19 +5375,19 @@ function fo(e, t) {
 	}
 	return r.join("");
 }
-function po(e) {
+function ac(e) {
 	if (typeof JSON < "u" && !Array.isArray(e)) return JSON.parse(JSON.stringify(e));
 	if (typeof e != "object" || !e) return e;
 	if (e instanceof Date) return new Date(e.getTime());
 	var t = {};
-	for (var n in e) Object.prototype.hasOwnProperty.call(e, n) && (t[n] = po(e[n]));
+	for (var n in e) Object.prototype.hasOwnProperty.call(e, n) && (t[n] = ac(e[n]));
 	return t;
 }
 function G(e, t) {
 	for (var n = ""; n.length < t;) n += e;
 	return n;
 }
-function mo(e) {
+function oc(e) {
 	var t = Number(e);
 	if (!isNaN(t)) return isFinite(t) ? t : NaN;
 	if (!/\d/.test(e)) return t;
@@ -5504,14 +5398,7 @@ function mo(e) {
 		return n = -n, t;
 	}), !isNaN(t = Number(r))) ? t / n : t;
 }
-var ho = /^(0?\d|1[0-2])(?:|:([0-5]?\d)(?:|(\.\d+)(?:|:([0-5]?\d))|:([0-5]?\d)(|\.\d+)))\s+([ap])m?$/, go = /^([01]?\d|2[0-3])(?:|:([0-5]?\d)(?:|(\.\d+)(?:|:([0-5]?\d))|:([0-5]?\d)(|\.\d+)))$/, _o = /^(\d+)-(\d+)-(\d+)[T ](\d+):(\d+)(:\d+)(\.\d+)?[Z]?$/, vo = (/* @__PURE__ */ new Date("6/9/69 00:00 UTC")).valueOf() == -177984e5;
-function yo(e) {
-	return e[2] ? e[3] ? e[4] ? new Date(Date.UTC(1899, 11, 31, e[1] % 12 + (e[7] == "p" ? 12 : 0), +e[2], +e[4], parseFloat(e[3]) * 1e3)) : new Date(Date.UTC(1899, 11, 31, e[7] == "p" ? 12 : 0, +e[1], +e[2], parseFloat(e[3]) * 1e3)) : e[5] ? new Date(Date.UTC(1899, 11, 31, e[1] % 12 + (e[7] == "p" ? 12 : 0), +e[2], +e[5], e[6] ? parseFloat(e[6]) * 1e3 : 0)) : new Date(Date.UTC(1899, 11, 31, e[1] % 12 + (e[7] == "p" ? 12 : 0), +e[2], 0, 0)) : new Date(Date.UTC(1899, 11, 31, e[1] % 12 + (e[7] == "p" ? 12 : 0), 0, 0, 0));
-}
-function bo(e) {
-	return e[2] ? e[3] ? e[4] ? new Date(Date.UTC(1899, 11, 31, +e[1], +e[2], +e[4], parseFloat(e[3]) * 1e3)) : new Date(Date.UTC(1899, 11, 31, 0, +e[1], +e[2], parseFloat(e[3]) * 1e3)) : e[5] ? new Date(Date.UTC(1899, 11, 31, +e[1], +e[2], +e[5], e[6] ? parseFloat(e[6]) * 1e3 : 0)) : new Date(Date.UTC(1899, 11, 31, +e[1], +e[2], 0, 0)) : new Date(Date.UTC(1899, 11, 31, +e[1], 0, 0, 0));
-}
-var xo = [
+var sc = /^(0?\d|1[0-2])(?:|:([0-5]?\d)(?:|(\.\d+)(?:|:([0-5]?\d))|:([0-5]?\d)(|\.\d+)))\s+([ap])m?$/, cc = /^([01]?\d|2[0-3])(?:|:([0-5]?\d)(?:|(\.\d+)(?:|:([0-5]?\d))|:([0-5]?\d)(|\.\d+)))$/, lc = /^(\d+)-(\d+)-(\d+)[T ](\d+):(\d+)(:\d+)(\.\d+)?[Z]?$/, uc = (/* @__PURE__ */ new Date("6/9/69 00:00 UTC")).valueOf() == -177984e5, dc = [
 	"january",
 	"february",
 	"march",
@@ -5525,22 +5412,23 @@ var xo = [
 	"november",
 	"december"
 ];
-function So(e) {
-	if (_o.test(e)) return e.indexOf("Z") == -1 ? To(new Date(e)) : new Date(e);
-	var t = e.toLowerCase(), n = t.replace(/\s+/g, " ").trim(), r = n.match(ho);
-	if (r) return yo(r);
-	if (r = n.match(go)) return bo(r);
-	if (r = n.match(lo)) return new Date(Date.UTC(+r[1], r[2] - 1, +r[3], +r[4], +r[5], r[6] && parseInt(r[6].slice(1), 10) || 0, r[7] && parseInt((r[7] + "0000").slice(1, 4), 10) || 0));
-	var i = new Date(vo && e.indexOf("UTC") == -1 ? e + " UTC" : e), a = /* @__PURE__ */ new Date(NaN), o = i.getYear();
-	i.getMonth();
-	var s = i.getDate();
-	if (isNaN(s)) return a;
-	if (t.match(/jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec/)) {
-		if ((t = t.replace(/[^a-z]/g, "").replace(/([^a-z]|^)[ap]m?([^a-z]|$)/, "")).length > 3 && xo.indexOf(t) == -1) return a;
-	} else if (t.replace(/[ap]m?/, "").match(/[a-z]/)) return a;
-	return o < 0 || o > 8099 || e.match(/[^-0-9:,\/\\\ ]/) ? a : i;
+function fc(e) {
+	var t, n;
+	if (lc.test(e)) return e.indexOf("Z") == -1 ? hc(new Date(e)) : new Date(e);
+	var r = e.toLowerCase(), i = r.replace(/\s+/g, " ").trim(), a = i.match(sc);
+	if (a) return (t = a)[2] ? t[3] ? t[4] ? new Date(Date.UTC(1899, 11, 31, t[1] % 12 + (t[7] == "p" ? 12 : 0), +t[2], +t[4], parseFloat(t[3]) * 1e3)) : new Date(Date.UTC(1899, 11, 31, t[7] == "p" ? 12 : 0, +t[1], +t[2], parseFloat(t[3]) * 1e3)) : t[5] ? new Date(Date.UTC(1899, 11, 31, t[1] % 12 + (t[7] == "p" ? 12 : 0), +t[2], +t[5], t[6] ? parseFloat(t[6]) * 1e3 : 0)) : new Date(Date.UTC(1899, 11, 31, t[1] % 12 + (t[7] == "p" ? 12 : 0), +t[2], 0, 0)) : new Date(Date.UTC(1899, 11, 31, t[1] % 12 + (t[7] == "p" ? 12 : 0), 0, 0, 0));
+	if (a = i.match(cc)) return (n = a)[2] ? n[3] ? n[4] ? new Date(Date.UTC(1899, 11, 31, +n[1], +n[2], +n[4], parseFloat(n[3]) * 1e3)) : new Date(Date.UTC(1899, 11, 31, 0, +n[1], +n[2], parseFloat(n[3]) * 1e3)) : n[5] ? new Date(Date.UTC(1899, 11, 31, +n[1], +n[2], +n[5], n[6] ? parseFloat(n[6]) * 1e3 : 0)) : new Date(Date.UTC(1899, 11, 31, +n[1], +n[2], 0, 0)) : new Date(Date.UTC(1899, 11, 31, +n[1], 0, 0, 0));
+	if (a = i.match(nc)) return new Date(Date.UTC(+a[1], a[2] - 1, +a[3], +a[4], +a[5], a[6] && parseInt(a[6].slice(1), 10) || 0, a[7] && parseInt((a[7] + "0000").slice(1, 4), 10) || 0));
+	var o = new Date(uc && e.indexOf("UTC") == -1 ? e + " UTC" : e), s = /* @__PURE__ */ new Date(NaN), c = o.getYear();
+	o.getMonth();
+	var l = o.getDate();
+	if (isNaN(l)) return s;
+	if (r.match(/jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec/)) {
+		if ((r = r.replace(/[^a-z]/g, "").replace(/([^a-z]|^)[ap]m?([^a-z]|$)/, "")).length > 3 && dc.indexOf(r) == -1) return s;
+	} else if (r.replace(/[ap]m?/, "").match(/[a-z]/)) return s;
+	return c < 0 || c > 8099 || e.match(/[^-0-9:,\/\\\ ]/) ? s : o;
 }
-var Co = /*#__PURE__*/ (function() {
+var pc = /*#__PURE__*/ (function() {
 	var e = "abacaba".split(/(:?b)/i).length == 5;
 	return function(t, n, r) {
 		if (e || typeof n == "string") return t.split(n);
@@ -5548,19 +5436,19 @@ var Co = /*#__PURE__*/ (function() {
 		return a;
 	};
 })();
-function wo(e) {
+function mc(e) {
 	return new Date(e.getUTCFullYear(), e.getUTCMonth(), e.getUTCDate(), e.getUTCHours(), e.getUTCMinutes(), e.getUTCSeconds(), e.getUTCMilliseconds());
 }
-function To(e) {
+function hc(e) {
 	return new Date(Date.UTC(e.getFullYear(), e.getMonth(), e.getDate(), e.getHours(), e.getMinutes(), e.getSeconds(), e.getMilliseconds()));
 }
-function Eo(e) {
+function gc(e) {
 	var t = e.slice(0, 1024).indexOf("<!DOCTYPE");
 	if (t == -1) return e;
 	var n = e.match(/<[\w]/);
 	return n ? e.slice(0, t) + e.slice(n.index) : e;
 }
-function es(e, t, n) {
+function _c(e, t, n) {
 	for (var r = [], i = e.indexOf(t); i > -1;) {
 		var a = e.indexOf(n, i + t.length);
 		if (a == -1) break;
@@ -5568,7 +5456,7 @@ function es(e, t, n) {
 	}
 	return r.length > 0 ? r : null;
 }
-function ts(e, t, n) {
+function el(e, t, n) {
 	var r = [], i = 0, a = e.indexOf(t);
 	if (a == -1) return e;
 	for (; a > -1;) {
@@ -5579,22 +5467,22 @@ function ts(e, t, n) {
 	}
 	return r.join("");
 }
-var ns = {
+var tl = {
 	" ": 1,
 	"	": 1,
 	"\r": 1,
 	"\n": 1,
 	">": 1
 };
-function rs(e, t) {
-	for (var n = e.indexOf("<" + t), r = t.length + 1, i = e.length; n >= 0 && n <= i - r && !ns[e.charAt(n + r)];) n = e.indexOf("<" + t, n + 1);
+function nl(e, t) {
+	for (var n = e.indexOf("<" + t), r = t.length + 1, i = e.length; n >= 0 && n <= i - r && !tl[e.charAt(n + r)];) n = e.indexOf("<" + t, n + 1);
 	if (n === -1) return null;
 	var a = e.indexOf(">", n + t.length);
 	if (a === -1) return null;
 	var o = "</" + t + ">", s = e.indexOf(o, a);
 	return s == -1 ? null : [e.slice(n, s + o.length), e.slice(a + 1, s)];
 }
-var is = /*#__PURE__*/ (function() {
+var rl = /*#__PURE__*/ (function() {
 	var e = {};
 	return function(t, n) {
 		var r = e[n];
@@ -5606,7 +5494,7 @@ var is = /*#__PURE__*/ (function() {
 		var s = i.index, c = r[1].lastIndex;
 		return [t.slice(a, c), t.slice(o, s)];
 	};
-})(), as = /*#__PURE__*/ (function() {
+})(), il = /*#__PURE__*/ (function() {
 	var e = {};
 	return function(t, n) {
 		var r = [], i = e[n];
@@ -5619,7 +5507,7 @@ var is = /*#__PURE__*/ (function() {
 		}
 		return r.length == 0 ? null : r;
 	};
-})(), os = /*#__PURE__*/ (function() {
+})(), al = /*#__PURE__*/ (function() {
 	var e = {};
 	return function(t, n) {
 		var r = [], i = e[n];
@@ -5630,7 +5518,7 @@ var is = /*#__PURE__*/ (function() {
 		}
 		return r.push(t.slice(s)), r.length == 0 ? "" : r.join("");
 	};
-})(), ss = /*#__PURE__*/ (function() {
+})(), ol = /*#__PURE__*/ (function() {
 	var e = {};
 	return function(t, n) {
 		var r = [], i = e[n];
@@ -5644,73 +5532,64 @@ var is = /*#__PURE__*/ (function() {
 		return r.length == 0 ? null : r;
 	};
 })();
-function cs(e) {
-	return e ? e.content && e.type ? fo(e.content, !0) : e.data ? lr(e.data) : e.asNodeBuffer && H ? lr(e.asNodeBuffer().toString("binary")) : e.asBinary ? lr(e.asBinary()) : e._data && e._data.getContent ? lr(fo(Array.prototype.slice.call(e._data.getContent(), 0))) : null : null;
+function sl(e) {
+	return e ? e.content && e.type ? ic(e.content, !0) : e.data ? ni(e.data) : e.asNodeBuffer && H ? ni(e.asNodeBuffer().toString("binary")) : e.asBinary ? ni(e.asBinary()) : e._data && e._data.getContent ? ni(ic(Array.prototype.slice.call(e._data.getContent(), 0))) : null : null;
 }
-function ls(e) {
+function cl(e) {
 	if (!e) return null;
-	if (e.data) return or(e.data);
+	if (e.data) return _r(e.data);
 	if (e.asNodeBuffer && H) return e.asNodeBuffer();
 	if (e._data && e._data.getContent) {
 		var t = e._data.getContent();
-		return typeof t == "string" ? or(t) : Array.prototype.slice.call(t);
+		return typeof t == "string" ? _r(t) : Array.prototype.slice.call(t);
 	}
 	return e.content && e.type ? e.content : null;
 }
-function us(e, t) {
-	for (var n = e.FullPaths || Ea(e.files), r = t.toLowerCase().replace(/[\/]/g, "\\"), i = r.replace(/\\/g, "/"), a = 0; a < n.length; ++a) {
+function ll(e, t) {
+	for (var n = e.FullPaths || us(e.files), r = t.toLowerCase().replace(/[\/]/g, "\\"), i = r.replace(/\\/g, "/"), a = 0; a < n.length; ++a) {
 		var o = n[a].replace(/^Root Entry[\/]/, "").toLowerCase();
 		if (r == o || i == o) return e.files ? e.files[n[a]] : e.FileIndex[a];
 	}
 	return null;
 }
-function ds(e, t) {
-	var n = us(e, t);
+function ul(e, t) {
+	var n = ll(e, t);
 	if (n == null) throw Error("Cannot find file " + t + " in zip");
 	return n;
 }
-function fs(e, t, n) {
+function dl(e, t, n) {
 	var r;
-	if (!n) return (r = ds(e, t)) && r.name.slice(-4) === ".bin" ? ls(r) : cs(r);
+	if (!n) return (r = ul(e, t)) && r.name.slice(-4) === ".bin" ? cl(r) : sl(r);
 	if (!t) return null;
 	try {
-		return fs(e, t);
+		return dl(e, t);
 	} catch {
 		return null;
 	}
 }
-function ps(e, t, n) {
-	if (!n) return cs(ds(e, t));
+function fl(e, t, n) {
+	if (!n) return sl(ul(e, t));
 	if (!t) return null;
 	try {
-		return ps(e, t);
+		return fl(e, t);
 	} catch {
 		return null;
 	}
 }
-function ms(e, t, n) {
-	if (!n) return ls(ds(e, t));
+function pl(e, t, n) {
+	if (!n) return cl(ul(e, t));
 	if (!t) return null;
 	try {
-		return ms(e, t);
+		return pl(e, t);
 	} catch {
 		return null;
 	}
 }
-function hs(e) {
-	for (var t = e.FullPaths || Ea(e.files), n = [], r = 0; r < t.length; ++r) t[r].slice(-1) != "/" && n.push(t[r].replace(/^Root Entry[\/]/, ""));
+function ml(e) {
+	for (var t = e.FullPaths || us(e.files), n = [], r = 0; r < t.length; ++r) t[r].slice(-1) != "/" && n.push(t[r].replace(/^Root Entry[\/]/, ""));
 	return n.sort();
 }
-function gs(e, t, n) {
-	if (e.FullPaths) {
-		if (Array.isArray(n) && typeof n[0] == "string" && (n = n.join("")), typeof n == "string") {
-			var r = H ? _r(n) : Tr(n);
-			return W.utils.cfb_add(e, t, r);
-		}
-		W.utils.cfb_add(e, t, n);
-	} else e.file(t, n);
-}
-function _s(e, t) {
+function hl(e, t) {
 	switch (t.type) {
 		case "base64": return W.read(e, { type: "base64" });
 		case "binary": return W.read(e, { type: "binary" });
@@ -5719,7 +5598,7 @@ function _s(e, t) {
 	}
 	throw Error("Unrecognized type " + t.type);
 }
-function vs(e, t) {
+function gl(e, t) {
 	if (e.charAt(0) == "/") return e.slice(1);
 	var n = t.split("/");
 	t.slice(-1) != "/" && n.pop();
@@ -5729,11 +5608,11 @@ function vs(e, t) {
 	}
 	return n.join("/");
 }
-var ys = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n", bs = /\s([^"\s?>\/]+)\s*=\s*((?:")([^"]*)(?:")|(?:')([^']*)(?:')|([^'">\s]+))/g, xs = /<[\/\?]?[a-zA-Z0-9:_-]+(?:\s+[^"\s?<>\/]+\s*=\s*(?:"[^"]*"|'[^']*'|[^'"<>\s=]+))*\s*[\/\?]?>/gm, Ss = /*#__PURE__*/ ys.match(xs) ? xs : /<[^<>]*>/g, Cs = /<\w*:/, ws = /<(\/?)\w+:/;
+var _l = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n", eu = /\s([^"\s?>\/]+)\s*=\s*((?:")([^"]*)(?:")|(?:')([^']*)(?:')|([^'">\s]+))/g, tu = /<[\/\?]?[a-zA-Z0-9:_-]+(?:\s+[^"\s?<>\/]+\s*=\s*(?:"[^"]*"|'[^']*'|[^'"<>\s=]+))*\s*[\/\?]?>/gm, nu = /*#__PURE__*/ _l.match(tu) ? tu : /<[^<>]*>/g, ru = /<\w*:/, iu = /<(\/?)\w+:/;
 function K(e, t, n) {
 	for (var r = {}, i = 0, a = 0; i !== e.length && (a = e.charCodeAt(i)) !== 32 && a !== 10 && a !== 13; ++i);
 	if (t || (r[0] = e.slice(0, i)), i === e.length) return r;
-	var o = e.match(bs), s = 0, c = "", l = 0, u = "", d = "", f = 1;
+	var o = e.match(eu), s = 0, c = "", l = 0, u = "", d = "", f = 1;
 	if (o) for (l = 0; l != o.length; ++l) {
 		for (d = o[l].slice(1), a = 0; a != d.length && d.charCodeAt(a) !== 61; ++a);
 		for (u = d.slice(0, a).trim(); d.charCodeAt(a + 1) == 32;) ++a;
@@ -5747,10 +5626,10 @@ function K(e, t, n) {
 	}
 	return r;
 }
-function Ts(e, t, n) {
+function au(e, t, n) {
 	for (var r = {}, i = 0, a = 0; i !== e.length && (a = e.charCodeAt(i)) !== 32 && a !== 10 && a !== 13; ++i);
 	if (t || (r[0] = e.slice(0, i)), i === e.length) return r;
-	var o = e.match(bs), s = "", c = 0, l = "", u = "", d = 1;
+	var o = e.match(eu), s = "", c = 0, l = "", u = "", d = 1;
 	if (o) for (c = 0; c != o.length; ++c) {
 		for (u = o[c].slice(1), a = 0; a != u.length && u.charCodeAt(a) !== 61; ++a);
 		for (l = u.slice(0, a).trim(); u.charCodeAt(a + 1) == 32;) ++a;
@@ -5758,21 +5637,21 @@ function Ts(e, t, n) {
 	}
 	return r;
 }
-function Es(e) {
-	return e.replace(ws, "<$1");
+function ou(e) {
+	return e.replace(iu, "<$1");
 }
-var ec = {
+var su = {
 	"&quot;": "\"",
 	"&apos;": "'",
 	"&gt;": ">",
 	"&lt;": "<",
 	"&amp;": "&"
-}, tc = /*#__PURE__*/ eo(ec), q = /*#__PURE__*/ (function() {
+}, cu = /*#__PURE__*/ ds(su), q = /*#__PURE__*/ (function() {
 	var e = /&(?:quot|apos|gt|lt|amp|#x?([\da-fA-F]+));/gi, t = /_x([\da-fA-F]{4})_/gi;
 	function n(r) {
 		var i = r + "", a = i.indexOf("<![CDATA[");
 		if (a == -1) return i.replace(e, function(e, t) {
-			return ec[e] || String.fromCharCode(parseInt(t, e.indexOf("x") > -1 ? 16 : 10)) || e;
+			return su[e] || String.fromCharCode(parseInt(t, e.indexOf("x") > -1 ? 16 : 10)) || e;
 		}).replace(t, function(e, t) {
 			return String.fromCharCode(parseInt(t, 16));
 		});
@@ -5783,15 +5662,15 @@ var ec = {
 		var r = n(e);
 		return t ? r.replace(/\r\n/g, "\n") : r;
 	};
-})(), nc = /[&<>'"]/g, rc = /[\u0000-\u001f]/g;
-function ic(e) {
-	return (e + "").replace(nc, function(e) {
-		return tc[e];
-	}).replace(/\n/g, "<br/>").replace(rc, function(e) {
+})(), lu = /[&<>'"]/g, uu = /[\u0000-\u001f]/g;
+function du(e) {
+	return (e + "").replace(lu, function(e) {
+		return cu[e];
+	}).replace(/\n/g, "<br/>").replace(uu, function(e) {
 		return "&#x" + ("000" + e.charCodeAt(0).toString(16)).slice(-4) + ";";
 	});
 }
-var ac = /*#__PURE__*/ (function() {
+var fu = /*#__PURE__*/ (function() {
 	var e = /&#(\d+);/g;
 	function t(e, t) {
 		return String.fromCharCode(parseInt(t, 10));
@@ -5800,7 +5679,7 @@ var ac = /*#__PURE__*/ (function() {
 		return n.replace(e, t);
 	};
 })();
-function oc(e) {
+function pu(e) {
 	switch (e) {
 		case 1:
 		case !0:
@@ -5811,20 +5690,20 @@ function oc(e) {
 	}
 	return !1;
 }
-function sc(e) {
+function mu(e) {
 	for (var t = "", n = 0, r = 0, i = 0, a = 0, o = 0, s = 0; n < e.length;) (r = e.charCodeAt(n++)) < 128 ? t += String.fromCharCode(r) : (i = e.charCodeAt(n++), r > 191 && r < 224 ? (o = (r & 31) << 6, o |= i & 63, t += String.fromCharCode(o)) : (a = e.charCodeAt(n++), r < 240 ? t += String.fromCharCode((r & 15) << 12 | (i & 63) << 6 | a & 63) : (o = e.charCodeAt(n++), s = ((r & 7) << 18 | (i & 63) << 12 | (a & 63) << 6 | o & 63) - 65536, t += String.fromCharCode(55296 + (s >>> 10 & 1023)), t += String.fromCharCode(56320 + (s & 1023)))));
 	return t;
 }
-function cc(e) {
-	var t = yr(2 * e.length), n, r, i = 1, a = 0, o = 0, s;
+function hu(e) {
+	var t = fi(2 * e.length), n, r, i = 1, a = 0, o = 0, s;
 	for (r = 0; r < e.length; r += i) i = 1, (s = e.charCodeAt(r)) < 128 ? n = s : s < 224 ? (n = (s & 31) * 64 + (e.charCodeAt(r + 1) & 63), i = 2) : s < 240 ? (n = (s & 15) * 4096 + (e.charCodeAt(r + 1) & 63) * 64 + (e.charCodeAt(r + 2) & 63), i = 3) : (i = 4, n = (s & 7) * 262144 + (e.charCodeAt(r + 1) & 63) * 4096 + (e.charCodeAt(r + 2) & 63) * 64 + (e.charCodeAt(r + 3) & 63), n -= 65536, o = 55296 + (n >>> 10 & 1023), n = 56320 + (n & 1023)), o !== 0 && (t[a++] = o & 255, t[a++] = o >>> 8, o = 0), t[a++] = n % 256, t[a++] = n >>> 8;
 	return t.slice(0, a).toString("ucs2");
 }
-function lc(e) {
-	return _r(e, "binary").toString("utf8");
+function gu(e) {
+	return ui(e, "binary").toString("utf8");
 }
-var uc = "foo bar bazâð£", dc = H && (/*#__PURE__*/ lc(uc) == /*#__PURE__*/ sc(uc) && lc || /*#__PURE__*/ cc(uc) == /*#__PURE__*/ sc(uc) && cc) || sc, fc = H ? function(e) {
-	return _r(e, "utf8").toString("binary");
+var _u = "foo bar bazâð£", ed = H && (/*#__PURE__*/ gu(_u) == /*#__PURE__*/ mu(_u) && gu || /*#__PURE__*/ hu(_u) == /*#__PURE__*/ mu(_u) && hu) || mu, td = H ? function(e) {
+	return ui(e, "utf8").toString("binary");
 } : function(e) {
 	for (var t = [], n = 0, r = 0, i = 0; n < e.length;) switch (r = e.charCodeAt(n++), !0) {
 		case r < 128:
@@ -5839,7 +5718,7 @@ var uc = "foo bar bazâð£", dc = H && (/*#__PURE__*/ lc(uc) == /*#__PU
 		default: t.push(String.fromCharCode(224 + (r >> 12))), t.push(String.fromCharCode(128 + (r >> 6 & 63))), t.push(String.fromCharCode(128 + (r & 63)));
 	}
 	return t.join("");
-}, pc = /*#__PURE__*/ (function() {
+}, nd = /*#__PURE__*/ (function() {
 	var e = [
 		["nbsp", " "],
 		["middot", "·"],
@@ -5855,36 +5734,36 @@ var uc = "foo bar bazâð£", dc = H && (/*#__PURE__*/ lc(uc) == /*#__PU
 		for (var n = t.replace(/^[\t\n\r ]+/, "").replace(/(^|[^\t\n\r ])[\t\n\r ]+$/, "$1").replace(/>\s+/g, ">").replace(/\b\s+</g, "<").replace(/[\t\n\r ]+/g, " ").replace(/<\s*[bB][rR]\s*\/?>/g, "\n").replace(/<[^<>]*>/g, ""), r = 0; r < e.length; ++r) n = n.replace(e[r][0], e[r][1]);
 		return n;
 	};
-})(), mc = /<\/?(?:vt:)?variant>/g, hc = /<(?:vt:)([^<"'>]*)>([\s\S]*)</;
-function gc(e, t) {
-	var n = K(e), r = as(e, n.baseType) || [], i = [];
+})(), rd = /<\/?(?:vt:)?variant>/g, id = /<(?:vt:)([^<"'>]*)>([\s\S]*)</;
+function ad(e, t) {
+	var n = K(e), r = il(e, n.baseType) || [], i = [];
 	if (r.length != n.size) {
 		if (t.WTF) throw Error("unexpected vector length " + r.length + " != " + n.size);
 		return i;
 	}
 	return r.forEach(function(e) {
-		var t = e.replace(mc, "").match(hc);
+		var t = e.replace(rd, "").match(id);
 		t && i.push({
-			v: dc(t[2]),
+			v: ed(t[2]),
 			t: t[1]
 		});
 	}), i;
 }
-var _c = /(^\s|\s$|\n)/;
-function vc(e, t, n) {
+var od = /(^\s|\s$|\n)/;
+function sd(e, t, n) {
 	return "<" + e + (n == null ? "" : function(e) {
-		return Ea(e).map(function(t) {
+		return us(e).map(function(t) {
 			return " " + t + "=\"" + e[t] + "\"";
 		}).join("");
-	}(n)) + (t == null ? "/" : (t.match(_c) ? " xml:space=\"preserve\"" : "") + ">" + t + "</" + e) + ">";
+	}(n)) + (t == null ? "/" : (t.match(od) ? " xml:space=\"preserve\"" : "") + ">" + t + "</" + e) + ">";
 }
-function yc(e) {
+function cd(e) {
 	if (H && Buffer.isBuffer(e)) return e.toString("utf8");
 	if (typeof e == "string") return e;
-	if (typeof Uint8Array < "u" && e instanceof Uint8Array) return dc(Sr(Cr(e)));
+	if (typeof Uint8Array < "u" && e instanceof Uint8Array) return ed(hi(gi(e)));
 	throw Error("Bad input format: expected Buffer or string");
 }
-var bc = /<([\/]?)([^\s?><!\/:"]*:|)([^\s?<>:\/"]+)(?:\s+[^<>=?"'\s]+="[^"]*?")*\s*[\/]?>/gm, xc = {
+var ld = /<([\/]?)([^\s?><!\/:"]*:|)([^\s?<>:\/"]+)(?:\s+[^<>=?"'\s]+="[^"]*?")*\s*[\/]?>/gm, ud = {
 	CORE_PROPS: "http://schemas.openxmlformats.org/package/2006/metadata/core-properties",
 	CUST_PROPS: "http://schemas.openxmlformats.org/officeDocument/2006/custom-properties",
 	EXT_PROPS: "http://schemas.openxmlformats.org/officeDocument/2006/extended-properties",
@@ -5900,164 +5779,163 @@ var bc = /<([\/]?)([^\s?><!\/:"]*:|)([^\s?<>:\/"]+)(?:\s+[^<>=?"'\s]+="[^"]*?")*
 	vt: "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes",
 	xsi: "http://www.w3.org/2001/XMLSchema-instance",
 	xsd: "http://www.w3.org/2001/XMLSchema"
-}, Sc = [
+}, dd = [
 	"http://schemas.openxmlformats.org/spreadsheetml/2006/main",
 	"http://purl.oclc.org/ooxml/spreadsheetml/main",
 	"http://schemas.microsoft.com/office/excel/2006/main",
 	"http://schemas.microsoft.com/office/excel/2006/2"
 ];
-function Cc(e, t) {
-	for (var n = 1 - 2 * (e[t + 7] >>> 7), r = ((e[t + 7] & 127) << 4) + (e[t + 6] >>> 4 & 15), i = e[t + 6] & 15, a = 5; a >= 0; --a) i = i * 256 + e[t + a];
-	return r == 2047 ? i == 0 ? n * 1e400 : NaN : (r == 0 ? r = -1022 : (r -= 1023, i += 2 ** 52), n * 2 ** (r - 52) * i);
-}
-function wc(e, t, n) {
+function fd(e, t, n) {
 	var r = (t < 0 || 1 / t == -1e400) << 7, i = 0, a = 0, o = r ? -t : t;
 	isFinite(o) ? o == 0 ? i = a = 0 : (i = Math.floor(Math.log(o) / Math.LN2), a = o * 2 ** (52 - i), i <= -1023 && (!isFinite(a) || a < 2 ** 52) ? i = -1022 : (a -= 2 ** 52, i += 1023)) : (i = 2047, a = isNaN(t) ? 26985 : 0);
 	for (var s = 0; s <= 5; ++s, a /= 256) e[n + s] = a & 255;
 	e[n + 6] = (i & 15) << 4 | a & 15, e[n + 7] = i >> 4 | r;
 }
-var Tc = function(e) {
-	for (var t = [], n = 10240, r = 0; r < e[0].length; ++r) if (e[0][r]) for (var i = 0, a = e[0][r].length; i < a; i += n) t.push.apply(t, e[0][r].slice(i, i + n));
+var pd = function(e) {
+	for (var t = [], n = 0; n < e[0].length; ++n) if (e[0][n]) for (var r = 0, i = e[0][n].length; r < i; r += 10240) t.push.apply(t, e[0][n].slice(r, r + 10240));
 	return t;
-}, Ec = H ? function(e) {
+}, md = H ? function(e) {
 	return e[0].length > 0 && Buffer.isBuffer(e[0][0]) ? Buffer.concat(e[0].map(function(e) {
-		return Buffer.isBuffer(e) ? e : _r(e);
-	})) : Tc(e);
-} : Tc, el = function(e, t, n) {
-	for (var r = [], i = t; i < n; i += 2) r.push(String.fromCharCode(bl(e, i)));
-	return r.join("").replace(Er, "");
-}, tl = H ? function(e, t, n) {
-	return !Buffer.isBuffer(e) || !vr ? el(e, t, n) : e.toString("utf16le", t, n).replace(Er, "");
-} : el, nl = function(e, t, n) {
+		return Buffer.isBuffer(e) ? e : ui(e);
+	})) : pd(e);
+} : pd, hd = function(e, t, n) {
+	for (var r = [], i = t; i < n; i += 2) r.push(String.fromCharCode(ep(e, i)));
+	return r.join("").replace(ea, "");
+}, gd = H ? function(e, t, n) {
+	return !Buffer.isBuffer(e) || !di ? hd(e, t, n) : e.toString("utf16le", t, n).replace(ea, "");
+} : hd, _d = function(e, t, n) {
 	for (var r = [], i = t; i < t + n; ++i) r.push(("0" + e[i].toString(16)).slice(-2));
 	return r.join("");
-}, rl = H ? function(e, t, n) {
-	return Buffer.isBuffer(e) ? e.toString("hex", t, t + n) : nl(e, t, n);
-} : nl, il = function(e, t, n) {
-	for (var r = [], i = t; i < n; i++) r.push(String.fromCharCode(yl(e, i)));
+}, ef = H ? function(e, t, n) {
+	return Buffer.isBuffer(e) ? e.toString("hex", t, t + n) : _d(e, t, n);
+} : _d, tf = function(e, t, n) {
+	for (var r = [], i = t; i < n; i++) r.push(String.fromCharCode(_f(e, i)));
 	return r.join("");
-}, al = H ? function(e, t, n) {
-	return Buffer.isBuffer(e) ? e.toString("utf8", t, n) : il(e, t, n);
-} : il, ol = function(e, t) {
-	var n = Sl(e, t);
-	return n > 0 ? al(e, t + 4, t + 4 + n - 1) : "";
-}, sl = ol, cl = function(e, t) {
-	var n = Sl(e, t);
-	return n > 0 ? al(e, t + 4, t + 4 + n - 1) : "";
-}, ll = cl, ul = function(e, t) {
-	var n = 2 * Sl(e, t);
-	return n > 0 ? al(e, t + 4, t + 4 + n - 1) : "";
-}, dl = ul, fl = function(e, t) {
-	var n = Sl(e, t);
-	return n > 0 ? tl(e, t + 4, t + 4 + n) : "";
-}, pl = fl, ml = function(e, t) {
-	var n = Sl(e, t);
-	return n > 0 ? al(e, t + 4, t + 4 + n) : "";
-}, hl = ml, gl = function(e, t) {
-	return Cc(e, t);
-}, _l = gl, vl = function(e) {
+}, nf = H ? function(e, t, n) {
+	return Buffer.isBuffer(e) ? e.toString("utf8", t, n) : tf(e, t, n);
+} : tf, rf = function(e, t) {
+	var n = np(e, t);
+	return n > 0 ? nf(e, t + 4, t + 4 + n - 1) : "";
+}, af = rf, of = function(e, t) {
+	var n = np(e, t);
+	return n > 0 ? nf(e, t + 4, t + 4 + n - 1) : "";
+}, sf = of, cf = function(e, t) {
+	var n = 2 * np(e, t);
+	return n > 0 ? nf(e, t + 4, t + 4 + n - 1) : "";
+}, lf = cf, uf = function(e, t) {
+	var n = np(e, t);
+	return n > 0 ? gd(e, t + 4, t + 4 + n) : "";
+}, df = uf, ff = function(e, t) {
+	var n = np(e, t);
+	return n > 0 ? nf(e, t + 4, t + 4 + n) : "";
+}, pf = ff, mf = function(e, t) {
+	return function(e, t) {
+		for (var n = 1 - 2 * (e[t + 7] >>> 7), r = ((e[t + 7] & 127) << 4) + (e[t + 6] >>> 4 & 15), i = e[t + 6] & 15, a = 5; a >= 0; --a) i = i * 256 + e[t + a];
+		return r == 2047 ? i == 0 ? n * 1e400 : NaN : (r == 0 ? r = -1022 : (r -= 1023, i += 2 ** 52), n * 2 ** (r - 52) * i);
+	}(e, t);
+}, hf = mf, gf = function(e) {
 	return Array.isArray(e) || typeof Uint8Array < "u" && e instanceof Uint8Array;
 };
-H && (sl = function(e, t) {
-	if (!Buffer.isBuffer(e)) return ol(e, t);
+H && (af = function(e, t) {
+	if (!Buffer.isBuffer(e)) return rf(e, t);
 	var n = e.readUInt32LE(t);
 	return n > 0 ? e.toString("utf8", t + 4, t + 4 + n - 1) : "";
-}, ll = function(e, t) {
-	if (!Buffer.isBuffer(e)) return cl(e, t);
+}, sf = function(e, t) {
+	if (!Buffer.isBuffer(e)) return of(e, t);
 	var n = e.readUInt32LE(t);
 	return n > 0 ? e.toString("utf8", t + 4, t + 4 + n - 1) : "";
-}, dl = function(e, t) {
-	if (!Buffer.isBuffer(e) || !vr) return ul(e, t);
+}, lf = function(e, t) {
+	if (!Buffer.isBuffer(e) || !di) return cf(e, t);
 	var n = 2 * e.readUInt32LE(t);
 	return e.toString("utf16le", t + 4, t + 4 + n - 1);
-}, pl = function(e, t) {
-	if (!Buffer.isBuffer(e) || !vr) return fl(e, t);
+}, df = function(e, t) {
+	if (!Buffer.isBuffer(e) || !di) return uf(e, t);
 	var n = e.readUInt32LE(t);
 	return e.toString("utf16le", t + 4, t + 4 + n);
-}, hl = function(e, t) {
-	if (!Buffer.isBuffer(e)) return ml(e, t);
+}, pf = function(e, t) {
+	if (!Buffer.isBuffer(e)) return ff(e, t);
 	var n = e.readUInt32LE(t);
 	return e.toString("utf8", t + 4, t + 4 + n);
-}, _l = function(e, t) {
-	return Buffer.isBuffer(e) ? e.readDoubleLE(t) : gl(e, t);
-}, vl = function(e) {
+}, hf = function(e, t) {
+	return Buffer.isBuffer(e) ? e.readDoubleLE(t) : mf(e, t);
+}, gf = function(e) {
 	return Buffer.isBuffer(e) || Array.isArray(e) || typeof Uint8Array < "u" && e instanceof Uint8Array;
 });
-var yl = function(e, t) {
+var _f = function(e, t) {
 	return e[t];
-}, bl = function(e, t) {
+}, ep = function(e, t) {
 	return e[t + 1] * 256 + e[t];
-}, xl = function(e, t) {
+}, tp = function(e, t) {
 	var n = e[t + 1] * 256 + e[t];
 	return n < 32768 ? n : (65535 - n + 1) * -1;
-}, Sl = function(e, t) {
+}, np = function(e, t) {
 	return e[t + 3] * (1 << 24) + (e[t + 2] << 16) + (e[t + 1] << 8) + e[t];
-}, Cl = function(e, t) {
+}, rp = function(e, t) {
 	return e[t + 3] << 24 | e[t + 2] << 16 | e[t + 1] << 8 | e[t];
-}, wl = function(e, t) {
+}, ip = function(e, t) {
 	return e[t] << 24 | e[t + 1] << 16 | e[t + 2] << 8 | e[t + 3];
 };
-function Tl(e, t) {
+function ap(e, t) {
 	var n = "", r, i, a = [], o, s, c, l;
 	switch (t) {
 		case "dbcs":
-			if (l = this.l, H && Buffer.isBuffer(this) && vr) n = this.slice(this.l, this.l + 2 * e).toString("utf16le");
-			else for (c = 0; c < e; ++c) n += String.fromCharCode(bl(this, l)), l += 2;
+			if (l = this.l, H && Buffer.isBuffer(this) && di) n = this.slice(this.l, this.l + 2 * e).toString("utf16le");
+			else for (c = 0; c < e; ++c) n += String.fromCharCode(ep(this, l)), l += 2;
 			e *= 2;
 			break;
 		case "utf8":
-			n = al(this, this.l, this.l + e);
+			n = nf(this, this.l, this.l + e);
 			break;
 		case "utf16le":
-			e *= 2, n = tl(this, this.l, this.l + e);
+			e *= 2, n = gd(this, this.l, this.l + e);
 			break;
-		case "wstr": return Tl.call(this, e, "dbcs");
+		case "wstr": return ap.call(this, e, "dbcs");
 		case "lpstr-ansi":
-			n = sl(this, this.l), e = 4 + Sl(this, this.l);
+			n = af(this, this.l), e = 4 + np(this, this.l);
 			break;
 		case "lpstr-cp":
-			n = ll(this, this.l), e = 4 + Sl(this, this.l);
+			n = sf(this, this.l), e = 4 + np(this, this.l);
 			break;
 		case "lpwstr":
-			n = dl(this, this.l), e = 4 + 2 * Sl(this, this.l);
+			n = lf(this, this.l), e = 4 + 2 * np(this, this.l);
 			break;
 		case "lpp4":
-			e = 4 + Sl(this, this.l), n = pl(this, this.l), e & 2 && (e += 2);
+			e = 4 + np(this, this.l), n = df(this, this.l), e & 2 && (e += 2);
 			break;
 		case "8lpp4":
-			e = 4 + Sl(this, this.l), n = hl(this, this.l), e & 3 && (e += 4 - (e & 3));
+			e = 4 + np(this, this.l), n = pf(this, this.l), e & 3 && (e += 4 - (e & 3));
 			break;
 		case "cstr":
-			for (e = 0, n = ""; (o = yl(this, this.l + e++)) !== 0;) a.push(ur(o));
+			for (e = 0, n = ""; (o = _f(this, this.l + e++)) !== 0;) a.push(ri(o));
 			n = a.join("");
 			break;
 		case "_wstr":
-			for (e = 0, n = ""; (o = bl(this, this.l + e)) !== 0;) a.push(ur(o)), e += 2;
+			for (e = 0, n = ""; (o = ep(this, this.l + e)) !== 0;) a.push(ri(o)), e += 2;
 			e += 2, n = a.join("");
 			break;
 		case "dbcs-cont":
 			for (n = "", l = this.l, c = 0; c < e; ++c) {
-				if (this.lens && this.lens.indexOf(l) !== -1) return o = yl(this, l), this.l = l + 1, s = Tl.call(this, e - c, o ? "dbcs-cont" : "sbcs-cont"), a.join("") + s;
-				a.push(ur(bl(this, l))), l += 2;
+				if (this.lens && this.lens.indexOf(l) !== -1) return o = _f(this, l), this.l = l + 1, s = ap.call(this, e - c, o ? "dbcs-cont" : "sbcs-cont"), a.join("") + s;
+				a.push(ri(ep(this, l))), l += 2;
 			}
 			n = a.join(""), e *= 2;
 			break;
 		case "cpstr":
 		case "sbcs-cont":
 			for (n = "", l = this.l, c = 0; c != e; ++c) {
-				if (this.lens && this.lens.indexOf(l) !== -1) return o = yl(this, l), this.l = l + 1, s = Tl.call(this, e - c, o ? "dbcs-cont" : "sbcs-cont"), a.join("") + s;
-				a.push(ur(yl(this, l))), l += 1;
+				if (this.lens && this.lens.indexOf(l) !== -1) return o = _f(this, l), this.l = l + 1, s = ap.call(this, e - c, o ? "dbcs-cont" : "sbcs-cont"), a.join("") + s;
+				a.push(ri(_f(this, l))), l += 1;
 			}
 			n = a.join("");
 			break;
 		default: switch (e) {
-			case 1: return r = yl(this, this.l), this.l++, r;
-			case 2: return r = (t === "i" ? xl : bl)(this, this.l), this.l += 2, r;
+			case 1: return r = _f(this, this.l), this.l++, r;
+			case 2: return r = (t === "i" ? tp : ep)(this, this.l), this.l += 2, r;
 			case 4:
-			case -4: return t === "i" || !(this[this.l + 3] & 128) ? (r = (e > 0 ? Cl : wl)(this, this.l), this.l += 4, r) : (i = Sl(this, this.l), this.l += 4, i);
+			case -4: return t === "i" || !(this[this.l + 3] & 128) ? (r = (e > 0 ? rp : ip)(this, this.l), this.l += 4, r) : (i = np(this, this.l), this.l += 4, i);
 			case 8:
 			case -8:
-				if (t === "f") return i = e == 8 ? _l(this, this.l) : _l([
+				if (t === "f") return i = e == 8 ? hf(this, this.l) : hf([
 					this[this.l + 7],
 					this[this.l + 6],
 					this[this.l + 5],
@@ -6068,22 +5946,22 @@ function Tl(e, t) {
 					this[this.l + 0]
 				], 0), this.l += 8, i;
 				e = 8;
-			case 16: n = rl(this, this.l, e);
+			case 16: n = ef(this, this.l, e);
 		}
 	}
 	return this.l += e, n;
 }
-var El = function(e, t, n) {
+var op = function(e, t, n) {
 	e[n] = t & 255, e[n + 1] = t >>> 8 & 255, e[n + 2] = t >>> 16 & 255, e[n + 3] = t >>> 24 & 255;
-}, eu = function(e, t, n) {
+}, sp = function(e, t, n) {
 	e[n] = t & 255, e[n + 1] = t >> 8 & 255, e[n + 2] = t >> 16 & 255, e[n + 3] = t >> 24 & 255;
-}, tu = function(e, t, n) {
+}, cp = function(e, t, n) {
 	e[n] = t & 255, e[n + 1] = t >>> 8 & 255;
 };
-function nu(e, t, n) {
+function lp(e, t, n) {
 	var r = 0, i = 0;
 	if (n === "dbcs") {
-		for (i = 0; i != t.length; ++i) tu(this, t.charCodeAt(i), this.l + 2 * i);
+		for (i = 0; i != t.length; ++i) cp(this, t.charCodeAt(i), this.l + 2 * i);
 		r = 2 * t.length;
 	} else if (n === "sbcs" || n == "cpstr") {
 		for (t = t.replace(/[^\x00-\x7F]/g, "_"), i = 0; i != t.length; ++i) this[this.l + i] = t.charCodeAt(i) & 255;
@@ -6110,39 +5988,39 @@ function nu(e, t, n) {
 			r = 3, this[this.l] = t & 255, t >>>= 8, this[this.l + 1] = t & 255, t >>>= 8, this[this.l + 2] = t & 255;
 			break;
 		case 4:
-			r = 4, El(this, t, this.l);
+			r = 4, op(this, t, this.l);
 			break;
 		case 8: if (r = 8, n === "f") {
-			wc(this, t, this.l);
+			fd(this, t, this.l);
 			break;
 		}
 		case 16: break;
-		case -4: r = 4, eu(this, t, this.l);
+		case -4: r = 4, sp(this, t, this.l);
 	}
 	return this.l += r, this;
 }
-function ru(e, t) {
-	var n = rl(this, this.l, e.length >> 1);
+function up(e, t) {
+	var n = ef(this, this.l, e.length >> 1);
 	if (n !== e) throw Error(t + "Expected " + e + " saw " + n);
 	this.l += e.length >> 1;
 }
-function iu(e, t) {
-	e.l = t, e.read_shift = Tl, e.chk = ru, e.write_shift = nu;
+function dp(e, t) {
+	e.l = t, e.read_shift = ap, e.chk = up, e.write_shift = lp;
 }
-function au(e, t) {
+function fp(e, t) {
 	e.l += t;
 }
-function ou(e) {
-	var t = yr(e);
-	return iu(t, 0), t;
+function pp(e) {
+	var t = fi(e);
+	return dp(t, 0), t;
 }
-function su(e, t, n) {
+function mp(e, t, n) {
 	if (e) {
 		var r, i, a;
-		iu(e, e.l || 0);
+		dp(e, e.l || 0);
 		for (var o = e.length, s = 0, c = 0; e.l < o;) {
 			(s = e.read_shift(1)) & 128 && (s = (s & 127) + ((e.read_shift(1) & 127) << 7));
-			var l = d4[s] || d4[65535];
+			var l = ux[s] || ux[65535];
 			for (r = e.read_shift(1), a = r & 127, i = 1; i < 4 && r & 128; ++i) a += ((r = e.read_shift(1)) & 127) << 7 * i;
 			c = e.l + a;
 			var u = l.f && l.f(e, a, n);
@@ -6150,12 +6028,12 @@ function su(e, t, n) {
 		}
 	}
 }
-function cu() {
+function hp() {
 	var e = [], t = H ? 16384 : 2048;
-	H && ou(t).copy;
+	H && pp(t).copy;
 	var n = function(e) {
-		var t = ou(e);
-		return iu(t, 0), t;
+		var t = pp(e);
+		return dp(t, 0), t;
 	}, r = n(t), i = function() {
 		r &&= (r.l && (r.length > r.l && (r = r.slice(0, r.l), r.l = r.length), r.length > 0 && e.push(r)), null);
 	}, a = function(e) {
@@ -6167,7 +6045,7 @@ function cu() {
 			i(), (r = e).l ?? (r.l = r.length), a(t);
 		},
 		end: function() {
-			return i(), wr(e);
+			return i(), _i(e);
 		},
 		_bufs: e,
 		end2: function() {
@@ -6175,35 +6053,35 @@ function cu() {
 		}
 	};
 }
-function lu(e, t, n) {
-	var r = po(e);
+function gp(e, t, n) {
+	var r = ac(e);
 	if (t.s ? (r.cRel && (r.c += t.s.c), r.rRel && (r.r += t.s.r)) : (r.cRel && (r.c += t.c), r.rRel && (r.r += t.r)), !n || n.biff < 12) {
 		for (; r.c >= 256;) r.c -= 256;
 		for (; r.r >= 65536;) r.r -= 65536;
 	}
 	return r;
 }
-function uu(e, t, n) {
-	var r = po(e);
-	return r.s = lu(r.s, t.s, n), r.e = lu(r.e, t.s, n), r;
+function _p(e, t, n) {
+	var r = ac(e);
+	return r.s = gp(r.s, t.s, n), r.e = gp(r.e, t.s, n), r;
 }
-function du(e, t) {
-	if (e.cRel && e.c < 0) for (e = po(e); e.c < 0;) e.c += t > 8 ? 16384 : 256;
-	if (e.rRel && e.r < 0) for (e = po(e); e.r < 0;) e.r += t > 8 ? 1048576 : t > 5 ? 65536 : 16384;
+function em(e, t) {
+	if (e.cRel && e.c < 0) for (e = ac(e); e.c < 0;) e.c += t > 8 ? 16384 : 256;
+	if (e.rRel && e.r < 0) for (e = ac(e); e.r < 0;) e.r += t > 8 ? 1048576 : t > 5 ? 65536 : 16384;
 	var n = Y(e);
 	return !e.cRel && e.cRel != null && (n = n.replace(/^([A-Z])/, "$$$1")), !e.rRel && e.rRel != null && (n = n.replace(/([A-Z]|^)(\d+)$/, "$1$$$2")), n;
 }
-function fu(e, t) {
-	return e.s.r == 0 && !e.s.rRel && e.e.r == (t.biff >= 12 ? 0xfffff : t.biff >= 8 ? 65536 : 16384) && !e.e.rRel ? (e.s.cRel ? "" : "$") + J(e.s.c) + ":" + (e.e.cRel ? "" : "$") + J(e.e.c) : e.s.c == 0 && !e.s.cRel && e.e.c == (t.biff >= 12 ? 16383 : 255) && !e.e.cRel ? (e.s.rRel ? "" : "$") + mu(e.s.r) + ":" + (e.e.rRel ? "" : "$") + mu(e.e.r) : du(e.s, t.biff) + ":" + du(e.e, t.biff);
+function tm(e, t) {
+	return e.s.r == 0 && !e.s.rRel && e.e.r == (t.biff >= 12 ? 0xfffff : t.biff >= 8 ? 65536 : 16384) && !e.e.rRel ? (e.s.cRel ? "" : "$") + J(e.s.c) + ":" + (e.e.cRel ? "" : "$") + J(e.e.c) : e.s.c == 0 && !e.s.cRel && e.e.c == (t.biff >= 12 ? 16383 : 255) && !e.e.cRel ? (e.s.rRel ? "" : "$") + rm(e.s.r) + ":" + (e.e.rRel ? "" : "$") + rm(e.e.r) : em(e.s, t.biff) + ":" + em(e.e, t.biff);
 }
-function pu(e) {
+function nm(e) {
 	return parseInt(e.replace(/\$(\d+)$/, "$1"), 10) - 1;
 }
-function mu(e) {
+function rm(e) {
 	return "" + (e + 1);
 }
-function hu(e) {
-	for (var t = gu(e), n = 0, r = 0; r !== t.length; ++r) n = 26 * n + t.charCodeAt(r) - 64;
+function im(e) {
+	for (var t = am(e), n = 0, r = 0; r !== t.length; ++r) n = 26 * n + t.charCodeAt(r) - 64;
 	return n - 1;
 }
 function J(e) {
@@ -6212,10 +6090,10 @@ function J(e) {
 	for (++e; e; e = Math.floor((e - 1) / 26)) t = String.fromCharCode((e - 1) % 26 + 65) + t;
 	return t;
 }
-function gu(e) {
+function am(e) {
 	return e.replace(/^\$([A-Z])/, "$1");
 }
-function _u(e) {
+function om(e) {
 	for (var t = 0, n = 0, r = 0; r < e.length; ++r) {
 		var i = e.charCodeAt(r);
 		i >= 48 && i <= 57 ? t = 10 * t + (i - 48) : i >= 65 && i <= 90 && (n = 26 * n + (i - 64));
@@ -6229,20 +6107,20 @@ function Y(e) {
 	for (var t = e.c + 1, n = ""; t; t = (t - 1) / 26 | 0) n = String.fromCharCode((t - 1) % 26 + 65) + n;
 	return n + (e.r + 1);
 }
-function vu(e) {
+function sm(e) {
 	var t = e.indexOf(":");
 	return t == -1 ? {
-		s: _u(e),
-		e: _u(e)
+		s: om(e),
+		e: om(e)
 	} : {
-		s: _u(e.slice(0, t)),
-		e: _u(e.slice(t + 1))
+		s: om(e.slice(0, t)),
+		e: om(e.slice(t + 1))
 	};
 }
 function X(e, t) {
 	return t === void 0 || typeof t == "number" ? X(e.s, e.e) : (typeof e != "string" && (e = Y(e)), typeof t != "string" && (t = Y(t)), e == t ? e : e + ":" + t);
 }
-function yu(e) {
+function cm(e) {
 	var t = {
 		s: {
 			c: 0,
@@ -6260,37 +6138,37 @@ function yu(e) {
 	for (t.e.c = --n, n = 0; r != a && !((i = e.charCodeAt(r) - 48) < 0 || i > 9); ++r) n = 10 * n + i;
 	return t.e.r = --n, t;
 }
-function bu(e, t) {
+function lm(e, t) {
 	var n = e.t == "d" && t instanceof Date;
 	if (e.z != null) try {
-		return e.w = ha(e.z, n ? io(t) : t);
+		return e.w = ns(e.z, n ? hs(t) : t);
 	} catch {}
 	try {
-		return e.w = ha((e.XF || {}).numFmtId || (n ? 14 : 0), n ? io(t) : t);
+		return e.w = ns((e.XF || {}).numFmtId || (n ? 14 : 0), n ? hs(t) : t);
 	} catch {
 		return "" + t;
 	}
 }
-function xu(e, t, n) {
-	return e == null || e.t == null || e.t == "z" ? "" : e.w === void 0 ? (e.t == "d" && !e.z && n && n.dateNF && (e.z = n.dateNF), e.t == "e" ? wd[e.v] || e.v : t == null ? bu(e, e.v) : bu(e, t)) : e.w;
+function um(e, t, n) {
+	return e == null || e.t == null || e.t == "z" ? "" : e.w === void 0 ? (e.t == "d" && !e.z && n && n.dateNF && (e.z = n.dateNF), e.t == "e" ? ng[e.v] || e.v : t == null ? lm(e, e.v) : lm(e, t)) : e.w;
 }
-function Su(e, t) {
+function dm(e, t) {
 	var n = t && t.sheet ? t.sheet : "Sheet1", r = {};
 	return r[n] = e, {
 		SheetNames: [n],
 		Sheets: r
 	};
 }
-function Cu(e, t, n) {
+function fm(e, t, n) {
 	var r = n || {}, i = e ? e["!data"] != null : r.dense;
-	fr != null && i == null && (i = fr);
+	ai != null && i == null && (i = ai);
 	var a = e || (i ? { "!data": [] } : {});
 	i && !a["!data"] && (a["!data"] = []);
 	var o = 0, s = 0;
 	if (a && r.origin != null) {
 		if (typeof r.origin == "number") o = r.origin;
 		else {
-			var c = typeof r.origin == "string" ? _u(r.origin) : r.origin;
+			var c = typeof r.origin == "string" ? om(r.origin) : r.origin;
 			o = c.r, s = c.c;
 		}
 	}
@@ -6305,7 +6183,7 @@ function Cu(e, t, n) {
 		}
 	};
 	if (a["!ref"]) {
-		var u = yu(a["!ref"]);
+		var u = cm(a["!ref"]);
 		l.s.c = u.s.c, l.s.r = u.s.r, l.e.c = Math.max(l.e.c, u.e.c), l.e.r = Math.max(l.e.r, u.e.r), o == -1 && (l.e.r = o = a["!ref"] ? u.e.r + 1 : 0);
 	} else l.s.c = l.e.c = l.s.r = l.e.r = 0;
 	for (var d = [], f = !1, p = 0; p != t.length; ++p) if (t[p]) {
@@ -6323,7 +6201,7 @@ function Cu(e, t, n) {
 				else if (r.nullError) _.t = "e", _.v = 0;
 				else if (r.sheetStubs) _.t = "z";
 				else continue;
-			} else typeof _.v == "number" ? isFinite(_.v) ? _.t = "n" : isNaN(_.v) ? (_.t = "e", _.v = 15) : (_.t = "e", _.v = 7) : typeof _.v == "boolean" ? _.t = "b" : _.v instanceof Date ? (_.z = r.dateNF || U[14], r.UTC || (_.v = To(_.v)), r.cellDates ? (_.t = "d", _.w = ha(_.z, io(_.v, r.date1904))) : (_.t = "n", _.v = io(_.v, r.date1904), _.w = ha(_.z, _.v))) : _.t = "s";
+			} else typeof _.v == "number" ? isFinite(_.v) ? _.t = "n" : isNaN(_.v) ? (_.t = "e", _.v = 15) : (_.t = "e", _.v = 7) : typeof _.v == "boolean" ? _.t = "b" : _.v instanceof Date ? (_.z = r.dateNF || U[14], r.UTC || (_.v = hc(_.v)), r.cellDates ? (_.t = "d", _.w = ns(_.z, hs(_.v, r.date1904))) : (_.t = "n", _.v = hs(_.v, r.date1904), _.w = ns(_.z, _.v))) : _.t = "s";
 			if (i) d[v] && d[v].z && (_.z = d[v].z), d[v] = _;
 			else {
 				var y = J(v) + (m + 1);
@@ -6333,26 +6211,26 @@ function Cu(e, t, n) {
 	}
 	return f && l.s.c < 104e5 && (a["!ref"] = X(l)), a;
 }
-function wu(e, t) {
-	return Cu(null, e, t);
+function pm(e, t) {
+	return fm(null, e, t);
 }
-function Tu(e) {
+function mm(e) {
 	var t = e.read_shift(4);
 	return t === 0 ? "" : e.read_shift(t, "dbcs");
 }
-function Eu(e) {
+function hm(e) {
 	return {
 		ich: e.read_shift(2),
 		ifnt: e.read_shift(2)
 	};
 }
-function ed(e, t) {
-	var n = e.l, r = e.read_shift(1), i = Tu(e), a = [], o = {
+function gm(e, t) {
+	var n = e.l, r = e.read_shift(1), i = mm(e), a = [], o = {
 		t: i,
 		h: i
 	};
 	if (r & 1) {
-		for (var s = e.read_shift(4), c = 0; c != s; ++c) a.push(Eu(e));
+		for (var s = e.read_shift(4), c = 0; c != s; ++c) a.push(hm(e));
 		o.r = a;
 	} else o.r = [{
 		ich: 0,
@@ -6360,31 +6238,30 @@ function ed(e, t) {
 	}];
 	return e.l = n + t, o;
 }
-var td = ed;
-function nd(e) {
+function _m(e) {
 	var t = e.read_shift(4), n = e.read_shift(2);
 	return n += e.read_shift(1) << 16, e.l++, {
 		c: t,
 		iStyleRef: n
 	};
 }
-function rd(e) {
+function eh(e) {
 	var t = e.read_shift(2);
 	return t += e.read_shift(1) << 16, e.l++, {
 		c: -1,
 		iStyleRef: t
 	};
 }
-var id = Tu;
-function ad(e) {
+var th = mm;
+function nh(e) {
 	var t = e.read_shift(4);
 	return t === 0 || t === 0xffffffff ? "" : e.read_shift(t, "dbcs");
 }
-var od = Tu, sd = ad;
-function cd(e) {
+var rh = mm, ih = nh;
+function ah(e) {
 	var t = e.slice(e.l, e.l + 4), n = t[0] & 1, r = t[0] & 2;
 	e.l += 4;
-	var i = r === 0 ? _l([
+	var i = r === 0 ? hf([
 		0,
 		0,
 		0,
@@ -6393,44 +6270,22 @@ function cd(e) {
 		t[1],
 		t[2],
 		t[3]
-	], 0) : Cl(t, 0) >> 2;
+	], 0) : rp(t, 0) >> 2;
 	return n ? i / 100 : i;
 }
-function ld(e) {
+function oh(e) {
 	var t = {
 		s: {},
 		e: {}
 	};
 	return t.s.r = e.read_shift(4), t.e.r = e.read_shift(4), t.s.c = e.read_shift(4), t.e.c = e.read_shift(4), t;
 }
-var ud = ld;
-function dd(e) {
+var sh = oh;
+function ch(e) {
 	if (e.length - e.l < 8) throw "XLS Xnum Buffer underflow";
 	return e.read_shift(8, "f");
 }
-function fd(e) {
-	var t = {}, n = e.read_shift(1) >>> 1, r = e.read_shift(1), i = e.read_shift(2, "i"), a = e.read_shift(1), o = e.read_shift(1), s = e.read_shift(1);
-	switch (e.l++, n) {
-		case 0:
-			t.auto = 1;
-			break;
-		case 1:
-			t.index = r;
-			var c = Cd[r];
-			c && (t.rgb = fg(c));
-			break;
-		case 2:
-			t.rgb = fg([
-				a,
-				o,
-				s
-			]);
-			break;
-		case 3: t.theme = r;
-	}
-	return i != 0 && (t.tint = i > 0 ? i / 32767 : i / 32768), t;
-}
-function pd(e, t) {
+function lh(e, t) {
 	var n = {
 		2: "BITMAP",
 		3: "METAFILEPICT",
@@ -6445,10 +6300,10 @@ function pd(e, t) {
 	if (r > 400) throw Error("Unsupported Clipboard: " + r.toString(16));
 	return e.l -= 4, e.read_shift(0, t == 1 ? "lpstr" : "lpwstr");
 }
-var md = 2, hd = 3, gd = 12, _d = 81, vd = [80, _d], yd = {
+var uh = 2, dh = 3, fh = 12, ph = 81, mh = [80, ph], hh = {
 	1: {
 		n: "CodePage",
-		t: md
+		t: uh
 	},
 	2: {
 		n: "Category",
@@ -6460,31 +6315,31 @@ var md = 2, hd = 3, gd = 12, _d = 81, vd = [80, _d], yd = {
 	},
 	4: {
 		n: "ByteCount",
-		t: hd
+		t: dh
 	},
 	5: {
 		n: "LineCount",
-		t: hd
+		t: dh
 	},
 	6: {
 		n: "ParagraphCount",
-		t: hd
+		t: dh
 	},
 	7: {
 		n: "SlideCount",
-		t: hd
+		t: dh
 	},
 	8: {
 		n: "NoteCount",
-		t: hd
+		t: dh
 	},
 	9: {
 		n: "HiddenCount",
-		t: hd
+		t: dh
 	},
 	10: {
 		n: "MultimediaClipCount",
-		t: hd
+		t: dh
 	},
 	11: {
 		n: "ScaleCrop",
@@ -6512,7 +6367,7 @@ var md = 2, hd = 3, gd = 12, _d = 81, vd = [80, _d], yd = {
 	},
 	17: {
 		n: "CharacterCount",
-		t: hd
+		t: dh
 	},
 	19: {
 		n: "SharedDoc",
@@ -6524,7 +6379,7 @@ var md = 2, hd = 3, gd = 12, _d = 81, vd = [80, _d], yd = {
 	},
 	23: {
 		n: "AppVersion",
-		t: hd,
+		t: dh,
 		p: "version"
 	},
 	24: {
@@ -6557,10 +6412,10 @@ var md = 2, hd = 3, gd = 12, _d = 81, vd = [80, _d], yd = {
 		t: 19
 	},
 	0x72627262: {}
-}, bd = {
+}, gh = {
 	1: {
 		n: "CodePage",
-		t: md
+		t: uh
 	},
 	2: {
 		n: "Title",
@@ -6612,15 +6467,15 @@ var md = 2, hd = 3, gd = 12, _d = 81, vd = [80, _d], yd = {
 	},
 	14: {
 		n: "PageCount",
-		t: hd
+		t: dh
 	},
 	15: {
 		n: "WordCount",
-		t: hd
+		t: dh
 	},
 	16: {
 		n: "CharCount",
-		t: hd
+		t: dh
 	},
 	17: {
 		n: "Thumbnail",
@@ -6632,7 +6487,7 @@ var md = 2, hd = 3, gd = 12, _d = 81, vd = [80, _d], yd = {
 	},
 	19: {
 		n: "DocSecurity",
-		t: hd
+		t: dh
 	},
 	255: {},
 	0x80000000: {
@@ -6644,7 +6499,7 @@ var md = 2, hd = 3, gd = 12, _d = 81, vd = [80, _d], yd = {
 		t: 19
 	},
 	0x72627262: {}
-}, xd = {
+}, _h = {
 	1: "US",
 	2: "CA",
 	3: "",
@@ -6695,7 +6550,7 @@ var md = 2, hd = 3, gd = 12, _d = 81, vd = [80, _d], yd = {
 	974: "QA",
 	981: "IR",
 	65535: "US"
-}, Sd = [
+}, eg = [
 	null,
 	"solid",
 	"mediumGray",
@@ -6715,7 +6570,7 @@ var md = 2, hd = 3, gd = 12, _d = 81, vd = [80, _d], yd = {
 	"lightTrellis",
 	"gray125",
 	"gray0625"
-], Cd = /*#__PURE__*/ po(/* @__PURE__ */ function(e) {
+], tg = /*#__PURE__*/ ac(/*#__PURE__*/ function(e) {
 	return e.map(function(e) {
 		return [
 			e >> 16 & 255,
@@ -6806,7 +6661,7 @@ var md = 2, hd = 3, gd = 12, _d = 81, vd = [80, _d], yd = {
 	0,
 	0,
 	0
-])), wd = {
+])), ng = {
 	0: "#NULL!",
 	7: "#DIV/0!",
 	15: "#VALUE!",
@@ -6816,7 +6671,7 @@ var md = 2, hd = 3, gd = 12, _d = 81, vd = [80, _d], yd = {
 	42: "#N/A",
 	43: "#GETTING_DATA",
 	255: "#WTF?"
-}, Td = {
+}, rg = {
 	"#NULL!": 0,
 	"#DIV/0!": 7,
 	"#VALUE!": 15,
@@ -6826,7 +6681,7 @@ var md = 2, hd = 3, gd = 12, _d = 81, vd = [80, _d], yd = {
 	"#N/A": 42,
 	"#GETTING_DATA": 43,
 	"#WTF?": 255
-}, Ed = [
+}, ig = [
 	"_xlnm.Consolidate_Area",
 	"_xlnm.Auto_Open",
 	"_xlnm.Auto_Close",
@@ -6841,7 +6696,7 @@ var md = 2, hd = 3, gd = 12, _d = 81, vd = [80, _d], yd = {
 	"_xlnm.Auto_Deactivate",
 	"_xlnm.Sheet_Title",
 	"_xlnm._FilterDatabase"
-], ef = {
+], ag = {
 	"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml": "workbooks",
 	"application/vnd.ms-excel.sheet.macroEnabled.main+xml": "workbooks",
 	"application/vnd.ms-excel.sheet.binary.macroEnabled.main": "workbooks",
@@ -6932,50 +6787,7 @@ var md = 2, hd = 3, gd = 12, _d = 81, vd = [80, _d], yd = {
 	"application/vnd.openxmlformats-officedocument.oleObject": "TODO",
 	"image/png": "TODO",
 	sheet: "js"
-};
-function tf(e) {
-	var t = {
-		workbooks: [],
-		sheets: [],
-		charts: [],
-		dialogs: [],
-		macros: [],
-		rels: [],
-		strs: [],
-		comments: [],
-		threadedcomments: [],
-		links: [],
-		coreprops: [],
-		extprops: [],
-		custprops: [],
-		themes: [],
-		styles: [],
-		calcchains: [],
-		vba: [],
-		drawings: [],
-		metadata: [],
-		people: [],
-		TODO: [],
-		xmlns: ""
-	};
-	if (!e || !e.match) return t;
-	var n = {};
-	if ((e.match(Ss) || []).forEach(function(e) {
-		var r = K(e);
-		switch (r[0].replace(Cs, "<")) {
-			case "<?xml": break;
-			case "<Types":
-				t.xmlns = r["xmlns" + (r[0].match(/<(\w+):/) || ["", ""])[1]];
-				break;
-			case "<Default":
-				n[r.Extension.toLowerCase()] = r.ContentType;
-				break;
-			case "<Override": t[ef[r.ContentType]] !== void 0 && t[ef[r.ContentType]].push(r.PartName);
-		}
-	}), t.xmlns !== xc.CT) throw Error("Unknown Namespace: " + t.xmlns);
-	return t.calcchain = t.calcchains.length > 0 ? t.calcchains[0] : "", t.sst = t.strs.length > 0 ? t.strs[0] : "", t.style = t.styles.length > 0 ? t.styles[0] : "", t.defaults = n, delete t.calcchains, t;
-}
-var nf = {
+}, og = {
 	WB: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument",
 	SHEET: "http://sheetjs.openxmlformats.org/officeDocument/2006/relationships/officeDocument",
 	HLINK: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
@@ -7006,40 +6818,26 @@ var nf = {
 	CONN: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/connections",
 	VBA: "http://schemas.microsoft.com/office/2006/relationships/vbaProject"
 };
-function rf(e) {
+function sg(e) {
 	var t = e.lastIndexOf("/");
 	return e.slice(0, t + 1) + "_rels/" + e.slice(t + 1) + ".rels";
 }
-function af(e, t) {
+function cg(e, t) {
 	var n = { "!id": {} };
 	if (!e) return n;
 	t.charAt(0) !== "/" && (t = "/" + t);
 	var r = {};
-	return (e.match(Ss) || []).forEach(function(e) {
+	return (e.match(nu) || []).forEach(function(e) {
 		var i = K(e);
 		if (i[0] === "<Relationship") {
 			var a = {};
 			a.Type = i.Type, a.Target = q(i.Target), a.Id = i.Id, i.TargetMode && (a.TargetMode = i.TargetMode);
-			var o = i.TargetMode === "External" ? i.Target : vs(i.Target, t);
+			var o = i.TargetMode === "External" ? i.Target : gl(i.Target, t);
 			n[o] = a, r[i.Id] = a;
 		}
 	}), n["!id"] = r, n;
 }
-var of = "application/vnd.oasis.opendocument.spreadsheet";
-function sf(e, t) {
-	for (var n = yc(e), r, i; r = bc.exec(n);) switch (r[3]) {
-		case "manifest": break;
-		case "file-entry":
-			if ((i = K(r[0], !1)).path == "/" && i.type !== of) throw Error("This OpenDocument is not a spreadsheet");
-			break;
-		case "encryption-data":
-		case "algorithm":
-		case "start-key-generation":
-		case "key-derivation": throw Error("Unsupported ODS Encryption");
-		default: if (t && t.WTF) throw r;
-	}
-}
-var cf = [
+var lg = "application/vnd.oasis.opendocument.spreadsheet", ug = [
 	["cp:category", "Category"],
 	["cp:contentStatus", "ContentStatus"],
 	["cp:keywords", "Keywords"],
@@ -7064,16 +6862,16 @@ var cf = [
 		"date"
 	]
 ];
-function lf(e) {
+function dg(e) {
 	var t = {};
-	e = dc(e);
-	for (var n = 0; n < cf.length; ++n) {
-		var r = cf[n], i = rs(e, r[0]);
-		i != null && i.length > 0 && (t[r[1]] = q(i[1])), r[2] === "date" && t[r[1]] && (t[r[1]] = uo(t[r[1]]));
+	e = ed(e);
+	for (var n = 0; n < ug.length; ++n) {
+		var r = ug[n], i = nl(e, r[0]);
+		i != null && i.length > 0 && (t[r[1]] = q(i[1])), r[2] === "date" && t[r[1]] && (t[r[1]] = rc(t[r[1]]));
 	}
 	return t;
 }
-var uf = [
+var fg = [
 	[
 		"Application",
 		"Application",
@@ -7130,13 +6928,13 @@ var uf = [
 		"raw"
 	]
 ];
-function df(e, t, n, r) {
+function pg(e, t, n, r) {
 	var i = [];
-	if (typeof e == "string") i = gc(e, r);
+	if (typeof e == "string") i = ad(e, r);
 	else for (var a = 0; a < e.length; ++a) i = i.concat(e[a].map(function(e) {
 		return { v: e };
 	}));
-	var o = typeof t == "string" ? gc(t, r).map(function(e) {
+	var o = typeof t == "string" ? ad(t, r).map(function(e) {
 		return e.v;
 	}) : t, s = 0, c = 0;
 	if (o.length > 0) for (var l = 0; l !== i.length; l += 2) {
@@ -7171,79 +6969,7 @@ function df(e, t, n, r) {
 		s += c;
 	}
 }
-function ff(e, t, n) {
-	var r = {};
-	return t ||= {}, e = dc(e), uf.forEach(function(n) {
-		var i = (is(e, n[0]) || [])[1];
-		switch (n[2]) {
-			case "string":
-				i && (t[n[1]] = q(i));
-				break;
-			case "bool":
-				t[n[1]] = i === "true";
-				break;
-			case "raw":
-				var a = rs(e, n[0]);
-				a && a.length > 0 && (r[n[1]] = a[1]);
-		}
-	}), r.HeadingPairs && r.TitlesOfParts && df(r.HeadingPairs, r.TitlesOfParts, t, n), t;
-}
-var pf = /<[^<>]+>[^<]*/g;
-function mf(e, t) {
-	var n = {}, r = "", i = e.match(pf);
-	if (i) for (var a = 0; a != i.length; ++a) {
-		var o = i[a], s = K(o);
-		switch (Es(s[0])) {
-			case "<?xml":
-			case "<Properties": break;
-			case "<property":
-				r = q(s.name);
-				break;
-			case "</property>":
-				r = null;
-				break;
-			default: if (o.indexOf("<vt:") === 0) {
-				var c = o.split(">"), l = c[0].slice(4), u = c[1];
-				switch (l) {
-					case "lpstr":
-					case "bstr":
-					case "lpwstr":
-						n[r] = q(u);
-						break;
-					case "bool":
-						n[r] = oc(u);
-						break;
-					case "i1":
-					case "i2":
-					case "i4":
-					case "i8":
-					case "int":
-					case "uint":
-						n[r] = parseInt(u, 10);
-						break;
-					case "r4":
-					case "r8":
-					case "decimal":
-						n[r] = parseFloat(u);
-						break;
-					case "filetime":
-					case "date":
-						n[r] = uo(u);
-						break;
-					case "cy":
-					case "error":
-						n[r] = q(u);
-						break;
-					default:
-						if (l.slice(-1) == "/") break;
-						t.WTF && typeof console < "u" && console.warn("Unexpected", o, l, c);
-				}
-			} else if (o.slice(0, 2) !== "</" && t.WTF) throw Error(o);
-		}
-	}
-	return n;
-}
-var hf = {
+var mg = /<[^<>]+>[^<]*/g, hg = {
 	Title: "Title",
 	Subject: "Subject",
 	Author: "Author",
@@ -7262,87 +6988,86 @@ var hf = {
 	ContentStatus: "ContentStatus",
 	Identifier: "Identifier",
 	Language: "Language"
-}, gf;
-function _f(e, t, n) {
-	gf ||= eo(hf), t = gf[t] || t, e[t] = n;
+}, gg;
+function _g(e, t, n) {
+	gg ||= ds(hg), e[t = gg[t] || t] = n;
 }
-function vf(e) {
+function e_(e) {
 	var t = e.read_shift(4), n = e.read_shift(4);
 	return (/* @__PURE__ */ new Date((n / 1e7 * 2 ** 32 + t / 1e7 - 0x2b6109100) * 1e3)).toISOString().replace(/\.000/, "");
 }
-function yf(e, t, n) {
-	var r = e.l, i = e.read_shift(0, "lpstr-cp");
-	if (n) for (; e.l - r & 3;) ++e.l;
-	return i;
+function t_(e, t, n) {
+	return t === 31 ? e.read_shift(0, "lpwstr") : function(e, t, n) {
+		var r = e.l, i = e.read_shift(0, "lpstr-cp");
+		if (n) for (; e.l - r & 3;) ++e.l;
+		return i;
+	}(e, t, n);
 }
-function bf(e, t, n) {
-	return t === 31 ? e.read_shift(0, "lpwstr") : yf(e, t, n);
+function n_(e, t, n) {
+	return t_(e, t, n === !1 ? 0 : 4);
 }
-function xf(e, t, n) {
-	return bf(e, t, n === !1 ? 0 : 4);
-}
-function Sf(e, t) {
+function r_(e, t) {
 	if (!t) throw Error("VtUnalignedString must have positive length");
-	return bf(e, t, 0);
+	return t_(e, t, 0);
 }
-function Cf(e) {
+function i_(e) {
 	for (var t = e.read_shift(4), n = [], r = 0; r != t; ++r) {
 		var i = e.l;
-		n[r] = e.read_shift(0, "lpwstr").replace(Er, ""), e.l - i & 2 && (e.l += 2);
+		n[r] = e.read_shift(0, "lpwstr").replace(ea, ""), e.l - i & 2 && (e.l += 2);
 	}
 	return n;
 }
-function wf(e) {
-	for (var t = e.read_shift(4), n = [], r = 0; r != t; ++r) n[r] = e.read_shift(0, "lpstr-cp").replace(Er, "");
+function a_(e) {
+	for (var t = e.read_shift(4), n = [], r = 0; r != t; ++r) n[r] = e.read_shift(0, "lpstr-cp").replace(ea, "");
 	return n;
 }
-function Tf(e) {
-	var t = e.l, n = rp(e, _d);
-	return e[e.l] == 0 && e[e.l + 1] == 0 && e.l - t & 2 && (e.l += 2), [n, rp(e, hd)];
+function o_(e) {
+	var t = e.l, n = d_(e, ph);
+	return e[e.l] == 0 && e[e.l + 1] == 0 && e.l - t & 2 && (e.l += 2), [n, d_(e, dh)];
 }
-function Ef(e) {
-	for (var t = e.read_shift(4), n = [], r = 0; r < t / 2; ++r) n.push(Tf(e));
+function s_(e) {
+	for (var t = e.read_shift(4), n = [], r = 0; r < t / 2; ++r) n.push(o_(e));
 	return n;
 }
-function ep(e, t) {
+function c_(e, t) {
 	for (var n = e.read_shift(4), r = {}, i = 0; i != n; ++i) {
 		var a = e.read_shift(4), o = e.read_shift(4);
-		r[a] = e.read_shift(o, t === 1200 ? "utf16le" : "utf8").replace(Er, "").replace(ei, "!"), t === 1200 && o % 2 && (e.l += 2);
+		r[a] = e.read_shift(o, t === 1200 ? "utf16le" : "utf8").replace(ea, "").replace(ta, "!"), t === 1200 && o % 2 && (e.l += 2);
 	}
 	return e.l & 3 && (e.l = e.l >> 3 << 2), r;
 }
-function tp(e) {
+function l_(e) {
 	var t = e.read_shift(4), n = e.slice(e.l, e.l + t);
 	return e.l += t, (t & 3) > 0 && (e.l += 4 - (t & 3) & 3), n;
 }
-function np(e) {
+function u_(e) {
 	var t = {};
 	return t.Size = e.read_shift(4), e.l += t.Size + 3 - (t.Size - 1) % 4, t;
 }
-function rp(e, t, n) {
+function d_(e, t, n) {
 	var r = e.read_shift(2), i, a = n || {};
-	if (e.l += 2, t !== gd && r !== t && vd.indexOf(t) === -1 && ((t & 65534) != 4126 || (r & 65534) != 4126)) throw Error("Expected type " + t + " saw " + r);
-	switch (t === gd ? r : t) {
+	if (e.l += 2, t !== fh && r !== t && mh.indexOf(t) === -1 && ((t & 65534) != 4126 || (r & 65534) != 4126)) throw Error("Expected type " + t + " saw " + r);
+	switch (t === fh ? r : t) {
 		case 2: return i = e.read_shift(2, "i"), a.raw || (e.l += 2), i;
 		case 3: return i = e.read_shift(4, "i");
 		case 11: return e.read_shift(4) !== 0;
 		case 19: return i = e.read_shift(4);
 		case 30:
 		case 31:
-			e.l += 4, val = xf(e, e[e.l - 4]).replace(/(^|[^\u0000])\u0000+$/, "$1");
+			e.l += 4, val = n_(e, e[e.l - 4]).replace(/(^|[^\u0000])\u0000+$/, "$1");
 			break;
-		case 64: return vf(e);
-		case 65: return tp(e);
-		case 71: return np(e);
-		case 80: return xf(e, r, !a.raw).replace(Er, "");
-		case 81: return Sf(e, r).replace(Er, "");
-		case 4108: return Ef(e);
+		case 64: return e_(e);
+		case 65: return l_(e);
+		case 71: return u_(e);
+		case 80: return n_(e, r, !a.raw).replace(ea, "");
+		case 81: return r_(e, r).replace(ea, "");
+		case 4108: return s_(e);
 		case 4126:
-		case 4127: return r == 4127 ? Cf(e) : wf(e);
+		case 4127: return r == 4127 ? i_(e) : a_(e);
 		default: throw Error("TypedPropertyValue unrecognized type " + t + " " + r);
 	}
 }
-function ip(e, t) {
+function f_(e, t) {
 	var n = e.l, r = e.read_shift(4), i = e.read_shift(4), a = [], o = 0, s = 0, c = -1, l = {};
 	for (o = 0; o != i; ++o) {
 		var u = e.read_shift(4), d = e.read_shift(4);
@@ -7367,7 +7092,7 @@ function ip(e, t) {
 		if (t) {
 			if (a[o][0] == 0 && a.length > o + 1 && a[o][1] == a[o + 1][1]) continue;
 			var m = t[a[o][0]];
-			if (f[m.n] = rp(e, m.t, { raw: !0 }), m.p === "version" && (f[m.n] = String(f[m.n] >> 16) + "." + ("0000" + String(f[m.n] & 65535)).slice(-4)), m.n == "CodePage") switch (f[m.n]) {
+			if (f[m.n] = d_(e, m.t, { raw: !0 }), m.p === "version" && (f[m.n] = String(f[m.n] >> 16) + "." + ("0000" + String(f[m.n] & 65535)).slice(-4)), m.n == "CodePage") switch (f[m.n]) {
 				case 0: f[m.n] = 1252;
 				case 874:
 				case 932:
@@ -7390,30 +7115,30 @@ function ip(e, t) {
 				case -536:
 				case 65001:
 				case -535:
-					ir(s = f[m.n] >>> 0 & 65535);
+					hr(s = f[m.n] >>> 0 & 65535);
 					break;
 				default: throw Error("Unsupported CodePage: " + f[m.n]);
 			}
 		} else if (a[o][0] === 1) {
-			if (s = f.CodePage = rp(e, md), ir(s), c !== -1) {
+			if (s = f.CodePage = d_(e, uh), hr(s), c !== -1) {
 				var h = e.l;
-				e.l = a[c][1], l = ep(e, s), e.l = h;
+				e.l = a[c][1], l = c_(e, s), e.l = h;
 			}
 		} else if (a[o][0] === 0) {
 			if (s === 0) {
 				c = o, e.l = a[o + 1][1];
 				continue;
 			}
-			l = ep(e, s);
+			l = c_(e, s);
 		} else {
 			var g = l[a[o][0]], _;
 			switch (e[e.l]) {
 				case 65:
-					e.l += 4, _ = tp(e);
+					e.l += 4, _ = l_(e);
 					break;
 				case 30:
 				case 31:
-					e.l += 4, _ = xf(e, e[e.l - 4]).replace(/(^|[^\u0000])\u0000+$/, "$1");
+					e.l += 4, _ = n_(e, e[e.l - 4]).replace(/(^|[^\u0000])\u0000+$/, "$1");
 					break;
 				case 3:
 					e.l += 4, _ = e.read_shift(4, "i");
@@ -7425,10 +7150,10 @@ function ip(e, t) {
 					e.l += 4, _ = e.read_shift(8, "f");
 					break;
 				case 11:
-					e.l += 4, _ = cp(e, 4);
+					e.l += 4, _ = h_(e, 4);
 					break;
 				case 64:
-					e.l += 4, _ = uo(vf(e));
+					e.l += 4, _ = rc(e_(e));
 					break;
 				default: throw Error("unparsed value: " + e[e.l]);
 			}
@@ -7437,10 +7162,10 @@ function ip(e, t) {
 	}
 	return e.l = n + r, f;
 }
-function ap(e, t, n) {
+function p_(e, t, n) {
 	var r = e.content;
 	if (!r) return {};
-	iu(r, 0);
+	dp(r, 0);
 	var i, a, o, s, c = 0;
 	r.chk("feff", "Byte Order: "), r.read_shift(2);
 	var l = r.read_shift(4), u = r.read_shift(16);
@@ -7448,115 +7173,94 @@ function ap(e, t, n) {
 	if ((i = r.read_shift(4)) !== 1 && i !== 2) throw Error("Unrecognized #Sets: " + i);
 	if (a = r.read_shift(16), s = r.read_shift(4), i === 1 && s !== r.l) throw Error("Length mismatch: " + s + " !== " + r.l);
 	i === 2 && (o = r.read_shift(16), c = r.read_shift(4));
-	var d = ip(r, t), f = { SystemIdentifier: l };
+	var d = f_(r, t), f = { SystemIdentifier: l };
 	for (var p in d) f[p] = d[p];
 	if (f.FMTID = a, i === 1) return f;
 	if (c - r.l == 2 && (r.l += 2), r.l !== c) throw Error("Length mismatch 2: " + r.l + " !== " + c);
 	var m;
 	try {
-		m = ip(r, null);
+		m = f_(r, null);
 	} catch {}
 	for (p in m) f[p] = m[p];
 	return f.FMTID = [a, o], f;
 }
-function op(e, t) {
+function m_(e, t) {
 	return e.read_shift(t), null;
 }
-function sp(e, t, n) {
-	for (var r = [], i = e.l + t; e.l < i;) r.push(n(e, i - e.l));
-	if (i !== e.l) throw Error("Slurp error");
-	return r;
-}
-function cp(e, t) {
+function h_(e, t) {
 	return e.read_shift(t) === 1;
 }
-function lp(e) {
+function g_(e) {
 	return e.read_shift(2, "u");
 }
-function up(e, t) {
-	return sp(e, t, lp);
+function __(e, t) {
+	return function(e, t, n) {
+		for (var r = [], i = e.l + t; e.l < i;) r.push(n(e, i - e.l));
+		if (i !== e.l) throw Error("Slurp error");
+		return r;
+	}(e, t, g_);
 }
-function dp(e) {
+function e1(e) {
 	var t = e.read_shift(1);
 	return e.read_shift(1) === 1 ? t : t === 1;
 }
-function fp(e, t, n) {
-	var r = e.read_shift(n && n.biff >= 12 ? 2 : 1), i = "sbcs-cont", a = er;
-	n && n.biff >= 8 && (er = 1200), !n || n.biff == 8 ? e.read_shift(1) && (i = "dbcs-cont") : n.biff == 12 && (i = "wstr"), n.biff >= 2 && n.biff <= 5 && (i = "cpstr");
+function t1(e, t, n) {
+	var r = e.read_shift(n && n.biff >= 12 ? 2 : 1), i = "sbcs-cont", a = dr;
+	n && n.biff >= 8 && (dr = 1200), !n || n.biff == 8 ? e.read_shift(1) && (i = "dbcs-cont") : n.biff == 12 && (i = "wstr"), n.biff >= 2 && n.biff <= 5 && (i = "cpstr");
 	var o = r ? e.read_shift(r, i) : "";
-	return er = a, o;
+	return dr = a, o;
 }
-function pp(e) {
-	var t = er;
-	er = 1200;
+function n1(e) {
+	var t = dr;
+	dr = 1200;
 	var n = e.read_shift(2), r = e.read_shift(1), i = r & 4, a = r & 8, o = 1 + (r & 1), s = 0, c, l = {};
 	a && (s = e.read_shift(2)), i && (c = e.read_shift(4));
 	var u = o == 2 ? "dbcs-cont" : "sbcs-cont", d = n === 0 ? "" : e.read_shift(n, u);
-	return a && (e.l += 4 * s), i && (e.l += c), l.t = d, a || (l.raw = "<t>" + l.t + "</t>", l.r = l.t), er = t, l;
+	return a && (e.l += 4 * s), i && (e.l += c), l.t = d, a || (l.raw = "<t>" + l.t + "</t>", l.r = l.t), dr = t, l;
 }
-function mp(e, t, n) {
+function r1(e, t, n) {
 	if (n) {
 		if (n.biff >= 2 && n.biff <= 5) return e.read_shift(t, "cpstr");
 		if (n.biff >= 12) return e.read_shift(t, "dbcs-cont");
 	}
 	return e.read_shift(1) === 0 ? e.read_shift(t, "sbcs-cont") : e.read_shift(t, "dbcs-cont");
 }
-function hp(e, t, n) {
+function i1(e, t, n) {
 	var r = e.read_shift(n && n.biff == 2 ? 1 : 2);
-	return r === 0 ? (e.l++, "") : mp(e, r, n);
+	return r === 0 ? (e.l++, "") : r1(e, r, n);
 }
-function gp(e, t, n) {
-	if (n.biff > 5) return hp(e, t, n);
+function a1(e, t, n) {
+	if (n.biff > 5) return i1(e, t, n);
 	var r = e.read_shift(1);
 	return r === 0 ? (e.l++, "") : e.read_shift(r, n.biff <= 4 || !e.lens ? "cpstr" : "sbcs-cont");
 }
-function _p(e) {
+function o1(e) {
 	var t = e.read_shift(1);
 	e.l++;
 	var n = e.read_shift(2);
 	return e.l += 2, [t, n];
 }
-function vp(e) {
+function s1(e) {
 	var t = e.read_shift(4), n = e.l, r = !1;
 	t > 24 && (e.l += t - 24, e.read_shift(16) === "795881f43b1d7f48af2c825dc4852763" && (r = !0), e.l = n);
-	var i = e.read_shift((r ? t - 24 : t) >> 1, "utf16le").replace(Er, "");
+	var i = e.read_shift((r ? t - 24 : t) >> 1, "utf16le").replace(ea, "");
 	return r && (e.l += 24), i;
 }
-function yp(e) {
+function c1(e) {
 	for (var t = e.read_shift(2), n = ""; t-- > 0;) n += "../";
 	var r = e.read_shift(0, "lpstr-ansi");
 	if (e.l += 2, e.read_shift(2) != 57005) throw Error("Bad FileMoniker");
 	if (e.read_shift(4) === 0) return n + r.replace(/\\/g, "/");
 	var i = e.read_shift(4);
 	if (e.read_shift(2) != 3) throw Error("Bad FileMoniker");
-	var a = e.read_shift(i >> 1, "utf16le").replace(Er, "");
+	var a = e.read_shift(i >> 1, "utf16le").replace(ea, "");
 	return n + a;
 }
-function bp(e, t) {
-	var n = e.read_shift(16);
-	switch (t -= 16, n) {
-		case "e0c9ea79f9bace118c8200aa004ba90b": return vp(e, t);
-		case "0303000000000000c000000000000046": return yp(e, t);
-		default: throw Error("Unsupported Moniker " + n);
-	}
-}
-function xp(e) {
+function l1(e) {
 	var t = e.read_shift(4);
-	return t > 0 ? e.read_shift(t, "utf16le").replace(Er, "") : "";
+	return t > 0 ? e.read_shift(t, "utf16le").replace(ea, "") : "";
 }
-function Sp(e, t) {
-	var n = e.l + t, r = e.read_shift(4);
-	if (r !== 2) throw Error("Unrecognized streamVersion: " + r);
-	var i = e.read_shift(2);
-	e.l += 2;
-	var a, o, s, c, l = "", u, d;
-	i & 16 && (a = xp(e, n - e.l)), i & 128 && (o = xp(e, n - e.l)), (i & 257) == 257 && (s = xp(e, n - e.l)), (i & 257) == 1 && (c = bp(e, n - e.l)), i & 8 && (l = xp(e, n - e.l)), i & 32 && (u = e.read_shift(16)), i & 64 && (d = vf(e)), e.l = n;
-	var f = o || s || c || "";
-	f && l && (f += "#" + l), f ||= "#" + l, i & 2 && f.charAt(0) == "/" && f.charAt(1) != "/" && (f = "file://" + f);
-	var p = { Target: f };
-	return u && (p.guid = u), d && (p.time = d), a && (p.Tooltip = a), p;
-}
-function Cp(e) {
+function u1(e) {
 	return [
 		e.read_shift(1),
 		e.read_shift(1),
@@ -7564,11 +7268,11 @@ function Cp(e) {
 		e.read_shift(1)
 	];
 }
-function wp(e, t) {
-	var n = Cp(e, t);
+function d1(e, t) {
+	var n = u1(e, t);
 	return n[3] = 0, n;
 }
-function Tp(e, t, n) {
+function f1(e, t, n) {
 	var r = {
 		r: e.read_shift(2),
 		c: e.read_shift(2),
@@ -7576,7 +7280,10 @@ function Tp(e, t, n) {
 	};
 	return n && n.biff == 2 || t == 7 ? (r.ixfe = e.read_shift(1) & 63, e.l += 2) : r.ixfe = e.read_shift(2), r;
 }
-function Ep(e, t, n) {
+function p1(e, t, n) {
+	return t === 0 ? "" : a1(e, t, n);
+}
+function m1(e, t, n) {
 	var r = n.biff > 8 ? 4 : 2;
 	return [
 		e.read_shift(r),
@@ -7584,16 +7291,10 @@ function Ep(e, t, n) {
 		e.read_shift(r, "i")
 	];
 }
-function em(e) {
-	return [e.read_shift(2), cd(e)];
+function h1(e) {
+	return [e.read_shift(2), ah(e)];
 }
-function tm(e, t, n) {
-	e.l += 4, t -= 4;
-	var r = e.l + t, i = fp(e, t, n), a = e.read_shift(2);
-	if (r -= e.l, a !== r) throw Error("Malformed AddinUdf: padding = " + r + " != " + a);
-	return e.l += a, i;
-}
-function nm(e) {
+function g1(e) {
 	var t = e.read_shift(2), n = e.read_shift(2), r = e.read_shift(2), i = e.read_shift(2);
 	return {
 		s: {
@@ -7606,7 +7307,7 @@ function nm(e) {
 		}
 	};
 }
-function rm(e) {
+function _1(e) {
 	var t = e.read_shift(2), n = e.read_shift(2), r = e.read_shift(1), i = e.read_shift(1);
 	return {
 		s: {
@@ -7619,8 +7320,8 @@ function rm(e) {
 		}
 	};
 }
-var im = rm;
-function am(e) {
+var e0 = _1;
+function t0(e) {
 	e.l += 4;
 	var t = e.read_shift(2), n = e.read_shift(2), r = e.read_shift(2);
 	return e.l += 12, [
@@ -7629,48 +7330,36 @@ function am(e) {
 		r
 	];
 }
-function om(e) {
+function n0(e) {
 	e.l += 2, e.l += e.read_shift(2);
 }
-var sm = {
-	0: om,
-	4: om,
-	5: om,
-	6: om,
+var r0 = {
+	0: n0,
+	4: n0,
+	5: n0,
+	6: n0,
 	7: function(e) {
 		return e.l += 4, e.cf = e.read_shift(2), {};
 	},
-	8: om,
-	9: om,
-	10: om,
-	11: om,
-	12: om,
+	8: n0,
+	9: n0,
+	10: n0,
+	11: n0,
+	12: n0,
 	13: function(e) {
 		var t = {};
 		return e.l += 4, e.l += 16, t.fSharedNote = e.read_shift(2), e.l += 4, t;
 	},
-	14: om,
-	15: om,
-	16: om,
-	17: om,
-	18: om,
-	19: om,
-	20: om,
-	21: am
+	14: n0,
+	15: n0,
+	16: n0,
+	17: n0,
+	18: n0,
+	19: n0,
+	20: n0,
+	21: t0
 };
-function cm(e, t) {
-	for (var n = e.l + t, r = []; e.l < n;) {
-		var i = e.read_shift(2);
-		e.l -= 2;
-		try {
-			r[i] = sm[i](e, n - e.l);
-		} catch {
-			return e.l = n, r;
-		}
-	}
-	return e.l != n && (e.l = n), r;
-}
-function lm(e, t) {
+function i0(e, t) {
 	var n = {
 		BIFFVer: 0,
 		dt: 0
@@ -7687,7 +7376,7 @@ function lm(e, t) {
 	}
 	return e.read_shift(t), n;
 }
-function um(e, t, n) {
+function a0(e, t, n) {
 	var r = 0;
 	n && n.biff == 2 || (r = e.read_shift(2));
 	var i = e.read_shift(2);
@@ -7698,8 +7387,7 @@ function um(e, t, n) {
 		ExDsc: (r & 8) >> 3
 	}, i];
 }
-var dm = gp;
-function fm(e, t, n) {
+function o0(e, t, n) {
 	var r = e.l + t, i = n.biff == 8 || !n.biff ? 4 : 2, a = e.read_shift(i), o = e.read_shift(i), s = e.read_shift(2), c = e.read_shift(2);
 	return e.l = r, {
 		s: {
@@ -7712,14 +7400,7 @@ function fm(e, t, n) {
 		}
 	};
 }
-function pm(e, t, n, r) {
-	var i = {}, a = e.read_shift(4), o = e.read_shift(4), s = e.read_shift(4), c = e.read_shift(2);
-	return i.patternType = Sd[s >> 26], r.cellStyles && (i.alc = a & 7, i.fWrap = a >> 3 & 1, i.alcV = a >> 4 & 7, i.fJustLast = a >> 7 & 1, i.trot = a >> 8 & 255, i.cIndent = a >> 16 & 15, i.fShrinkToFit = a >> 20 & 1, i.iReadOrder = a >> 22 & 2, i.fAtrNum = a >> 26 & 1, i.fAtrFnt = a >> 27 & 1, i.fAtrAlc = a >> 28 & 1, i.fAtrBdr = a >> 29 & 1, i.fAtrPat = a >> 30 & 1, i.fAtrProt = a >> 31 & 1, i.dgLeft = o & 15, i.dgRight = o >> 4 & 15, i.dgTop = o >> 8 & 15, i.dgBottom = o >> 12 & 15, i.icvLeft = o >> 16 & 127, i.icvRight = o >> 23 & 127, i.grbitDiag = o >> 30 & 3, i.icvTop = s & 127, i.icvBottom = s >> 7 & 127, i.icvDiag = s >> 14 & 127, i.dgDiag = s >> 21 & 15, i.icvFore = c & 127, i.icvBack = c >> 7 & 127, i.fsxButton = c >> 14 & 1), i;
-}
-var mm = function(e, t, n) {
-	return t === 0 ? "" : gp(e, t, n);
-};
-function hm(e, t, n) {
+function s0(e, t, n) {
 	var r = e.read_shift(2), i, a = {
 		fBuiltIn: r & 1,
 		fWantAdvise: r >>> 1 & 1,
@@ -7729,18 +7410,23 @@ function hm(e, t, n) {
 		cf: r >>> 5 & 1023,
 		fIcon: r >>> 15 & 1
 	};
-	return n.sbcch === 14849 && (i = tm(e, t - 2, n)), a.body = i || e.read_shift(t - 2), typeof i == "string" && (a.Name = i), a;
+	return n.sbcch === 14849 && (i = function(e, t, n) {
+		e.l += 4, t -= 4;
+		var r = e.l + t, i = t1(e, t, n), a = e.read_shift(2);
+		if (r -= e.l, a !== r) throw Error("Malformed AddinUdf: padding = " + r + " != " + a);
+		return e.l += a, i;
+	}(e, t - 2, n)), a.body = i || e.read_shift(t - 2), typeof i == "string" && (a.Name = i), a;
 }
-function gm(e, t, n) {
+function c0(e, t, n) {
 	var r = e.l + t, i = e.read_shift(2), a = e.read_shift(1), o = e.read_shift(1), s = e.read_shift(n && n.biff == 2 ? 1 : 2), c = 0;
 	(!n || n.biff >= 5) && (n.biff != 5 && (e.l += 2), c = e.read_shift(2), n.biff == 5 && (e.l += 2), e.l += 4);
-	var l = mp(e, o, n);
-	i & 32 && (l = Ed[l.charCodeAt(0)]);
+	var l = r1(e, o, n);
+	i & 32 && (l = ig[l.charCodeAt(0)]);
 	var u = r - e.l;
 	n && n.biff == 2 && --u;
 	var d = r == e.l || s === 0 || !(u > 0) ? [] : function(e, t, n, r) {
-		var i = e.l + t, a = E0(e, r, n), o;
-		return i !== e.l && (o = T0(e, i - e.l, a, n)), [a, o];
+		var i = e.l + t, a = d3(e, r, n), o;
+		return i !== e.l && (o = u3(e, i - e.l, a, n)), [a, o];
 	}(e, u, n, s);
 	return {
 		chKey: a,
@@ -7749,18 +7435,18 @@ function gm(e, t, n) {
 		rgce: d
 	};
 }
-function _m(e, t, n) {
+function l0(e, t, n) {
 	if (n.biff < 8 || !(n.biff > 8) && t == e[e.l] + +(e[e.l + 1] == 3) + 1) return function(e, t, n) {
 		e[e.l + 1] == 3 && e[e.l]++;
-		var r = fp(e, t, n);
+		var r = t1(e, t, n);
 		return r.charCodeAt(0) == 3 ? r.slice(1) : r;
 	}(e, t, n);
-	for (var r = [], i = e.l + t, a = e.read_shift(n.biff > 8 ? 4 : 2); a-- !== 0;) r.push(Ep(e, n.biff > 8 ? 12 : 6, n));
+	for (var r = [], i = e.l + t, a = e.read_shift(n.biff > 8 ? 4 : 2); a-- !== 0;) r.push(m1(e, n.biff > 8 ? 12 : 6, n));
 	if (e.l != i) throw Error("Bad ExternSheet: " + e.l + " != " + i);
 	return r;
 }
-function vm(e, t, n) {
-	var r = im(e, 6);
+function u0(e, t, n) {
+	var r = e0(e, 6);
 	switch (n.biff) {
 		case 2:
 			e.l++, t -= 7;
@@ -7771,9 +7457,14 @@ function vm(e, t, n) {
 			break;
 		default: e.l += 6, t -= 12;
 	}
-	return [r, ov(e, t, n, r)];
+	return [r, function(e, t, n) {
+		var r = e.l + t, i = n.biff == 2 ? 1 : 2, a, o = e.read_shift(i);
+		if (o == 65535) return [[], fp(e, t - 2)];
+		var s = d3(e, o, n);
+		return t !== o + i && (a = u3(e, t - o - i, s, n)), e.l = r, [s, a];
+	}(e, t, n, r)];
 }
-var ym = { 8: function(e, t) {
+var d0 = { 8: function(e, t) {
 	var n = e.l + t;
 	e.l += 10;
 	var r = e.read_shift(2);
@@ -7781,22 +7472,8 @@ var ym = { 8: function(e, t) {
 	var i = e.read_shift(1);
 	return e.l += i, e.l = n, { fmt: r };
 } };
-function bm(e, t, n) {
-	e.l += 4;
-	var r = e.read_shift(2), i = e.read_shift(2), a = e.read_shift(2);
-	e.l += 2, e.l += 2, e.l += 2, e.l += 2, e.l += 2, e.l += 2, e.l += 2, e.l += 2, e.l += 2, e.l += 6, t -= 36;
-	var o = [];
-	return o.push((ym[r] || au)(e, t, n)), {
-		cmo: [
-			i,
-			r,
-			a
-		],
-		ft: o
-	};
-}
-function xm(e, t, n) {
-	if (!n.cellStyles) return au(e, t);
+function f0(e, t, n) {
+	if (!n.cellStyles) return fp(e, t);
 	var r = n && n.biff >= 12 ? 4 : 2, i = e.read_shift(r), a = e.read_shift(r), o = e.read_shift(r), s = e.read_shift(r), c = e.read_shift(2);
 	r == 2 && (e.l += 2);
 	var l = {
@@ -7808,7 +7485,7 @@ function xm(e, t, n) {
 	};
 	return (n.biff >= 5 || !n.biff) && (l.level = c >> 8 & 7), l;
 }
-var Sm = Tp, Cm = up, wm = hp, Tm = [
+var p0 = [
 	2,
 	3,
 	48,
@@ -7817,7 +7494,7 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 	139,
 	140,
 	245
-], Em = /*#__PURE__*/ (function() {
+], m0 = /*#__PURE__*/ (function() {
 	var e = {
 		1: 437,
 		2: 850,
@@ -7888,7 +7565,7 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 		136: 857,
 		204: 1257,
 		255: 16969
-	}, t = eo({
+	}, t = ds({
 		1: 437,
 		2: 850,
 		3: 1252,
@@ -7918,140 +7595,139 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 		0: 20127
 	});
 	function n(t, n) {
-		var r = [], i = yr(1);
-		switch (n.type) {
-			case "base64":
-				i = xr(gr(t));
-				break;
-			case "binary":
-				i = xr(t);
-				break;
-			case "buffer":
-			case "array": i = t;
-		}
-		iu(i, 0);
-		var a = i.read_shift(1), o = !!(a & 136), s = !1, c = !1;
-		switch (a) {
-			case 2:
-			case 3: break;
-			case 48:
-			case 49:
-				o = s = !0;
-				break;
-			case 131:
-			case 139: break;
-			case 140:
-				c = !0;
-				break;
-			case 245: break;
-			default: throw Error("DBF Unsupported Version: " + a.toString(16));
-		}
-		var l = 0, u = 521;
-		a == 2 && (l = i.read_shift(2)), i.l += 3, a != 2 && (l = i.read_shift(4)), l > 1048576 && (l = 1e6), a != 2 && (u = i.read_shift(2));
-		var d = i.read_shift(2);
-		n.codepage, a != 2 && (i.l += 16, i.read_shift(1), i[i.l] !== 0 && e[i[i.l]], i.l += 1, i.l += 2), c && (i.l += 36);
-		for (var f = [], p = {}, m = Math.min(i.length, a == 2 ? 521 : u - 10 - (s ? 264 : 0)), h = c ? 32 : 11; i.l < m && i[i.l] != 13;) switch (p = {}, p.name = Sr(i.slice(i.l, i.l + h)).replace(/[\u0000\r\n][\S\s]*$/g, ""), i.l += h, p.type = String.fromCharCode(i.read_shift(1)), a != 2 && !c && (p.offset = i.read_shift(4)), p.len = i.read_shift(1), a == 2 && (p.offset = i.read_shift(2)), p.dec = i.read_shift(1), p.name.length && f.push(p), a != 2 && (i.l += c ? 13 : 14), p.type) {
-			case "B":
-				(!s || p.len != 8) && n.WTF && console.log("Skipping " + p.name + ":" + p.type);
-				break;
-			case "G":
-			case "P":
-				n.WTF && console.log("Skipping " + p.name + ":" + p.type);
-				break;
-			case "+":
-			case "0":
-			case "@":
-			case "C":
-			case "D":
-			case "F":
-			case "I":
-			case "L":
-			case "M":
-			case "N":
-			case "O":
-			case "T":
-			case "Y": break;
-			default: throw Error("Unknown Field Type: " + p.type);
-		}
-		if (i[i.l] !== 13 && (i.l = u - 1), i.read_shift(1) !== 13) throw Error("DBF Terminator not found " + i.l + " " + i[i.l]);
-		i.l = u;
-		var g = 0, _ = 0;
-		for (r[0] = [], _ = 0; _ != f.length; ++_) r[0][_] = f[_].name;
-		for (; l-- > 0;) if (i[i.l] === 42) i.l += d;
-		else for (++i.l, r[++g] = [], _ = 0, _ = 0; _ != f.length; ++_) {
-			var v = i.slice(i.l, i.l + f[_].len);
-			i.l += f[_].len, iu(v, 0);
-			var y = Sr(v);
-			switch (f[_].type) {
-				case "C":
-					y.trim().length && (r[g][_] = y.replace(/([^\s])\s+$/, "$1"));
+		var r = n || {};
+		r.dateNF ||= "yyyymmdd";
+		var i = pm(function(t, n) {
+			var r = [], i = fi(1);
+			switch (n.type) {
+				case "base64":
+					i = mi(li(t));
 					break;
-				case "D":
-					y.length === 8 ? (r[g][_] = new Date(Date.UTC(+y.slice(0, 4), y.slice(4, 6) - 1, +y.slice(6, 8), 0, 0, 0, 0)), n && n.UTC || (r[g][_] = wo(r[g][_]))) : r[g][_] = y;
+				case "binary":
+					i = mi(t);
 					break;
-				case "F":
-					r[g][_] = parseFloat(y.trim());
+				case "buffer":
+				case "array": i = t;
+			}
+			dp(i, 0);
+			var a = i.read_shift(1), o = !!(a & 136), s = !1, c = !1;
+			switch (a) {
+				case 2:
+				case 3: break;
+				case 48:
+				case 49:
+					o = s = !0;
 					break;
-				case "+":
-				case "I":
-					r[g][_] = c ? v.read_shift(-4, "i") ^ 0x80000000 : v.read_shift(4, "i");
+				case 131:
+				case 139: break;
+				case 140:
+					c = !0;
 					break;
-				case "L":
-					switch (y.trim().toUpperCase()) {
-						case "Y":
-						case "T":
-							r[g][_] = !0;
-							break;
-						case "N":
-						case "F":
-							r[g][_] = !1;
-							break;
-						case "":
-						case "\0":
-						case "?": break;
-						default: throw Error("DBF Unrecognized L:|" + y + "|");
-					}
+				case 245: break;
+				default: throw Error("DBF Unsupported Version: " + a.toString(16));
+			}
+			var l = 0, u = 521;
+			a == 2 && (l = i.read_shift(2)), i.l += 3, a != 2 && (l = i.read_shift(4)), l > 1048576 && (l = 1e6), a != 2 && (u = i.read_shift(2));
+			var d = i.read_shift(2);
+			n.codepage, a != 2 && (i.l += 16, i.read_shift(1), i[i.l] !== 0 && e[i[i.l]], i.l += 1, i.l += 2), c && (i.l += 36);
+			for (var f = [], p = {}, m = Math.min(i.length, a == 2 ? 521 : u - 10 - (s ? 264 : 0)), h = c ? 32 : 11; i.l < m && i[i.l] != 13;) switch (p = {}, p.name = hi(i.slice(i.l, i.l + h)).replace(/[\u0000\r\n][\S\s]*$/g, ""), i.l += h, p.type = String.fromCharCode(i.read_shift(1)), a != 2 && !c && (p.offset = i.read_shift(4)), p.len = i.read_shift(1), a == 2 && (p.offset = i.read_shift(2)), p.dec = i.read_shift(1), p.name.length && f.push(p), a != 2 && (i.l += c ? 13 : 14), p.type) {
+				case "B":
+					(!s || p.len != 8) && n.WTF && console.log("Skipping " + p.name + ":" + p.type);
 					break;
-				case "M":
-					if (!o) throw Error("DBF Unexpected MEMO for type " + a.toString(16));
-					r[g][_] = "##MEMO##" + (c ? parseInt(y.trim(), 10) : v.read_shift(4));
-					break;
-				case "N":
-					(y = y.replace(/\u0000/g, "").trim()) && y != "." && (r[g][_] = +y || 0);
-					break;
-				case "@":
-					r[g][_] = /* @__PURE__ */ new Date(v.read_shift(-8, "f") - 621356832e5);
-					break;
-				case "T":
-					var b = v.read_shift(4), x = v.read_shift(4);
-					if (b == 0 && x == 0) break;
-					r[g][_] = new Date((b - 2440588) * 864e5 + x), n && n.UTC || (r[g][_] = wo(r[g][_]));
-					break;
-				case "Y":
-					r[g][_] = v.read_shift(4, "i") / 1e4 + v.read_shift(4, "i") / 1e4 * 2 ** 32;
-					break;
-				case "O":
-					r[g][_] = -v.read_shift(-8, "f");
-					break;
-				case "B": if (s && f[_].len == 8) {
-					r[g][_] = v.read_shift(8, "f");
-					break;
-				}
 				case "G":
 				case "P":
-					v.l += f[_].len;
+					n.WTF && console.log("Skipping " + p.name + ":" + p.type);
 					break;
-				case "0": if (f[_].name === "_NullFlags") break;
-				default: throw Error("DBF Unsupported data type " + f[_].type);
+				case "+":
+				case "0":
+				case "@":
+				case "C":
+				case "D":
+				case "F":
+				case "I":
+				case "L":
+				case "M":
+				case "N":
+				case "O":
+				case "T":
+				case "Y": break;
+				default: throw Error("Unknown Field Type: " + p.type);
 			}
-		}
-		if (a != 2 && i.l < i.length && i[i.l++] != 26) throw Error("DBF EOF Marker missing " + (i.l - 1) + " of " + i.length + " " + i[i.l - 1].toString(16));
-		return n && n.sheetRows && (r = r.slice(0, n.sheetRows)), n.DBF = f, r;
-	}
-	function r(e, t) {
-		var r = t || {};
-		r.dateNF ||= "yyyymmdd";
-		var i = wu(n(e, r), r);
+			if (i[i.l] !== 13 && (i.l = u - 1), i.read_shift(1) !== 13) throw Error("DBF Terminator not found " + i.l + " " + i[i.l]);
+			i.l = u;
+			var g = 0, _ = 0;
+			for (r[0] = [], _ = 0; _ != f.length; ++_) r[0][_] = f[_].name;
+			for (; l-- > 0;) if (i[i.l] === 42) i.l += d;
+			else for (++i.l, r[++g] = [], _ = 0, _ = 0; _ != f.length; ++_) {
+				var v = i.slice(i.l, i.l + f[_].len);
+				i.l += f[_].len, dp(v, 0);
+				var y = hi(v);
+				switch (f[_].type) {
+					case "C":
+						y.trim().length && (r[g][_] = y.replace(/([^\s])\s+$/, "$1"));
+						break;
+					case "D":
+						y.length === 8 ? (r[g][_] = new Date(Date.UTC(+y.slice(0, 4), y.slice(4, 6) - 1, +y.slice(6, 8), 0, 0, 0, 0)), n && n.UTC || (r[g][_] = mc(r[g][_]))) : r[g][_] = y;
+						break;
+					case "F":
+						r[g][_] = parseFloat(y.trim());
+						break;
+					case "+":
+					case "I":
+						r[g][_] = c ? v.read_shift(-4, "i") ^ 0x80000000 : v.read_shift(4, "i");
+						break;
+					case "L":
+						switch (y.trim().toUpperCase()) {
+							case "Y":
+							case "T":
+								r[g][_] = !0;
+								break;
+							case "N":
+							case "F":
+								r[g][_] = !1;
+								break;
+							case "":
+							case "\0":
+							case "?": break;
+							default: throw Error("DBF Unrecognized L:|" + y + "|");
+						}
+						break;
+					case "M":
+						if (!o) throw Error("DBF Unexpected MEMO for type " + a.toString(16));
+						r[g][_] = "##MEMO##" + (c ? parseInt(y.trim(), 10) : v.read_shift(4));
+						break;
+					case "N":
+						(y = y.replace(/\u0000/g, "").trim()) && y != "." && (r[g][_] = +y || 0);
+						break;
+					case "@":
+						r[g][_] = /* @__PURE__ */ new Date(v.read_shift(-8, "f") - 621356832e5);
+						break;
+					case "T":
+						var b = v.read_shift(4), x = v.read_shift(4);
+						if (b == 0 && x == 0) break;
+						r[g][_] = new Date((b - 2440588) * 864e5 + x), n && n.UTC || (r[g][_] = mc(r[g][_]));
+						break;
+					case "Y":
+						r[g][_] = v.read_shift(4, "i") / 1e4 + v.read_shift(4, "i") / 1e4 * 2 ** 32;
+						break;
+					case "O":
+						r[g][_] = -v.read_shift(-8, "f");
+						break;
+					case "B": if (s && f[_].len == 8) {
+						r[g][_] = v.read_shift(8, "f");
+						break;
+					}
+					case "G":
+					case "P":
+						v.l += f[_].len;
+						break;
+					case "0": if (f[_].name === "_NullFlags") break;
+					default: throw Error("DBF Unsupported data type " + f[_].type);
+				}
+			}
+			if (a != 2 && i.l < i.length && i[i.l++] != 26) throw Error("DBF EOF Marker missing " + (i.l - 1) + " of " + i.length + " " + i[i.l - 1].toString(16));
+			return n && n.sheetRows && (r = r.slice(0, n.sheetRows)), n.DBF = f, r;
+		}(t, r), r);
 		return i["!cols"] = r.DBF.map(function(e) {
 			return {
 				wch: e.len,
@@ -8059,7 +7735,7 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 			};
 		}), delete r.DBF, i;
 	}
-	var i = {
+	var r = {
 		B: 8,
 		C: 250,
 		L: 1,
@@ -8070,8 +7746,8 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 	return {
 		to_workbook: function(e, t) {
 			try {
-				var n = Su(r(e, t), t);
-				return n.bookType = "dbf", n;
+				var r = dm(n(e, t), t);
+				return r.bookType = "dbf", r;
 			} catch (e) {
 				if (t && t.WTF) throw e;
 			}
@@ -8080,12 +7756,12 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 				Sheets: {}
 			};
 		},
-		to_sheet: r,
-		from_sheet: function(n, r) {
+		to_sheet: n,
+		from_sheet: function(n, i) {
 			if (!n["!ref"]) throw Error("Cannot export empty sheet to DBF");
-			var a = r || {}, o = er;
-			if (+a.codepage >= 0 && ir(+a.codepage), a.type == "string") throw Error("Cannot write DBF to JS string");
-			var s = cu(), c = g6(n, {
+			var a = i || {}, o = dr;
+			if (+a.codepage >= 0 && hr(+a.codepage), a.type == "string") throw Error("Cannot write DBF to JS string");
+			var s = hp(), c = e9(n, {
 				header: 1,
 				raw: !0,
 				cellDates: !0
@@ -8100,7 +7776,7 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 					}
 				}
 			}
-			var g = yu(n["!ref"]), _ = [], v = [], y = [];
+			var g = cm(n["!ref"]), _ = [], v = [], y = [];
 			for (f = 0; f <= g.e.c - g.s.c; ++f) {
 				var b = "", x = "", S = 0, C = [];
 				for (p = 0; p < u.length; ++p) u[p][f] != null && C.push(u[p][f]);
@@ -8124,15 +7800,15 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 						}
 						S = Math.max(S, String(C[p]).length), b = b && b != x ? "C" : x;
 					}
-					S > 250 && (S = 250), (x = ((d[f] || {}).DBF || {}).type) == "C" && d[f].DBF.len > S && (S = d[f].DBF.len), b == "B" && x == "N" && (b = "N", y[f] = d[f].DBF.dec, S = d[f].DBF.len), v[f] = b == "C" || x == "N" ? S : i[b] || 0, h += v[f], _[f] = b;
+					S > 250 && (S = 250), (x = ((d[f] || {}).DBF || {}).type) == "C" && d[f].DBF.len > S && (S = d[f].DBF.len), b == "B" && x == "N" && (b = "N", y[f] = d[f].DBF.dec, S = d[f].DBF.len), v[f] = b == "C" || x == "N" ? S : r[b] || 0, h += v[f], _[f] = b;
 				}
 			}
 			var w = s.next(32);
 			for (w.write_shift(4, 318902576), w.write_shift(4, u.length), w.write_shift(2, 296 + 32 * m), w.write_shift(2, h), f = 0; f < 4; ++f) w.write_shift(4, 0);
-			var T = +t[er] || 3;
-			for (w.write_shift(4, T << 8), e[T] != +a.codepage && (a.codepage && console.error("DBF Unsupported codepage " + er + ", using 1252"), er = 1252), p = f = 0; f < l.length; ++f) if (l[f] != null) {
+			var T = +t[dr] || 3;
+			for (w.write_shift(4, T << 8), e[T] != +a.codepage && (a.codepage && console.error("DBF Unsupported codepage " + dr + ", using 1252"), dr = 1252), p = f = 0; f < l.length; ++f) if (l[f] != null) {
 				var E = s.next(32), D = (l[f].slice(-10) + "\0\0\0\0\0\0\0\0\0\0\0").slice(0, 11);
-				E.write_shift(1, D, "sbcs"), E.write_shift(1, _[f] == "?" ? "C" : _[f], "sbcs"), E.write_shift(4, p), E.write_shift(1, v[f] || i[_[f]] || 0), E.write_shift(1, y[f] || 0), E.write_shift(1, 2), E.write_shift(4, 0), E.write_shift(1, 0), E.write_shift(4, 0), E.write_shift(4, 0), p += v[f] || i[_[f]] || 0;
+				E.write_shift(1, D, "sbcs"), E.write_shift(1, _[f] == "?" ? "C" : _[f], "sbcs"), E.write_shift(4, p), E.write_shift(1, v[f] || r[_[f]] || 0), E.write_shift(1, y[f] || 0), E.write_shift(1, 2), E.write_shift(4, 0), E.write_shift(1, 0), E.write_shift(4, 0), E.write_shift(4, 0), p += v[f] || r[_[f]] || 0;
 			}
 			var O = s.next(264);
 			for (O.write_shift(4, 13), f = 0; f < 65; ++f) O.write_shift(4, 0);
@@ -8158,10 +7834,10 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 						for (k.write_shift(1, M, "cpstr"), j += v[p] - k.l, m = 0; m < j; ++m) k.write_shift(1, 32);
 				}
 			}
-			return er = o, s.next(1).write_shift(1, 26), s.end();
+			return dr = o, s.next(1).write_shift(1, 26), s.end();
 		}
 	};
-})(), eh = /*#__PURE__*/ (function() {
+})(), h0 = /*#__PURE__*/ (function() {
 	var e = {
 		AA: "À",
 		BA: "Á",
@@ -8250,36 +7926,27 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 		">": 190,
 		"?": 191,
 		"{": 223
-	}, t = RegExp("\x1BN(" + Ea(e).join("|").replace(/\|\|\|/, "|\\||").replace(/([?()+])/g, "\\$1").replace("{", "\\{") + "|\\|)", "gm");
+	}, t = RegExp("\x1BN(" + us(e).join("|").replace(/\|\|\|/, "|\\||").replace(/([?()+])/g, "\\$1").replace("{", "\\{") + "|\\|)", "gm");
 	try {
-		t = RegExp("\x1BN(" + Ea(e).join("|").replace(/\|\|\|/, "|\\||").replace(/([?()+])/g, "\\$1") + "|\\|)", "gm");
+		t = RegExp("\x1BN(" + us(e).join("|").replace(/\|\|\|/, "|\\||").replace(/([?()+])/g, "\\$1") + "|\\|)", "gm");
 	} catch {}
 	var n = function(t, n) {
 		var r = e[n];
-		return typeof r == "number" ? dr(r) : r;
+		return typeof r == "number" ? ii(r) : r;
 	}, r = function(e, t, n) {
 		var r = t.charCodeAt(0) - 32 << 4 | n.charCodeAt(0) - 48;
-		return r == 59 ? e : dr(r);
+		return r == 59 ? e : ii(r);
 	};
 	e["|"] = 254;
 	var i = function(e) {
 		return e.replace(/\n/g, "\x1B :").replace(/\r/g, "\x1B =");
 	};
-	function a(e, t) {
-		switch (t.type) {
-			case "base64": return o(gr(e), t);
-			case "binary": return o(e, t);
-			case "buffer": return o(H && Buffer.isBuffer(e) ? e.toString("binary") : Sr(e), t);
-			case "array": return o(fo(e), t);
-		}
-		throw Error("Unrecognized type " + t.type);
-	}
-	function o(e, i) {
+	function a(e, i) {
 		var a = e.split(/[\n\r]+/), o = -1, s = -1, c = 0, l = 0, u = [], d = [], f = null, p = {}, m = [], h = [], g = [], _ = 0, v, y = { Workbook: {
 			WBProps: {},
 			Names: []
 		} };
-		for (+i.codepage >= 0 && ir(+i.codepage); c !== a.length; ++c) {
+		for (+i.codepage >= 0 && hr(+i.codepage); c !== a.length; ++c) {
 			_ = 0;
 			var b = a[c].trim().replace(/\x1B([\x20-\x2F])([\x30-\x3F])/g, r).replace(t, n), x = b.replace(/;;/g, "\0").split(";").map(function(e) {
 				return e.replace(/\u0000/g, ";");
@@ -8305,7 +7972,7 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 						case "N":
 							T.Name = x[l].slice(1);
 							break;
-						case "E": T.Ref = (i && i.sheet || "Sheet1") + "!" + p1(x[l].slice(1));
+						case "E": T.Ref = (i && i.sheet || "Sheet1") + "!" + i4(x[l].slice(1));
 					}
 					y.Workbook.Names.push(T);
 					break;
@@ -8322,10 +7989,10 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 							for (o = parseInt(x[l].slice(1), 10) - 1, D || (s = 0), v = u.length; v <= o; ++v) u[v] = [];
 							break;
 						case "K":
-							(C = x[l].slice(1)).charAt(0) === "\"" ? (C = C.slice(1, C.length - 1), N = "s") : C === "TRUE" || C === "FALSE" ? (C = C === "TRUE", N = "b") : C.charAt(0) == "#" && Td[C] != null ? (N = "e", C = Td[C]) : isNaN(mo(C)) || (C = mo(C), N = "n", f !== null && ua(f) && i.cellDates && (C = ao(y.Workbook.WBProps.date1904 ? C + 1462 : C), N = typeof C == "number" ? "n" : "d")), E = !0;
+							(C = x[l].slice(1)).charAt(0) === "\"" ? (C = C.slice(1, C.length - 1), N = "s") : C === "TRUE" || C === "FALSE" ? (C = C === "TRUE", N = "b") : C.charAt(0) == "#" && rg[C] != null ? (N = "e", C = rg[C]) : isNaN(oc(C)) || (C = oc(C), N = "n", f !== null && _o(f) && i.cellDates && (C = gs(y.Workbook.WBProps.date1904 ? C + 1462 : C), N = typeof C == "number" ? "n" : "d")), E = !0;
 							break;
 						case "E":
-							k = !0, M = p1(x[l].slice(1), {
+							k = !0, M = i4(x[l].slice(1), {
 								r: o,
 								c: s
 							});
@@ -8345,11 +8012,11 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 					if (E && (u[o][s] ? (u[o][s].t = N, u[o][s].v = C) : u[o][s] = {
 						t: N,
 						v: C
-					}, f && (u[o][s].z = f), i.cellText !== !1 && f && (u[o][s].w = ha(u[o][s].z, u[o][s].v, { date1904: y.Workbook.WBProps.date1904 })), f = null), O) {
+					}, f && (u[o][s].z = f), i.cellText !== !1 && f && (u[o][s].w = ns(u[o][s].z, u[o][s].v, { date1904: y.Workbook.WBProps.date1904 })), f = null), O) {
 						if (k) throw Error("SYLK shared formula cannot have own formula");
 						var ee = A > -1 && u[A][j];
 						if (!ee || !ee[1]) throw Error("SYLK shared formula cannot find base");
-						M = g1(ee[1], {
+						M = s4(ee[1], {
 							r: o - A,
 							c: s - j
 						});
@@ -8389,7 +8056,7 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 							s = parseInt(x[l].slice(1), 10) - 1, h[s] || (h[s] = {});
 							break;
 						case "R":
-							o = parseInt(x[l].slice(1), 10) - 1, m[o] || (m[o] = {}), _ > 0 ? (m[o].hpt = _, m[o].hpx = t_(_)) : _ === 0 && (m[o].hidden = !0);
+							o = parseInt(x[l].slice(1), 10) - 1, m[o] || (m[o] = {}), _ > 0 ? (m[o].hpt = _, m[o].hpx = a2(_)) : _ === 0 && (m[o].hidden = !0);
 							break;
 						default: if (i && i.WTF) throw Error("SYLK bad record " + b);
 					}
@@ -8399,18 +8066,18 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 			}
 		}
 		return m.length > 0 && (p["!rows"] = m), h.length > 0 && (p["!cols"] = h), h.forEach(function(e) {
-			Tg(e);
+			n2(e);
 		}), i && i.sheetRows && (u = u.slice(0, i.sheetRows)), [
 			u,
 			p,
 			y
 		];
 	}
-	function s(e, t, n, r, i, a) {
+	function o(e, t, n, r, i, a) {
 		var o = "C;Y" + (n + 1) + ";X" + (r + 1) + ";K";
 		switch (e.t) {
 			case "n":
-				o += isFinite(e.v) ? e.v || 0 : wd[isNaN(e.v) ? 36 : 7], e.f && !e.F && (o += ";E" + h1(e.f, {
+				o += isFinite(e.v) ? e.v || 0 : ng[isNaN(e.v) ? 36 : 7], e.f && !e.F && (o += ";E" + o4(e.f, {
 					r: n,
 					c: r
 				}));
@@ -8419,88 +8086,84 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 				o += e.v ? "TRUE" : "FALSE";
 				break;
 			case "e":
-				o += e.w || wd[e.v] || e.v;
+				o += e.w || ng[e.v] || e.v;
 				break;
 			case "d":
-				o += io(uo(e.v, a), a);
+				o += hs(rc(e.v, a), a);
 				break;
 			case "s": o += "\"" + (e.v == null ? "" : String(e.v)).replace(/"/g, "").replace(/;/g, ";;") + "\"";
 		}
 		return o;
 	}
-	function c(e, t, n) {
-		var r = "C;Y" + (t + 1) + ";X" + (n + 1) + ";A";
-		return r += i(e.map(function(e) {
+	function s(e, t, n) {
+		return "C;Y" + (t + 1) + ";X" + (n + 1) + ";A" + i(e.map(function(e) {
 			return e.t;
 		}).join(""));
 	}
-	function l(e, t) {
-		t.forEach(function(t, n) {
-			var r = "F;W" + (n + 1) + " " + (n + 1) + " ";
-			t.hidden ? r += "0" : (typeof t.width == "number" && !t.wpx && (t.wpx = bg(t.width)), typeof t.wpx == "number" && !t.wch && (t.wch = xg(t.wpx)), typeof t.wch == "number" && (r += Math.round(t.wch))), r.charAt(r.length - 1) != " " && e.push(r);
-		});
-	}
-	function u(e, t) {
-		t.forEach(function(t, n) {
-			var r = "F;";
-			t.hidden ? r += "M0;" : t.hpt ? r += "M" + 20 * t.hpt + ";" : t.hpx && (r += "M" + 20 * e_(t.hpx) + ";"), r.length > 2 && e.push(r + "R" + (n + 1));
-		});
-	}
 	return {
 		to_workbook: function(e, t) {
-			var n = a(e, t), r = n[0], i = n[1], o = n[2], s = po(t);
+			var n = function(e, t) {
+				switch (t.type) {
+					case "base64": return a(li(e), t);
+					case "binary": return a(e, t);
+					case "buffer": return a(H && Buffer.isBuffer(e) ? e.toString("binary") : hi(e), t);
+					case "array": return a(ic(e), t);
+				}
+				throw Error("Unrecognized type " + t.type);
+			}(e, t), r = n[0], i = n[1], o = n[2], s = ac(t);
 			s.date1904 = (((o || {}).Workbook || {}).WBProps || {}).date1904;
-			var c = wu(r, s);
-			Ea(i).forEach(function(e) {
+			var c = pm(r, s);
+			us(i).forEach(function(e) {
 				c[e] = i[e];
 			});
-			var l = Su(c, t);
-			return Ea(o).forEach(function(e) {
+			var l = dm(c, t);
+			return us(o).forEach(function(e) {
 				l[e] = o[e];
 			}), l.bookType = "sylk", l;
 		},
 		from_sheet: function(e, t, n) {
 			t ||= {}, t._formats = ["General"];
-			var r = ["ID;PSheetJS;N;E"], i = [], a = yu(e["!ref"] || "A1"), o, d = e["!data"] != null, f = (((n || {}).Workbook || {}).WBProps || {}).date1904;
+			var r = ["ID;PSheetJS;N;E"], i = [], a = cm(e["!ref"] || "A1"), c, l = e["!data"] != null, u = (((n || {}).Workbook || {}).WBProps || {}).date1904;
 			r.push("P;PGeneral");
-			var p = a.s.r, m = a.s.c, h = [];
+			var d = a.s.r, f = a.s.c, p = [];
 			if (e["!ref"]) {
-				for (p = a.s.r; p <= a.e.r; ++p) if (!d || e["!data"][p]) {
-					for (h = [], m = a.s.c; m <= a.e.c; ++m) (o = d ? e["!data"][p][m] : e[J(m) + mu(p)]) && o.c && h.push(c(o.c, p, m));
-					h.length && i.push(h.join("\r\n"));
+				for (d = a.s.r; d <= a.e.r; ++d) if (!l || e["!data"][d]) {
+					for (p = [], f = a.s.c; f <= a.e.c; ++f) (c = l ? e["!data"][d][f] : e[J(f) + rm(d)]) && c.c && p.push(s(c.c, d, f));
+					p.length && i.push(p.join("\r\n"));
 				}
 			}
 			if (e["!ref"]) {
-				for (p = a.s.r; p <= a.e.r; ++p) if (!d || e["!data"][p]) {
-					for (h = [], m = a.s.c; m <= a.e.c; ++m) if ((o = d ? e["!data"][p][m] : e[J(m) + mu(p)]) && (o.v != null || o.f && !o.F)) {
-						if ((o.z || (o.t == "d" ? U[14] : "General")) != "General") {
-							var g = t._formats.indexOf(o.z);
-							g == -1 && (t._formats.push(o.z), g = t._formats.length - 1, r.push("P;P" + o.z.replace(/;/g, ";;"))), h.push("F;P" + g + ";Y" + (p + 1) + ";X" + (m + 1));
+				for (d = a.s.r; d <= a.e.r; ++d) if (!l || e["!data"][d]) {
+					for (p = [], f = a.s.c; f <= a.e.c; ++f) if ((c = l ? e["!data"][d][f] : e[J(f) + rm(d)]) && (c.v != null || c.f && !c.F)) {
+						if ((c.z || (c.t == "d" ? U[14] : "General")) != "General") {
+							var m = t._formats.indexOf(c.z);
+							m == -1 && (t._formats.push(c.z), m = t._formats.length - 1, r.push("P;P" + c.z.replace(/;/g, ";;"))), p.push("F;P" + m + ";Y" + (d + 1) + ";X" + (f + 1));
 						}
-						h.push(s(o, e, p, m, t, f));
+						p.push(o(c, e, d, f, t, u));
 					}
-					i.push(h.join("\r\n"));
+					i.push(p.join("\r\n"));
 				}
 			}
-			return r.push("F;P0;DG0G8;M255"), e["!cols"] && l(r, e["!cols"]), e["!rows"] && u(r, e["!rows"]), e["!ref"] && r.push("B;Y" + (a.e.r - a.s.r + 1) + ";X" + (a.e.c - a.s.c + 1) + ";D" + [
+			return r.push("F;P0;DG0G8;M255"), e["!cols"] && function(e, t) {
+				t.forEach(function(t, n) {
+					var r = "F;W" + (n + 1) + " " + (n + 1) + " ";
+					t.hidden ? r += "0" : (typeof t.width == "number" && !t.wpx && (t.wpx = hy(t.width)), typeof t.wpx == "number" && !t.wch && (t.wch = gy(t.wpx)), typeof t.wch == "number" && (r += Math.round(t.wch))), r.charAt(r.length - 1) != " " && e.push(r);
+				});
+			}(r, e["!cols"]), e["!rows"] && function(e, t) {
+				t.forEach(function(t, n) {
+					var r = "F;";
+					t.hidden ? r += "M0;" : t.hpt ? r += "M" + 20 * t.hpt + ";" : t.hpx && (r += "M" + 20 * i2(t.hpx) + ";"), r.length > 2 && e.push(r + "R" + (n + 1));
+				});
+			}(r, e["!rows"]), e["!ref"] && r.push("B;Y" + (a.e.r - a.s.r + 1) + ";X" + (a.e.c - a.s.c + 1) + ";D" + [
 				a.s.c,
 				a.s.r,
 				a.e.c,
 				a.e.r
-			].join(" ")), r.push("O;L;D;B" + (f ? ";V4" : "") + ";K47;G100 0.001"), delete t._formats, r.join("\r\n") + "\r\n" + i.join("\r\n") + "\r\nE\r\n";
+			].join(" ")), r.push("O;L;D;B" + (u ? ";V4" : "") + ";K47;G100 0.001"), delete t._formats, r.join("\r\n") + "\r\n" + i.join("\r\n") + "\r\nE\r\n";
 		}
 	};
-})(), th = /*#__PURE__*/ (function() {
-	function e(e, n) {
-		switch (n.type) {
-			case "base64": return t(gr(e), n);
-			case "binary": return t(e, n);
-			case "buffer": return t(H && Buffer.isBuffer(e) ? e.toString("binary") : Sr(e), n);
-			case "array": return t(fo(e), n);
-		}
-		throw Error("Unrecognized type " + n.type);
-	}
-	function t(e, t) {
+})(), g0 = /*#__PURE__*/ (function() {
+	function e(e, t) {
 		for (var n = e.split("\n"), r = -1, i = -1, a = 0, o = []; a !== n.length; ++a) if (n[a].trim() === "BOT") o[++r] = [], i = 0;
 		else if (!(r < 0)) {
 			var s = n[a].trim().split(","), c = s[0], l = s[1];
@@ -8515,39 +8178,47 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 					if (u !== "EOD") throw Error("Unrecognized DIF special command " + u);
 					break;
 				case 0:
-					u === "TRUE" ? o[r][i] = !0 : u === "FALSE" ? o[r][i] = !1 : isNaN(mo(l)) ? isNaN(So(l).getDate()) ? o[r][i] = l : (o[r][i] = uo(l), t && t.UTC || (o[r][i] = wo(o[r][i]))) : o[r][i] = mo(l), ++i;
+					u === "TRUE" ? o[r][i] = !0 : u === "FALSE" ? o[r][i] = !1 : isNaN(oc(l)) ? isNaN(fc(l).getDate()) ? o[r][i] = l : (o[r][i] = rc(l), t && t.UTC || (o[r][i] = mc(o[r][i]))) : o[r][i] = oc(l), ++i;
 					break;
-				case 1: u = u.slice(1, u.length - 1), u = u.replace(/""/g, "\""), pr && u && u.match(/^=".*"$/) && (u = u.slice(2, -1)), o[r][i++] = u === "" ? null : u;
+				case 1: u = u.slice(1, u.length - 1), u = u.replace(/""/g, "\""), oi && u && u.match(/^=".*"$/) && (u = u.slice(2, -1)), o[r][i++] = u === "" ? null : u;
 			}
 			if (u === "EOD") break;
 		}
 		return t && t.sheetRows && (o = o.slice(0, t.sheetRows)), o;
 	}
-	function n(t, n) {
-		return wu(e(t, n), n);
+	function t(t, n) {
+		return pm(function(t, n) {
+			switch (n.type) {
+				case "base64": return e(li(t), n);
+				case "binary": return e(t, n);
+				case "buffer": return e(H && Buffer.isBuffer(t) ? t.toString("binary") : hi(t), n);
+				case "array": return e(ic(t), n);
+			}
+			throw Error("Unrecognized type " + n.type);
+		}(t, n), n);
 	}
-	function r(e, t) {
+	function n(e, t) {
 		return "0," + String(e) + "\r\n" + t;
 	}
-	function i(e) {
+	function r(e) {
 		return "1,0\r\n\"" + e.replace(/"/g, "\"\"") + "\"";
 	}
 	return {
-		to_workbook: function(e, t) {
-			var r = Su(n(e, t), t);
+		to_workbook: function(e, n) {
+			var r = dm(t(e, n), n);
 			return r.bookType = "dif", r;
 		},
-		to_sheet: n,
+		to_sheet: t,
 		from_sheet: function(e) {
-			var t = pr;
+			var t = oi;
 			if (!e["!ref"]) throw Error("Cannot export empty sheet to DIF");
-			for (var n = yu(e["!ref"]), a = e["!data"] != null, o = [
+			for (var i = cm(e["!ref"]), a = e["!data"] != null, o = [
 				"TABLE\r\n0,1\r\n\"sheetjs\"\r\n",
-				"VECTORS\r\n0," + (n.e.r - n.s.r + 1) + "\r\n\"\"\r\n",
-				"TUPLES\r\n0," + (n.e.c - n.s.c + 1) + "\r\n\"\"\r\n",
+				"VECTORS\r\n0," + (i.e.r - i.s.r + 1) + "\r\n\"\"\r\n",
+				"TUPLES\r\n0," + (i.e.c - i.s.c + 1) + "\r\n\"\"\r\n",
 				"DATA\r\n0,0\r\n\"\"\r\n"
-			], s = n.s.r; s <= n.e.r; ++s) {
-				for (var c = a ? e["!data"][s] : [], l = "-1,0\r\nBOT\r\n", u = n.s.c; u <= n.e.c; ++u) {
+			], s = i.s.r; s <= i.e.r; ++s) {
+				for (var c = a ? e["!data"][s] : [], l = "-1,0\r\nBOT\r\n", u = i.s.c; u <= i.e.c; ++u) {
 					var d = a ? c && c[u] : e[Y({
 						r: s,
 						c: u
@@ -8556,16 +8227,16 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 					else {
 						switch (d.t) {
 							case "n":
-								t ? d.w == null ? d.v == null ? d.f != null && !d.F ? l += i("=" + d.f) : l += "1,0\r\n\"\"" : l += r(d.v, "V") : l += "0," + d.w + "\r\nV" : d.v == null ? l += "1,0\r\n\"\"" : l += r(d.v, "V");
+								t ? d.w == null ? d.v == null ? d.f != null && !d.F ? l += r("=" + d.f) : l += "1,0\r\n\"\"" : l += n(d.v, "V") : l += "0," + d.w + "\r\nV" : d.v == null ? l += "1,0\r\n\"\"" : l += n(d.v, "V");
 								break;
 							case "b":
-								l += d.v ? r(1, "TRUE") : r(0, "FALSE");
+								l += d.v ? n(1, "TRUE") : n(0, "FALSE");
 								break;
 							case "s":
-								l += i(!t || isNaN(+d.v) ? d.v : "=\"" + d.v + "\"");
+								l += r(!t || isNaN(+d.v) ? d.v : "=\"" + d.v + "\"");
 								break;
 							case "d":
-								d.w ||= ha(d.z || U[14], io(uo(d.v))), l += t ? r(d.w, "V") : i(d.w);
+								d.w ||= ns(d.z || U[14], hs(rc(d.v))), l += t ? n(d.w, "V") : r(d.w);
 								break;
 							default: l += "1,0\r\n\"\"";
 						}
@@ -8577,7 +8248,7 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 			return o.join("") + "-1,0\r\nEOD";
 		}
 	};
-})(), nh = /*#__PURE__*/ (function() {
+})(), _0 = /*#__PURE__*/ (function() {
 	function e(e) {
 		return e.replace(/\\b/g, "\\").replace(/\\c/g, ":").replace(/\\n/g, "\n");
 	}
@@ -8585,198 +8256,217 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 		return e.replace(/\\/g, "\\b").replace(/:/g, "\\c").replace(/\n/g, "\\n");
 	}
 	function n(t, n) {
-		for (var r = t.split("\n"), i = -1, a = -1, o = 0, s = []; o !== r.length; ++o) {
-			var c = r[o].trim().split(":");
-			if (c[0] === "cell") {
-				var l = _u(c[1]);
-				if (s.length <= l.r) for (i = s.length; i <= l.r; ++i) s[i] || (s[i] = []);
-				switch (i = l.r, a = l.c, c[2]) {
-					case "t":
-						s[i][a] = e(c[3]);
-						break;
-					case "v":
-						s[i][a] = +c[3];
-						break;
-					case "vtf": var u = c[c.length - 1];
-					case "vtc": c[3] === "nl" ? s[i][a] = !!+c[4] : s[i][a] = c[c.length - 1].charAt(0) == "#" ? {
-						t: "e",
-						v: Td[c[c.length - 1]]
-					} : +c[4], c[2] == "vtf" && (s[i][a] = [s[i][a], u]);
+		return pm(function(t, n) {
+			for (var r = t.split("\n"), i = -1, a = -1, o = 0, s = []; o !== r.length; ++o) {
+				var c = r[o].trim().split(":");
+				if (c[0] === "cell") {
+					var l = om(c[1]);
+					if (s.length <= l.r) for (i = s.length; i <= l.r; ++i) s[i] || (s[i] = []);
+					switch (i = l.r, a = l.c, c[2]) {
+						case "t":
+							s[i][a] = e(c[3]);
+							break;
+						case "v":
+							s[i][a] = +c[3];
+							break;
+						case "vtf": var u = c[c.length - 1];
+						case "vtc": c[3] === "nl" ? s[i][a] = !!+c[4] : s[i][a] = c[c.length - 1].charAt(0) == "#" ? {
+							t: "e",
+							v: rg[c[c.length - 1]]
+						} : +c[4], c[2] == "vtf" && (s[i][a] = [s[i][a], u]);
+					}
 				}
 			}
-		}
-		return n && n.sheetRows && (s = s.slice(0, n.sheetRows)), s;
+			return n && n.sheetRows && (s = s.slice(0, n.sheetRows)), s;
+		}(t, n), n);
 	}
-	function r(e, t) {
-		return wu(n(e, t), t);
-	}
-	var i = "--SocialCalcSpreadsheetControlSave\nContent-type: text/plain; charset=UTF-8\n";
-	function a(e) {
-		if (!e || !e["!ref"]) return "";
-		for (var n = [], r = [], i, a = "", o = vu(e["!ref"]), s = e["!data"] != null, c = o.s.r; c <= o.e.r; ++c) for (var l = o.s.c; l <= o.e.c; ++l) if (a = Y({
-			r: c,
-			c: l
-		}), (i = s ? (e["!data"][c] || [])[l] : e[a]) && i.v != null && i.t !== "z") {
-			switch (r = [
-				"cell",
-				a,
-				"t"
-			], i.t) {
-				case "s":
-					r.push(t(i.v));
-					break;
-				case "b":
-					r[2] = "vt" + (i.f ? "f" : "c"), r[3] = "nl", r[4] = i.v ? "1" : "0", r[5] = t(i.f || (i.v ? "TRUE" : "FALSE"));
-					break;
-				case "d":
-					var u = io(uo(i.v));
-					r[2] = "vtc", r[3] = "nd", r[4] = "" + u, r[5] = i.w || ha(i.z || U[14], u);
-					break;
-				case "n":
-					isFinite(i.v) ? i.f ? (r[2] = "vtf", r[3] = "n", r[4] = i.v, r[5] = t(i.f)) : (r[2] = "v", r[3] = i.v) : (r[2] = "vt" + (i.f ? "f" : "c"), r[3] = "e" + wd[isNaN(i.v) ? 36 : 7], r[4] = "0", r[5] = i.f || r[3].slice(1), r[6] = "e", r[7] = r[3].slice(1));
-					break;
-				case "e": continue;
-			}
-			n.push(r.join(":"));
-		}
-		return n.push("sheet:c:" + (o.e.c - o.s.c + 1) + ":r:" + (o.e.r - o.s.r + 1) + ":tvf:1"), n.push("valueformat:1:text-wiki"), n.join("\n");
-	}
+	var r = "--SocialCalcSpreadsheetControlSave\nContent-type: text/plain; charset=UTF-8\n";
 	return {
 		to_workbook: function(e, t) {
-			return Su(r(e, t), t);
+			return dm(n(e, t), t);
 		},
-		to_sheet: r,
+		to_sheet: n,
 		from_sheet: function(e) {
 			return [
 				"socialcalc:version:1.5\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=SocialCalcSpreadsheetControlSave",
-				i,
+				r,
 				"# SocialCalc Spreadsheet Control Save\npart:sheet",
-				i,
-				a(e),
+				r,
+				function(e) {
+					if (!e || !e["!ref"]) return "";
+					for (var n = [], r = [], i, a = "", o = sm(e["!ref"]), s = e["!data"] != null, c = o.s.r; c <= o.e.r; ++c) for (var l = o.s.c; l <= o.e.c; ++l) if (a = Y({
+						r: c,
+						c: l
+					}), (i = s ? (e["!data"][c] || [])[l] : e[a]) && i.v != null && i.t !== "z") {
+						switch (r = [
+							"cell",
+							a,
+							"t"
+						], i.t) {
+							case "s":
+								r.push(t(i.v));
+								break;
+							case "b":
+								r[2] = "vt" + (i.f ? "f" : "c"), r[3] = "nl", r[4] = i.v ? "1" : "0", r[5] = t(i.f || (i.v ? "TRUE" : "FALSE"));
+								break;
+							case "d":
+								var u = hs(rc(i.v));
+								r[2] = "vtc", r[3] = "nd", r[4] = "" + u, r[5] = i.w || ns(i.z || U[14], u);
+								break;
+							case "n":
+								isFinite(i.v) ? i.f ? (r[2] = "vtf", r[3] = "n", r[4] = i.v, r[5] = t(i.f)) : (r[2] = "v", r[3] = i.v) : (r[2] = "vt" + (i.f ? "f" : "c"), r[3] = "e" + ng[isNaN(i.v) ? 36 : 7], r[4] = "0", r[5] = i.f || r[3].slice(1), r[6] = "e", r[7] = r[3].slice(1));
+								break;
+							case "e": continue;
+						}
+						n.push(r.join(":"));
+					}
+					return n.push("sheet:c:" + (o.e.c - o.s.c + 1) + ":r:" + (o.e.r - o.s.r + 1) + ":tvf:1"), n.push("valueformat:1:text-wiki"), n.join("\n");
+				}(e),
 				"--SocialCalcSpreadsheetControlSave--"
 			].join("\n");
 		}
 	};
-})(), rh = /*#__PURE__*/ (function() {
+})(), ev = /*#__PURE__*/ (function() {
 	function e(e, t, n, r, i) {
-		i.raw ? t[n][r] = e : e === "" || (e === "TRUE" ? t[n][r] = !0 : e === "FALSE" ? t[n][r] = !1 : isNaN(mo(e)) ? isNaN(So(e).getDate()) ? e.charCodeAt(0) == 35 && Td[e] != null ? t[n][r] = {
+		i.raw ? t[n][r] = e : e === "" || (e === "TRUE" ? t[n][r] = !0 : e === "FALSE" ? t[n][r] = !1 : isNaN(oc(e)) ? isNaN(fc(e).getDate()) ? e.charCodeAt(0) == 35 && rg[e] != null ? t[n][r] = {
 			t: "e",
-			v: Td[e],
+			v: rg[e],
 			w: e
-		} : t[n][r] = e : t[n][r] = uo(e) : t[n][r] = mo(e));
+		} : t[n][r] = e : t[n][r] = rc(e) : t[n][r] = oc(e));
 	}
-	function t(t, n) {
-		var r = n || {}, i = [];
-		if (!t || t.length === 0) return i;
-		for (var a = t.split(/[\r\n]/), o = a.length - 1; o >= 0 && a[o].length === 0;) --o;
-		for (var s = 10, c = 0, l = 0; l <= o; ++l) (c = a[l].indexOf(" ")) == -1 ? c = a[l].length : c++, s = Math.max(s, c);
-		for (l = 0; l <= o; ++l) {
-			i[l] = [];
-			var u = 0;
-			for (e(a[l].slice(0, s).trim(), i, l, u, r), u = 1; u <= (a[l].length - s) / 10 + 1; ++u) e(a[l].slice(s + (u - 1) * 10, s + u * 10).trim(), i, l, u, r);
-		}
-		return r.sheetRows && (i = i.slice(0, r.sheetRows)), i;
-	}
-	var n = {
+	var t = {
 		44: ",",
 		9: "	",
 		59: ";",
 		124: "|"
-	}, r = {
+	}, n = {
 		44: 3,
 		9: 2,
 		59: 1,
 		124: 0
 	};
-	function i(e) {
-		for (var t = {}, i = !1, a = 0, o = 0; a < e.length; ++a) (o = e.charCodeAt(a)) == 34 ? i = !i : !i && o in n && (t[o] = (t[o] || 0) + 1);
-		for (a in o = [], t) Object.prototype.hasOwnProperty.call(t, a) && o.push([t[a], a]);
-		if (!o.length) for (a in t = r) Object.prototype.hasOwnProperty.call(t, a) && o.push([t[a], a]);
+	function r(e) {
+		for (var r = {}, i = !1, a = 0, o = 0; a < e.length; ++a) (o = e.charCodeAt(a)) == 34 ? i = !i : !i && o in t && (r[o] = (r[o] || 0) + 1);
+		for (a in o = [], r) Object.prototype.hasOwnProperty.call(r, a) && o.push([r[a], a]);
+		if (!o.length) for (a in r = n) Object.prototype.hasOwnProperty.call(r, a) && o.push([r[a], a]);
 		return o.sort(function(e, t) {
-			return e[0] - t[0] || r[e[1]] - r[t[1]];
-		}), n[o.pop()[1]] || 44;
+			return e[0] - t[0] || n[e[1]] - n[t[1]];
+		}), t[o.pop()[1]] || 44;
 	}
-	function a(e, t) {
-		var n = t || {}, r = "";
-		fr != null && n.dense == null && (n.dense = fr);
-		var a = {};
-		n.dense && (a["!data"] = []);
-		var o = {
-			s: {
-				c: 0,
-				r: 0
-			},
-			e: {
-				c: 0,
-				r: 0
-			}
-		};
-		e.slice(0, 4) == "sep=" ? e.charCodeAt(5) == 13 && e.charCodeAt(6) == 10 ? (r = e.charAt(4), e = e.slice(7)) : e.charCodeAt(5) == 13 || e.charCodeAt(5) == 10 ? (r = e.charAt(4), e = e.slice(6)) : r = i(e.slice(0, 1024)) : r = n && n.FS ? n.FS : i(e.slice(0, 1024));
-		var s = 0, c = 0, l = 0, u = 0, d = 0, f = r.charCodeAt(0), p = !1, m = 0, h = e.charCodeAt(0), g = n.dateNF == null ? null : function(e) {
-			var t = typeof e == "number" ? U[e] : e;
-			return t = t.replace(ya, "(\\d+)"), ya.lastIndex = 0, RegExp("^" + t + "$");
-		}(n.dateNF);
-		function _() {
-			var t = e.slice(u, d);
-			t.slice(-1) == "\r" && (t = t.slice(0, -1));
-			var r = {};
-			if (t.charAt(0) == "\"" && t.charAt(t.length - 1) == "\"" && (t = t.slice(1, -1).replace(/""/g, "\"")), n.cellText !== !1 && (r.w = t), t.length === 0 ? r.t = "z" : n.raw || t.trim().length === 0 ? (r.t = "s", r.v = t) : t.charCodeAt(0) == 61 ? t.charCodeAt(1) == 34 && t.charCodeAt(t.length - 1) == 34 ? (r.t = "s", r.v = t.slice(2, -1).replace(/""/g, "\"")) : t.length == 1 ? (r.t = "s", r.v = t) : (r.t = "s", r.f = t.slice(1), r.v = t) : t == "TRUE" ? (r.t = "b", r.v = !0) : t == "FALSE" ? (r.t = "b", r.v = !1) : isNaN(l = mo(t)) ? !isNaN((l = So(t)).getDate()) || g && t.match(g) ? (r.z = n.dateNF || U[14], g && t.match(g) ? (l = uo(ba(t, n.dateNF, t.match(g) || [])), n && n.UTC === !1 && (l = wo(l))) : n && n.UTC === !1 ? l = wo(l) : n.cellText !== !1 && n.dateNF && (r.w = ha(r.z, l)), n.cellDates ? (r.t = "d", r.v = l) : (r.t = "n", r.v = io(l)), n.cellNF || delete r.z) : t.charCodeAt(0) == 35 && Td[t] != null ? (r.t = "e", r.w = t, r.v = Td[t]) : (r.t = "s", r.v = t) : (r.t = "n", r.v = l), r.t == "z" || (n.dense ? (a["!data"][s] || (a["!data"][s] = []), a["!data"][s][c] = r) : a[Y({
-				c,
-				r: s
-			})] = r), u = d + 1, h = e.charCodeAt(u), o.e.c < c && (o.e.c = c), o.e.r < s && (o.e.r = s), m == f) ++c;
-			else if (c = 0, ++s, n.sheetRows && n.sheetRows <= s) return !0;
-		}
-		e: for (; d < e.length; ++d) switch (m = e.charCodeAt(d)) {
-			case 34:
-				h === 34 && (p = !p);
-				break;
-			case 13:
-				if (p) break;
-				e.charCodeAt(d + 1) == 10 && ++d;
-			case f:
-			case 10: if (!p && _()) break e;
-		}
-		return d - u > 0 && _(), a["!ref"] = X(o), a;
-	}
-	function o(e, n) {
-		return !(n && n.PRN) || n.FS || e.slice(0, 4) == "sep=" || e.indexOf("	") >= 0 || e.indexOf(",") >= 0 || e.indexOf(";") >= 0 ? a(e, n) : wu(t(e, n), n);
-	}
-	function s(e, t) {
-		var n = "", r = t.type == "string" ? [
+	function i(t, n) {
+		var i = "", a = n.type == "string" ? [
 			0,
 			0,
 			0,
 			0
-		] : s6(e, t);
-		switch (t.type) {
+		] : l7(t, n);
+		switch (n.type) {
 			case "base64":
-				n = gr(e);
+				i = li(t);
 				break;
 			case "binary":
-				n = e;
+				i = t;
 				break;
 			case "buffer":
-				t.codepage == 65001 ? n = e.toString("utf8") : (t.codepage, n = H && Buffer.isBuffer(e) ? e.toString("binary") : Sr(e));
+				n.codepage == 65001 ? i = t.toString("utf8") : (n.codepage, i = H && Buffer.isBuffer(t) ? t.toString("binary") : hi(t));
 				break;
 			case "array":
-				n = fo(e);
+				i = ic(t);
 				break;
 			case "string":
-				n = e;
+				i = t;
 				break;
-			default: throw Error("Unrecognized type " + t.type);
+			default: throw Error("Unrecognized type " + n.type);
 		}
-		return r[0] == 239 && r[1] == 187 && r[2] == 191 ? n = dc(n.slice(3)) : t.type != "string" && t.type != "buffer" && t.codepage == 65001 ? n = dc(n) : t.type, n.slice(0, 19) == "socialcalc:version:" ? nh.to_sheet(t.type == "string" ? n : dc(n), t) : o(n, t);
+		return a[0] == 239 && a[1] == 187 && a[2] == 191 ? i = ed(i.slice(3)) : n.type != "string" && n.type != "buffer" && n.codepage == 65001 ? i = ed(i) : n.type, i.slice(0, 19) == "socialcalc:version:" ? _0.to_sheet(n.type == "string" ? i : ed(i), n) : function(t, n) {
+			return !(n && n.PRN) || n.FS || t.slice(0, 4) == "sep=" || t.indexOf("	") >= 0 || t.indexOf(",") >= 0 || t.indexOf(";") >= 0 ? function(e, t) {
+				var n = t || {}, i = "";
+				ai != null && n.dense == null && (n.dense = ai);
+				var a = {};
+				n.dense && (a["!data"] = []);
+				var o = {
+					s: {
+						c: 0,
+						r: 0
+					},
+					e: {
+						c: 0,
+						r: 0
+					}
+				};
+				e.slice(0, 4) == "sep=" ? e.charCodeAt(5) == 13 && e.charCodeAt(6) == 10 ? (i = e.charAt(4), e = e.slice(7)) : e.charCodeAt(5) == 13 || e.charCodeAt(5) == 10 ? (i = e.charAt(4), e = e.slice(6)) : i = r(e.slice(0, 1024)) : i = n && n.FS ? n.FS : r(e.slice(0, 1024));
+				var s = 0, c = 0, l = 0, u = 0, d = 0, f = i.charCodeAt(0), p = !1, m = 0, h = e.charCodeAt(0), g = n.dateNF == null ? null : function(e) {
+					var t = typeof e == "number" ? U[e] : e;
+					return t = t.replace(as, "(\\d+)"), as.lastIndex = 0, RegExp("^" + t + "$");
+				}(n.dateNF);
+				function _() {
+					var t = e.slice(u, d);
+					t.slice(-1) == "\r" && (t = t.slice(0, -1));
+					var r = {};
+					if (t.charAt(0) == "\"" && t.charAt(t.length - 1) == "\"" && (t = t.slice(1, -1).replace(/""/g, "\"")), n.cellText !== !1 && (r.w = t), t.length === 0 ? r.t = "z" : n.raw || t.trim().length === 0 ? (r.t = "s", r.v = t) : t.charCodeAt(0) == 61 ? t.charCodeAt(1) == 34 && t.charCodeAt(t.length - 1) == 34 ? (r.t = "s", r.v = t.slice(2, -1).replace(/""/g, "\"")) : (t.length == 1 ? r.t = "s" : (r.t = "s", r.f = t.slice(1)), r.v = t) : t == "TRUE" ? (r.t = "b", r.v = !0) : t == "FALSE" ? (r.t = "b", r.v = !1) : isNaN(l = oc(t)) ? !isNaN((l = fc(t)).getDate()) || g && t.match(g) ? (r.z = n.dateNF || U[14], g && t.match(g) ? (l = rc(function(e, t, n) {
+						var r = -1, i = -1, a = -1, o = -1, s = -1, c = -1;
+						(t.match(as) || []).forEach(function(e, t) {
+							var l = parseInt(n[t + 1], 10);
+							switch (e.toLowerCase().charAt(0)) {
+								case "y":
+									r = l;
+									break;
+								case "d":
+									a = l;
+									break;
+								case "h":
+									o = l;
+									break;
+								case "s":
+									c = l;
+									break;
+								case "m": o >= 0 ? s = l : i = l;
+							}
+						}), as.lastIndex = 0, c >= 0 && s == -1 && i >= 0 && (s = i, i = -1);
+						var l = ("" + (r >= 0 ? r : (/* @__PURE__ */ new Date()).getFullYear())).slice(-4) + "-" + ("00" + (i >= 1 ? i : 1)).slice(-2) + "-" + ("00" + (a >= 1 ? a : 1)).slice(-2);
+						l.length == 7 && (l = "0" + l), l.length == 8 && (l = "20" + l);
+						var u = ("00" + (o >= 0 ? o : 0)).slice(-2) + ":" + ("00" + (s >= 0 ? s : 0)).slice(-2) + ":" + ("00" + (c >= 0 ? c : 0)).slice(-2);
+						return o == -1 && s == -1 && c == -1 ? l : r == -1 && i == -1 && a == -1 ? u : l + "T" + u;
+					}(t, n.dateNF, t.match(g) || [])), n && n.UTC === !1 && (l = mc(l))) : n && n.UTC === !1 ? l = mc(l) : n.cellText !== !1 && n.dateNF && (r.w = ns(r.z, l)), n.cellDates ? (r.t = "d", r.v = l) : (r.t = "n", r.v = hs(l)), n.cellNF || delete r.z) : t.charCodeAt(0) == 35 && rg[t] != null ? (r.t = "e", r.w = t, r.v = rg[t]) : (r.t = "s", r.v = t) : (r.t = "n", r.v = l), r.t == "z" || (n.dense ? (a["!data"][s] || (a["!data"][s] = []), a["!data"][s][c] = r) : a[Y({
+						c,
+						r: s
+					})] = r), u = d + 1, h = e.charCodeAt(u), o.e.c < c && (o.e.c = c), o.e.r < s && (o.e.r = s), m == f) ++c;
+					else if (c = 0, ++s, n.sheetRows && n.sheetRows <= s) return !0;
+				}
+				e: for (; d < e.length; ++d) switch (m = e.charCodeAt(d)) {
+					case 34:
+						h === 34 && (p = !p);
+						break;
+					case 13:
+						if (p) break;
+						e.charCodeAt(d + 1) == 10 && ++d;
+					case f:
+					case 10: if (!p && _()) break e;
+				}
+				return d - u > 0 && _(), a["!ref"] = X(o), a;
+			}(t, n) : pm(function(t, n) {
+				var r = n || {}, i = [];
+				if (!t || t.length === 0) return i;
+				for (var a = t.split(/[\r\n]/), o = a.length - 1; o >= 0 && a[o].length === 0;) --o;
+				for (var s = 10, c = 0, l = 0; l <= o; ++l) (c = a[l].indexOf(" ")) == -1 ? c = a[l].length : c++, s = Math.max(s, c);
+				for (l = 0; l <= o; ++l) {
+					i[l] = [];
+					var u = 0;
+					for (e(a[l].slice(0, s).trim(), i, l, u, r), u = 1; u <= (a[l].length - s) / 10 + 1; ++u) e(a[l].slice(s + (u - 1) * 10, s + u * 10).trim(), i, l, u, r);
+				}
+				return r.sheetRows && (i = i.slice(0, r.sheetRows)), i;
+			}(t, n), n);
+		}(i, n);
 	}
 	return {
 		to_workbook: function(e, t) {
-			return Su(s(e, t), t);
+			return dm(i(e, t), t);
 		},
-		to_sheet: s,
+		to_sheet: i,
 		from_sheet: function(e) {
 			var t = [];
 			if (!e["!ref"]) return "";
-			for (var n = yu(e["!ref"]), r, i = e["!data"] != null, a = n.s.r; a <= n.e.r; ++a) {
+			for (var n = cm(e["!ref"]), r, i = e["!data"] != null, a = n.s.r; a <= n.e.r; ++a) {
 				for (var o = [], s = n.s.c; s <= n.e.c; ++s) {
 					var c = Y({
 						r: a,
@@ -8784,7 +8474,7 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 					});
 					if (!(r = i ? (e["!data"][a] || [])[s] : e[c]) || r.v == null) o.push("          ");
 					else {
-						for (var l = (r.w || (xu(r), r.w) || "").slice(0, 10); l.length < 10;) l += " ";
+						for (var l = (r.w || (um(r), r.w) || "").slice(0, 10); l.length < 10;) l += " ";
 						o.push(l + (s === 0 ? " " : ""));
 					}
 				}
@@ -8794,22 +8484,22 @@ var Sm = Tp, Cm = up, wm = hp, Tm = [
 		}
 	};
 })();
-function ih(e, t) {
+function tv(e, t) {
 	var n = t || {}, r = !!n.WTF;
 	n.WTF = !0;
 	try {
-		var i = eh.to_workbook(e, n);
+		var i = h0.to_workbook(e, n);
 		return n.WTF = r, i;
 	} catch (i) {
 		if (n.WTF = r, i.message.indexOf("SYLK bad record ID") == -1 && r) throw i;
-		return rh.to_workbook(e, t);
+		return ev.to_workbook(e, t);
 	}
 }
-var ah = /*#__PURE__*/ (function() {
+var nv = /*#__PURE__*/ (function() {
 	function e(e, t, n) {
 		if (e) {
-			iu(e, e.l || 0);
-			for (var r = n.Enum || b; e.l < e.length;) {
+			dp(e, e.l || 0);
+			for (var r = n.Enum || v; e.l < e.length;) {
 				var i = e.read_shift(2), a = r[i] || r[65535], o = e.read_shift(2), s = e.l + o, c = a.f && a.f(e, o, n);
 				if (e.l = s, t(c, a, i)) return;
 			}
@@ -8832,7 +8522,7 @@ var ah = /*#__PURE__*/ (function() {
 	function n(n, r) {
 		if (!n) return n;
 		var i = r || {};
-		fr != null && i.dense == null && (i.dense = fr);
+		ai != null && i.dense == null && (i.dense = ai);
 		var a = {}, o = "Sheet1", s = "", c = 0, l = {}, u = [], d = [], f = [];
 		i.dense && (f = a["!data"] = []);
 		var p = {
@@ -8845,9 +8535,181 @@ var ah = /*#__PURE__*/ (function() {
 				c: 0
 			}
 		}, m = i.sheetRows || 0, h = {};
-		if (n[4] == 81 && n[5] == 80 && n[6] == 87) return w(n, r);
+		if (n[4] == 81 && n[5] == 80 && n[6] == 87) return function(e, t) {
+			dp(e, 0);
+			var n = t || {};
+			ai != null && n.dense == null && (n.dense = ai);
+			var r = {};
+			n.dense && (r["!data"] = []);
+			var i = [], a = "", o = {
+				s: {
+					r: -1,
+					c: -1
+				},
+				e: {
+					r: -1,
+					c: -1
+				}
+			}, s = 0, c = 0, l = 0, u = 0, d = {
+				SheetNames: [],
+				Sheets: {}
+			}, f = [];
+			e: for (; e.l < e.length;) {
+				var p = e.read_shift(2), m = e.read_shift(2), h = e.slice(e.l, e.l + m);
+				switch (dp(h, 0), p) {
+					case 1:
+						if (h.read_shift(4) != 962023505) throw "Bad QPW9 BOF!";
+						break;
+					case 2: break e;
+					case 10:
+						for (var g = h.read_shift(4), _ = (h.length - h.l) / g | 0, v = 0; v < g; ++v) {
+							var y = h.l + _, S = {};
+							h.l += 2, S.numFmtId = h.read_shift(2), b[S.numFmtId] && (S.z = b[S.numFmtId]), h.l = y, f.push(S);
+						}
+						break;
+					case 1031:
+						for (h.l += 12; h.l < h.length;) s = h.read_shift(2), c = h.read_shift(1), i.push(h.read_shift(s, "cstr"));
+						break;
+					case 1537:
+						var C = h.read_shift(2);
+						r = {}, n.dense && (r["!data"] = []), o.s.c = h.read_shift(2), o.e.c = h.read_shift(2), o.s.r = h.read_shift(4), o.e.r = h.read_shift(4), h.l += 4, h.l + 2 < h.length && (s = h.read_shift(2), c = h.read_shift(1), a = s == 0 ? "" : h.read_shift(s, "cstr")), a ||= J(C);
+						break;
+					case 1538:
+						if (o.s.c > 255 || o.s.r > 999999) break;
+						o.e.c < o.s.c && (o.e.c = o.s.c), o.e.r < o.s.r && (o.e.r = o.s.r), r["!ref"] = X(o), s9(d, r, a);
+						break;
+					case 2561:
+						l = h.read_shift(2), o.e.c < l && (o.e.c = l), o.s.c > l && (o.s.c = l), u = h.read_shift(4), o.s.r > u && (o.s.r = u), u = h.read_shift(4), o.e.r < u && (o.e.r = u);
+						break;
+					case 3073:
+						u = h.read_shift(4), s = h.read_shift(4), o.s.r > u && (o.s.r = u), o.e.r < u + s - 1 && (o.e.r = u + s - 1);
+						for (var w = J(l); h.l < h.length;) {
+							var T = { t: "z" }, E = h.read_shift(1), D = -1;
+							E & 128 && (D = h.read_shift(2));
+							var O = E & 64 ? h.read_shift(2) - 1 : 0;
+							switch (E & 31) {
+								case 0:
+								case 1: break;
+								case 2:
+									T = {
+										t: "n",
+										v: h.read_shift(2)
+									};
+									break;
+								case 3:
+									T = {
+										t: "n",
+										v: h.read_shift(2, "i")
+									};
+									break;
+								case 4:
+									T = {
+										t: "n",
+										v: ah(h)
+									};
+									break;
+								case 5:
+									T = {
+										t: "n",
+										v: h.read_shift(8, "f")
+									};
+									break;
+								case 7:
+									T = {
+										t: "s",
+										v: i[c = h.read_shift(4) - 1]
+									};
+									break;
+								case 8:
+									T = {
+										t: "n",
+										v: h.read_shift(8, "f")
+									}, h.l += 2, h.l += 4, isNaN(T.v) && (T = {
+										t: "e",
+										v: 15
+									});
+									break;
+								default: throw "Unrecognized QPW cell type " + (E & 31);
+							}
+							D != -1 && (f[D - 1] || {}).z && (T.z = f[D - 1].z);
+							var k = 0;
+							if (E & 32) switch (E & 31) {
+								case 2:
+									k = h.read_shift(2);
+									break;
+								case 3:
+									k = h.read_shift(2, "i");
+									break;
+								case 7:
+									k = h.read_shift(2);
+									break;
+								default: throw "Unsupported delta for QPW cell type " + (E & 31);
+							}
+							if (n.sheetStubs || T.t != "z") {
+								var A = ac(T);
+								T.t == "n" && T.z && _o(T.z) && n.cellDates && (A.v = gs(T.v), A.t = typeof A.v == "number" ? "n" : "d"), r["!data"] == null ? r[w + rm(u)] = A : (r["!data"][u] || (r["!data"][u] = []), r["!data"][u][l] = A);
+							}
+							for (++u, --s; O-- > 0 && s >= 0;) {
+								if (E & 32) switch (E & 31) {
+									case 2:
+										T = {
+											t: "n",
+											v: T.v + k & 65535
+										};
+										break;
+									case 3:
+										(T = {
+											t: "n",
+											v: T.v + k & 65535
+										}).v > 32767 && (T.v -= 65536);
+										break;
+									case 7:
+										T = {
+											t: "s",
+											v: i[c = c + k >>> 0]
+										};
+										break;
+									default: throw "Cannot apply delta for QPW cell type " + (E & 31);
+								}
+								else switch (E & 31) {
+									case 1:
+										T = { t: "z" };
+										break;
+									case 2:
+										T = {
+											t: "n",
+											v: h.read_shift(2)
+										};
+										break;
+									case 7:
+										T = {
+											t: "s",
+											v: i[c = h.read_shift(4) - 1]
+										};
+										break;
+									default: throw "Cannot apply repeat for QPW cell type " + (E & 31);
+								}
+								(n.sheetStubs || T.t != "z") && (r["!data"] == null ? r[w + rm(u)] = T : (r["!data"][u] || (r["!data"][u] = []), r["!data"][u][l] = T)), ++u, --s;
+							}
+						}
+						break;
+					case 3074:
+						l = h.read_shift(2), u = h.read_shift(4);
+						var j = x(h);
+						r["!data"] == null ? r[J(l) + rm(u)] = {
+							t: "s",
+							v: j
+						} : (r["!data"][u] || (r["!data"][u] = []), r["!data"][u][l] = {
+							t: "s",
+							v: j
+						});
+				}
+				e.l += m;
+			}
+			return d;
+		}(n, r);
 		if (n[2] == 0 && (n[3] == 8 || n[3] == 9) && n.length >= 16 && n[14] == 5 && n[15] === 108) throw Error("Unsupported Works 3 for Mac file");
-		if (n[2] == 2) i.Enum = b, e(n, function(e, n, r) {
+		if (n[2] == 2) i.Enum = v, e(n, function(e, n, r) {
 			switch (r) {
 				case 0:
 					i.vers = e, e >= 4096 && (i.qpro = !0);
@@ -8869,7 +8731,7 @@ var ah = /*#__PURE__*/ (function() {
 				case 13:
 				case 14:
 				case 16:
-					(e[2] & 112) == 112 && (e[2] & 15) > 1 && (e[2] & 15) < 15 && (e[1].z = i.dateNF || t[(e[2] & 15) - 1] || U[14], i.cellDates && (e[1].v = ao(e[1].v), e[1].t = typeof e[1].v == "number" ? "n" : "d")), i.qpro && e[3] > c && (a["!ref"] = X(p), l[o] = a, u.push(o), a = {}, i.dense && (f = a["!data"] = []), p = {
+					(e[2] & 112) == 112 && (e[2] & 15) > 1 && (e[2] & 15) < 15 && (e[1].z = i.dateNF || t[(e[2] & 15) - 1] || U[14], i.cellDates && (e[1].v = gs(e[1].v), e[1].t = typeof e[1].v == "number" ? "n" : "d")), i.qpro && e[3] > c && (a["!ref"] = X(p), l[o] = a, u.push(o), a = {}, i.dense && (f = a["!data"] = []), p = {
 						s: {
 							r: 0,
 							c: 0
@@ -8889,10 +8751,10 @@ var ah = /*#__PURE__*/ (function() {
 				case 21509:
 					i.works2 = !0;
 					break;
-				case 21506: e == 5281 && (h.z = "hh:mm:ss", i.cellDates && h.t == "n" && (h.v = ao(h.v), h.t = typeof h.v == "number" ? "n" : "d"));
+				case 21506: e == 5281 && (h.z = "hh:mm:ss", i.cellDates && h.t == "n" && (h.v = gs(h.v), h.t = typeof h.v == "number" ? "n" : "d"));
 			}
 		}, i);
-		else if (n[2] == 26 || n[2] == 14) i.Enum = x, n[2] == 14 && (i.qpro = !0, n.l = 0), e(n, function(e, t, n) {
+		else if (n[2] == 26 || n[2] == 14) i.Enum = y, n[2] == 14 && (i.qpro = !0, n.l = 0), e(n, function(e, t, n) {
 			switch (n) {
 				case 204:
 					o = e;
@@ -8929,26 +8791,13 @@ var ah = /*#__PURE__*/ (function() {
 			SheetNames: u,
 			Sheets: l
 		};
-		for (var g = {}, _ = [], v = 0; v < d.length; ++v) l[u[v]] ? (_.push(d[v] || u[v]), g[d[v]] = l[d[v]] || l[u[v]]) : (_.push(d[v]), g[d[v]] = { "!ref": "A1" });
+		for (var g = {}, _ = [], S = 0; S < d.length; ++S) l[u[S]] ? (_.push(d[S] || u[S]), g[d[S]] = l[d[S]] || l[u[S]]) : (_.push(d[S]), g[d[S]] = { "!ref": "A1" });
 		return {
 			SheetNames: _,
 			Sheets: g
 		};
 	}
-	function r(e) {
-		var t = ou(26);
-		t.write_shift(2, 4096), t.write_shift(2, 4), t.write_shift(4, 0);
-		for (var n = 0, r = 0, i = 0, a = 0; a < e.SheetNames.length; ++a) {
-			var o = e.SheetNames[a], s = e.Sheets[o];
-			if (s && s["!ref"]) {
-				++i;
-				var c = vu(s["!ref"]);
-				n < c.e.r && (n = c.e.r), r < c.e.c && (r = c.e.c);
-			}
-		}
-		return n > 8191 && (n = 8191), t.write_shift(2, n), t.write_shift(1, i), t.write_shift(1, r), t.write_shift(2, 0), t.write_shift(2, 0), t.write_shift(1, 1), t.write_shift(1, 2), t.write_shift(4, 0), t.write_shift(4, 0), t;
-	}
-	function i(e, t, n) {
+	function r(e, t, n) {
 		var r = [
 			{
 				c: 0,
@@ -8963,11 +8812,11 @@ var ah = /*#__PURE__*/ (function() {
 		];
 		return n.qpro && n.vers != 20768 ? (r[0].c = e.read_shift(1), r[3] = e.read_shift(1), r[0].r = e.read_shift(2), e.l += 2) : n.works ? (r[0].c = e.read_shift(2), r[0].r = e.read_shift(2), r[2] = e.read_shift(2)) : (r[2] = e.read_shift(1), r[0].c = e.read_shift(2), r[0].r = e.read_shift(2)), r;
 	}
-	function a(e) {
-		return e.z && ua(e.z) ? 240 | (t.indexOf(e.z) + 1 || 2) : 255;
+	function i(e) {
+		return e.z && _o(e.z) ? 240 | (t.indexOf(e.z) + 1 || 2) : 255;
 	}
-	function o(e, t, n) {
-		var r = ou(7 + n.length);
+	function a(e, t, n) {
+		var r = pp(7 + n.length);
 		r.write_shift(1, 255), r.write_shift(2, t), r.write_shift(2, e), r.write_shift(1, 39);
 		for (var i = 0; i < r.length; ++i) {
 			var a = n.charCodeAt(i);
@@ -8975,19 +8824,19 @@ var ah = /*#__PURE__*/ (function() {
 		}
 		return r.write_shift(1, 0), r;
 	}
+	function o(e, t, n) {
+		var r = pp(7);
+		return r.write_shift(1, i(n)), r.write_shift(2, t), r.write_shift(2, e), r.write_shift(2, n.v, "i"), r;
+	}
 	function s(e, t, n) {
-		var r = ou(7);
-		return r.write_shift(1, a(n)), r.write_shift(2, t), r.write_shift(2, e), r.write_shift(2, n.v, "i"), r;
+		var r = pp(13);
+		return r.write_shift(1, i(n)), r.write_shift(2, t), r.write_shift(2, e), r.write_shift(8, n.v, "f"), r;
 	}
 	function c(e, t, n) {
-		var r = ou(13);
-		return r.write_shift(1, a(n)), r.write_shift(2, t), r.write_shift(2, e), r.write_shift(8, n.v, "f"), r;
-	}
-	function l(e, t, n) {
 		var r = t & 32768;
-		return t &= -32769, t = (r ? e : 0) + (t >= 8192 ? t - 16384 : t), (r ? "" : "$") + (n ? J(t) : mu(t));
+		return t &= -32769, t = (r ? e : 0) + (t >= 8192 ? t - 16384 : t), (r ? "" : "$") + (n ? J(t) : rm(t));
 	}
-	var u = {
+	var l = {
 		31: ["NA", 0],
 		33: ["ABS", 1],
 		34: ["TRUNC", 1],
@@ -9028,69 +8877,8 @@ var ah = /*#__PURE__*/ (function() {
 		107: ["PROPER", 1],
 		109: ["TRIM", 1],
 		111: ["T", 1]
-	}, d = /* @__PURE__ */ ".........+.-.*./.^.=.<>.<=.>=.<.>.....&.......".split(".");
-	function f(e, t) {
-		iu(e, 0);
-		for (var n = [], r = 0, i = "", a = "", o = "", s = ""; e.l < e.length;) {
-			var c = e[e.l++];
-			switch (c) {
-				case 0:
-					n.push(e.read_shift(8, "f"));
-					break;
-				case 1:
-					a = l(t[0].c, e.read_shift(2), !0), i = l(t[0].r, e.read_shift(2), !1), n.push(a + i);
-					break;
-				case 2:
-					var f = l(t[0].c, e.read_shift(2), !0), p = l(t[0].r, e.read_shift(2), !1);
-					a = l(t[0].c, e.read_shift(2), !0), i = l(t[0].r, e.read_shift(2), !1), n.push(f + p + ":" + a + i);
-					break;
-				case 3:
-					if (e.l < e.length) {
-						console.error("WK1 premature formula end");
-						return;
-					}
-					break;
-				case 4:
-					n.push("(" + n.pop() + ")");
-					break;
-				case 5:
-					n.push(e.read_shift(2));
-					break;
-				case 6:
-					for (var m = ""; c = e[e.l++];) m += String.fromCharCode(c);
-					n.push("\"" + m.replace(/"/g, "\"\"") + "\"");
-					break;
-				case 8:
-					n.push("-" + n.pop());
-					break;
-				case 23:
-					n.push("+" + n.pop());
-					break;
-				case 22:
-					n.push("NOT(" + n.pop() + ")");
-					break;
-				case 20:
-				case 21:
-					s = n.pop(), o = n.pop(), n.push(["AND", "OR"][c - 20] + "(" + o + "," + s + ")");
-					break;
-				default: if (c < 32 && d[c]) s = n.pop(), o = n.pop(), n.push(o + d[c] + s);
-				else if (u[c]) {
-					if ((r = u[c][1]) == 69 && (r = e[e.l++]), r > n.length) {
-						console.error("WK1 bad formula parse 0x" + c.toString(16) + ":|" + n.join("|") + "|");
-						return;
-					}
-					var h = n.slice(-r);
-					n.length -= r, n.push(u[c][0] + "(" + h.join(",") + ")");
-				} else if (c <= 7) return console.error("WK1 invalid opcode " + c.toString(16));
-				else if (c <= 24) return console.error("WK1 unsupported op " + c.toString(16));
-				else if (c <= 30) return console.error("WK1 invalid opcode " + c.toString(16));
-				else if (c <= 115) return console.error("WK1 unsupported function opcode " + c.toString(16));
-				else return console.error("WK1 unrecognized opcode " + c.toString(16));
-			}
-		}
-		n.length == 1 ? t[1].f = "" + n[0] : console.error("WK1 bad formula parse |" + n.join("|") + "|");
-	}
-	function p(e) {
+	}, u = /* @__PURE__ */ ".........+.-.*./.^.=.<>.<=.>=.<.>.....&.......".split(".");
+	function d(e) {
 		var t = [
 			{
 				c: 0,
@@ -9104,8 +8892,8 @@ var ah = /*#__PURE__*/ (function() {
 		];
 		return t[0].r = e.read_shift(2), t[3] = e[e.l++], t[0].c = e[e.l++], t;
 	}
-	function m(e, t, n, r) {
-		var i = ou(6 + r.length);
+	function f(e, t, n, r) {
+		var i = pp(6 + r.length);
 		i.write_shift(2, e), i.write_shift(1, n), i.write_shift(1, t), i.write_shift(1, 39);
 		for (var a = 0; a < r.length; ++a) {
 			var o = r.charCodeAt(a);
@@ -9113,27 +8901,27 @@ var ah = /*#__PURE__*/ (function() {
 		}
 		return i.write_shift(1, 0), i;
 	}
-	function h(e, t) {
-		var n = p(e, t), r = e.read_shift(4), i = e.read_shift(4), a = e.read_shift(2);
+	function p(e, t) {
+		var n = d(e, t), r = e.read_shift(4), i = e.read_shift(4), a = e.read_shift(2);
 		if (a == 65535) return r === 0 && i === 0xc0000000 ? (n[1].t = "e", n[1].v = 15) : r === 0 && i === 0xd0000000 ? (n[1].t = "e", n[1].v = 42) : n[1].v = 0, n;
 		var o = a & 32768;
 		return a = (a & 32767) - 16446, n[1].v = (1 - o * 2) * (i * 2 ** (a + 32) + r * 2 ** a), n;
 	}
-	function g(e, t, n, r) {
-		var i = ou(14);
+	function m(e, t, n, r) {
+		var i = pp(14);
 		if (i.write_shift(2, e), i.write_shift(1, n), i.write_shift(1, t), r == 0) return i.write_shift(4, 0), i.write_shift(4, 0), i.write_shift(2, 65535), i;
 		var a = 0, o = 0, s = 0, c = 0;
 		return r < 0 && (a = 1, r = -r), o = Math.log2(r) | 0, r /= 2 ** (o - 31), (c = r >>> 0) & 0x80000000 || (r /= 2, ++o, c = r >>> 0), r -= c, c |= 0x80000000, c >>>= 0, r *= 2 ** 32, s = r >>> 0, i.write_shift(4, s), i.write_shift(4, c), o += 16383 + (a ? 32768 : 0), i.write_shift(2, o), i;
 	}
-	function _(e, t) {
-		var n = p(e, t), r = e.read_shift(8, "f");
+	function h(e, t) {
+		var n = d(e, t), r = e.read_shift(8, "f");
 		return n[1].v = r, n;
 	}
-	function v(e, t) {
+	function g(e, t) {
 		return e[e.l + t - 1] == 0 ? e.read_shift(t, "cstr") : "";
 	}
-	function y(e, t) {
-		var n = ou(5 + e.length);
+	function _(e, t) {
+		var n = pp(5 + e.length);
 		n.write_shift(2, 14e3), n.write_shift(2, t);
 		for (var r = 0; r < e.length; ++r) {
 			var i = e.charCodeAt(r);
@@ -9141,10 +8929,10 @@ var ah = /*#__PURE__*/ (function() {
 		}
 		return n[n.l++] = 0, n;
 	}
-	var b = {
+	var v = {
 		0: {
 			n: "BOF",
-			f: lp
+			f: g_
 		},
 		1: { n: "EOF" },
 		2: { n: "CALCMODE" },
@@ -9164,7 +8952,7 @@ var ah = /*#__PURE__*/ (function() {
 						r: 0
 					}
 				};
-				return t == 8 && n.qpro ? (r.s.c = e.read_shift(1), e.l++, r.s.r = e.read_shift(2), r.e.c = e.read_shift(1), e.l++, r.e.r = e.read_shift(2), r) : (r.s.c = e.read_shift(2), r.s.r = e.read_shift(2), t == 12 && n.qpro && (e.l += 2), r.e.c = e.read_shift(2), r.e.r = e.read_shift(2), t == 12 && n.qpro && (e.l += 2), r.s.c == 65535 && (r.s.c = r.e.c = r.s.r = r.e.r = 0), r);
+				return t == 8 && n.qpro ? (r.s.c = e.read_shift(1), e.l++, r.s.r = e.read_shift(2), r.e.c = e.read_shift(1), e.l++, r.e.r = e.read_shift(2)) : (r.s.c = e.read_shift(2), r.s.r = e.read_shift(2), t == 12 && n.qpro && (e.l += 2), r.e.c = e.read_shift(2), r.e.r = e.read_shift(2), t == 12 && n.qpro && (e.l += 2), r.s.c == 65535 && (r.s.c = r.e.c = r.s.r = r.e.r = 0)), r;
 			}
 		},
 		7: { n: "WINDOW1" },
@@ -9176,37 +8964,97 @@ var ah = /*#__PURE__*/ (function() {
 		13: {
 			n: "INTEGER",
 			f: function(e, t, n) {
-				var r = i(e, t, n);
-				return r[1].v = e.read_shift(2, "i"), r;
+				var i = r(e, t, n);
+				return i[1].v = e.read_shift(2, "i"), i;
 			}
 		},
 		14: {
 			n: "NUMBER",
 			f: function(e, t, n) {
-				var r = i(e, t, n);
-				return r[1].v = e.read_shift(8, "f"), r;
+				var i = r(e, t, n);
+				return i[1].v = e.read_shift(8, "f"), i;
 			}
 		},
 		15: {
 			n: "LABEL",
 			f: function(e, t, n) {
-				var r = e.l + t, a = i(e, t, n);
+				var i = e.l + t, a = r(e, t, n);
 				if (a[1].t = "s", (n.vers & 65534) == 20768) {
 					e.l++;
 					var o = e.read_shift(1);
 					return a[1].v = e.read_shift(o, "utf8"), a;
 				}
-				return n.qpro && e.l++, a[1].v = e.read_shift(r - e.l, "cstr"), a;
+				return n.qpro && e.l++, a[1].v = e.read_shift(i - e.l, "cstr"), a;
 			}
 		},
 		16: {
 			n: "FORMULA",
 			f: function(e, t, n) {
-				var r = e.l + t, a = i(e, t, n);
-				if (a[1].v = e.read_shift(8, "f"), n.qpro) e.l = r;
+				var i = e.l + t, a = r(e, t, n);
+				if (a[1].v = e.read_shift(8, "f"), n.qpro) e.l = i;
 				else {
 					var o = e.read_shift(2);
-					f(e.slice(e.l, e.l + o), a), e.l += o;
+					(function(e, t) {
+						dp(e, 0);
+						for (var n = [], r = 0, i = "", a = "", o = "", s = ""; e.l < e.length;) {
+							var d = e[e.l++];
+							switch (d) {
+								case 0:
+									n.push(e.read_shift(8, "f"));
+									break;
+								case 1:
+									a = c(t[0].c, e.read_shift(2), !0), i = c(t[0].r, e.read_shift(2), !1), n.push(a + i);
+									break;
+								case 2:
+									var f = c(t[0].c, e.read_shift(2), !0), p = c(t[0].r, e.read_shift(2), !1);
+									a = c(t[0].c, e.read_shift(2), !0), i = c(t[0].r, e.read_shift(2), !1), n.push(f + p + ":" + a + i);
+									break;
+								case 3:
+									if (e.l < e.length) {
+										console.error("WK1 premature formula end");
+										return;
+									}
+									break;
+								case 4:
+									n.push("(" + n.pop() + ")");
+									break;
+								case 5:
+									n.push(e.read_shift(2));
+									break;
+								case 6:
+									for (var m = ""; d = e[e.l++];) m += String.fromCharCode(d);
+									n.push("\"" + m.replace(/"/g, "\"\"") + "\"");
+									break;
+								case 8:
+									n.push("-" + n.pop());
+									break;
+								case 23:
+									n.push("+" + n.pop());
+									break;
+								case 22:
+									n.push("NOT(" + n.pop() + ")");
+									break;
+								case 20:
+								case 21:
+									s = n.pop(), o = n.pop(), n.push(["AND", "OR"][d - 20] + "(" + o + "," + s + ")");
+									break;
+								default: if (d < 32 && u[d]) s = n.pop(), o = n.pop(), n.push(o + u[d] + s);
+								else if (l[d]) {
+									if ((r = l[d][1]) == 69 && (r = e[e.l++]), r > n.length) {
+										console.error("WK1 bad formula parse 0x" + d.toString(16) + ":|" + n.join("|") + "|");
+										return;
+									}
+									var h = n.slice(-r);
+									n.length -= r, n.push(l[d][0] + "(" + h.join(",") + ")");
+								} else if (d <= 7) return console.error("WK1 invalid opcode " + d.toString(16));
+								else if (d <= 24) return console.error("WK1 unsupported op " + d.toString(16));
+								else if (d <= 30) return console.error("WK1 invalid opcode " + d.toString(16));
+								else if (d <= 115) return console.error("WK1 unsupported function opcode " + d.toString(16));
+								else return console.error("WK1 unrecognized opcode " + d.toString(16));
+							}
+						}
+						n.length == 1 ? t[1].f = "" + n[0] : console.error("WK1 bad formula parse |" + n.join("|") + "|");
+					})(e.slice(e.l, e.l + o), a), e.l += o;
 				}
 				return a;
 			}
@@ -9236,12 +9084,12 @@ var ah = /*#__PURE__*/ (function() {
 		51: {
 			n: "STRING",
 			f: function(e, t, n) {
-				var r = e.l + t, a = i(e, t, n);
+				var i = e.l + t, a = r(e, t, n);
 				if (a[1].t = "s", n.vers == 20768) {
 					var o = e.read_shift(1);
 					return a[1].v = e.read_shift(o, "utf8"), a;
 				}
-				return a[1].v = e.read_shift(r - e.l, "cstr"), a;
+				return a[1].v = e.read_shift(i - e.l, "cstr"), a;
 			}
 		},
 		55: { n: "PASSWORD" },
@@ -9267,7 +9115,7 @@ var ah = /*#__PURE__*/ (function() {
 		105: { n: "MRANGES??" },
 		204: {
 			n: "SHEETNAMECS",
-			f: v
+			f: g
 		},
 		222: {
 			n: "SHEETNAMELP",
@@ -9280,14 +9128,14 @@ var ah = /*#__PURE__*/ (function() {
 		},
 		255: {
 			n: "BOF",
-			f: lp
+			f: g_
 		},
 		21506: {
 			n: "WKSNF",
-			f: lp
+			f: g_
 		},
 		65535: { n: "" }
-	}, x = {
+	}, y = {
 		0: { n: "BOF" },
 		1: { n: "EOF" },
 		2: { n: "PASSWORD" },
@@ -9313,18 +9161,18 @@ var ah = /*#__PURE__*/ (function() {
 		22: {
 			n: "LABEL16",
 			f: function(e, t) {
-				var n = p(e, t);
+				var n = d(e, t);
 				return n[1].t = "s", n[1].v = e.read_shift(t - 4, "cstr"), n;
 			}
 		},
 		23: {
 			n: "NUMBER17",
-			f: h
+			f: p
 		},
 		24: {
 			n: "NUMBER18",
 			f: function(e, t) {
-				var n = p(e, t);
+				var n = d(e, t);
 				n[1].v = e.read_shift(2);
 				var r = n[1].v >> 1;
 				if (n[1].v & 1) switch (r & 7) {
@@ -9357,7 +9205,7 @@ var ah = /*#__PURE__*/ (function() {
 		25: {
 			n: "FORMULA19",
 			f: function(e, t) {
-				var n = h(e, 14);
+				var n = p(e, 14);
 				return e.l += t - 14, n;
 			}
 		},
@@ -9386,19 +9234,19 @@ var ah = /*#__PURE__*/ (function() {
 		37: {
 			n: "NUMBER25",
 			f: function(e, t) {
-				var n = p(e, t), r = e.read_shift(4);
+				var n = d(e, t), r = e.read_shift(4);
 				return n[1].v = r >> 6, n;
 			}
 		},
 		38: { n: "??" },
 		39: {
 			n: "NUMBER27",
-			f: _
+			f: h
 		},
 		40: {
 			n: "FORMULA28",
 			f: function(e, t) {
-				var n = _(e, 12);
+				var n = h(e, 12);
 				return e.l += t - 12, n;
 			}
 		},
@@ -9425,7 +9273,7 @@ var ah = /*#__PURE__*/ (function() {
 		201: { n: "??" },
 		204: {
 			n: "SHEETNAMECS",
-			f: v
+			f: g
 		},
 		205: { n: "??" },
 		206: { n: "??" },
@@ -9496,7 +9344,7 @@ var ah = /*#__PURE__*/ (function() {
 		28233: { n: "??" },
 		28484: { n: "??" },
 		65535: { n: "" }
-	}, S = {
+	}, b = {
 		5: "dd-mmm-yy",
 		6: "dd-mmm",
 		7: "mmm-yy",
@@ -9514,370 +9362,105 @@ var ah = /*#__PURE__*/ (function() {
 		304: "0E+00",
 		320: "# ?/?"
 	};
-	function C(e) {
+	function x(e) {
 		var t = e.read_shift(2), n = e.read_shift(1);
 		if (n != 0) throw "unsupported QPW string type " + n.toString(16);
 		return e.read_shift(t, "sbcs-cont");
 	}
-	function w(e, t) {
-		iu(e, 0);
-		var n = t || {};
-		fr != null && n.dense == null && (n.dense = fr);
-		var r = {};
-		n.dense && (r["!data"] = []);
-		var i = [], a = "", o = {
-			s: {
-				r: -1,
-				c: -1
-			},
-			e: {
-				r: -1,
-				c: -1
-			}
-		}, s = 0, c = 0, l = 0, u = 0, d = {
-			SheetNames: [],
-			Sheets: {}
-		}, f = [];
-		e: for (; e.l < e.length;) {
-			var p = e.read_shift(2), m = e.read_shift(2), h = e.slice(e.l, e.l + m);
-			switch (iu(h, 0), p) {
-				case 1:
-					if (h.read_shift(4) != 962023505) throw "Bad QPW9 BOF!";
-					break;
-				case 2: break e;
-				case 8: break;
-				case 10:
-					for (var g = h.read_shift(4), _ = (h.length - h.l) / g | 0, v = 0; v < g; ++v) {
-						var y = h.l + _, b = {};
-						h.l += 2, b.numFmtId = h.read_shift(2), S[b.numFmtId] && (b.z = S[b.numFmtId]), h.l = y, f.push(b);
-					}
-					break;
-				case 1025:
-				case 1026: break;
-				case 1031:
-					for (h.l += 12; h.l < h.length;) s = h.read_shift(2), c = h.read_shift(1), i.push(h.read_shift(s, "cstr"));
-					break;
-				case 1032: break;
-				case 1537:
-					var x = h.read_shift(2);
-					r = {}, n.dense && (r["!data"] = []), o.s.c = h.read_shift(2), o.e.c = h.read_shift(2), o.s.r = h.read_shift(4), o.e.r = h.read_shift(4), h.l += 4, h.l + 2 < h.length && (s = h.read_shift(2), c = h.read_shift(1), a = s == 0 ? "" : h.read_shift(s, "cstr")), a ||= J(x);
-					break;
-				case 1538:
-					if (o.s.c > 255 || o.s.r > 999999) break;
-					o.e.c < o.s.c && (o.e.c = o.s.c), o.e.r < o.s.r && (o.e.r = o.s.r), r["!ref"] = X(o), w6(d, r, a);
-					break;
-				case 2561:
-					l = h.read_shift(2), o.e.c < l && (o.e.c = l), o.s.c > l && (o.s.c = l), u = h.read_shift(4), o.s.r > u && (o.s.r = u), u = h.read_shift(4), o.e.r < u && (o.e.r = u);
-					break;
-				case 3073:
-					u = h.read_shift(4), s = h.read_shift(4), o.s.r > u && (o.s.r = u), o.e.r < u + s - 1 && (o.e.r = u + s - 1);
-					for (var w = J(l); h.l < h.length;) {
-						var T = { t: "z" }, E = h.read_shift(1), D = -1;
-						E & 128 && (D = h.read_shift(2));
-						var O = E & 64 ? h.read_shift(2) - 1 : 0;
-						switch (E & 31) {
-							case 0:
-							case 1: break;
-							case 2:
-								T = {
-									t: "n",
-									v: h.read_shift(2)
-								};
-								break;
-							case 3:
-								T = {
-									t: "n",
-									v: h.read_shift(2, "i")
-								};
-								break;
-							case 4:
-								T = {
-									t: "n",
-									v: cd(h)
-								};
-								break;
-							case 5:
-								T = {
-									t: "n",
-									v: h.read_shift(8, "f")
-								};
-								break;
-							case 7:
-								T = {
-									t: "s",
-									v: i[c = h.read_shift(4) - 1]
-								};
-								break;
-							case 8:
-								T = {
-									t: "n",
-									v: h.read_shift(8, "f")
-								}, h.l += 2, h.l += 4, isNaN(T.v) && (T = {
-									t: "e",
-									v: 15
-								});
-								break;
-							default: throw "Unrecognized QPW cell type " + (E & 31);
-						}
-						D != -1 && (f[D - 1] || {}).z && (T.z = f[D - 1].z);
-						var k = 0;
-						if (E & 32) switch (E & 31) {
-							case 2:
-								k = h.read_shift(2);
-								break;
-							case 3:
-								k = h.read_shift(2, "i");
-								break;
-							case 7:
-								k = h.read_shift(2);
-								break;
-							default: throw "Unsupported delta for QPW cell type " + (E & 31);
-						}
-						if (n.sheetStubs || T.t != "z") {
-							var A = po(T);
-							T.t == "n" && T.z && ua(T.z) && n.cellDates && (A.v = ao(T.v), A.t = typeof A.v == "number" ? "n" : "d"), r["!data"] == null ? r[w + mu(u)] = A : (r["!data"][u] || (r["!data"][u] = []), r["!data"][u][l] = A);
-						}
-						for (++u, --s; O-- > 0 && s >= 0;) {
-							if (E & 32) switch (E & 31) {
-								case 2:
-									T = {
-										t: "n",
-										v: T.v + k & 65535
-									};
-									break;
-								case 3:
-									(T = {
-										t: "n",
-										v: T.v + k & 65535
-									}).v > 32767 && (T.v -= 65536);
-									break;
-								case 7:
-									T = {
-										t: "s",
-										v: i[c = c + k >>> 0]
-									};
-									break;
-								default: throw "Cannot apply delta for QPW cell type " + (E & 31);
-							}
-							else switch (E & 31) {
-								case 1:
-									T = { t: "z" };
-									break;
-								case 2:
-									T = {
-										t: "n",
-										v: h.read_shift(2)
-									};
-									break;
-								case 7:
-									T = {
-										t: "s",
-										v: i[c = h.read_shift(4) - 1]
-									};
-									break;
-								default: throw "Cannot apply repeat for QPW cell type " + (E & 31);
-							}
-							(n.sheetStubs || T.t != "z") && (r["!data"] == null ? r[w + mu(u)] = T : (r["!data"][u] || (r["!data"][u] = []), r["!data"][u][l] = T)), ++u, --s;
-						}
-					}
-					break;
-				case 3074:
-					l = h.read_shift(2), u = h.read_shift(4);
-					var j = C(h);
-					r["!data"] == null ? r[J(l) + mu(u)] = {
-						t: "s",
-						v: j
-					} : (r["!data"][u] || (r["!data"][u] = []), r["!data"][u][l] = {
-						t: "s",
-						v: j
-					});
-			}
-			e.l += m;
-		}
-		return d;
-	}
 	return {
 		sheet_to_wk1: function(e, t) {
 			var n = t || {};
-			if (+n.codepage >= 0 && ir(+n.codepage), n.type == "string") throw Error("Cannot write WK1 to JS string");
-			var r = cu();
+			if (+n.codepage >= 0 && hr(+n.codepage), n.type == "string") throw Error("Cannot write WK1 to JS string");
+			var r = hp();
 			if (!e["!ref"]) throw Error("Cannot export empty sheet to WK1");
-			var i = yu(e["!ref"]), a = e["!data"] != null, l = [];
-			p4(r, 0, function(e) {
-				var t = ou(2);
+			var i = cm(e["!ref"]), c = e["!data"] != null, l = [];
+			fx(r, 0, function(e) {
+				var t = pp(2);
 				return t.write_shift(2, e), t;
-			}(1030)), p4(r, 6, function(e) {
-				var t = ou(8);
+			}(1030)), fx(r, 6, function(e) {
+				var t = pp(8);
 				return t.write_shift(2, e.s.c), t.write_shift(2, e.s.r), t.write_shift(2, e.e.c), t.write_shift(2, e.e.r), t;
 			}(i));
 			for (var u = Math.min(i.e.r, 8191), d = i.s.c; d <= i.e.c; ++d) l[d] = J(d);
 			for (var f = i.s.r; f <= u; ++f) {
-				var p = mu(f);
+				var p = rm(f);
 				for (d = i.s.c; d <= i.e.c; ++d) {
-					var m = a ? (e["!data"][f] || [])[d] : e[l[d] + p];
+					var m = c ? (e["!data"][f] || [])[d] : e[l[d] + p];
 					if (m && m.t != "z") switch (m.t) {
 						case "n":
-							(m.v | 0) == m.v && m.v >= -32768 && m.v <= 32767 ? p4(r, 13, s(f, d, m)) : p4(r, 14, c(f, d, m));
+							(m.v | 0) == m.v && m.v >= -32768 && m.v <= 32767 ? fx(r, 13, o(f, d, m)) : fx(r, 14, s(f, d, m));
 							break;
 						case "d":
-							var h = io(m.v);
-							(h | 0) == h && h >= -32768 && h <= 32767 ? p4(r, 13, s(f, d, {
+							var h = hs(m.v);
+							(h | 0) == h && h >= -32768 && h <= 32767 ? fx(r, 13, o(f, d, {
 								t: "n",
 								v: h,
 								z: m.z || U[14]
-							})) : p4(r, 14, c(f, d, {
+							})) : fx(r, 14, s(f, d, {
 								t: "n",
 								v: h,
 								z: m.z || U[14]
 							}));
 							break;
 						default:
-							var g = xu(m);
-							p4(r, 15, o(f, d, g.slice(0, 239)));
+							var g = um(m);
+							fx(r, 15, a(f, d, g.slice(0, 239)));
 					}
 				}
 			}
-			return p4(r, 1), r.end();
+			return fx(r, 1), r.end();
 		},
 		book_to_wk3: function(e, t) {
 			var n = t || {};
-			if (+n.codepage >= 0 && ir(+n.codepage), n.type == "string") throw Error("Cannot write WK3 to JS string");
-			var i = cu();
-			p4(i, 0, r(e));
-			for (var a = 0, o = 0; a < e.SheetNames.length; ++a) (e.Sheets[e.SheetNames[a]] || {})["!ref"] && p4(i, 27, y(e.SheetNames[a], o++));
-			var s = 0;
-			for (a = 0; a < e.SheetNames.length; ++a) {
-				var c = e.Sheets[e.SheetNames[a]];
-				if (c && c["!ref"]) {
-					for (var l = yu(c["!ref"]), u = c["!data"] != null, d = [], f = Math.min(l.e.r, 8191), p = l.s.r; p <= f; ++p) for (var h = mu(p), _ = l.s.c; _ <= l.e.c; ++_) {
-						p === l.s.r && (d[_] = J(_));
-						var v = d[_] + h, b = u ? (c["!data"][p] || [])[_] : c[v];
-						if (b && b.t != "z") {
-							if (b.t == "n") p4(i, 23, g(p, _, s, b.v));
+			if (+n.codepage >= 0 && hr(+n.codepage), n.type == "string") throw Error("Cannot write WK3 to JS string");
+			var r = hp();
+			fx(r, 0, function(e) {
+				var t = pp(26);
+				t.write_shift(2, 4096), t.write_shift(2, 4), t.write_shift(4, 0);
+				for (var n = 0, r = 0, i = 0, a = 0; a < e.SheetNames.length; ++a) {
+					var o = e.SheetNames[a], s = e.Sheets[o];
+					if (s && s["!ref"]) {
+						++i;
+						var c = sm(s["!ref"]);
+						n < c.e.r && (n = c.e.r), r < c.e.c && (r = c.e.c);
+					}
+				}
+				return n > 8191 && (n = 8191), t.write_shift(2, n), t.write_shift(1, i), t.write_shift(1, r), t.write_shift(2, 0), t.write_shift(2, 0), t.write_shift(1, 1), t.write_shift(1, 2), t.write_shift(4, 0), t.write_shift(4, 0), t;
+			}(e));
+			for (var i = 0, a = 0; i < e.SheetNames.length; ++i) (e.Sheets[e.SheetNames[i]] || {})["!ref"] && fx(r, 27, _(e.SheetNames[i], a++));
+			var o = 0;
+			for (i = 0; i < e.SheetNames.length; ++i) {
+				var s = e.Sheets[e.SheetNames[i]];
+				if (s && s["!ref"]) {
+					for (var c = cm(s["!ref"]), l = s["!data"] != null, u = [], d = Math.min(c.e.r, 8191), p = c.s.r; p <= d; ++p) for (var h = rm(p), g = c.s.c; g <= c.e.c; ++g) {
+						p === c.s.r && (u[g] = J(g));
+						var v = u[g] + h, y = l ? (s["!data"][p] || [])[g] : s[v];
+						if (y && y.t != "z") {
+							if (y.t == "n") fx(r, 23, m(p, g, o, y.v));
 							else {
-								var x = xu(b);
-								p4(i, 22, m(p, _, s, x.slice(0, 239)));
+								var b = um(y);
+								fx(r, 22, f(p, g, o, b.slice(0, 239)));
 							}
 						}
 					}
-					++s;
+					++o;
 				}
 			}
-			return p4(i, 1), i.end();
+			return fx(r, 1), r.end();
 		},
 		to_workbook: function(e, t) {
 			switch (t.type) {
-				case "base64": return n(xr(gr(e)), t);
-				case "binary": return n(xr(e), t);
+				case "base64": return n(mi(li(e)), t);
+				case "binary": return n(mi(e), t);
 				case "buffer":
 				case "array": return n(e, t);
 			}
 			throw "Unsupported type " + t.type;
 		}
 	};
-})();
-function oh(e) {
-	var t = {}, n = e.match(Ss), r = 0, i = !1;
-	if (n) for (; r != n.length; ++r) {
-		var a = K(n[r]);
-		switch (a[0].replace(/<\w*:/g, "<")) {
-			case "<condense":
-			case "<extend": break;
-			case "<shadow": if (!a.val) break;
-			case "<shadow>":
-			case "<shadow/>":
-				t.shadow = 1;
-				break;
-			case "</shadow>": break;
-			case "<charset":
-				if (a.val == "1") break;
-				t.cp = nr[parseInt(a.val, 10)];
-				break;
-			case "<outline": if (!a.val) break;
-			case "<outline>":
-			case "<outline/>":
-				t.outline = 1;
-				break;
-			case "</outline>": break;
-			case "<rFont":
-				t.name = a.val;
-				break;
-			case "<sz":
-				t.sz = a.val;
-				break;
-			case "<strike": if (!a.val) break;
-			case "<strike>":
-			case "<strike/>":
-				t.strike = 1;
-				break;
-			case "</strike>": break;
-			case "<u":
-				if (!a.val) break;
-				switch (a.val) {
-					case "double":
-						t.uval = "double";
-						break;
-					case "singleAccounting":
-						t.uval = "single-accounting";
-						break;
-					case "doubleAccounting": t.uval = "double-accounting";
-				}
-			case "<u>":
-			case "<u/>":
-				t.u = 1;
-				break;
-			case "</u>": break;
-			case "<b": if (a.val == "0") break;
-			case "<b>":
-			case "<b/>":
-				t.b = 1;
-				break;
-			case "</b>": break;
-			case "<i": if (a.val == "0") break;
-			case "<i>":
-			case "<i/>":
-				t.i = 1;
-				break;
-			case "</i>": break;
-			case "<color":
-				a.rgb && (t.color = a.rgb.slice(2, 8));
-				break;
-			case "<color>":
-			case "<color/>":
-			case "</color>": break;
-			case "<family":
-				t.family = a.val;
-				break;
-			case "<family>":
-			case "<family/>":
-			case "</family>": break;
-			case "<vertAlign":
-				t.valign = a.val;
-				break;
-			case "<vertAlign>":
-			case "<vertAlign/>":
-			case "</vertAlign>":
-			case "<scheme":
-			case "<scheme>":
-			case "<scheme/>":
-			case "</scheme>":
-			case "<extLst":
-			case "<extLst>":
-			case "</extLst>": break;
-			case "<ext":
-				i = !0;
-				break;
-			case "</ext>":
-				i = !1;
-				break;
-			default: if (a[0].charCodeAt(1) !== 47 && !i) throw Error("Unrecognized rich format " + a[0]);
-		}
-	}
-	return t;
-}
-var sh = /*#__PURE__*/ (function() {
+})(), rv = /*#__PURE__*/ (function() {
 	function e(e) {
-		var t = is(e, "t");
+		var t = rl(e, "t");
 		if (!t) return {
 			t: "s",
 			v: ""
@@ -9885,8 +9468,106 @@ var sh = /*#__PURE__*/ (function() {
 		var n = {
 			t: "s",
 			v: q(t[1])
-		}, r = is(e, "rPr");
-		return r && (n.s = oh(r[1])), n;
+		}, r = rl(e, "rPr");
+		return r && (n.s = function(e) {
+			var t = {}, n = e.match(nu), r = 0, i = !1;
+			if (n) for (; r != n.length; ++r) {
+				var a = K(n[r]);
+				switch (a[0].replace(/<\w*:/g, "<")) {
+					case "<condense":
+					case "<extend": break;
+					case "<shadow": if (!a.val) break;
+					case "<shadow>":
+					case "<shadow/>":
+						t.shadow = 1;
+						break;
+					case "</shadow>": break;
+					case "<charset":
+						if (a.val == "1") break;
+						t.cp = pr[parseInt(a.val, 10)];
+						break;
+					case "<outline": if (!a.val) break;
+					case "<outline>":
+					case "<outline/>":
+						t.outline = 1;
+						break;
+					case "</outline>": break;
+					case "<rFont":
+						t.name = a.val;
+						break;
+					case "<sz":
+						t.sz = a.val;
+						break;
+					case "<strike": if (!a.val) break;
+					case "<strike>":
+					case "<strike/>":
+						t.strike = 1;
+						break;
+					case "</strike>": break;
+					case "<u":
+						if (!a.val) break;
+						switch (a.val) {
+							case "double":
+								t.uval = "double";
+								break;
+							case "singleAccounting":
+								t.uval = "single-accounting";
+								break;
+							case "doubleAccounting": t.uval = "double-accounting";
+						}
+					case "<u>":
+					case "<u/>":
+						t.u = 1;
+						break;
+					case "</u>": break;
+					case "<b": if (a.val == "0") break;
+					case "<b>":
+					case "<b/>":
+						t.b = 1;
+						break;
+					case "</b>": break;
+					case "<i": if (a.val == "0") break;
+					case "<i>":
+					case "<i/>":
+						t.i = 1;
+						break;
+					case "</i>": break;
+					case "<color":
+						a.rgb && (t.color = a.rgb.slice(2, 8));
+						break;
+					case "<color>":
+					case "<color/>":
+					case "</color>": break;
+					case "<family":
+						t.family = a.val;
+						break;
+					case "<family>":
+					case "<family/>":
+					case "</family>": break;
+					case "<vertAlign":
+						t.valign = a.val;
+						break;
+					case "<vertAlign>":
+					case "<vertAlign/>":
+					case "</vertAlign>":
+					case "<scheme":
+					case "<scheme>":
+					case "<scheme/>":
+					case "</scheme>":
+					case "<extLst":
+					case "<extLst>":
+					case "</extLst>": break;
+					case "<ext":
+						i = !0;
+						break;
+					case "</ext>":
+						i = !1;
+						break;
+					default: if (a[0].charCodeAt(1) !== 47 && !i) throw Error("Unrecognized rich format " + a[0]);
+				}
+			}
+			return t;
+		}(r[1])), n;
 	}
 	var t = /<(?:\w+:)?r>/g, n = /<\/(?:\w+:)?r>/;
 	return function(r) {
@@ -9894,79 +9575,43 @@ var sh = /*#__PURE__*/ (function() {
 			return e.v;
 		});
 	};
-})(), ch = /*#__PURE__*/ (function() {
+})(), iv = /*#__PURE__*/ (function() {
 	var e = /(\r\n|\n)/g;
-	function t(e, t, n) {
-		var r = [];
-		e.u && r.push("text-decoration: underline;"), e.uval && r.push("text-underline-style:" + e.uval + ";"), e.sz && r.push("font-size:" + e.sz + "pt;"), e.outline && r.push("text-effect: outline;"), e.shadow && r.push("text-shadow: auto;"), t.push("<span style=\"" + r.join("") + "\">"), e.b && (t.push("<b>"), n.push("</b>")), e.i && (t.push("<i>"), n.push("</i>")), e.strike && (t.push("<s>"), n.push("</s>"));
-		var i = e.valign || "";
-		return i == "superscript" || i == "super" ? i = "sup" : i == "subscript" && (i = "sub"), i != "" && (t.push("<" + i + ">"), n.push("</" + i + ">")), n.push("</span>"), e;
-	}
-	function n(n) {
-		var r = [
+	function t(t) {
+		var n = [
 			[],
-			n.v,
+			t.v,
 			[]
 		];
-		return n.v ? (n.s && t(n.s, r[0], r[2]), r[0].join("") + r[1].replace(e, "<br/>") + r[2].join("")) : "";
+		return t.v ? (t.s && function(e, t, n) {
+			var r = [];
+			e.u && r.push("text-decoration: underline;"), e.uval && r.push("text-underline-style:" + e.uval + ";"), e.sz && r.push("font-size:" + e.sz + "pt;"), e.outline && r.push("text-effect: outline;"), e.shadow && r.push("text-shadow: auto;"), t.push("<span style=\"" + r.join("") + "\">"), e.b && (t.push("<b>"), n.push("</b>")), e.i && (t.push("<i>"), n.push("</i>")), e.strike && (t.push("<s>"), n.push("</s>"));
+			var i = e.valign || "";
+			return i == "superscript" || i == "super" ? i = "sup" : i == "subscript" && (i = "sub"), i != "" && (t.push("<" + i + ">"), n.push("</" + i + ">")), n.push("</span>"), e;
+		}(t.s, n[0], n[2]), n[0].join("") + n[1].replace(e, "<br/>") + n[2].join("")) : "";
 	}
 	return function(e) {
-		return e.map(n).join("");
+		return e.map(t).join("");
 	};
-})(), lh = /<(?:\w+:)?t\b[^<>]*>([^<]*)<\/(?:\w+:)?t>/g, uh = /<(?:\w+:)?r\b[^<>]*>/;
-function dh(e, t) {
+})(), av = /<(?:\w+:)?t\b[^<>]*>([^<]*)<\/(?:\w+:)?t>/g, ov = /<(?:\w+:)?r\b[^<>]*>/;
+function sv(e, t) {
 	var n = !t || t.cellHTML, r = {};
-	return e ? (e.match(/^\s*<(?:\w+:)?t[^>]*>/) ? (r.t = q(dc(e.slice(e.indexOf(">") + 1).split(/<\/(?:\w+:)?t>/)[0] || ""), !0), r.r = dc(e), n && (r.h = ic(r.t))) : e.match(uh) && (r.r = dc(e), r.t = q(dc((os(e, "rPh").match(lh) || []).join("").replace(Ss, "")), !0), n && (r.h = ch(sh(r.r)))), r) : { t: "" };
+	return e ? (e.match(/^\s*<(?:\w+:)?t[^>]*>/) ? (r.t = q(ed(e.slice(e.indexOf(">") + 1).split(/<\/(?:\w+:)?t>/)[0] || ""), !0), r.r = ed(e), n && (r.h = du(r.t))) : e.match(ov) && (r.r = ed(e), r.t = q(ed((al(e, "rPh").match(av) || []).join("").replace(nu, "")), !0), n && (r.h = iv(rv(r.r)))), r) : { t: "" };
 }
-var fh = /<(?:\w+:)?(?:si|sstItem)>/g, ph = /<\/(?:\w+:)?(?:si|sstItem)>/;
-function mh(e, t) {
-	var n = [], r = "";
-	if (!e) return n;
-	var i = is(e, "sst");
-	if (i) {
-		r = i[1].replace(fh, "").split(ph);
-		for (var a = 0; a != r.length; ++a) {
-			var o = dh(r[a].trim(), t);
-			o != null && (n[n.length] = o);
-		}
-		i = K(i[0].slice(0, i[0].indexOf(">"))), n.Count = i.count, n.Unique = i.uniqueCount;
-	}
-	return n;
-}
-function hh(e, t) {
-	var n = [], r = !1;
-	return su(e, function(e, i, a) {
-		switch (a) {
-			case 159:
-				n.Count = e[0], n.Unique = e[1];
-				break;
-			case 19:
-				n.push(e);
-				break;
-			case 160: return !0;
-			case 35:
-				r = !0;
-				break;
-			case 36:
-				r = !1;
-				break;
-			default: if (i.T, !r || t.WTF) throw Error("Unexpected record 0x" + a.toString(16));
-		}
-	}), n;
-}
-function gh(e) {
+var cv = /<(?:\w+:)?(?:si|sstItem)>/g, lv = /<\/(?:\w+:)?(?:si|sstItem)>/;
+function uv(e) {
 	for (var t = [], n = e.split(""), r = 0; r < n.length; ++r) t[r] = n[r].charCodeAt(0);
 	return t;
 }
-function _h(e, t) {
+function dv(e, t) {
 	var n = {};
 	return n.Major = e.read_shift(2), n.Minor = e.read_shift(2), t >= 4 && (e.l += t - 4), n;
 }
-function vh(e) {
+function fv(e) {
 	var t = {};
-	return t.id = e.read_shift(0, "lpp4"), t.R = _h(e, 4), t.U = _h(e, 4), t.W = _h(e, 4), t;
+	return t.id = e.read_shift(0, "lpp4"), t.R = dv(e, 4), t.U = dv(e, 4), t.W = dv(e, 4), t;
 }
-function yh(e) {
+function pv(e) {
 	for (var t = e.read_shift(4), n = e.l + t - 4, r = {}, i = e.read_shift(4), a = []; i-- > 0;) a.push({
 		t: e.read_shift(4),
 		v: e.read_shift(0, "lpp4")
@@ -9974,28 +9619,27 @@ function yh(e) {
 	if (r.name = e.read_shift(0, "lpp4"), r.comps = a, e.l != n) throw Error("Bad DataSpaceMapEntry: " + e.l + " != " + n);
 	return r;
 }
-function bh(e) {
+function mv(e) {
 	var t = [];
 	e.l += 4;
-	for (var n = e.read_shift(4); n-- > 0;) t.push(yh(e));
+	for (var n = e.read_shift(4); n-- > 0;) t.push(pv(e));
 	return t;
 }
-function xh(e) {
+function hv(e) {
 	var t = [];
 	e.l += 4;
 	for (var n = e.read_shift(4); n-- > 0;) t.push(e.read_shift(0, "lpp4"));
 	return t;
 }
-function Sh(e) {
-	var t = {};
-	return e.read_shift(4), e.l += 4, t.id = e.read_shift(0, "lpp4"), t.name = e.read_shift(0, "lpp4"), t.R = _h(e, 4), t.U = _h(e, 4), t.W = _h(e, 4), t;
-}
-function Ch(e) {
-	var t = Sh(e);
+function gv(e) {
+	var t = function(e) {
+		var t = {};
+		return e.read_shift(4), e.l += 4, t.id = e.read_shift(0, "lpp4"), t.name = e.read_shift(0, "lpp4"), t.R = dv(e, 4), t.U = dv(e, 4), t.W = dv(e, 4), t;
+	}(e);
 	if (t.ename = e.read_shift(0, "8lpp4"), t.blksz = e.read_shift(4), t.cmode = e.read_shift(4), e.read_shift(4) != 4) throw Error("Bad !Primary record");
 	return t;
 }
-function wh(e, t) {
+function _v(e, t) {
 	var n = e.l + t, r = {};
 	r.Flags = e.read_shift(4) & 63, e.l += 4, r.AlgID = e.read_shift(4);
 	var i = !1;
@@ -10016,31 +9660,22 @@ function wh(e, t) {
 	if (!i) throw Error("Encryption Flags/AlgID mismatch");
 	return r.AlgIDHash = e.read_shift(4), r.KeySize = e.read_shift(4), r.ProviderType = e.read_shift(4), e.l += 8, r.CSPName = e.read_shift(n - e.l >> 1, "utf16le"), e.l = n, r;
 }
-function Th(e, t) {
+function ey(e, t) {
 	var n = {}, r = e.l + t;
 	return e.l += 4, n.Salt = e.slice(e.l, e.l + 16), e.l += 16, n.Verifier = e.slice(e.l, e.l + 16), e.l += 16, e.read_shift(4), n.VerifierHash = e.slice(e.l, r), e.l = r, n;
 }
-function Eh(e) {
-	var t = _h(e);
-	switch (t.Minor) {
-		case 2: return [t.Minor, eg(e, t)];
-		case 3: return [t.Minor, tg(e, t)];
-		case 4: return [t.Minor, ng(e, t)];
-	}
-	throw Error("ECMA-376 Encrypted file unrecognized Version: " + t.Minor);
-}
-function eg(e) {
+function ty(e) {
 	if ((e.read_shift(4) & 63) != 36) throw Error("EncryptionInfo mismatch");
 	return {
 		t: "Std",
-		h: wh(e, e.read_shift(4)),
-		v: Th(e, e.length - e.l)
+		h: _v(e, e.read_shift(4)),
+		v: ey(e, e.length - e.l)
 	};
 }
-function tg() {
+function ny() {
 	throw Error("File is password-protected: ECMA-376 Extensible");
 }
-function ng(e) {
+function ry(e) {
 	var t = [
 		"saltSize",
 		"blockSize",
@@ -10053,9 +9688,9 @@ function ng(e) {
 	];
 	e.l += 4;
 	var n = e.read_shift(e.length - e.l, "utf8"), r = {};
-	return n.replace(Ss, function(e) {
+	return n.replace(nu, function(e) {
 		var n = K(e);
-		switch (Es(n[0])) {
+		switch (ou(n[0])) {
 			case "<?xml":
 			case "<encryption":
 			case "</encryption>": break;
@@ -10083,26 +9718,7 @@ function ng(e) {
 		}
 	}), r;
 }
-function rg(e, t) {
-	var n = {}, r = n.EncryptionVersionInfo = _h(e, 4);
-	if (t -= 4, r.Minor != 2) throw Error("unrecognized minor version code: " + r.Minor);
-	if (r.Major > 4 || r.Major < 2) throw Error("unrecognized major version code: " + r.Major);
-	n.Flags = e.read_shift(4), t -= 4;
-	var i = e.read_shift(4);
-	return t -= 4, n.EncryptionHeader = wh(e, i), t -= i, n.EncryptionVerifier = Th(e, t), n;
-}
-function ig(e) {
-	var t = {}, n = t.EncryptionVersionInfo = _h(e, 4);
-	if (n.Major != 1 || n.Minor != 1) throw "unrecognized version code " + n.Major + " : " + n.Minor;
-	return t.Salt = e.read_shift(16), t.EncryptedVerifier = e.read_shift(16), t.EncryptedVerifierHash = e.read_shift(16), t;
-}
-function ag(e) {
-	var t = 0, n, r = gh(e), i = r.length + 1, a, o, s, c, l;
-	for (n = yr(i), n[0] = r.length, a = 1; a != i; ++a) n[a] = r[a - 1];
-	for (a = i - 1; a >= 0; --a) o = n[a], s = t & 16384 ? 1 : 0, c = t << 1 & 32767, l = s | c, t = l ^ o;
-	return t ^ 52811;
-}
-var og = /*#__PURE__*/ (function() {
+var iy = /*#__PURE__*/ (function() {
 	var e = [
 		187,
 		255,
@@ -10241,49 +9857,39 @@ var og = /*#__PURE__*/ (function() {
 		4657,
 		9314,
 		18628
-	], r = function(e) {
-		return (e / 2 | e * 128) & 255;
-	}, i = function(e, t) {
-		return r(e ^ t);
-	}, a = function(e) {
+	], r = function(e, t) {
+		var n = e ^ t;
+		return (n / 2 | n * 128) & 255;
+	}, i = function(e) {
 		for (var r = t[e.length - 1], i = 104, a = e.length - 1; a >= 0; --a) for (var o = e[a], s = 0; s != 7; ++s) o & 64 && (r ^= n[i]), o *= 2, --i;
 		return r;
 	};
 	return function(t) {
-		for (var n = gh(t), r = a(n), o = n.length, s = yr(16), c = 0; c != 16; ++c) s[c] = 0;
+		for (var n = uv(t), a = i(n), o = n.length, s = fi(16), c = 0; c != 16; ++c) s[c] = 0;
 		var l, u, d;
-		for ((o & 1) == 1 && (l = r >> 8, s[o] = i(e[0], l), --o, l = r & 255, u = n[n.length - 1], s[o] = i(u, l)); o > 0;) --o, l = r >> 8, s[o] = i(n[o], l), --o, l = r & 255, s[o] = i(n[o], l);
-		for (o = 15, d = 15 - n.length; d > 0;) l = r >> 8, s[o] = i(e[d], l), --o, --d, l = r & 255, s[o] = i(n[o], l), --o, --d;
+		for ((o & 1) == 1 && (l = a >> 8, s[o] = r(e[0], l), --o, l = a & 255, u = n[n.length - 1], s[o] = r(u, l)); o > 0;) --o, l = a >> 8, s[o] = r(n[o], l), --o, l = a & 255, s[o] = r(n[o], l);
+		for (o = 15, d = 15 - n.length; d > 0;) l = a >> 8, s[o] = r(e[d], l), --o, --d, l = a & 255, s[o] = r(n[o], l), --o, --d;
 		return s;
 	};
-})(), sg = function(e, t, n, r, i) {
-	i ||= t, r ||= og(e);
+})(), ay = function(e, t, n, r, i) {
+	i ||= t, r ||= iy(e);
 	for (var a = 0, o; a != t.length; ++a) o = t[a], o ^= r[n], o = (o >> 5 | o << 3) & 255, i[a] = o, ++n;
 	return [
 		i,
 		n,
 		r
 	];
-}, cg = function(e) {
-	var t = 0, n = og(e);
+}, oy = function(e) {
+	var t = 0, n = iy(e);
 	return function(e) {
-		var r = sg("", e, t, n);
+		var r = ay("", e, t, n);
 		return t = r[1], r[0];
 	};
 };
-function lg(e, t) {
-	switch (t.type) {
-		case "base64": return ug(gr(e), t);
-		case "binary": return ug(e, t);
-		case "buffer": return ug(H && Buffer.isBuffer(e) ? e.toString("binary") : Sr(e), t);
-		case "array": return ug(fo(e), t);
-	}
-	throw Error("Unrecognized type " + t.type);
-}
-function ug(e, t) {
+function sy(e, t) {
 	var n = t || {}, r = {}, i = n.dense;
 	i && (r["!data"] = []);
-	var a = es(e, "\\trowd", "\\row");
+	var a = _c(e, "\\trowd", "\\row");
 	if (!a) throw Error("RTF missing table");
 	var o = {
 		s: {
@@ -10306,7 +9912,7 @@ function ug(e, t) {
 							v: d.join(""),
 							t: "s"
 						};
-						p.v == "TRUE" || p.v == "FALSE" ? (p.v = p.v == "TRUE", p.t = "b") : isNaN(mo(p.v)) ? Td[p.v] != null && (p.t = "e", p.w = p.v, p.v = Td[p.v]) : (p.t = "n", n.cellText !== !1 && (p.w = p.v), p.v = mo(p.v)), i ? s[u] = p : r[Y({
+						p.v == "TRUE" || p.v == "FALSE" ? (p.v = p.v == "TRUE", p.t = "b") : isNaN(oc(p.v)) ? rg[p.v] != null && (p.t = "e", p.w = p.v, p.v = rg[p.v]) : (p.t = "n", n.cellText !== !1 && (p.w = p.v), p.v = oc(p.v)), i ? s[u] = p : r[Y({
 							r: t,
 							c: u
 						})] = p;
@@ -10320,68 +9926,47 @@ function ug(e, t) {
 		u > o.e.c && (o.e.c = u);
 	}), r["!ref"] = X(o), r;
 }
-function dg(e, t) {
-	var n = Su(lg(e, t), t);
+function cy(e, t) {
+	var n = dm(function(e, t) {
+		switch (t.type) {
+			case "base64": return sy(li(e), t);
+			case "binary": return sy(e, t);
+			case "buffer": return sy(H && Buffer.isBuffer(e) ? e.toString("binary") : hi(e), t);
+			case "array": return sy(ic(e), t);
+		}
+		throw Error("Unrecognized type " + t.type);
+	}(e, t), t);
 	return n.bookType = "rtf", n;
 }
-function fg(e) {
+function ly(e) {
 	for (var t = 0, n = 1; t != 3; ++t) n = n * 256 + (e[t] > 255 ? 255 : e[t] < 0 ? 0 : e[t]);
 	return n.toString(16).toUpperCase().slice(1);
 }
-function pg(e) {
-	var t = e[0] / 255, n = e[1] / 255, r = e[2] / 255, i = Math.max(t, n, r), a = Math.min(t, n, r), o = i - a;
-	if (o === 0) return [
-		0,
-		0,
-		t
-	];
-	var s = 0, c = 0, l = i + a;
-	switch (c = o / (l > 1 ? 2 - l : l), i) {
-		case t:
-			s = ((n - r) / o + 6) % 6;
-			break;
-		case n:
-			s = (r - t) / o + 2;
-			break;
-		case r: s = (t - n) / o + 4;
-	}
-	return [
-		s / 6,
-		c,
-		l / 2
-	];
-}
-function mg(e) {
-	var t = e[0], n = e[1], r = e[2], i = n * 2 * (r < .5 ? r : 1 - r), a = r - i / 2, o = [
-		a,
-		a,
-		a
-	], s = 6 * t, c;
-	if (n !== 0) switch (s | 0) {
-		case 0:
-		case 6:
-			c = i * s, o[0] += i, o[1] += c;
-			break;
-		case 1:
-			c = i * (2 - s), o[0] += c, o[1] += i;
-			break;
-		case 2:
-			c = i * (s - 2), o[1] += i, o[2] += c;
-			break;
-		case 3:
-			c = i * (4 - s), o[1] += c, o[2] += i;
-			break;
-		case 4:
-			c = i * (s - 4), o[2] += i, o[0] += c;
-			break;
-		case 5: c = i * (6 - s), o[2] += c, o[0] += i;
-	}
-	for (var l = 0; l != 3; ++l) o[l] = Math.round(o[l] * 255);
-	return o;
-}
-function hg(e, t) {
+function uy(e, t) {
 	if (t === 0) return e;
-	var n = pg(function(e) {
+	var n = function(e) {
+		var t = e[0] / 255, n = e[1] / 255, r = e[2] / 255, i = Math.max(t, n, r), a = Math.min(t, n, r), o = i - a;
+		if (o === 0) return [
+			0,
+			0,
+			t
+		];
+		var s = 0, c = 0, l = i + a;
+		switch (c = o / (l > 1 ? 2 - l : l), i) {
+			case t:
+				s = ((n - r) / o + 6) % 6;
+				break;
+			case n:
+				s = (r - t) / o + 2;
+				break;
+			case r: s = (t - n) / o + 4;
+		}
+		return [
+			s / 6,
+			c,
+			l / 2
+		];
+	}(function(e) {
 		var t = e.slice(+(e[0] === "#")).slice(0, 6);
 		return [
 			parseInt(t.slice(0, 2), 16),
@@ -10389,37 +9974,64 @@ function hg(e, t) {
 			parseInt(t.slice(4, 6), 16)
 		];
 	}(e));
-	return t < 0 ? n[2] *= 1 + t : n[2] = 1 - (1 - n[2]) * (1 - t), fg(mg(n));
+	return t < 0 ? n[2] *= 1 + t : n[2] = 1 - (1 - n[2]) * (1 - t), ly(function(e) {
+		var t = e[0], n = e[1], r = e[2], i = n * 2 * (r < .5 ? r : 1 - r), a = r - i / 2, o = [
+			a,
+			a,
+			a
+		], s = 6 * t, c;
+		if (n !== 0) switch (s | 0) {
+			case 0:
+			case 6:
+				c = i * s, o[0] += i, o[1] += c;
+				break;
+			case 1:
+				c = i * (2 - s), o[0] += c, o[1] += i;
+				break;
+			case 2:
+				c = i * (s - 2), o[1] += i, o[2] += c;
+				break;
+			case 3:
+				c = i * (4 - s), o[1] += c, o[2] += i;
+				break;
+			case 4:
+				c = i * (s - 4), o[2] += i, o[0] += c;
+				break;
+			case 5: c = i * (6 - s), o[2] += c, o[0] += i;
+		}
+		for (var l = 0; l != 3; ++l) o[l] = Math.round(o[l] * 255);
+		return o;
+	}(n));
 }
-var gg = 6, _g = 15, vg = 1, yg = gg;
-function bg(e) {
-	return Math.floor((e + Math.round(128 / yg) / 256) * yg);
+var dy = 6, fy = 15, py = 1, my = dy;
+function hy(e) {
+	return Math.floor((e + Math.round(128 / my) / 256) * my);
 }
-function xg(e) {
-	return Math.floor((e - 5) / yg * 100 + .5) / 100;
+function gy(e) {
+	return Math.floor((e - 5) / my * 100 + .5) / 100;
 }
-function Sg(e) {
-	return Math.round((e * yg + 5) / yg * 256) / 256;
+function _y(e) {
+	return Math.round((e * my + 5) / my * 256) / 256;
 }
-function Cg(e) {
-	return Sg(xg(bg(e)));
+function e2(e) {
+	return _y(gy(hy(e)));
 }
-function wg(e) {
-	var t = Math.abs(e - Cg(e)), n = yg;
-	if (t > .005) for (yg = vg; yg < _g; ++yg) Math.abs(e - Cg(e)) <= t && (t = Math.abs(e - Cg(e)), n = yg);
-	yg = n;
+function t2(e) {
+	var t = Math.abs(e - e2(e)), n = my;
+	if (t > .005) for (my = py; my < fy; ++my) Math.abs(e - e2(e)) <= t && (t = Math.abs(e - e2(e)), n = my);
+	my = n;
 }
-function Tg(e) {
-	e.width ? (e.wpx = bg(e.width), e.wch = xg(e.wpx), e.MDW = yg) : e.wpx ? (e.wch = xg(e.wpx), e.width = Sg(e.wch), e.MDW = yg) : typeof e.wch == "number" && (e.width = Sg(e.wch), e.wpx = bg(e.width), e.MDW = yg), e.customWidth && delete e.customWidth;
+function n2(e) {
+	e.width ? (e.wpx = hy(e.width), e.wch = gy(e.wpx), e.MDW = my) : e.wpx ? (e.wch = gy(e.wpx), e.width = _y(e.wch), e.MDW = my) : typeof e.wch == "number" && (e.width = _y(e.wch), e.wpx = hy(e.width), e.MDW = my), e.customWidth && delete e.customWidth;
 }
-var Eg = 96;
-function e_(e) {
-	return e * 96 / Eg;
+var r2 = 96;
+function i2(e) {
+	return e * 96 / r2;
 }
-function t_(e) {
-	return e * Eg / 96;
+function a2(e) {
+	return e * r2 / 96;
 }
-var n_ = {
+var o2 = {
 	None: "none",
 	Solid: "solid",
 	Gray50: "mediumGray",
@@ -10435,323 +10047,13 @@ var n_ = {
 	ThinVertStripe: "lightVertical",
 	ThinReverseDiagStripe: "lightDown",
 	ThinHorzCross: "lightGrid"
-};
-function r_(e, t, n, r) {
-	t.Borders = [];
-	var i = {}, a = !1;
-	(e.match(Ss) || []).forEach(function(e) {
-		var n = K(e);
-		switch (Es(n[0])) {
-			case "<borders":
-			case "<borders>":
-			case "</borders>": break;
-			case "<border":
-			case "<border>":
-			case "<border/>":
-				i = {}, n.diagonalUp && (i.diagonalUp = oc(n.diagonalUp)), n.diagonalDown && (i.diagonalDown = oc(n.diagonalDown)), t.Borders.push(i);
-				break;
-			case "</border>":
-			case "<left/>":
-			case "<left":
-			case "<left>":
-			case "</left>":
-			case "<right/>":
-			case "<right":
-			case "<right>":
-			case "</right>":
-			case "<top/>":
-			case "<top":
-			case "<top>":
-			case "</top>":
-			case "<bottom/>":
-			case "<bottom":
-			case "<bottom>":
-			case "</bottom>":
-			case "<diagonal":
-			case "<diagonal>":
-			case "<diagonal/>":
-			case "</diagonal>":
-			case "<horizontal":
-			case "<horizontal>":
-			case "<horizontal/>":
-			case "</horizontal>":
-			case "<vertical":
-			case "<vertical>":
-			case "<vertical/>":
-			case "</vertical>":
-			case "<start":
-			case "<start>":
-			case "<start/>":
-			case "</start>":
-			case "<end":
-			case "<end>":
-			case "<end/>":
-			case "</end>":
-			case "<color":
-			case "<color>":
-			case "<color/>":
-			case "</color>":
-			case "<extLst":
-			case "<extLst>":
-			case "</extLst>": break;
-			case "<ext":
-				a = !0;
-				break;
-			case "</ext>":
-				a = !1;
-				break;
-			default: if (r && r.WTF && !a) throw Error("unrecognized " + n[0] + " in borders");
-		}
-	});
-}
-function i_(e, t, n, r) {
-	t.Fills = [];
-	var i = {}, a = !1;
-	(e.match(Ss) || []).forEach(function(e) {
-		var n = K(e);
-		switch (Es(n[0])) {
-			case "<fills":
-			case "<fills>":
-			case "</fills>": break;
-			case "<fill>":
-			case "<fill":
-			case "<fill/>":
-				i = {}, t.Fills.push(i);
-				break;
-			case "</fill>":
-			case "<gradientFill>": break;
-			case "<gradientFill":
-			case "</gradientFill>":
-				t.Fills.push(i), i = {};
-				break;
-			case "<patternFill":
-			case "<patternFill>":
-				n.patternType && (i.patternType = n.patternType);
-				break;
-			case "<patternFill/>":
-			case "</patternFill>": break;
-			case "<bgColor":
-				i.bgColor || (i.bgColor = {}), n.indexed && (i.bgColor.indexed = parseInt(n.indexed, 10)), n.theme && (i.bgColor.theme = parseInt(n.theme, 10)), n.tint && (i.bgColor.tint = parseFloat(n.tint)), n.rgb && (i.bgColor.rgb = n.rgb.slice(-6));
-				break;
-			case "<bgColor/>":
-			case "</bgColor>": break;
-			case "<fgColor":
-				i.fgColor || (i.fgColor = {}), n.theme && (i.fgColor.theme = parseInt(n.theme, 10)), n.tint && (i.fgColor.tint = parseFloat(n.tint)), n.rgb != null && (i.fgColor.rgb = n.rgb.slice(-6));
-				break;
-			case "<fgColor/>":
-			case "</fgColor>":
-			case "<stop":
-			case "<stop/>":
-			case "</stop>":
-			case "<color":
-			case "<color/>":
-			case "</color>":
-			case "<extLst":
-			case "<extLst>":
-			case "</extLst>": break;
-			case "<ext":
-				a = !0;
-				break;
-			case "</ext>":
-				a = !1;
-				break;
-			default: if (r && r.WTF && !a) throw Error("unrecognized " + n[0] + " in fills");
-		}
-	});
-}
-function a_(e, t, n, r) {
-	t.Fonts = [];
-	var i = {}, a = !1;
-	(e.match(Ss) || []).forEach(function(e) {
-		var o = K(e);
-		switch (Es(o[0])) {
-			case "<fonts":
-			case "<fonts>":
-			case "</fonts>":
-			case "<font":
-			case "<font>": break;
-			case "</font>":
-			case "<font/>":
-				t.Fonts.push(i), i = {};
-				break;
-			case "<name":
-				o.val && (i.name = dc(o.val));
-				break;
-			case "<name/>":
-			case "</name>": break;
-			case "<b":
-				i.bold = o.val ? oc(o.val) : 1;
-				break;
-			case "<b/>":
-				i.bold = 1;
-				break;
-			case "</b>":
-			case "</b": break;
-			case "<i":
-				i.italic = o.val ? oc(o.val) : 1;
-				break;
-			case "<i/>":
-				i.italic = 1;
-				break;
-			case "</i>":
-			case "</i": break;
-			case "<u":
-				switch (o.val) {
-					case "none":
-						i.underline = 0;
-						break;
-					case "single":
-						i.underline = 1;
-						break;
-					case "double":
-						i.underline = 2;
-						break;
-					case "singleAccounting":
-						i.underline = 33;
-						break;
-					case "doubleAccounting": i.underline = 34;
-				}
-				break;
-			case "<u/>":
-				i.underline = 1;
-				break;
-			case "</u>":
-			case "</u": break;
-			case "<strike":
-				i.strike = o.val ? oc(o.val) : 1;
-				break;
-			case "<strike/>":
-				i.strike = 1;
-				break;
-			case "</strike>":
-			case "</strike": break;
-			case "<outline":
-				i.outline = o.val ? oc(o.val) : 1;
-				break;
-			case "<outline/>":
-				i.outline = 1;
-				break;
-			case "</outline>":
-			case "</outline": break;
-			case "<shadow":
-				i.shadow = o.val ? oc(o.val) : 1;
-				break;
-			case "<shadow/>":
-				i.shadow = 1;
-				break;
-			case "</shadow>":
-			case "</shadow": break;
-			case "<condense":
-				i.condense = o.val ? oc(o.val) : 1;
-				break;
-			case "<condense/>":
-				i.condense = 1;
-				break;
-			case "</condense>":
-			case "</condense": break;
-			case "<extend":
-				i.extend = o.val ? oc(o.val) : 1;
-				break;
-			case "<extend/>":
-				i.extend = 1;
-				break;
-			case "</extend>":
-			case "</extend": break;
-			case "<sz":
-				o.val && (i.sz = +o.val);
-				break;
-			case "<sz/>":
-			case "</sz>":
-			case "</sz": break;
-			case "<vertAlign":
-				o.val && (i.vertAlign = o.val);
-				break;
-			case "<vertAlign/>":
-			case "</vertAlign>":
-			case "</vertAlign": break;
-			case "<family":
-				o.val && (i.family = parseInt(o.val, 10));
-				break;
-			case "<family/>":
-			case "</family>":
-			case "</family": break;
-			case "<scheme":
-				o.val && (i.scheme = o.val);
-				break;
-			case "<scheme/>":
-			case "</scheme>":
-			case "</scheme": break;
-			case "<charset":
-				if (o.val == "1") break;
-				o.codepage = nr[parseInt(o.val, 10)];
-				break;
-			case "<charset/>":
-			case "</charset>":
-			case "</charset": break;
-			case "<color":
-				if (i.color || (i.color = {}), o.auto && (i.color.auto = oc(o.auto)), o.rgb) i.color.rgb = o.rgb.slice(-6);
-				else if (o.indexed) {
-					i.color.index = parseInt(o.indexed, 10);
-					var s = Cd[i.color.index];
-					i.color.index == 81 && (s = Cd[1]), s ||= Cd[1], i.color.rgb = s[0].toString(16) + s[1].toString(16) + s[2].toString(16);
-				} else o.theme && (i.color.theme = parseInt(o.theme, 10), o.tint && (i.color.tint = parseFloat(o.tint)), o.theme && n.themeElements && n.themeElements.clrScheme && (i.color.rgb = hg(n.themeElements.clrScheme[i.color.theme].rgb, i.color.tint || 0)));
-				break;
-			case "<color/>":
-			case "</color>":
-			case "</color": break;
-			case "<AlternateContent":
-				a = !0;
-				break;
-			case "</AlternateContent>":
-			case "</AlternateContent":
-				a = !1;
-				break;
-			case "<extLst":
-			case "<extLst>":
-			case "</extLst>": break;
-			case "<ext":
-				a = !0;
-				break;
-			case "</ext>":
-				a = !1;
-				break;
-			default: if (r && r.WTF && !a) throw Error("unrecognized " + o[0] + " in fonts");
-		}
-	});
-}
-function o_(e, t, n) {
-	t.NumberFmt = [];
-	for (var r = Ea(U), i = 0; i < r.length; ++i) t.NumberFmt[r[i]] = U[r[i]];
-	var a = e.match(Ss);
-	if (a) for (i = 0; i < a.length; ++i) {
-		var o = K(a[i]);
-		switch (Es(o[0])) {
-			case "<numFmts":
-			case "</numFmts>":
-			case "<numFmts/>":
-			case "<numFmts>": break;
-			case "<numFmt":
-				var s = q(dc(o.formatCode)), c = parseInt(o.numFmtId, 10);
-				if (t.NumberFmt[c] = s, c > 0) {
-					if (c > 392) {
-						for (c = 392; c > 60 && t.NumberFmt[c] != null; --c);
-						t.NumberFmt[c] = s;
-					}
-					Sa(s, c);
-				}
-				break;
-			case "</numFmt>": break;
-			default: if (n.WTF) throw Error("unrecognized " + o[0] + " in numFmts");
-		}
-	}
-}
-var s_ = [
+}, s2 = [
 	"numFmtId",
 	"fillId",
 	"fontId",
 	"borderId",
 	"xfId"
-], c_ = [
+], c2 = [
 	"applyAlignment",
 	"applyBorder",
 	"applyFill",
@@ -10760,117 +10062,372 @@ var s_ = [
 	"applyProtection",
 	"pivotButton",
 	"quotePrefix"
-];
-function l_(e, t, n) {
-	t.CellXf = [];
-	var r, i = !1;
-	(e.match(Ss) || []).forEach(function(e) {
-		var a = K(e), o = 0;
-		switch (Es(a[0])) {
-			case "<cellXfs":
-			case "<cellXfs>":
-			case "<cellXfs/>":
-			case "</cellXfs>": break;
-			case "<xf":
-			case "<xf/>":
-			case "<xf>":
-				for (r = a, delete r[0], o = 0; o < s_.length; ++o) r[s_[o]] && (r[s_[o]] = parseInt(r[s_[o]], 10));
-				for (o = 0; o < c_.length; ++o) r[c_[o]] && (r[c_[o]] = oc(r[c_[o]]));
-				if (t.NumberFmt && r.numFmtId > 392) {
-					for (o = 392; o > 60; --o) if (t.NumberFmt[r.numFmtId] == t.NumberFmt[o]) {
-						r.numFmtId = o;
-						break;
-					}
-				}
-				t.CellXf.push(r);
-				break;
-			case "</xf>": break;
-			case "<alignment":
-			case "<alignment/>":
-			case "<alignment>":
-				var s = {};
-				a.vertical && (s.vertical = a.vertical), a.horizontal && (s.horizontal = a.horizontal), a.textRotation != null && (s.textRotation = a.textRotation), a.indent && (s.indent = a.indent), a.wrapText && (s.wrapText = oc(a.wrapText)), r.alignment = s;
-				break;
-			case "</alignment>":
-			case "<protection":
-			case "<protection>":
-			case "</protection>":
-			case "<protection/>": break;
-			case "<AlternateContent":
-			case "<AlternateContent>":
-				i = !0;
-				break;
-			case "</AlternateContent>":
-				i = !1;
-				break;
-			case "<extLst":
-			case "<extLst>":
-			case "</extLst>": break;
-			case "<ext":
-				i = !0;
-				break;
-			case "</ext>":
-				i = !1;
-				break;
-			default: if (n && n.WTF && !i) throw Error("unrecognized " + a[0] + " in cellXfs");
-		}
-	});
-}
-var u_ = function(e, t, n) {
+], l2 = function(e, t, n) {
 	var r = {};
 	if (!e) return r;
-	e = Eo(ts(e, "<!--", "-->"));
+	e = gc(el(e, "<!--", "-->"));
 	var i;
-	return (i = is(e, "numFmts")) && o_(i[0], r, n), (i = is(e, "fonts")) && a_(i[0], r, t, n), (i = is(e, "fills")) && i_(i[0], r, t, n), (i = is(e, "borders")) && r_(i[0], r, t, n), (i = is(e, "cellXfs")) && l_(i[0], r, n), r;
-}, d_ = au, f_ = au;
-function p_(e, t, n) {
-	var r = {};
-	for (var i in r.NumberFmt = [], U) r.NumberFmt[i] = U[i];
-	r.CellXf = [], r.Fonts = [];
-	var a = [], o = !1;
-	return su(e, function(e, i, s) {
-		switch (s) {
-			case 44:
-				r.NumberFmt[e[0]] = e[1], Sa(e[1], e[0]);
-				break;
-			case 43:
-				r.Fonts.push(e), e.color.theme != null && t && t.themeElements && t.themeElements.clrScheme && (e.color.rgb = hg(t.themeElements.clrScheme[e.color.theme].rgb, e.color.tint || 0));
-				break;
-			case 1025:
-			case 45:
-			case 46: break;
-			case 47:
-				a[a.length - 1] == 617 && r.CellXf.push(e);
-				break;
-			case 48:
-			case 507:
-			case 572:
-			case 475:
-			case 1171:
-			case 2102:
-			case 1130:
-			case 512:
-			case 2095:
-			case 3072: break;
-			case 35:
-				o = !0;
-				break;
-			case 36:
-				o = !1;
-				break;
-			case 37:
-				a.push(s), o = !0;
-				break;
-			case 38:
-				a.pop(), o = !1;
-				break;
-			default: if (i.T > 0) a.push(s);
-			else if (i.T < 0) a.pop();
-			else if (!o || n.WTF && a[a.length - 1] != 37) throw Error("Unexpected record 0x" + s.toString(16));
+	return (i = rl(e, "numFmts")) && function(e, t, n) {
+		t.NumberFmt = [];
+		for (var r = us(U), i = 0; i < r.length; ++i) t.NumberFmt[r[i]] = U[r[i]];
+		var a = e.match(nu);
+		if (a) for (i = 0; i < a.length; ++i) {
+			var o = K(a[i]);
+			switch (ou(o[0])) {
+				case "<numFmts":
+				case "</numFmts>":
+				case "<numFmts/>":
+				case "<numFmts>": break;
+				case "<numFmt":
+					var s = q(ed(o.formatCode)), c = parseInt(o.numFmtId, 10);
+					if (t.NumberFmt[c] = s, c > 0) {
+						if (c > 392) {
+							for (c = 392; c > 60 && t.NumberFmt[c] != null; --c);
+							t.NumberFmt[c] = s;
+						}
+						ss(s, c);
+					}
+					break;
+				case "</numFmt>": break;
+				default: if (n.WTF) throw Error("unrecognized " + o[0] + " in numFmts");
+			}
 		}
-	}), r;
-}
-var m_ = [
+	}(i[0], r, n), (i = rl(e, "fonts")) && function(e, t, n, r) {
+		t.Fonts = [];
+		var i = {}, a = !1;
+		(e.match(nu) || []).forEach(function(e) {
+			var o = K(e);
+			switch (ou(o[0])) {
+				case "<fonts":
+				case "<fonts>":
+				case "</fonts>":
+				case "<font":
+				case "<font>": break;
+				case "</font>":
+				case "<font/>":
+					t.Fonts.push(i), i = {};
+					break;
+				case "<name":
+					o.val && (i.name = ed(o.val));
+					break;
+				case "<name/>":
+				case "</name>": break;
+				case "<b":
+					i.bold = o.val ? pu(o.val) : 1;
+					break;
+				case "<b/>":
+					i.bold = 1;
+					break;
+				case "</b>":
+				case "</b": break;
+				case "<i":
+					i.italic = o.val ? pu(o.val) : 1;
+					break;
+				case "<i/>":
+					i.italic = 1;
+					break;
+				case "</i>":
+				case "</i": break;
+				case "<u":
+					switch (o.val) {
+						case "none":
+							i.underline = 0;
+							break;
+						case "single":
+							i.underline = 1;
+							break;
+						case "double":
+							i.underline = 2;
+							break;
+						case "singleAccounting":
+							i.underline = 33;
+							break;
+						case "doubleAccounting": i.underline = 34;
+					}
+					break;
+				case "<u/>":
+					i.underline = 1;
+					break;
+				case "</u>":
+				case "</u": break;
+				case "<strike":
+					i.strike = o.val ? pu(o.val) : 1;
+					break;
+				case "<strike/>":
+					i.strike = 1;
+					break;
+				case "</strike>":
+				case "</strike": break;
+				case "<outline":
+					i.outline = o.val ? pu(o.val) : 1;
+					break;
+				case "<outline/>":
+					i.outline = 1;
+					break;
+				case "</outline>":
+				case "</outline": break;
+				case "<shadow":
+					i.shadow = o.val ? pu(o.val) : 1;
+					break;
+				case "<shadow/>":
+					i.shadow = 1;
+					break;
+				case "</shadow>":
+				case "</shadow": break;
+				case "<condense":
+					i.condense = o.val ? pu(o.val) : 1;
+					break;
+				case "<condense/>":
+					i.condense = 1;
+					break;
+				case "</condense>":
+				case "</condense": break;
+				case "<extend":
+					i.extend = o.val ? pu(o.val) : 1;
+					break;
+				case "<extend/>":
+					i.extend = 1;
+					break;
+				case "</extend>":
+				case "</extend": break;
+				case "<sz":
+					o.val && (i.sz = +o.val);
+					break;
+				case "<sz/>":
+				case "</sz>":
+				case "</sz": break;
+				case "<vertAlign":
+					o.val && (i.vertAlign = o.val);
+					break;
+				case "<vertAlign/>":
+				case "</vertAlign>":
+				case "</vertAlign": break;
+				case "<family":
+					o.val && (i.family = parseInt(o.val, 10));
+					break;
+				case "<family/>":
+				case "</family>":
+				case "</family": break;
+				case "<scheme":
+					o.val && (i.scheme = o.val);
+					break;
+				case "<scheme/>":
+				case "</scheme>":
+				case "</scheme": break;
+				case "<charset":
+					if (o.val == "1") break;
+					o.codepage = pr[parseInt(o.val, 10)];
+					break;
+				case "<charset/>":
+				case "</charset>":
+				case "</charset": break;
+				case "<color":
+					if (i.color || (i.color = {}), o.auto && (i.color.auto = pu(o.auto)), o.rgb) i.color.rgb = o.rgb.slice(-6);
+					else if (o.indexed) {
+						i.color.index = parseInt(o.indexed, 10);
+						var s = tg[i.color.index];
+						i.color.index == 81 && (s = tg[1]), s ||= tg[1], i.color.rgb = s[0].toString(16) + s[1].toString(16) + s[2].toString(16);
+					} else o.theme && (i.color.theme = parseInt(o.theme, 10), o.tint && (i.color.tint = parseFloat(o.tint)), o.theme && n.themeElements && n.themeElements.clrScheme && (i.color.rgb = uy(n.themeElements.clrScheme[i.color.theme].rgb, i.color.tint || 0)));
+					break;
+				case "<color/>":
+				case "</color>":
+				case "</color": break;
+				case "<AlternateContent":
+					a = !0;
+					break;
+				case "</AlternateContent>":
+				case "</AlternateContent":
+					a = !1;
+					break;
+				case "<extLst":
+				case "<extLst>":
+				case "</extLst>": break;
+				case "<ext":
+					a = !0;
+					break;
+				case "</ext>":
+					a = !1;
+					break;
+				default: if (r && r.WTF && !a) throw Error("unrecognized " + o[0] + " in fonts");
+			}
+		});
+	}(i[0], r, t, n), (i = rl(e, "fills")) && function(e, t, n, r) {
+		t.Fills = [];
+		var i = {}, a = !1;
+		(e.match(nu) || []).forEach(function(e) {
+			var n = K(e);
+			switch (ou(n[0])) {
+				case "<fills":
+				case "<fills>":
+				case "</fills>": break;
+				case "<fill>":
+				case "<fill":
+				case "<fill/>":
+					i = {}, t.Fills.push(i);
+					break;
+				case "</fill>":
+				case "<gradientFill>": break;
+				case "<gradientFill":
+				case "</gradientFill>":
+					t.Fills.push(i), i = {};
+					break;
+				case "<patternFill":
+				case "<patternFill>":
+					n.patternType && (i.patternType = n.patternType);
+					break;
+				case "<patternFill/>":
+				case "</patternFill>": break;
+				case "<bgColor":
+					i.bgColor || (i.bgColor = {}), n.indexed && (i.bgColor.indexed = parseInt(n.indexed, 10)), n.theme && (i.bgColor.theme = parseInt(n.theme, 10)), n.tint && (i.bgColor.tint = parseFloat(n.tint)), n.rgb && (i.bgColor.rgb = n.rgb.slice(-6));
+					break;
+				case "<bgColor/>":
+				case "</bgColor>": break;
+				case "<fgColor":
+					i.fgColor || (i.fgColor = {}), n.theme && (i.fgColor.theme = parseInt(n.theme, 10)), n.tint && (i.fgColor.tint = parseFloat(n.tint)), n.rgb != null && (i.fgColor.rgb = n.rgb.slice(-6));
+					break;
+				case "<fgColor/>":
+				case "</fgColor>":
+				case "<stop":
+				case "<stop/>":
+				case "</stop>":
+				case "<color":
+				case "<color/>":
+				case "</color>":
+				case "<extLst":
+				case "<extLst>":
+				case "</extLst>": break;
+				case "<ext":
+					a = !0;
+					break;
+				case "</ext>":
+					a = !1;
+					break;
+				default: if (r && r.WTF && !a) throw Error("unrecognized " + n[0] + " in fills");
+			}
+		});
+	}(i[0], r, t, n), (i = rl(e, "borders")) && function(e, t, n, r) {
+		t.Borders = [];
+		var i = {}, a = !1;
+		(e.match(nu) || []).forEach(function(e) {
+			var n = K(e);
+			switch (ou(n[0])) {
+				case "<borders":
+				case "<borders>":
+				case "</borders>": break;
+				case "<border":
+				case "<border>":
+				case "<border/>":
+					i = {}, n.diagonalUp && (i.diagonalUp = pu(n.diagonalUp)), n.diagonalDown && (i.diagonalDown = pu(n.diagonalDown)), t.Borders.push(i);
+					break;
+				case "</border>":
+				case "<left/>":
+				case "<left":
+				case "<left>":
+				case "</left>":
+				case "<right/>":
+				case "<right":
+				case "<right>":
+				case "</right>":
+				case "<top/>":
+				case "<top":
+				case "<top>":
+				case "</top>":
+				case "<bottom/>":
+				case "<bottom":
+				case "<bottom>":
+				case "</bottom>":
+				case "<diagonal":
+				case "<diagonal>":
+				case "<diagonal/>":
+				case "</diagonal>":
+				case "<horizontal":
+				case "<horizontal>":
+				case "<horizontal/>":
+				case "</horizontal>":
+				case "<vertical":
+				case "<vertical>":
+				case "<vertical/>":
+				case "</vertical>":
+				case "<start":
+				case "<start>":
+				case "<start/>":
+				case "</start>":
+				case "<end":
+				case "<end>":
+				case "<end/>":
+				case "</end>":
+				case "<color":
+				case "<color>":
+				case "<color/>":
+				case "</color>":
+				case "<extLst":
+				case "<extLst>":
+				case "</extLst>": break;
+				case "<ext":
+					a = !0;
+					break;
+				case "</ext>":
+					a = !1;
+					break;
+				default: if (r && r.WTF && !a) throw Error("unrecognized " + n[0] + " in borders");
+			}
+		});
+	}(i[0], r, t, n), (i = rl(e, "cellXfs")) && function(e, t, n) {
+		t.CellXf = [];
+		var r, i = !1;
+		(e.match(nu) || []).forEach(function(e) {
+			var a = K(e), o = 0;
+			switch (ou(a[0])) {
+				case "<cellXfs":
+				case "<cellXfs>":
+				case "<cellXfs/>":
+				case "</cellXfs>": break;
+				case "<xf":
+				case "<xf/>":
+				case "<xf>":
+					for (r = a, delete r[0], o = 0; o < s2.length; ++o) r[s2[o]] && (r[s2[o]] = parseInt(r[s2[o]], 10));
+					for (o = 0; o < c2.length; ++o) r[c2[o]] && (r[c2[o]] = pu(r[c2[o]]));
+					if (t.NumberFmt && r.numFmtId > 392) {
+						for (o = 392; o > 60; --o) if (t.NumberFmt[r.numFmtId] == t.NumberFmt[o]) {
+							r.numFmtId = o;
+							break;
+						}
+					}
+					t.CellXf.push(r);
+					break;
+				case "</xf>": break;
+				case "<alignment":
+				case "<alignment/>":
+				case "<alignment>":
+					var s = {};
+					a.vertical && (s.vertical = a.vertical), a.horizontal && (s.horizontal = a.horizontal), a.textRotation != null && (s.textRotation = a.textRotation), a.indent && (s.indent = a.indent), a.wrapText && (s.wrapText = pu(a.wrapText)), r.alignment = s;
+					break;
+				case "</alignment>":
+				case "<protection":
+				case "<protection>":
+				case "</protection>":
+				case "<protection/>": break;
+				case "<AlternateContent":
+				case "<AlternateContent>":
+					i = !0;
+					break;
+				case "</AlternateContent>":
+					i = !1;
+					break;
+				case "<extLst":
+				case "<extLst>":
+				case "</extLst>": break;
+				case "<ext":
+					i = !0;
+					break;
+				case "</ext>":
+					i = !1;
+					break;
+				default: if (n && n.WTF && !i) throw Error("unrecognized " + a[0] + " in cellXfs");
+			}
+		});
+	}(i[0], r, n), r;
+}, u2 = [
 	"</a:lt1>",
 	"</a:dk1>",
 	"</a:lt2>",
@@ -10884,100 +10441,95 @@ var m_ = [
 	"</a:hlink>",
 	"</a:folHlink>"
 ];
-function h_(e, t, n) {
-	t.themeElements.clrScheme = [];
-	var r = {};
-	(e[0].match(Ss) || []).forEach(function(e) {
-		var i = K(e);
-		switch (i[0]) {
-			case "<a:clrScheme":
-			case "</a:clrScheme>": break;
-			case "<a:srgbClr":
-				r.rgb = i.val;
-				break;
-			case "</a:srgbClr>": break;
-			case "<a:sysClr":
-				r.rgb = i.lastClr;
-				break;
-			case "</a:sysClr>": break;
-			case "</a:dk1>":
-			case "</a:lt1>":
-			case "<a:dk1>":
-			case "<a:lt1>":
-			case "<a:dk2>":
-			case "</a:dk2>":
-			case "<a:lt2>":
-			case "</a:lt2>":
-			case "<a:accent1>":
-			case "</a:accent1>":
-			case "<a:accent2>":
-			case "</a:accent2>":
-			case "<a:accent3>":
-			case "</a:accent3>":
-			case "<a:accent4>":
-			case "</a:accent4>":
-			case "<a:accent5>":
-			case "</a:accent5>":
-			case "<a:accent6>":
-			case "</a:accent6>":
-			case "<a:hlink>":
-			case "</a:hlink>":
-			case "<a:folHlink>":
-			case "</a:folHlink>":
-				i[0].charAt(1) === "/" ? (t.themeElements.clrScheme[m_.indexOf(i[0])] = r, r = {}) : r.name = i[0].slice(3, i[0].length - 1);
-				break;
-			default: if (n && n.WTF) throw Error("Unrecognized " + i[0] + " in clrScheme");
-		}
-	});
-}
-function g_(e, t, n) {
-	t.themeElements = {};
-	var r;
-	if (!(r = rs(e, "a:clrScheme"))) throw Error("clrScheme not found in themeElements");
-	if (h_(r, t, n), !(r = rs(e, "a:fontScheme"))) throw Error("fontScheme not found in themeElements");
-	if (!(r = rs(e, "a:fmtScheme"))) throw Error("fmtScheme not found in themeElements");
-}
-function __(e, t) {
-	e && e.length !== 0 || (e = v_());
+function d2(e, t) {
+	e && e.length !== 0 || (e = function(e, t) {
+		var n = [_l];
+		return n[n.length] = "<a:theme xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" name=\"Office Theme\">", n[n.length] = "<a:themeElements>", n[n.length] = "<a:clrScheme name=\"Office\">", n[n.length] = "<a:dk1><a:sysClr val=\"windowText\" lastClr=\"000000\"/></a:dk1>", n[n.length] = "<a:lt1><a:sysClr val=\"window\" lastClr=\"FFFFFF\"/></a:lt1>", n[n.length] = "<a:dk2><a:srgbClr val=\"1F497D\"/></a:dk2>", n[n.length] = "<a:lt2><a:srgbClr val=\"EEECE1\"/></a:lt2>", n[n.length] = "<a:accent1><a:srgbClr val=\"4F81BD\"/></a:accent1>", n[n.length] = "<a:accent2><a:srgbClr val=\"C0504D\"/></a:accent2>", n[n.length] = "<a:accent3><a:srgbClr val=\"9BBB59\"/></a:accent3>", n[n.length] = "<a:accent4><a:srgbClr val=\"8064A2\"/></a:accent4>", n[n.length] = "<a:accent5><a:srgbClr val=\"4BACC6\"/></a:accent5>", n[n.length] = "<a:accent6><a:srgbClr val=\"F79646\"/></a:accent6>", n[n.length] = "<a:hlink><a:srgbClr val=\"0000FF\"/></a:hlink>", n[n.length] = "<a:folHlink><a:srgbClr val=\"800080\"/></a:folHlink>", n[n.length] = "</a:clrScheme>", n[n.length] = "<a:fontScheme name=\"Office\">", n[n.length] = "<a:majorFont>", n[n.length] = "<a:latin typeface=\"Cambria\"/>", n[n.length] = "<a:ea typeface=\"\"/>", n[n.length] = "<a:cs typeface=\"\"/>", n[n.length] = "<a:font script=\"Jpan\" typeface=\"ＭＳ Ｐゴシック\"/>", n[n.length] = "<a:font script=\"Hang\" typeface=\"맑은 고딕\"/>", n[n.length] = "<a:font script=\"Hans\" typeface=\"宋体\"/>", n[n.length] = "<a:font script=\"Hant\" typeface=\"新細明體\"/>", n[n.length] = "<a:font script=\"Arab\" typeface=\"Times New Roman\"/>", n[n.length] = "<a:font script=\"Hebr\" typeface=\"Times New Roman\"/>", n[n.length] = "<a:font script=\"Thai\" typeface=\"Tahoma\"/>", n[n.length] = "<a:font script=\"Ethi\" typeface=\"Nyala\"/>", n[n.length] = "<a:font script=\"Beng\" typeface=\"Vrinda\"/>", n[n.length] = "<a:font script=\"Gujr\" typeface=\"Shruti\"/>", n[n.length] = "<a:font script=\"Khmr\" typeface=\"MoolBoran\"/>", n[n.length] = "<a:font script=\"Knda\" typeface=\"Tunga\"/>", n[n.length] = "<a:font script=\"Guru\" typeface=\"Raavi\"/>", n[n.length] = "<a:font script=\"Cans\" typeface=\"Euphemia\"/>", n[n.length] = "<a:font script=\"Cher\" typeface=\"Plantagenet Cherokee\"/>", n[n.length] = "<a:font script=\"Yiii\" typeface=\"Microsoft Yi Baiti\"/>", n[n.length] = "<a:font script=\"Tibt\" typeface=\"Microsoft Himalaya\"/>", n[n.length] = "<a:font script=\"Thaa\" typeface=\"MV Boli\"/>", n[n.length] = "<a:font script=\"Deva\" typeface=\"Mangal\"/>", n[n.length] = "<a:font script=\"Telu\" typeface=\"Gautami\"/>", n[n.length] = "<a:font script=\"Taml\" typeface=\"Latha\"/>", n[n.length] = "<a:font script=\"Syrc\" typeface=\"Estrangelo Edessa\"/>", n[n.length] = "<a:font script=\"Orya\" typeface=\"Kalinga\"/>", n[n.length] = "<a:font script=\"Mlym\" typeface=\"Kartika\"/>", n[n.length] = "<a:font script=\"Laoo\" typeface=\"DokChampa\"/>", n[n.length] = "<a:font script=\"Sinh\" typeface=\"Iskoola Pota\"/>", n[n.length] = "<a:font script=\"Mong\" typeface=\"Mongolian Baiti\"/>", n[n.length] = "<a:font script=\"Viet\" typeface=\"Times New Roman\"/>", n[n.length] = "<a:font script=\"Uigh\" typeface=\"Microsoft Uighur\"/>", n[n.length] = "<a:font script=\"Geor\" typeface=\"Sylfaen\"/>", n[n.length] = "</a:majorFont>", n[n.length] = "<a:minorFont>", n[n.length] = "<a:latin typeface=\"Calibri\"/>", n[n.length] = "<a:ea typeface=\"\"/>", n[n.length] = "<a:cs typeface=\"\"/>", n[n.length] = "<a:font script=\"Jpan\" typeface=\"ＭＳ Ｐゴシック\"/>", n[n.length] = "<a:font script=\"Hang\" typeface=\"맑은 고딕\"/>", n[n.length] = "<a:font script=\"Hans\" typeface=\"宋体\"/>", n[n.length] = "<a:font script=\"Hant\" typeface=\"新細明體\"/>", n[n.length] = "<a:font script=\"Arab\" typeface=\"Arial\"/>", n[n.length] = "<a:font script=\"Hebr\" typeface=\"Arial\"/>", n[n.length] = "<a:font script=\"Thai\" typeface=\"Tahoma\"/>", n[n.length] = "<a:font script=\"Ethi\" typeface=\"Nyala\"/>", n[n.length] = "<a:font script=\"Beng\" typeface=\"Vrinda\"/>", n[n.length] = "<a:font script=\"Gujr\" typeface=\"Shruti\"/>", n[n.length] = "<a:font script=\"Khmr\" typeface=\"DaunPenh\"/>", n[n.length] = "<a:font script=\"Knda\" typeface=\"Tunga\"/>", n[n.length] = "<a:font script=\"Guru\" typeface=\"Raavi\"/>", n[n.length] = "<a:font script=\"Cans\" typeface=\"Euphemia\"/>", n[n.length] = "<a:font script=\"Cher\" typeface=\"Plantagenet Cherokee\"/>", n[n.length] = "<a:font script=\"Yiii\" typeface=\"Microsoft Yi Baiti\"/>", n[n.length] = "<a:font script=\"Tibt\" typeface=\"Microsoft Himalaya\"/>", n[n.length] = "<a:font script=\"Thaa\" typeface=\"MV Boli\"/>", n[n.length] = "<a:font script=\"Deva\" typeface=\"Mangal\"/>", n[n.length] = "<a:font script=\"Telu\" typeface=\"Gautami\"/>", n[n.length] = "<a:font script=\"Taml\" typeface=\"Latha\"/>", n[n.length] = "<a:font script=\"Syrc\" typeface=\"Estrangelo Edessa\"/>", n[n.length] = "<a:font script=\"Orya\" typeface=\"Kalinga\"/>", n[n.length] = "<a:font script=\"Mlym\" typeface=\"Kartika\"/>", n[n.length] = "<a:font script=\"Laoo\" typeface=\"DokChampa\"/>", n[n.length] = "<a:font script=\"Sinh\" typeface=\"Iskoola Pota\"/>", n[n.length] = "<a:font script=\"Mong\" typeface=\"Mongolian Baiti\"/>", n[n.length] = "<a:font script=\"Viet\" typeface=\"Arial\"/>", n[n.length] = "<a:font script=\"Uigh\" typeface=\"Microsoft Uighur\"/>", n[n.length] = "<a:font script=\"Geor\" typeface=\"Sylfaen\"/>", n[n.length] = "</a:minorFont>", n[n.length] = "</a:fontScheme>", n[n.length] = "<a:fmtScheme name=\"Office\">", n[n.length] = "<a:fillStyleLst>", n[n.length] = "<a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill>", n[n.length] = "<a:gradFill rotWithShape=\"1\">", n[n.length] = "<a:gsLst>", n[n.length] = "<a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"50000\"/><a:satMod val=\"300000\"/></a:schemeClr></a:gs>", n[n.length] = "<a:gs pos=\"35000\"><a:schemeClr val=\"phClr\"><a:tint val=\"37000\"/><a:satMod val=\"300000\"/></a:schemeClr></a:gs>", n[n.length] = "<a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:tint val=\"15000\"/><a:satMod val=\"350000\"/></a:schemeClr></a:gs>", n[n.length] = "</a:gsLst>", n[n.length] = "<a:lin ang=\"16200000\" scaled=\"1\"/>", n[n.length] = "</a:gradFill>", n[n.length] = "<a:gradFill rotWithShape=\"1\">", n[n.length] = "<a:gsLst>", n[n.length] = "<a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"100000\"/><a:shade val=\"100000\"/><a:satMod val=\"130000\"/></a:schemeClr></a:gs>", n[n.length] = "<a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:tint val=\"50000\"/><a:shade val=\"100000\"/><a:satMod val=\"350000\"/></a:schemeClr></a:gs>", n[n.length] = "</a:gsLst>", n[n.length] = "<a:lin ang=\"16200000\" scaled=\"0\"/>", n[n.length] = "</a:gradFill>", n[n.length] = "</a:fillStyleLst>", n[n.length] = "<a:lnStyleLst>", n[n.length] = "<a:ln w=\"9525\" cap=\"flat\" cmpd=\"sng\" algn=\"ctr\"><a:solidFill><a:schemeClr val=\"phClr\"><a:shade val=\"95000\"/><a:satMod val=\"105000\"/></a:schemeClr></a:solidFill><a:prstDash val=\"solid\"/></a:ln>", n[n.length] = "<a:ln w=\"25400\" cap=\"flat\" cmpd=\"sng\" algn=\"ctr\"><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill><a:prstDash val=\"solid\"/></a:ln>", n[n.length] = "<a:ln w=\"38100\" cap=\"flat\" cmpd=\"sng\" algn=\"ctr\"><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill><a:prstDash val=\"solid\"/></a:ln>", n[n.length] = "</a:lnStyleLst>", n[n.length] = "<a:effectStyleLst>", n[n.length] = "<a:effectStyle>", n[n.length] = "<a:effectLst>", n[n.length] = "<a:outerShdw blurRad=\"40000\" dist=\"20000\" dir=\"5400000\" rotWithShape=\"0\"><a:srgbClr val=\"000000\"><a:alpha val=\"38000\"/></a:srgbClr></a:outerShdw>", n[n.length] = "</a:effectLst>", n[n.length] = "</a:effectStyle>", n[n.length] = "<a:effectStyle>", n[n.length] = "<a:effectLst>", n[n.length] = "<a:outerShdw blurRad=\"40000\" dist=\"23000\" dir=\"5400000\" rotWithShape=\"0\"><a:srgbClr val=\"000000\"><a:alpha val=\"35000\"/></a:srgbClr></a:outerShdw>", n[n.length] = "</a:effectLst>", n[n.length] = "</a:effectStyle>", n[n.length] = "<a:effectStyle>", n[n.length] = "<a:effectLst>", n[n.length] = "<a:outerShdw blurRad=\"40000\" dist=\"23000\" dir=\"5400000\" rotWithShape=\"0\"><a:srgbClr val=\"000000\"><a:alpha val=\"35000\"/></a:srgbClr></a:outerShdw>", n[n.length] = "</a:effectLst>", n[n.length] = "<a:scene3d><a:camera prst=\"orthographicFront\"><a:rot lat=\"0\" lon=\"0\" rev=\"0\"/></a:camera><a:lightRig rig=\"threePt\" dir=\"t\"><a:rot lat=\"0\" lon=\"0\" rev=\"1200000\"/></a:lightRig></a:scene3d>", n[n.length] = "<a:sp3d><a:bevelT w=\"63500\" h=\"25400\"/></a:sp3d>", n[n.length] = "</a:effectStyle>", n[n.length] = "</a:effectStyleLst>", n[n.length] = "<a:bgFillStyleLst>", n[n.length] = "<a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill>", n[n.length] = "<a:gradFill rotWithShape=\"1\">", n[n.length] = "<a:gsLst>", n[n.length] = "<a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"40000\"/><a:satMod val=\"350000\"/></a:schemeClr></a:gs>", n[n.length] = "<a:gs pos=\"40000\"><a:schemeClr val=\"phClr\"><a:tint val=\"45000\"/><a:shade val=\"99000\"/><a:satMod val=\"350000\"/></a:schemeClr></a:gs>", n[n.length] = "<a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:shade val=\"20000\"/><a:satMod val=\"255000\"/></a:schemeClr></a:gs>", n[n.length] = "</a:gsLst>", n[n.length] = "<a:path path=\"circle\"><a:fillToRect l=\"50000\" t=\"-80000\" r=\"50000\" b=\"180000\"/></a:path>", n[n.length] = "</a:gradFill>", n[n.length] = "<a:gradFill rotWithShape=\"1\">", n[n.length] = "<a:gsLst>", n[n.length] = "<a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"80000\"/><a:satMod val=\"300000\"/></a:schemeClr></a:gs>", n[n.length] = "<a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:shade val=\"30000\"/><a:satMod val=\"200000\"/></a:schemeClr></a:gs>", n[n.length] = "</a:gsLst>", n[n.length] = "<a:path path=\"circle\"><a:fillToRect l=\"50000\" t=\"50000\" r=\"50000\" b=\"50000\"/></a:path>", n[n.length] = "</a:gradFill>", n[n.length] = "</a:bgFillStyleLst>", n[n.length] = "</a:fmtScheme>", n[n.length] = "</a:themeElements>", n[n.length] = "<a:objectDefaults>", n[n.length] = "<a:spDef>", n[n.length] = "<a:spPr/><a:bodyPr/><a:lstStyle/><a:style><a:lnRef idx=\"1\"><a:schemeClr val=\"accent1\"/></a:lnRef><a:fillRef idx=\"3\"><a:schemeClr val=\"accent1\"/></a:fillRef><a:effectRef idx=\"2\"><a:schemeClr val=\"accent1\"/></a:effectRef><a:fontRef idx=\"minor\"><a:schemeClr val=\"lt1\"/></a:fontRef></a:style>", n[n.length] = "</a:spDef>", n[n.length] = "<a:lnDef>", n[n.length] = "<a:spPr/><a:bodyPr/><a:lstStyle/><a:style><a:lnRef idx=\"2\"><a:schemeClr val=\"accent1\"/></a:lnRef><a:fillRef idx=\"0\"><a:schemeClr val=\"accent1\"/></a:fillRef><a:effectRef idx=\"1\"><a:schemeClr val=\"accent1\"/></a:effectRef><a:fontRef idx=\"minor\"><a:schemeClr val=\"tx1\"/></a:fontRef></a:style>", n[n.length] = "</a:lnDef>", n[n.length] = "</a:objectDefaults>", n[n.length] = "<a:extraClrSchemeLst/>", n[n.length] = "</a:theme>", n.join("");
+	}());
 	var n, r = {};
-	if (!(n = rs(e, "a:themeElements"))) throw Error("themeElements not found in theme");
-	return g_(n[0], r, t), r.raw = e, r;
+	if (!(n = nl(e, "a:themeElements"))) throw Error("themeElements not found in theme");
+	return function(e, t, n) {
+		t.themeElements = {};
+		var r;
+		if (!(r = nl(e, "a:clrScheme"))) throw Error("clrScheme not found in themeElements");
+		if (function(e, t, n) {
+			t.themeElements.clrScheme = [];
+			var r = {};
+			(e[0].match(nu) || []).forEach(function(e) {
+				var i = K(e);
+				switch (i[0]) {
+					case "<a:clrScheme":
+					case "</a:clrScheme>": break;
+					case "<a:srgbClr":
+						r.rgb = i.val;
+						break;
+					case "</a:srgbClr>": break;
+					case "<a:sysClr":
+						r.rgb = i.lastClr;
+						break;
+					case "</a:sysClr>": break;
+					case "</a:dk1>":
+					case "</a:lt1>":
+					case "<a:dk1>":
+					case "<a:lt1>":
+					case "<a:dk2>":
+					case "</a:dk2>":
+					case "<a:lt2>":
+					case "</a:lt2>":
+					case "<a:accent1>":
+					case "</a:accent1>":
+					case "<a:accent2>":
+					case "</a:accent2>":
+					case "<a:accent3>":
+					case "</a:accent3>":
+					case "<a:accent4>":
+					case "</a:accent4>":
+					case "<a:accent5>":
+					case "</a:accent5>":
+					case "<a:accent6>":
+					case "</a:accent6>":
+					case "<a:hlink>":
+					case "</a:hlink>":
+					case "<a:folHlink>":
+					case "</a:folHlink>":
+						i[0].charAt(1) === "/" ? (t.themeElements.clrScheme[u2.indexOf(i[0])] = r, r = {}) : r.name = i[0].slice(3, i[0].length - 1);
+						break;
+					default: if (n && n.WTF) throw Error("Unrecognized " + i[0] + " in clrScheme");
+				}
+			});
+		}(r, t, n), !(r = nl(e, "a:fontScheme"))) throw Error("fontScheme not found in themeElements");
+		if (!(r = nl(e, "a:fmtScheme"))) throw Error("fmtScheme not found in themeElements");
+	}(n[0], r, t), r.raw = e, r;
 }
-function v_(e, t) {
-	if (t && t.themeXLSX) return t.themeXLSX;
-	if (e && typeof e.raw == "string") return e.raw;
-	var n = [ys];
-	return n[n.length] = "<a:theme xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" name=\"Office Theme\">", n[n.length] = "<a:themeElements>", n[n.length] = "<a:clrScheme name=\"Office\">", n[n.length] = "<a:dk1><a:sysClr val=\"windowText\" lastClr=\"000000\"/></a:dk1>", n[n.length] = "<a:lt1><a:sysClr val=\"window\" lastClr=\"FFFFFF\"/></a:lt1>", n[n.length] = "<a:dk2><a:srgbClr val=\"1F497D\"/></a:dk2>", n[n.length] = "<a:lt2><a:srgbClr val=\"EEECE1\"/></a:lt2>", n[n.length] = "<a:accent1><a:srgbClr val=\"4F81BD\"/></a:accent1>", n[n.length] = "<a:accent2><a:srgbClr val=\"C0504D\"/></a:accent2>", n[n.length] = "<a:accent3><a:srgbClr val=\"9BBB59\"/></a:accent3>", n[n.length] = "<a:accent4><a:srgbClr val=\"8064A2\"/></a:accent4>", n[n.length] = "<a:accent5><a:srgbClr val=\"4BACC6\"/></a:accent5>", n[n.length] = "<a:accent6><a:srgbClr val=\"F79646\"/></a:accent6>", n[n.length] = "<a:hlink><a:srgbClr val=\"0000FF\"/></a:hlink>", n[n.length] = "<a:folHlink><a:srgbClr val=\"800080\"/></a:folHlink>", n[n.length] = "</a:clrScheme>", n[n.length] = "<a:fontScheme name=\"Office\">", n[n.length] = "<a:majorFont>", n[n.length] = "<a:latin typeface=\"Cambria\"/>", n[n.length] = "<a:ea typeface=\"\"/>", n[n.length] = "<a:cs typeface=\"\"/>", n[n.length] = "<a:font script=\"Jpan\" typeface=\"ＭＳ Ｐゴシック\"/>", n[n.length] = "<a:font script=\"Hang\" typeface=\"맑은 고딕\"/>", n[n.length] = "<a:font script=\"Hans\" typeface=\"宋体\"/>", n[n.length] = "<a:font script=\"Hant\" typeface=\"新細明體\"/>", n[n.length] = "<a:font script=\"Arab\" typeface=\"Times New Roman\"/>", n[n.length] = "<a:font script=\"Hebr\" typeface=\"Times New Roman\"/>", n[n.length] = "<a:font script=\"Thai\" typeface=\"Tahoma\"/>", n[n.length] = "<a:font script=\"Ethi\" typeface=\"Nyala\"/>", n[n.length] = "<a:font script=\"Beng\" typeface=\"Vrinda\"/>", n[n.length] = "<a:font script=\"Gujr\" typeface=\"Shruti\"/>", n[n.length] = "<a:font script=\"Khmr\" typeface=\"MoolBoran\"/>", n[n.length] = "<a:font script=\"Knda\" typeface=\"Tunga\"/>", n[n.length] = "<a:font script=\"Guru\" typeface=\"Raavi\"/>", n[n.length] = "<a:font script=\"Cans\" typeface=\"Euphemia\"/>", n[n.length] = "<a:font script=\"Cher\" typeface=\"Plantagenet Cherokee\"/>", n[n.length] = "<a:font script=\"Yiii\" typeface=\"Microsoft Yi Baiti\"/>", n[n.length] = "<a:font script=\"Tibt\" typeface=\"Microsoft Himalaya\"/>", n[n.length] = "<a:font script=\"Thaa\" typeface=\"MV Boli\"/>", n[n.length] = "<a:font script=\"Deva\" typeface=\"Mangal\"/>", n[n.length] = "<a:font script=\"Telu\" typeface=\"Gautami\"/>", n[n.length] = "<a:font script=\"Taml\" typeface=\"Latha\"/>", n[n.length] = "<a:font script=\"Syrc\" typeface=\"Estrangelo Edessa\"/>", n[n.length] = "<a:font script=\"Orya\" typeface=\"Kalinga\"/>", n[n.length] = "<a:font script=\"Mlym\" typeface=\"Kartika\"/>", n[n.length] = "<a:font script=\"Laoo\" typeface=\"DokChampa\"/>", n[n.length] = "<a:font script=\"Sinh\" typeface=\"Iskoola Pota\"/>", n[n.length] = "<a:font script=\"Mong\" typeface=\"Mongolian Baiti\"/>", n[n.length] = "<a:font script=\"Viet\" typeface=\"Times New Roman\"/>", n[n.length] = "<a:font script=\"Uigh\" typeface=\"Microsoft Uighur\"/>", n[n.length] = "<a:font script=\"Geor\" typeface=\"Sylfaen\"/>", n[n.length] = "</a:majorFont>", n[n.length] = "<a:minorFont>", n[n.length] = "<a:latin typeface=\"Calibri\"/>", n[n.length] = "<a:ea typeface=\"\"/>", n[n.length] = "<a:cs typeface=\"\"/>", n[n.length] = "<a:font script=\"Jpan\" typeface=\"ＭＳ Ｐゴシック\"/>", n[n.length] = "<a:font script=\"Hang\" typeface=\"맑은 고딕\"/>", n[n.length] = "<a:font script=\"Hans\" typeface=\"宋体\"/>", n[n.length] = "<a:font script=\"Hant\" typeface=\"新細明體\"/>", n[n.length] = "<a:font script=\"Arab\" typeface=\"Arial\"/>", n[n.length] = "<a:font script=\"Hebr\" typeface=\"Arial\"/>", n[n.length] = "<a:font script=\"Thai\" typeface=\"Tahoma\"/>", n[n.length] = "<a:font script=\"Ethi\" typeface=\"Nyala\"/>", n[n.length] = "<a:font script=\"Beng\" typeface=\"Vrinda\"/>", n[n.length] = "<a:font script=\"Gujr\" typeface=\"Shruti\"/>", n[n.length] = "<a:font script=\"Khmr\" typeface=\"DaunPenh\"/>", n[n.length] = "<a:font script=\"Knda\" typeface=\"Tunga\"/>", n[n.length] = "<a:font script=\"Guru\" typeface=\"Raavi\"/>", n[n.length] = "<a:font script=\"Cans\" typeface=\"Euphemia\"/>", n[n.length] = "<a:font script=\"Cher\" typeface=\"Plantagenet Cherokee\"/>", n[n.length] = "<a:font script=\"Yiii\" typeface=\"Microsoft Yi Baiti\"/>", n[n.length] = "<a:font script=\"Tibt\" typeface=\"Microsoft Himalaya\"/>", n[n.length] = "<a:font script=\"Thaa\" typeface=\"MV Boli\"/>", n[n.length] = "<a:font script=\"Deva\" typeface=\"Mangal\"/>", n[n.length] = "<a:font script=\"Telu\" typeface=\"Gautami\"/>", n[n.length] = "<a:font script=\"Taml\" typeface=\"Latha\"/>", n[n.length] = "<a:font script=\"Syrc\" typeface=\"Estrangelo Edessa\"/>", n[n.length] = "<a:font script=\"Orya\" typeface=\"Kalinga\"/>", n[n.length] = "<a:font script=\"Mlym\" typeface=\"Kartika\"/>", n[n.length] = "<a:font script=\"Laoo\" typeface=\"DokChampa\"/>", n[n.length] = "<a:font script=\"Sinh\" typeface=\"Iskoola Pota\"/>", n[n.length] = "<a:font script=\"Mong\" typeface=\"Mongolian Baiti\"/>", n[n.length] = "<a:font script=\"Viet\" typeface=\"Arial\"/>", n[n.length] = "<a:font script=\"Uigh\" typeface=\"Microsoft Uighur\"/>", n[n.length] = "<a:font script=\"Geor\" typeface=\"Sylfaen\"/>", n[n.length] = "</a:minorFont>", n[n.length] = "</a:fontScheme>", n[n.length] = "<a:fmtScheme name=\"Office\">", n[n.length] = "<a:fillStyleLst>", n[n.length] = "<a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill>", n[n.length] = "<a:gradFill rotWithShape=\"1\">", n[n.length] = "<a:gsLst>", n[n.length] = "<a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"50000\"/><a:satMod val=\"300000\"/></a:schemeClr></a:gs>", n[n.length] = "<a:gs pos=\"35000\"><a:schemeClr val=\"phClr\"><a:tint val=\"37000\"/><a:satMod val=\"300000\"/></a:schemeClr></a:gs>", n[n.length] = "<a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:tint val=\"15000\"/><a:satMod val=\"350000\"/></a:schemeClr></a:gs>", n[n.length] = "</a:gsLst>", n[n.length] = "<a:lin ang=\"16200000\" scaled=\"1\"/>", n[n.length] = "</a:gradFill>", n[n.length] = "<a:gradFill rotWithShape=\"1\">", n[n.length] = "<a:gsLst>", n[n.length] = "<a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"100000\"/><a:shade val=\"100000\"/><a:satMod val=\"130000\"/></a:schemeClr></a:gs>", n[n.length] = "<a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:tint val=\"50000\"/><a:shade val=\"100000\"/><a:satMod val=\"350000\"/></a:schemeClr></a:gs>", n[n.length] = "</a:gsLst>", n[n.length] = "<a:lin ang=\"16200000\" scaled=\"0\"/>", n[n.length] = "</a:gradFill>", n[n.length] = "</a:fillStyleLst>", n[n.length] = "<a:lnStyleLst>", n[n.length] = "<a:ln w=\"9525\" cap=\"flat\" cmpd=\"sng\" algn=\"ctr\"><a:solidFill><a:schemeClr val=\"phClr\"><a:shade val=\"95000\"/><a:satMod val=\"105000\"/></a:schemeClr></a:solidFill><a:prstDash val=\"solid\"/></a:ln>", n[n.length] = "<a:ln w=\"25400\" cap=\"flat\" cmpd=\"sng\" algn=\"ctr\"><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill><a:prstDash val=\"solid\"/></a:ln>", n[n.length] = "<a:ln w=\"38100\" cap=\"flat\" cmpd=\"sng\" algn=\"ctr\"><a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill><a:prstDash val=\"solid\"/></a:ln>", n[n.length] = "</a:lnStyleLst>", n[n.length] = "<a:effectStyleLst>", n[n.length] = "<a:effectStyle>", n[n.length] = "<a:effectLst>", n[n.length] = "<a:outerShdw blurRad=\"40000\" dist=\"20000\" dir=\"5400000\" rotWithShape=\"0\"><a:srgbClr val=\"000000\"><a:alpha val=\"38000\"/></a:srgbClr></a:outerShdw>", n[n.length] = "</a:effectLst>", n[n.length] = "</a:effectStyle>", n[n.length] = "<a:effectStyle>", n[n.length] = "<a:effectLst>", n[n.length] = "<a:outerShdw blurRad=\"40000\" dist=\"23000\" dir=\"5400000\" rotWithShape=\"0\"><a:srgbClr val=\"000000\"><a:alpha val=\"35000\"/></a:srgbClr></a:outerShdw>", n[n.length] = "</a:effectLst>", n[n.length] = "</a:effectStyle>", n[n.length] = "<a:effectStyle>", n[n.length] = "<a:effectLst>", n[n.length] = "<a:outerShdw blurRad=\"40000\" dist=\"23000\" dir=\"5400000\" rotWithShape=\"0\"><a:srgbClr val=\"000000\"><a:alpha val=\"35000\"/></a:srgbClr></a:outerShdw>", n[n.length] = "</a:effectLst>", n[n.length] = "<a:scene3d><a:camera prst=\"orthographicFront\"><a:rot lat=\"0\" lon=\"0\" rev=\"0\"/></a:camera><a:lightRig rig=\"threePt\" dir=\"t\"><a:rot lat=\"0\" lon=\"0\" rev=\"1200000\"/></a:lightRig></a:scene3d>", n[n.length] = "<a:sp3d><a:bevelT w=\"63500\" h=\"25400\"/></a:sp3d>", n[n.length] = "</a:effectStyle>", n[n.length] = "</a:effectStyleLst>", n[n.length] = "<a:bgFillStyleLst>", n[n.length] = "<a:solidFill><a:schemeClr val=\"phClr\"/></a:solidFill>", n[n.length] = "<a:gradFill rotWithShape=\"1\">", n[n.length] = "<a:gsLst>", n[n.length] = "<a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"40000\"/><a:satMod val=\"350000\"/></a:schemeClr></a:gs>", n[n.length] = "<a:gs pos=\"40000\"><a:schemeClr val=\"phClr\"><a:tint val=\"45000\"/><a:shade val=\"99000\"/><a:satMod val=\"350000\"/></a:schemeClr></a:gs>", n[n.length] = "<a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:shade val=\"20000\"/><a:satMod val=\"255000\"/></a:schemeClr></a:gs>", n[n.length] = "</a:gsLst>", n[n.length] = "<a:path path=\"circle\"><a:fillToRect l=\"50000\" t=\"-80000\" r=\"50000\" b=\"180000\"/></a:path>", n[n.length] = "</a:gradFill>", n[n.length] = "<a:gradFill rotWithShape=\"1\">", n[n.length] = "<a:gsLst>", n[n.length] = "<a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"80000\"/><a:satMod val=\"300000\"/></a:schemeClr></a:gs>", n[n.length] = "<a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:shade val=\"30000\"/><a:satMod val=\"200000\"/></a:schemeClr></a:gs>", n[n.length] = "</a:gsLst>", n[n.length] = "<a:path path=\"circle\"><a:fillToRect l=\"50000\" t=\"50000\" r=\"50000\" b=\"50000\"/></a:path>", n[n.length] = "</a:gradFill>", n[n.length] = "</a:bgFillStyleLst>", n[n.length] = "</a:fmtScheme>", n[n.length] = "</a:themeElements>", n[n.length] = "<a:objectDefaults>", n[n.length] = "<a:spDef>", n[n.length] = "<a:spPr/><a:bodyPr/><a:lstStyle/><a:style><a:lnRef idx=\"1\"><a:schemeClr val=\"accent1\"/></a:lnRef><a:fillRef idx=\"3\"><a:schemeClr val=\"accent1\"/></a:fillRef><a:effectRef idx=\"2\"><a:schemeClr val=\"accent1\"/></a:effectRef><a:fontRef idx=\"minor\"><a:schemeClr val=\"lt1\"/></a:fontRef></a:style>", n[n.length] = "</a:spDef>", n[n.length] = "<a:lnDef>", n[n.length] = "<a:spPr/><a:bodyPr/><a:lstStyle/><a:style><a:lnRef idx=\"2\"><a:schemeClr val=\"accent1\"/></a:lnRef><a:fillRef idx=\"0\"><a:schemeClr val=\"accent1\"/></a:fillRef><a:effectRef idx=\"1\"><a:schemeClr val=\"accent1\"/></a:effectRef><a:fontRef idx=\"minor\"><a:schemeClr val=\"tx1\"/></a:fontRef></a:style>", n[n.length] = "</a:lnDef>", n[n.length] = "</a:objectDefaults>", n[n.length] = "<a:extraClrSchemeLst/>", n[n.length] = "</a:theme>", n.join("");
-}
-function y_(e) {
+function f2(e) {
 	return e.read_shift(4);
 }
-function b_(e) {
+function p2(e) {
 	var t = {};
 	switch (t.xclrType = e.read_shift(2), t.nTintShade = e.read_shift(2), t.xclrType) {
 		case 0:
 			e.l += 4;
 			break;
 		case 1:
-			t.xclrValue = x_(e, 4);
+			t.xclrValue = m2(e, 4);
 			break;
 		case 2:
-			t.xclrValue = Cp(e, 4);
+			t.xclrValue = u1(e, 4);
 			break;
 		case 3:
-			t.xclrValue = y_(e, 4);
+			t.xclrValue = f2(e, 4);
 			break;
 		case 4: e.l += 4;
 	}
 	return e.l += 8, t;
 }
-function x_(e, t) {
-	return au(e, t);
+function m2(e, t) {
+	return fp(e, t);
 }
-function S_(e, t) {
-	return au(e, t);
+function h2(e, t) {
+	return fp(e, t);
 }
-function C_(e) {
+function g2(e) {
 	var t = e.read_shift(2), n = e.read_shift(2) - 4, r = [t];
 	switch (t) {
 		case 4:
@@ -10988,10 +10540,10 @@ function C_(e) {
 		case 10:
 		case 11:
 		case 13:
-			r[1] = b_(e, n);
+			r[1] = p2(e, n);
 			break;
 		case 6:
-			r[1] = S_(e, n);
+			r[1] = h2(e, n);
 			break;
 		case 14:
 		case 15:
@@ -11001,224 +10553,24 @@ function C_(e) {
 	}
 	return r;
 }
-function w_(e, t) {
+function _2(e, t) {
 	t.forEach(function(e) {
 		e[0];
 	});
 }
-function T_(e, t, n) {
-	var r = {
-		Types: [],
-		Cell: [],
-		Value: []
-	}, i = n || {}, a = [], o = !1, s = 2;
-	return su(e, function(e, t, n) {
-		switch (n) {
-			case 335:
-				r.Types.push({ name: e.name });
-				break;
-			case 51:
-				e.forEach(function(e) {
-					s == 1 ? r.Cell.push({
-						type: r.Types[e[0] - 1].name,
-						index: e[1]
-					}) : s == 0 && r.Value.push({
-						type: r.Types[e[0] - 1].name,
-						index: e[1]
-					});
-				});
-				break;
-			case 337:
-				s = +!!e;
-				break;
-			case 338:
-				s = 2;
-				break;
-			case 35:
-				a.push(n), o = !0;
-				break;
-			case 36:
-				a.pop(), o = !1;
-				break;
-			default: if (!t.T && (!o || i.WTF && a[a.length - 1] != 35)) throw Error("Unexpected record 0x" + n.toString(16));
-		}
-	}), r;
-}
-function E_(e, t, n) {
-	var r = {
-		Types: [],
-		Cell: [],
-		Value: []
-	};
-	if (!e) return r;
-	var i = !1, a = 2, o;
-	return e.replace(Ss, function(e) {
-		var t = K(e);
-		switch (Es(t[0])) {
-			case "<?xml":
-			case "<metadata":
-			case "</metadata>":
-			case "<metadataTypes":
-			case "</metadataTypes>": break;
-			case "<metadataType":
-				r.Types.push({ name: t.name });
-				break;
-			case "</metadataType>": break;
-			case "<futureMetadata":
-				for (var s = 0; s < r.Types.length; ++s) r.Types[s].name == t.name && (o = r.Types[s]);
-				break;
-			case "</futureMetadata>":
-			case "<bk>":
-			case "</bk>": break;
-			case "<rc":
-				a == 1 ? r.Cell.push({
-					type: r.Types[t.t - 1].name,
-					index: +t.v
-				}) : a == 0 && r.Value.push({
-					type: r.Types[t.t - 1].name,
-					index: +t.v
-				});
-				break;
-			case "</rc>": break;
-			case "<cellMetadata":
-				a = 1;
-				break;
-			case "</cellMetadata>":
-				a = 2;
-				break;
-			case "<valueMetadata":
-				a = 0;
-				break;
-			case "</valueMetadata>":
-				a = 2;
-				break;
-			case "<extLst":
-			case "<extLst>":
-			case "</extLst>":
-			case "<extLst/>": break;
-			case "<ext":
-				i = !0;
-				break;
-			case "</ext>":
-				i = !1;
-				break;
-			case "<rvb":
-				if (!o) break;
-				o.offsets || (o.offsets = []), o.offsets.push(+t.i);
-				break;
-			default: if (!i && n?.WTF) throw Error("unrecognized " + t[0] + " in metadata");
-		}
-		return e;
-	}), r;
-}
-function e1(e) {
-	var t = [];
-	if (!e) return t;
-	var n = 1;
-	return (e.match(Ss) || []).forEach(function(e) {
-		var r = K(e);
-		switch (r[0]) {
-			case "<?xml":
-			case "<calcChain":
-			case "<calcChain>":
-			case "</calcChain>": break;
-			case "<c": delete r[0], r.i ? n = r.i : r.i = n, t.push(r);
-		}
-	}), t;
-}
-function t1(e, t, n) {
-	var r = [];
-	return su(e, function(e, t, n) {
-		if (n === 63) r.push(e);
-		else if (!t.T) throw Error("Unexpected record 0x" + n.toString(16));
-	}), r;
-}
-function n1(e, t, n, r) {
-	if (!e) return e;
-	var i = r || {}, a = !1;
-	su(e, function(e, t, n) {
-		switch (n) {
-			case 359:
-			case 363:
-			case 364:
-			case 366:
-			case 367:
-			case 368:
-			case 369:
-			case 370:
-			case 371:
-			case 472:
-			case 577:
-			case 578:
-			case 579:
-			case 580:
-			case 581:
-			case 582:
-			case 583:
-			case 584:
-			case 585:
-			case 586:
-			case 587: break;
-			case 35:
-				a = !0;
-				break;
-			case 36:
-				a = !1;
-				break;
-			default: if (!t.T && (!a || i.WTF)) throw Error("Unexpected record 0x" + n.toString(16));
-		}
-	}, i);
-}
-function r1(e, t) {
+function e4(e, t) {
 	if (!e) return "??";
 	var n = (e.match(/<c:chart [^<>]*r:id="([^<>"]*)"/) || ["", ""])[1];
 	return t["!id"][n].Target;
 }
-function i1(e, t, n) {
-	var r = 0;
-	(as(e, "shape") || []).forEach(function(e) {
-		var i = "", a = !0, o = -1, s = -1, c = -1;
-		if (e.replace(Ss, function(t, n) {
-			var r = K(t);
-			switch (Es(r[0])) {
-				case "<ClientData":
-					r.ObjectType && (i = r.ObjectType);
-					break;
-				case "<Visible":
-				case "<Visible/>":
-					a = !1;
-					break;
-				case "<Row":
-				case "<Row>":
-					o = n + t.length;
-					break;
-				case "</Row>":
-					s = +e.slice(o, n).trim();
-					break;
-				case "<Column":
-				case "<Column>":
-					o = n + t.length;
-					break;
-				case "</Column>": c = +e.slice(o, n).trim();
-			}
-			return "";
-		}), i === "Note") {
-			var l = x6(t, s >= 0 && c >= 0 ? Y({
-				r: s,
-				c
-			}) : n[r].ref);
-			l.c && (l.c.hidden = a), ++r;
-		}
-	});
-}
-function a1(e, t, n, r) {
+function t4(e, t, n, r) {
 	var i = e["!data"] != null, a;
 	t.forEach(function(t) {
-		var o = _u(t.ref);
+		var o = om(t.ref);
 		if (!(o.r < 0 || o.c < 0)) {
 			if (i ? (e["!data"][o.r] || (e["!data"][o.r] = []), a = e["!data"][o.r][o.c]) : a = e[t.ref], !a) {
 				a = { t: "z" }, i ? e["!data"][o.r][o.c] = a : e[t.ref] = a;
-				var s = yu(e["!ref"] || "BDWGO1000001:A1");
+				var s = cm(e["!ref"] || "BDWGO1000001:A1");
 				s.s.r > o.r && (s.s.r = o.r), s.e.r < o.r && (s.e.r = o.r), s.s.c > o.c && (s.s.c = o.c), s.e.c < o.c && (s.e.c = o.c), e["!ref"] = X(s);
 			}
 			a.c || (a.c = []);
@@ -11243,42 +10595,11 @@ function a1(e, t, n, r) {
 		}
 	});
 }
-function o1(e, t) {
-	if (e.match(/<(?:\w+:)?comments *\/>/)) return [];
-	var n = [], r = [], i = is(e, "authors");
-	i && i[1] && i[1].split(/<\/\w*:?author>/).forEach(function(e) {
-		if (e !== "" && e.trim() !== "") {
-			var t = e.match(/<(?:\w+:)?author[^<>]*>(.*)/);
-			t && n.push(t[1]);
-		}
-	});
-	var a = is(e, "commentList");
-	return a && a[1] && a[1].split(/<\/\w*:?comment>/).forEach(function(e) {
-		if (e !== "" && e.trim() !== "") {
-			var i = e.match(/<(?:\w+:)?comment[^<>]*>/);
-			if (i) {
-				var a = K(i[0]), o = {
-					author: a.authorId && n[a.authorId] || "sheetjsghost",
-					ref: a.ref,
-					guid: a.guid
-				}, s = _u(a.ref);
-				if (!(t.sheetRows && t.sheetRows <= s.r)) {
-					var c = is(e, "text"), l = !!c && !!c[1] && dh(c[1]) || {
-						r: "",
-						t: "",
-						h: ""
-					};
-					o.r = l.r, l.r == "<t></t>" && (l.t = l.h = ""), o.t = (l.t || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n"), t.cellHTML && (o.h = l.h), r.push(o);
-				}
-			}
-		}
-	}), r;
-}
-function s1(e, t) {
+function n4(e, t) {
 	var n = [], r = !1, i = {}, a = 0;
-	return e.replace(Ss, function(o, s) {
+	return e.replace(nu, function(o, s) {
 		var c = K(o);
-		switch (Es(c[0])) {
+		switch (ou(c[0])) {
 			case "<?xml":
 			case "<ThreadedComments":
 			case "</ThreadedComments>": break;
@@ -11322,78 +10643,7 @@ function s1(e, t) {
 		return o;
 	}), n;
 }
-function c1(e, t) {
-	var n = [], r = !1;
-	return e.replace(Ss, function(e) {
-		var i = K(e);
-		switch (Es(i[0])) {
-			case "<?xml":
-			case "<personList":
-			case "</personList>": break;
-			case "<person":
-				n.push({
-					name: i.displayname,
-					id: i.id
-				});
-				break;
-			case "</person>":
-			case "<extLst":
-			case "<extLst>":
-			case "</extLst>":
-			case "<extLst/>": break;
-			case "<ext":
-				r = !0;
-				break;
-			case "</ext>":
-				r = !1;
-				break;
-			default: if (!r && t.WTF) throw Error("unrecognized " + i[0] + " in threaded comments");
-		}
-		return e;
-	}), n;
-}
-var l1 = Tu;
-function u1(e, t) {
-	var n = [], r = [], i = {}, a = !1;
-	return su(e, function(e, o, s) {
-		switch (s) {
-			case 632:
-				r.push(e);
-				break;
-			case 635:
-				i = e;
-				break;
-			case 637:
-				i.t = e.t, i.h = e.h, i.r = e.r;
-				break;
-			case 636:
-				if (i.author = r[i.iauthor], delete i.iauthor, t.sheetRows && i.rfx && t.sheetRows <= i.rfx.r) break;
-				i.t || (i.t = ""), delete i.rfx, n.push(i);
-				break;
-			case 3072: break;
-			case 35:
-				a = !0;
-				break;
-			case 36:
-				a = !1;
-				break;
-			case 37:
-			case 38: break;
-			default: if (!o.T && (!a || t.WTF)) throw Error("Unexpected record 0x" + s.toString(16));
-		}
-	}), n;
-}
-var d1 = "application/vnd.ms-office.vbaProject";
-function f1(e) {
-	var t = W.utils.cfb_new({ root: "R" });
-	return e.FullPaths.forEach(function(n, r) {
-		if (n.slice(-1) !== "/" && n.match(/_VBA_PROJECT_CUR/)) {
-			var i = n.replace(/^[^\/]*/, "R").replace(/\/_VBA_PROJECT_CUR\u0000*/, "");
-			W.utils.cfb_add(t, i, e.FileIndex[r].content);
-		}
-	}), W.write(t);
-}
-var p1 = /*#__PURE__*/ (function() {
+var r4 = "application/vnd.ms-office.vbaProject", i4 = /*#__PURE__*/ (function() {
 	var e = /(^|[^A-Za-z_])R(\[?-?\d+\]|[1-9]\d*|)C(\[?-?\d+\]|[1-9]\d*|)(?![A-Za-z0-9_])/g, t = {
 		r: 0,
 		c: 0
@@ -11402,40 +10652,40 @@ var p1 = /*#__PURE__*/ (function() {
 		var a = !1, o = !1;
 		r.length == 0 ? o = !0 : r.charAt(0) == "[" && (o = !0, r = r.slice(1, -1)), i.length == 0 ? a = !0 : i.charAt(0) == "[" && (a = !0, i = i.slice(1, -1));
 		var s = r.length > 0 ? parseInt(r, 10) | 0 : 0, c = i.length > 0 ? parseInt(i, 10) | 0 : 0;
-		return a ? c += t.c : --c, o ? s += t.r : --s, n + (a ? "" : "$") + J(c) + (o ? "" : "$") + mu(s);
+		return a ? c += t.c : --c, o ? s += t.r : --s, n + (a ? "" : "$") + J(c) + (o ? "" : "$") + rm(s);
 	}
 	return function(r, i) {
 		return t = i, r.replace(e, n);
 	};
-})(), m1 = /(^|[^._A-Z0-9])(\$?)([A-Z]{1,2}|[A-W][A-Z]{2}|X[A-E][A-Z]|XF[A-D])(\$?)(\d{1,7})(?![_.\(A-Za-z0-9])/g;
+})(), a4 = /(^|[^._A-Z0-9])(\$?)([A-Z]{1,2}|[A-W][A-Z]{2}|X[A-E][A-Z]|XF[A-D])(\$?)(\d{1,7})(?![_.\(A-Za-z0-9])/g;
 try {
-	m1 = /(^|[^._A-Z0-9])([$]?)([A-Z]{1,2}|[A-W][A-Z]{2}|X[A-E][A-Z]|XF[A-D])([$]?)(10[0-3]\d{4}|104[0-7]\d{3}|1048[0-4]\d{2}|10485[0-6]\d|104857[0-6]|[1-9]\d{0,5})(?![_.\(A-Za-z0-9])/g;
+	a4 = /(^|[^._A-Z0-9])([$]?)([A-Z]{1,2}|[A-W][A-Z]{2}|X[A-E][A-Z]|XF[A-D])([$]?)(10[0-3]\d{4}|104[0-7]\d{3}|1048[0-4]\d{2}|10485[0-6]\d|104857[0-6]|[1-9]\d{0,5})(?![_.\(A-Za-z0-9])/g;
 } catch {}
-var h1 = function(e, t) {
-	return e.replace(m1, function(e, n, r, i, a, o) {
-		var s = hu(i) - (r ? 0 : t.c), c = pu(o) - (a ? 0 : t.r), l = a == "$" ? c + 1 : c == 0 ? "" : "[" + c + "]", u = r == "$" ? s + 1 : s == 0 ? "" : "[" + s + "]";
+var o4 = function(e, t) {
+	return e.replace(a4, function(e, n, r, i, a, o) {
+		var s = im(i) - (r ? 0 : t.c), c = nm(o) - (a ? 0 : t.r), l = a == "$" ? c + 1 : c == 0 ? "" : "[" + c + "]", u = r == "$" ? s + 1 : s == 0 ? "" : "[" + s + "]";
 		return n + "R" + l + "C" + u;
 	});
 };
-function g1(e, t) {
-	return e.replace(m1, function(e, n, r, i, a, o) {
-		return n + (r == "$" ? r + i : J(hu(i) + t.c)) + (a == "$" ? a + o : mu(pu(o) + t.r));
+function s4(e, t) {
+	return e.replace(a4, function(e, n, r, i, a, o) {
+		return n + (r == "$" ? r + i : J(im(i) + t.c)) + (a == "$" ? a + o : rm(nm(o) + t.r));
 	});
 }
-function _1(e, t, n) {
-	var r = vu(t).s, i = _u(n);
-	return g1(e, {
+function c4(e, t, n) {
+	var r = sm(t).s, i = om(n);
+	return s4(e, {
 		r: i.r - r.r,
 		c: i.c - r.c
 	});
 }
-function v1(e) {
+function l4(e) {
 	return e.replace(/_xlfn\./g, "");
 }
-function y1(e) {
+function u4(e) {
 	e.l += 1;
 }
-function b1(e, t) {
+function d4(e, t) {
 	var n = e.read_shift(t == 1 ? 1 : 2);
 	return [
 		n & 16383,
@@ -11443,13 +10693,13 @@ function b1(e, t) {
 		n >> 15 & 1
 	];
 }
-function x1(e, t, n) {
+function f4(e, t, n) {
 	var r = 2;
 	if (n) {
-		if (n.biff >= 2 && n.biff <= 5) return S1(e, t, n);
+		if (n.biff >= 2 && n.biff <= 5) return p4(e, t, n);
 		n.biff == 12 && (r = 4);
 	}
-	var i = e.read_shift(r), a = e.read_shift(r), o = b1(e, 2), s = b1(e, 2);
+	var i = e.read_shift(r), a = e.read_shift(r), o = d4(e, 2), s = d4(e, 2);
 	return {
 		s: {
 			r: i,
@@ -11465,8 +10715,8 @@ function x1(e, t, n) {
 		}
 	};
 }
-function S1(e) {
-	var t = b1(e, 2), n = b1(e, 2), r = e.read_shift(1), i = e.read_shift(1);
+function p4(e) {
+	var t = d4(e, 2), n = d4(e, 2), r = e.read_shift(1), i = e.read_shift(1);
 	return {
 		s: {
 			r: t[0],
@@ -11482,27 +10732,9 @@ function S1(e) {
 		}
 	};
 }
-function C1(e, t, n) {
-	if (n.biff < 8) return S1(e, t, n);
-	var r = e.read_shift(n.biff == 12 ? 4 : 2), i = e.read_shift(n.biff == 12 ? 4 : 2), a = b1(e, 2), o = b1(e, 2);
-	return {
-		s: {
-			r,
-			c: a[0],
-			cRel: a[1],
-			rRel: a[2]
-		},
-		e: {
-			r: i,
-			c: o[0],
-			cRel: o[1],
-			rRel: o[2]
-		}
-	};
-}
-function w1(e, t, n) {
+function m4(e, t, n) {
 	if (n && n.biff >= 2 && n.biff <= 5) return function(e) {
-		var t = b1(e, 2), n = e.read_shift(1);
+		var t = d4(e, 2), n = e.read_shift(1);
 		return {
 			r: t[0],
 			c: n,
@@ -11510,7 +10742,7 @@ function w1(e, t, n) {
 			rRel: t[2]
 		};
 	}(e, t, n);
-	var r = e.read_shift(n && n.biff == 12 ? 4 : 2), i = b1(e, 2);
+	var r = e.read_shift(n && n.biff == 12 ? 4 : 2), i = d4(e, 2);
 	return {
 		r,
 		c: i[0],
@@ -11518,35 +10750,14 @@ function w1(e, t, n) {
 		rRel: i[2]
 	};
 }
-function T1(e, t, n) {
-	var r = n && n.biff ? n.biff : 8;
-	if (r >= 2 && r <= 5) return function(e) {
-		var t = e.read_shift(2), n = e.read_shift(1), r = (t & 32768) >> 15, i = (t & 16384) >> 14;
-		return t &= 16383, r == 1 && t >= 8192 && (t -= 16384), i == 1 && n >= 128 && (n -= 256), {
-			r: t,
-			c: n,
-			cRel: i,
-			rRel: r
-		};
-	}(e, t, n);
-	var i = e.read_shift(r >= 12 ? 4 : 2), a = e.read_shift(2), o = (a & 16384) >> 14, s = (a & 32768) >> 15;
-	if (a &= 16383, s == 1) for (; i > 524287;) i -= 1048576;
-	if (o == 1) for (; a > 8191;) a -= 16384;
-	return {
-		r: i,
-		c: a,
-		cRel: o,
-		rRel: s
-	};
-}
-function E1(e) {
+function h4(e) {
 	var t = e[e.l + 1] & 1;
 	return e.l += 4, [t, 1];
 }
-function e0(e) {
+function g4(e) {
 	return [e.read_shift(1), e.read_shift(1)];
 }
-function t0(e, t) {
+function _4(e, t) {
 	var n = [e.read_shift(1)];
 	if (t == 12) switch (n[0]) {
 		case 2:
@@ -11562,47 +10773,36 @@ function t0(e, t) {
 	}
 	switch (n[0]) {
 		case 4:
-			n[1] = cp(e, 1) ? "TRUE" : "FALSE", t != 12 && (e.l += 7);
+			n[1] = h_(e, 1) ? "TRUE" : "FALSE", t != 12 && (e.l += 7);
 			break;
 		case 37:
 		case 16:
-			n[1] = wd[e[e.l]], e.l += t == 12 ? 4 : 8;
+			n[1] = ng[e[e.l]], e.l += t == 12 ? 4 : 8;
 			break;
 		case 0:
 			e.l += 8;
 			break;
 		case 1:
-			n[1] = dd(e, 8);
+			n[1] = ch(e, 8);
 			break;
 		case 2:
-			n[1] = gp(e, 0, { biff: t > 0 && t < 8 ? 2 : t });
+			n[1] = a1(e, 0, { biff: t > 0 && t < 8 ? 2 : t });
 			break;
 		default: throw Error("Bad SerAr: " + n[0]);
 	}
 	return n;
 }
-function n0(e, t, n) {
-	for (var r = e.read_shift(n.biff == 12 ? 4 : 2), i = [], a = 0; a != r; ++a) i.push((n.biff == 12 ? ud : nm)(e, 8));
+function e3(e, t, n) {
+	for (var r = e.read_shift(n.biff == 12 ? 4 : 2), i = [], a = 0; a != r; ++a) i.push((n.biff == 12 ? sh : g1)(e, 8));
 	return i;
 }
-function r0(e, t, n) {
+function t3(e, t, n) {
 	var r = 0, i = 0;
 	n.biff == 12 ? (r = e.read_shift(4), i = e.read_shift(4)) : (i = 1 + e.read_shift(1), r = 1 + e.read_shift(2)), n.biff >= 2 && n.biff < 8 && (--r, --i == 0 && (i = 256));
-	for (var a = 0, o = []; a != r && (o[a] = []); ++a) for (var s = 0; s != i; ++s) o[a][s] = t0(e, n.biff);
+	for (var a = 0, o = []; a != r && (o[a] = []); ++a) for (var s = 0; s != i; ++s) o[a][s] = _4(e, n.biff);
 	return o;
 }
-function i0(e) {
-	var t = e.read_shift(1) >>> 5 & 3, n = e.read_shift(2, "i");
-	e.l += 8;
-	var r = e.read_shift(2);
-	return e.l += 12, [
-		t,
-		n,
-		r
-	];
-}
-var a0 = au, o0 = au, s0 = au;
-function c0(e, t, n) {
+function n3(e, t, n) {
 	return e.l += 2, [function(e) {
 		var t = e.read_shift(2), n = e.read_shift(2);
 		return {
@@ -11614,14 +10814,13 @@ function c0(e, t, n) {
 		};
 	}(e, 4, n)];
 }
-function l0(e) {
+function r3(e) {
 	return e.l += 6, [];
 }
-var u0 = c0, d0 = l0, f0 = l0, p0 = c0;
-function m0(e) {
-	return e.l += 2, [lp(e), e.read_shift(2) & 1];
+function i3(e) {
+	return e.l += 2, [g_(e), e.read_shift(2) & 1];
 }
-var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
+var a3 = [
 	"Data",
 	"All",
 	"Headers",
@@ -11639,7 +10838,7 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 	"??",
 	"??",
 	"?Current"
-], x0 = {
+], o3 = {
 	1: {
 		n: "PtgExp",
 		f: function(e, t, n) {
@@ -11648,92 +10847,92 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 	},
 	2: {
 		n: "PtgTbl",
-		f: s0
+		f: fp
 	},
 	3: {
 		n: "PtgAdd",
-		f: y1
+		f: u4
 	},
 	4: {
 		n: "PtgSub",
-		f: y1
+		f: u4
 	},
 	5: {
 		n: "PtgMul",
-		f: y1
+		f: u4
 	},
 	6: {
 		n: "PtgDiv",
-		f: y1
+		f: u4
 	},
 	7: {
 		n: "PtgPower",
-		f: y1
+		f: u4
 	},
 	8: {
 		n: "PtgConcat",
-		f: y1
+		f: u4
 	},
 	9: {
 		n: "PtgLt",
-		f: y1
+		f: u4
 	},
 	10: {
 		n: "PtgLe",
-		f: y1
+		f: u4
 	},
 	11: {
 		n: "PtgEq",
-		f: y1
+		f: u4
 	},
 	12: {
 		n: "PtgGe",
-		f: y1
+		f: u4
 	},
 	13: {
 		n: "PtgGt",
-		f: y1
+		f: u4
 	},
 	14: {
 		n: "PtgNe",
-		f: y1
+		f: u4
 	},
 	15: {
 		n: "PtgIsect",
-		f: y1
+		f: u4
 	},
 	16: {
 		n: "PtgUnion",
-		f: y1
+		f: u4
 	},
 	17: {
 		n: "PtgRange",
-		f: y1
+		f: u4
 	},
 	18: {
 		n: "PtgUplus",
-		f: y1
+		f: u4
 	},
 	19: {
 		n: "PtgUminus",
-		f: y1
+		f: u4
 	},
 	20: {
 		n: "PtgPercent",
-		f: y1
+		f: u4
 	},
 	21: {
 		n: "PtgParen",
-		f: y1
+		f: u4
 	},
 	22: {
 		n: "PtgMissArg",
-		f: y1
+		f: u4
 	},
 	23: {
 		n: "PtgStr",
 		f: function(e, t, n) {
-			return e.l++, fp(e, t - 1, n);
+			return e.l++, t1(e, t - 1, n);
 		}
 	},
 	26: {
@@ -11751,7 +10950,7 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 	28: {
 		n: "PtgErr",
 		f: function(e) {
-			return e.l++, wd[e.read_shift(1)];
+			return e.l++, ng[e.read_shift(1)];
 		}
 	},
 	29: {
@@ -11769,7 +10968,7 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 	31: {
 		n: "PtgNum",
 		f: function(e) {
-			return e.l++, dd(e, 8);
+			return e.l++, ch(e, 8);
 		}
 	},
 	32: {
@@ -11786,8 +10985,8 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 			e.l += 1;
 			var i = e.read_shift(n && n.biff <= 3 ? 1 : 2);
 			return [
-				vv[i],
-				_v[i],
+				c6[i],
+				s6[i],
 				r
 			];
 		}
@@ -11796,7 +10995,7 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 		n: "PtgFuncVar",
 		f: function(e, t, n) {
 			var r = e[e.l++], i = e.read_shift(1), a = n && n.biff <= 3 ? [r == 88 ? -1 : 0, e.read_shift(1)] : [e[e.l + 1] >> 7, e.read_shift(2) & 32767];
-			return [i, (a[0] === 0 ? _v : gv)[a[1]]];
+			return [i, (a[0] === 0 ? s6 : o6)[a[1]]];
 		}
 	},
 	35: {
@@ -11824,13 +11023,13 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 		n: "PtgRef",
 		f: function(e, t, n) {
 			var r = (e[e.l] & 96) >> 5;
-			return e.l += 1, [r, w1(e, 0, n)];
+			return e.l += 1, [r, m4(e, 0, n)];
 		}
 	},
 	37: {
 		n: "PtgArea",
 		f: function(e, t, n) {
-			return [(e[e.l++] & 96) >> 5, x1(e, n.biff >= 2 && n.biff <= 5 ? 6 : 8, n)];
+			return [(e[e.l++] & 96) >> 5, f4(e, n.biff >= 2 && n.biff <= 5 ? 6 : 8, n)];
 		}
 	},
 	38: {
@@ -11842,11 +11041,11 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 	},
 	39: {
 		n: "PtgMemErr",
-		f: a0
+		f: fp
 	},
 	40: {
 		n: "PtgMemNoMem",
-		f: o0
+		f: fp
 	},
 	41: {
 		n: "PtgMemFunc",
@@ -11872,13 +11071,50 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 		n: "PtgRefN",
 		f: function(e, t, n) {
 			var r = (e[e.l] & 96) >> 5;
-			return e.l += 1, [r, T1(e, 0, n)];
+			return e.l += 1, [r, function(e, t, n) {
+				var r = n && n.biff ? n.biff : 8;
+				if (r >= 2 && r <= 5) return function(e) {
+					var t = e.read_shift(2), n = e.read_shift(1), r = (t & 32768) >> 15, i = (t & 16384) >> 14;
+					return t &= 16383, r == 1 && t >= 8192 && (t -= 16384), i == 1 && n >= 128 && (n -= 256), {
+						r: t,
+						c: n,
+						cRel: i,
+						rRel: r
+					};
+				}(e, t, n);
+				var i = e.read_shift(r >= 12 ? 4 : 2), a = e.read_shift(2), o = (a & 16384) >> 14, s = (a & 32768) >> 15;
+				if (a &= 16383, s == 1) for (; i > 524287;) i -= 1048576;
+				if (o == 1) for (; a > 8191;) a -= 16384;
+				return {
+					r: i,
+					c: a,
+					cRel: o,
+					rRel: s
+				};
+			}(e, 0, n)];
 		}
 	},
 	45: {
 		n: "PtgAreaN",
 		f: function(e, t, n) {
-			return [(e[e.l++] & 96) >> 5, C1(e, t - 1, n)];
+			return [(e[e.l++] & 96) >> 5, function(e, t, n) {
+				if (n.biff < 8) return p4(e, t, n);
+				var r = e.read_shift(n.biff == 12 ? 4 : 2), i = e.read_shift(n.biff == 12 ? 4 : 2), a = d4(e, 2), o = d4(e, 2);
+				return {
+					s: {
+						r,
+						c: a[0],
+						cRel: a[1],
+						rRel: a[2]
+					},
+					e: {
+						r: i,
+						c: o[0],
+						cRel: o[1],
+						rRel: o[2]
+					}
+				};
+			}(e, t - 1, n)];
 		}
 	},
 	46: {
@@ -11896,7 +11132,16 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 	57: {
 		n: "PtgNameX",
 		f: function(e, t, n) {
-			return n.biff == 5 ? i0(e, t, n) : [
+			return n.biff == 5 ? function(e) {
+				var t = e.read_shift(1) >>> 5 & 3, n = e.read_shift(2, "i");
+				e.l += 8;
+				var r = e.read_shift(2);
+				return e.l += 12, [
+					t,
+					n,
+					r
+				];
+			}(e, t, n) : [
 				e.read_shift(1) >>> 5 & 3,
 				e.read_shift(2),
 				e.read_shift(4)
@@ -11912,7 +11157,7 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 			return n && n.biff == 5 && (e.l += 12), [
 				r,
 				i,
-				w1(e, 0, n)
+				m4(e, 0, n)
 			];
 		}
 	},
@@ -11929,7 +11174,7 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 			return [
 				r,
 				i,
-				x1(e, a, n)
+				f4(e, a, n)
 			];
 		}
 	},
@@ -11960,7 +11205,7 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 		}
 	},
 	255: {}
-}, S0 = {
+}, s3 = {
 	64: 32,
 	96: 32,
 	65: 33,
@@ -12005,52 +11250,52 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 	124: 60,
 	93: 61,
 	125: 61
-}, C0 = {
+}, c3 = {
 	1: {
 		n: "PtgElfLel",
-		f: m0
+		f: i3
 	},
 	2: {
 		n: "PtgElfRw",
-		f: v0
+		f: n3
 	},
 	3: {
 		n: "PtgElfCol",
-		f: u0
+		f: n3
 	},
 	6: {
 		n: "PtgElfRwV",
-		f: y0
+		f: n3
 	},
 	7: {
 		n: "PtgElfColV",
-		f: p0
+		f: n3
 	},
 	10: {
 		n: "PtgElfRadical",
-		f: h0
+		f: n3
 	},
 	11: {
 		n: "PtgElfRadicalS",
-		f: _0
+		f: r3
 	},
 	13: {
 		n: "PtgElfColS",
-		f: d0
+		f: r3
 	},
 	15: {
 		n: "PtgElfColSV",
-		f: f0
+		f: r3
 	},
 	16: {
 		n: "PtgElfRadicalLel",
-		f: g0
+		f: i3
 	},
 	25: {
 		n: "PtgList",
 		f: function(e) {
 			e.l += 2;
-			var t = e.read_shift(2), n = e.read_shift(2), r = e.read_shift(4), i = e.read_shift(2), a = e.read_shift(2), o = b0[n >> 2 & 31];
+			var t = e.read_shift(2), n = e.read_shift(2), r = e.read_shift(4), i = e.read_shift(2), a = e.read_shift(2), o = a3[n >> 2 & 31];
 			return {
 				ixti: t,
 				coltype: n & 3,
@@ -12068,7 +11313,7 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 		}
 	},
 	255: {}
-}, w0 = {
+}, l3 = {
 	0: {
 		n: "PtgAttrNoop",
 		f: function(e) {
@@ -12112,22 +11357,22 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 	},
 	32: {
 		n: "PtgAttrBaxcel",
-		f: E1
+		f: h4
 	},
 	33: {
 		n: "PtgAttrBaxcel",
-		f: E1
+		f: h4
 	},
 	64: {
 		n: "PtgAttrSpace",
 		f: function(e) {
-			return e.read_shift(2), e0(e, 2);
+			return e.read_shift(2), g4(e, 2);
 		}
 	},
 	65: {
 		n: "PtgAttrSpaceSemi",
 		f: function(e) {
-			return e.read_shift(2), e0(e, 2);
+			return e.read_shift(2), g4(e, 2);
 		}
 	},
 	128: {
@@ -12139,14 +11384,14 @@ var h0 = c0, g0 = m0, _0 = l0, v0 = c0, y0 = c0, b0 = [
 	},
 	255: {}
 };
-function T0(e, t, n, r) {
-	if (r.biff < 8) return au(e, t);
+function u3(e, t, n, r) {
+	if (r.biff < 8) return fp(e, t);
 	for (var i = e.l + t, a = [], o = 0; o !== n.length; ++o) switch (n[o][0]) {
 		case "PtgArray":
-			n[o][1] = r0(e, 0, r), a.push(n[o][1]);
+			n[o][1] = t3(e, 0, r), a.push(n[o][1]);
 			break;
 		case "PtgMemArea":
-			n[o][2] = n0(e, n[o][1], r), a.push(n[o][2]);
+			n[o][2] = e3(e, n[o][1], r), a.push(n[o][2]);
 			break;
 		case "PtgExp":
 			r && r.biff == 12 && (n[o][1][1] = e.read_shift(4), a.push(n[o][1]));
@@ -12156,13 +11401,13 @@ function T0(e, t, n, r) {
 		case "PtgElfColS":
 		case "PtgElfColSV": throw "Unsupported " + n[o][0];
 	}
-	return (t = i - e.l) !== 0 && a.push(au(e, t)), a;
+	return (t = i - e.l) !== 0 && a.push(fp(e, t)), a;
 }
-function E0(e, t, n) {
-	for (var r = e.l + t, i, a, o = []; r != e.l;) t = r - e.l, a = e[e.l], i = x0[a] || x0[S0[a]], (a === 24 || a === 25) && (i = (a === 24 ? C0 : w0)[e[e.l + 1]]), !i || !i.f ? au(e, t) : o.push([i.n, i.f(e, t, n)]);
+function d3(e, t, n) {
+	for (var r = e.l + t, i, a, o = []; r != e.l;) t = r - e.l, a = e[e.l], i = o3[a] || o3[s3[a]], (a === 24 || a === 25) && (i = (a === 24 ? c3 : l3)[e[e.l + 1]]), !i || !i.f ? fp(e, t) : o.push([i.n, i.f(e, t, n)]);
 	return o;
 }
-function ev(e) {
+function f3(e) {
 	for (var t = [], n = 0; n < e.length; ++n) {
 		for (var r = e[n], i = [], a = 0; a < r.length; ++a) {
 			var o = r[a];
@@ -12172,7 +11417,7 @@ function ev(e) {
 	}
 	return t.join(";");
 }
-var tv = {
+var p3 = {
 	PtgAdd: "+",
 	PtgConcat: "&",
 	PtgDiv: "/",
@@ -12186,11 +11431,11 @@ var tv = {
 	PtgPower: "^",
 	PtgSub: "-"
 };
-function nv(e, t) {
+function m3(e, t) {
 	var n = e.lastIndexOf("!"), r = t.lastIndexOf("!");
 	return n == -1 && r == -1 ? e + ":" + t : n > 0 && r > 0 && e.slice(0, n).toLowerCase() == t.slice(0, r).toLowerCase() ? e + ":" + t.slice(r + 1) : (console.error("Cannot hydrate range", e, t), e + ":" + t);
 }
-function rv(e, t, n) {
+function h3(e, t, n) {
 	if (!e) return "SH33TJSERR0";
 	if (n.biff > 8 && (!e.XTI || !e.XTI[t])) return e.SheetNames[t];
 	if (!e.XTI) return "SH33TJSERR6";
@@ -12211,14 +11456,14 @@ function rv(e, t, n) {
 		default: return e[r[0]][0][3] ? (i = r[1] == -1 ? "#REF" : e[r[0]][0][3][r[1]] || "SH33TJSERR4", r[1] == r[2] ? i : i + ":" + e[r[0]][0][3][r[2]]) : "SH33TJSERR2";
 	}
 }
-function iv(e, t, n) {
-	var r = rv(e, t, n);
+function g3(e, t, n) {
+	var r = h3(e, t, n);
 	return r == "#REF" ? r : function(e, t) {
 		if (!e && !(t && t.biff <= 5 && t.biff >= 2)) throw Error("empty sheet name");
 		return /[^\w\u4E00-\u9FFF\u3040-\u30FF]/.test(e) ? "'" + e.replace(/'/g, "''") + "'" : e;
 	}(r, n);
 }
-function av(e, t, n, r, i) {
+function _3(e, t, n, r, i) {
 	var a = i && i.biff || 8, o = {
 		s: {
 			c: 0,
@@ -12266,7 +11511,7 @@ function av(e, t, n, r, i) {
 					}
 					l += g, h = -1;
 				}
-				s.push(l + tv[y[0]] + c);
+				s.push(l + p3[y[0]] + c);
 				break;
 			case "PtgIsect":
 				c = s.pop(), l = s.pop(), s.push(l + " " + c);
@@ -12275,20 +11520,20 @@ function av(e, t, n, r, i) {
 				c = s.pop(), l = s.pop(), s.push(l + "," + c);
 				break;
 			case "PtgRange":
-				c = s.pop(), l = s.pop(), s.push(nv(l, c));
+				c = s.pop(), l = s.pop(), s.push(m3(l, c));
 				break;
 			case "PtgAttrChoose":
 			case "PtgAttrGoto":
 			case "PtgAttrIf":
 			case "PtgAttrIfError": break;
 			case "PtgRef":
-				u = lu(y[1][1], o, i), s.push(du(u, a));
+				u = gp(y[1][1], o, i), s.push(em(u, a));
 				break;
 			case "PtgRefN":
-				u = n ? lu(y[1][1], n, i) : y[1][1], s.push(du(u, a));
+				u = n ? gp(y[1][1], n, i) : y[1][1], s.push(em(u, a));
 				break;
 			case "PtgRef3d":
-				d = y[1][1], u = lu(y[1][2], o, i), m = iv(r, d, i), s.push(m + "!" + du(u, a));
+				d = y[1][1], u = gp(y[1][2], o, i), m = g3(r, d, i), s.push(m + "!" + em(u, a));
 				break;
 			case "PtgFunc":
 			case "PtgFuncVar":
@@ -12313,13 +11558,13 @@ function av(e, t, n, r, i) {
 				s.push(y[1]);
 				break;
 			case "PtgAreaN":
-				p = uu(y[1][1], n ? { s: n } : o, i), s.push(fu(p, i));
+				p = _p(y[1][1], n ? { s: n } : o, i), s.push(tm(p, i));
 				break;
 			case "PtgArea":
-				p = uu(y[1][1], o, i), s.push(fu(p, i));
+				p = _p(y[1][1], o, i), s.push(tm(p, i));
 				break;
 			case "PtgArea3d":
-				d = y[1][1], p = y[1][2], m = iv(r, d, i), s.push(m + "!" + fu(p, i));
+				d = y[1][1], p = y[1][2], m = g3(r, d, i), s.push(m + "!" + tm(p, i));
 				break;
 			case "PtgAttrSum":
 				s.push("SUM(" + s.pop() + ")");
@@ -12341,7 +11586,7 @@ function av(e, t, n, r, i) {
 					if (((r[T] || [])[0] || [])[0] == 14849 || (((r[T] || [])[0] || [])[0] == 1025 ? r[T][f] && r[T][f].itab > 0 && (D = r.SheetNames[r[T][f].itab - 1] + "!") : D = r.SheetNames[f - 1] + "!"), r[T] && r[T][f]) D += r[T][f].Name;
 					else if (r[0] && r[0][f]) D += r[0][f].Name;
 					else {
-						var O = (rv(r, T, i) || "").split(";;");
+						var O = (h3(r, T, i) || "").split(";;");
 						O[f - 1] ? D = O[f - 1] : D += "SH33TJSERRX";
 					}
 					s.push(D);
@@ -12386,18 +11631,18 @@ function av(e, t, n, r, i) {
 				};
 				if (r.sharedf[Y(u)]) {
 					var M = r.sharedf[Y(u)];
-					s.push(av(M, o, j, r, i));
+					s.push(_3(M, o, j, r, i));
 				} else {
 					var N = !1;
 					for (c = 0; c != r.arrayf.length; ++c) if (l = r.arrayf[c], !(u.c < l[0].s.c || u.c > l[0].e.c) && !(u.r < l[0].s.r || u.r > l[0].e.r)) {
-						s.push(av(l[1], o, j, r, i)), N = !0;
+						s.push(_3(l[1], o, j, r, i)), N = !0;
 						break;
 					}
 					N || s.push(y[1]);
 				}
 				break;
 			case "PtgArray":
-				s.push("{" + ev(y[1]) + "}");
+				s.push("{" + f3(y[1]) + "}");
 				break;
 			case "PtgMemArea": break;
 			case "PtgAttrSpace":
@@ -12459,37 +11704,25 @@ function av(e, t, n, r, i) {
 	if (s.length > 1 && i.WTF) throw Error("bad formula stack");
 	return s[0] == "TRUE" || s[0] != "FALSE" && s[0];
 }
-function ov(e, t, n) {
-	var r = e.l + t, i = n.biff == 2 ? 1 : 2, a, o = e.read_shift(i);
-	if (o == 65535) return [[], au(e, t - 2)];
-	var s = E0(e, o, n);
-	return t !== o + i && (a = T0(e, t - o - i, s, n)), e.l = r, [s, a];
-}
-function sv(e, t, n) {
-	var r = e.l + t, i = n.biff == 2 ? 1 : 2, a, o = e.read_shift(i);
-	if (o == 65535) return [[], au(e, t - 2)];
-	var s = E0(e, o, n);
-	return t !== o + i && (a = T0(e, t - o - i, s, n)), e.l = r, [s, a];
-}
-function cv(e, t, n) {
-	var r = e.l + t, i, a = e.read_shift(2), o = E0(e, a, n);
-	return a == 65535 ? [[], au(e, t - 2)] : (t !== a + 2 && (i = T0(e, r - a - 2, o, n)), [o, i]);
-}
-function lv(e) {
-	var t;
-	if (bl(e, e.l + 6) !== 65535) return [dd(e), "n"];
-	switch (e[e.l]) {
-		case 0: return e.l += 8, ["String", "s"];
-		case 1: return t = e[e.l + 2] === 1, e.l += 8, [t, "b"];
-		case 2: return t = e[e.l + 2], e.l += 8, [t, "e"];
-		case 3: return e.l += 8, ["", "s"];
-	}
-	return [];
-}
-function uv(e, t, n) {
-	var r = e.l + t, i = Tp(e, 6, n), a = lv(e, 8), o = e.read_shift(1);
+function e6(e, t, n) {
+	var r = e.l + t, i = f1(e, 6, n), a = function(e) {
+		var t;
+		if (ep(e, e.l + 6) !== 65535) return [ch(e), "n"];
+		switch (e[e.l]) {
+			case 0: return e.l += 8, ["String", "s"];
+			case 1: return t = e[e.l + 2] === 1, e.l += 8, [t, "b"];
+			case 2: return t = e[e.l + 2], e.l += 8, [t, "e"];
+			case 3: return e.l += 8, ["", "s"];
+		}
+		return [];
+	}(e, 8), o = e.read_shift(1);
 	n.biff != 2 && (e.read_shift(1), n.biff >= 5 && e.read_shift(4));
-	var s = sv(e, r - e.l, n);
+	var s = function(e, t, n) {
+		var r = e.l + t, i = n.biff == 2 ? 1 : 2, a, o = e.read_shift(i);
+		if (o == 65535) return [[], fp(e, t - 2)];
+		var s = d3(e, o, n);
+		return t !== o + i && (a = u3(e, t - o - i, s, n)), e.l = r, [s, a];
+	}(e, r - e.l, n);
 	return {
 		cell: i,
 		val: a[0],
@@ -12498,11 +11731,11 @@ function uv(e, t, n) {
 		tt: a[1]
 	};
 }
-function dv(e, t, n) {
-	var r = E0(e, e.read_shift(4), n), i = e.read_shift(4);
-	return [r, i > 0 ? T0(e, i, r, n) : null];
+function t6(e, t, n) {
+	var r = d3(e, e.read_shift(4), n), i = e.read_shift(4);
+	return [r, i > 0 ? u3(e, i, r, n) : null];
 }
-var fv = dv, pv = dv, mv = dv, hv = dv, gv = {
+var n6 = t6, r6 = t6, i6 = t6, a6 = t6, o6 = {
 	0: "BEEP",
 	1: "OPEN",
 	2: "OPEN.LINKS",
@@ -12899,7 +12132,7 @@ var fv = dv, pv = dv, mv = dv, hv = dv, gv = {
 	753: "OPTIONS.SAVE",
 	755: "OPTIONS.SPELL",
 	808: "HIDEALL.INKANNOTS"
-}, _v = {
+}, s6 = {
 	0: "COUNT",
 	1: "IF",
 	2: "ISNA",
@@ -13379,7 +12612,7 @@ var fv = dv, pv = dv, mv = dv, hv = dv, gv = {
 	482: "SUMIFS",
 	483: "AVERAGEIF",
 	484: "AVERAGEIFS"
-}, vv = {
+}, c6 = {
 	2: 1,
 	3: 1,
 	10: 0,
@@ -13633,7 +12866,7 @@ var fv = dv, pv = dv, mv = dv, hv = dv, gv = {
 	480: 2,
 	65535: 0
 };
-function yv(e) {
+function l6(e) {
 	return e.slice(0, 3) == "of:" && (e = e.slice(3)), e.charCodeAt(0) == 61 && (e = e.slice(1)).charCodeAt(0) == 61 && (e = e.slice(1)), e = e.replace(/COM\.MICROSOFT\./g, ""), e = e.replace(/\[((?:\.[A-Z]+[0-9]+)(?::\.[A-Z]+[0-9]+)?)\]/g, function(e, t) {
 		return t.replace(/\./g, "");
 	}), e = e.replace(/\$'([^']|'')+'/g, function(e) {
@@ -13642,7 +12875,7 @@ function yv(e) {
 		return t.match(/^([A-Z]{1,2}|[A-W][A-Z]{2}|X[A-E][A-Z]|XF[A-D])?(10[0-3]\d{4}|104[0-7]\d{3}|1048[0-4]\d{2}|10485[0-6]\d|104857[0-6]|[1-9]\d{0,5})?$/) ? e : t;
 	}), (e = e.replace(/\[.(#[A-Z]*[?!])\]/g, "$1")).replace(/[;~]/g, ",").replace(/\|/g, ";");
 }
-function bv(e) {
+function u6(e) {
 	e = e.replace(/\$'([^']|'')+'/g, function(e) {
 		return e.slice(1);
 	}), e = e.replace(/\$([^\]\. #$]+)/g, function(e, t) {
@@ -13651,8 +12884,8 @@ function bv(e) {
 	var t = e.split(":");
 	return [t[0].split(".")[0], t[0].split(".")[1] + (t.length > 1 ? ":" + (t[1].split(".")[1] || t[1].split(".")[0]) : "")];
 }
-var xv = {}, Sv = {};
-function Cv(e, t) {
+var d6 = {}, f6 = {};
+function p6(e, t) {
 	if (e) {
 		var n = [
 			.7,
@@ -13672,166 +12905,64 @@ function Cv(e, t) {
 		]), e.left ??= n[0], e.right ??= n[1], e.top ??= n[2], e.bottom ??= n[3], e.header ??= n[4], e.footer ??= n[5];
 	}
 }
-function wv(e, t, n, r, i, a, o) {
+function m6(e, t, n, r, i, a, o) {
 	try {
 		r.cellNF && (e.z = U[t]);
 	} catch (e) {
 		if (r.WTF) throw e;
 	}
 	if (e.t !== "z" || r.cellStyles) {
-		if (e.t === "d" && typeof e.v == "string" && (e.v = uo(e.v)), (!r || r.cellText !== !1) && e.t !== "z") try {
-			if (U[t] ?? Sa(va[t] || "General", t), e.t === "e") e.w = e.w || wd[e.v];
+		if (e.t === "d" && typeof e.v == "string" && (e.v = rc(e.v)), (!r || r.cellText !== !1) && e.t !== "z") try {
+			if (U[t] ?? ss(is[t] || "General", t), e.t === "e") e.w = e.w || ng[e.v];
 			else if (t === 0) {
-				if (e.t === "n") e.w = (e.v | 0) === e.v ? e.v.toString(10) : _i(e.v);
+				if (e.t === "n") e.w = (e.v | 0) === e.v ? e.v.toString(10) : ga(e.v);
 				else if (e.t === "d") {
-					var s = io(e.v, !!o);
-					e.w = (s | 0) === s ? s.toString(10) : _i(s);
+					var s = hs(e.v, !!o);
+					e.w = (s | 0) === s ? s.toString(10) : ga(s);
 				} else if (e.v === void 0) return "";
-				else e.w = vi(e.v, Sv);
-			} else e.w = e.t === "d" ? ha(t, io(e.v, !!o), Sv) : ha(t, e.v, Sv);
+				else e.w = _a(e.v, f6);
+			} else e.w = e.t === "d" ? ns(t, hs(e.v, !!o), f6) : ns(t, e.v, f6);
 		} catch (e) {
 			if (r.WTF) throw e;
 		}
 		if (r.cellStyles && n != null) try {
-			e.s = a.Fills[n], e.s.fgColor && e.s.fgColor.theme && !e.s.fgColor.rgb && (e.s.fgColor.rgb = hg(i.themeElements.clrScheme[e.s.fgColor.theme].rgb, e.s.fgColor.tint || 0), r.WTF && (e.s.fgColor.raw_rgb = i.themeElements.clrScheme[e.s.fgColor.theme].rgb)), e.s.bgColor && e.s.bgColor.theme && (e.s.bgColor.rgb = hg(i.themeElements.clrScheme[e.s.bgColor.theme].rgb, e.s.bgColor.tint || 0), r.WTF && (e.s.bgColor.raw_rgb = i.themeElements.clrScheme[e.s.bgColor.theme].rgb));
+			e.s = a.Fills[n], e.s.fgColor && e.s.fgColor.theme && !e.s.fgColor.rgb && (e.s.fgColor.rgb = uy(i.themeElements.clrScheme[e.s.fgColor.theme].rgb, e.s.fgColor.tint || 0), r.WTF && (e.s.fgColor.raw_rgb = i.themeElements.clrScheme[e.s.fgColor.theme].rgb)), e.s.bgColor && e.s.bgColor.theme && (e.s.bgColor.rgb = uy(i.themeElements.clrScheme[e.s.bgColor.theme].rgb, e.s.bgColor.tint || 0), r.WTF && (e.s.bgColor.raw_rgb = i.themeElements.clrScheme[e.s.bgColor.theme].rgb));
 		} catch (e) {
 			if (r.WTF && a.Fills) throw e;
 		}
 	}
 }
-function Tv(e, t) {
-	var n = yu(t);
-	n.s.r <= n.e.r && n.s.c <= n.e.c && n.s.r >= 0 && n.s.c >= 0 && (e["!ref"] = X(n));
-}
-var Ev = /<(?:\w+:)?mergeCell ref=["'][A-Z0-9:]+['"]\s*[\/]?>/g, ey = /<(?:\w+:)?hyperlink [^<>]*>/gm, ty = /"(\w*:\w*)"/, ny = /<(?:\w+:)?col\b[^<>]*[\/]?>/g, ry = /<(?:\w+:)?autoFilter[^>]*/g, iy = /<(?:\w+:)?pageMargins[^<>]*\/>/g, ay = /<(?:\w+:)?sheetPr\b[^<>]*?\/>/;
-function oy(e, t, n, r, i, a, o) {
-	if (!e) return e;
-	r ||= { "!id": {} }, fr != null && t.dense == null && (t.dense = fr);
-	var s = {};
-	t.dense && (s["!data"] = []);
-	var c = {
-		s: {
-			r: 2e6,
-			c: 2e6
-		},
-		e: {
-			r: 0,
-			c: 0
-		}
-	}, l = "", u = "", d = is(e, "sheetData");
-	d ? (l = e.slice(0, d.index), u = e.slice(d.index + d[0].length)) : l = u = e;
-	var f = l.match(ay);
-	f ? sy(f[0], s, i, n) : (f = is(l, "sheetPr")) && function(e, t, n, r, i) {
-		sy(e.slice(0, e.indexOf(">")), n, r, i);
-	}(f[0], f[1] || "", s, i, n, o, a);
-	var p = (l.match(/<(?:\w*:)?dimension/) || { index: -1 }).index;
-	if (p > 0) {
-		var m = l.slice(p, p + 50).match(ty);
-		m && !(t && t.nodim) && Tv(s, m[1]);
-	}
-	var h = is(l, "sheetViews");
-	h && h[1] && dy(h[1], i);
-	var g = [];
-	if (t.cellStyles) {
-		var _ = l.match(ny);
-		_ && ly(g, _);
-	}
-	d && fy(d[1], s, t, c, a, o, i);
-	var v = u.match(ry);
-	v && (s["!autofilter"] = function(e) {
-		return { ref: (e.match(/ref="([^"]*)"/) || [])[1] };
-	}(v[0]));
-	var y = [], b = u.match(Ev);
-	if (b) for (p = 0; p != b.length; ++p) y[p] = yu(b[p].slice(b[p].indexOf("=") + 2));
-	var x = u.match(ey);
-	x && cy(s, x, r);
-	var S = u.match(iy);
-	S && (s["!margins"] = function(e) {
-		var t = {};
-		return [
-			"left",
-			"right",
-			"top",
-			"bottom",
-			"header",
-			"footer"
-		].forEach(function(n) {
-			e[n] && (t[n] = parseFloat(e[n]));
-		}), t;
-	}(K(S[0])));
-	var C;
-	if ((C = u.match(/legacyDrawing r:id="(.*?)"/)) && (s["!legrel"] = C[1]), t && t.nodim && (c.s.c = c.s.r = 0), !s["!ref"] && c.e.c >= c.s.c && c.e.r >= c.s.r && (s["!ref"] = X(c)), t.sheetRows > 0 && s["!ref"]) {
-		var w = yu(s["!ref"]);
-		t.sheetRows <= +w.e.r && (w.e.r = t.sheetRows - 1, w.e.r > c.e.r && (w.e.r = c.e.r), w.e.r < w.s.r && (w.s.r = w.e.r), w.e.c > c.e.c && (w.e.c = c.e.c), w.e.c < w.s.c && (w.s.c = w.e.c), s["!fullref"] = s["!ref"], s["!ref"] = X(w));
-	}
-	return g.length > 0 && (s["!cols"] = g), y.length > 0 && (s["!merges"] = y), r["!id"][s["!legrel"]] && (s["!legdrawel"] = r["!id"][s["!legrel"]]), s;
-}
-function sy(e, t, n, r) {
+var h6 = /<(?:\w+:)?mergeCell ref=["'][A-Z0-9:]+['"]\s*[\/]?>/g, g6 = /<(?:\w+:)?hyperlink [^<>]*>/gm, _6 = /"(\w*:\w*)"/, eb = /<(?:\w+:)?col\b[^<>]*[\/]?>/g, tb = /<(?:\w+:)?autoFilter[^>]*/g, nb = /<(?:\w+:)?pageMargins[^<>]*\/>/g, rb = /<(?:\w+:)?sheetPr\b[^<>]*?\/>/;
+function ib(e, t, n, r) {
 	var i = K(e);
-	n.Sheets[r] || (n.Sheets[r] = {}), i.codeName && (n.Sheets[r].CodeName = q(dc(i.codeName)));
+	n.Sheets[r] || (n.Sheets[r] = {}), i.codeName && (n.Sheets[r].CodeName = q(ed(i.codeName)));
 }
-function cy(e, t, n) {
-	for (var r = e["!data"] != null, i = 0; i != t.length; ++i) {
-		var a = K(dc(t[i]), !0);
-		if (!a.ref) return;
-		var o = ((n || {})["!id"] || [])[a.id];
-		o ? (a.Target = o.Target, a.location && (a.Target += "#" + q(a.location))) : (a.Target = "#" + q(a.location), o = {
-			Target: a.Target,
-			TargetMode: "Internal"
-		}), a.Rel = o, a.tooltip && (a.Tooltip = a.tooltip, delete a.tooltip);
-		for (var s = yu(a.ref), c = s.s.r; c <= s.e.r; ++c) for (var l = s.s.c; l <= s.e.c; ++l) {
-			var u = J(l) + mu(c);
-			r ? (e["!data"][c] || (e["!data"][c] = []), e["!data"][c][l] || (e["!data"][c][l] = {
-				t: "z",
-				v: void 0
-			}), e["!data"][c][l].l = a) : (e[u] || (e[u] = {
-				t: "z",
-				v: void 0
-			}), e[u].l = a);
-		}
-	}
-}
-function ly(e, t) {
-	for (var n = !1, r = 0; r != t.length; ++r) {
-		var i = K(t[r], !0);
-		i.hidden &&= oc(i.hidden);
-		var a = parseInt(i.min, 10) - 1, o = parseInt(i.max, 10) - 1;
-		for (i.outlineLevel && (i.level = +i.outlineLevel || 0), delete i.min, delete i.max, i.width = +i.width, !n && i.width && (n = !0, wg(i.width)), Tg(i); a <= o;) e[a++] = po(i);
-	}
-}
-var uy = /<(?:\w:)?sheetView(?:[^<>a-z][^<>]*)?\/?>/g;
-function dy(e, t) {
-	t.Views ||= [{}], (e.match(uy) || []).forEach(function(e, n) {
-		var r = K(e);
-		t.Views[n] || (t.Views[n] = {}), +r.zoomScale && (t.Views[n].zoom = +r.zoomScale), r.rightToLeft && oc(r.rightToLeft) && (t.Views[n].RTL = !0);
-	});
-}
-var fy = /*#__PURE__*/ (function() {
+var ab = /<(?:\w:)?sheetView(?:[^<>a-z][^<>]*)?\/?>/g, ob = /*#__PURE__*/ (function() {
 	var e = /<(?:\w+:)?c[ \/>]/, t = /<\/(?:\w+:)?row>/, n = /r=["']([^"']*)["']/, r = /ref=["']([^"']*)["']/;
 	return function(i, a, o, s, c, l, u) {
-		for (var d = 0, f = "", p = [], m = [], h = 0, g = 0, _ = 0, v = "", y, b, x = 0, S = 0, C, w, T = 0, E = 0, D = Array.isArray(l.CellXf), O, k = [], A = [], j = a["!data"] != null, M = [], N = {}, P = !1, ee = !!o.sheetStubs, F = !!((u || {}).WBProps || {}).date1904, te = i.split(t), I = 0, L = te.length; I != L; ++I) {
-			f = te[I].trim();
-			var R = f.length;
-			if (R !== 0) {
-				var ne = 0;
-				e: for (d = 0; d < R; ++d) switch (f[d]) {
+		for (var d = 0, f = "", p = [], m = [], h = 0, g = 0, _ = 0, v = "", y, b, x = 0, S = 0, C, w, T = 0, E = 0, D = Array.isArray(l.CellXf), O, k = [], A = [], j = a["!data"] != null, M = [], N = {}, P = !1, ee = !!o.sheetStubs, F = !!((u || {}).WBProps || {}).date1904, te = i.split(t), ne = 0, I = te.length; ne != I; ++ne) {
+			f = te[ne].trim();
+			var L = f.length;
+			if (L !== 0) {
+				var re = 0;
+				e: for (d = 0; d < L; ++d) switch (f[d]) {
 					case ">":
 						if (f[d - 1] != "/") {
 							++d;
 							break e;
 						}
 						if (o && o.cellStyles) {
-							if (b = K(f.slice(ne, d), !0), x = b.r == null ? x + 1 : parseInt(b.r, 10), S = -1, o.sheetRows && o.sheetRows < x) continue;
-							N = {}, P = !1, b.ht && (P = !0, N.hpt = parseFloat(b.ht), N.hpx = t_(N.hpt)), b.hidden && oc(b.hidden) && (P = !0, N.hidden = !0), b.outlineLevel != null && (P = !0, N.level = +b.outlineLevel), P && (M[x - 1] = N);
+							if (b = K(f.slice(re, d), !0), x = b.r == null ? x + 1 : parseInt(b.r, 10), S = -1, o.sheetRows && o.sheetRows < x) continue;
+							N = {}, P = !1, b.ht && (P = !0, N.hpt = parseFloat(b.ht), N.hpx = a2(N.hpt)), b.hidden && pu(b.hidden) && (P = !0, N.hidden = !0), b.outlineLevel != null && (P = !0, N.level = +b.outlineLevel), P && (M[x - 1] = N);
 						}
 						break;
-					case "<": ne = d;
+					case "<": re = d;
 				}
-				if (ne >= d) break;
-				if (b = K(f.slice(ne, d), !0), x = b.r == null ? x + 1 : parseInt(b.r, 10), S = -1, !(o.sheetRows && o.sheetRows < x)) {
-					o.nodim || (s.s.r > x - 1 && (s.s.r = x - 1), s.e.r < x - 1 && (s.e.r = x - 1)), o && o.cellStyles && (N = {}, P = !1, b.ht && (P = !0, N.hpt = parseFloat(b.ht), N.hpx = t_(N.hpt)), b.hidden && oc(b.hidden) && (P = !0, N.hidden = !0), b.outlineLevel != null && (P = !0, N.level = +b.outlineLevel), P && (M[x - 1] = N)), p = f.slice(d).split(e);
-					for (var re = 0; re != p.length && p[re].trim().charAt(0) == "<"; ++re);
-					for (p = p.slice(re), d = 0; d != p.length; ++d) if ((f = p[d].trim()).length !== 0) {
+				if (re >= d) break;
+				if (b = K(f.slice(re, d), !0), x = b.r == null ? x + 1 : parseInt(b.r, 10), S = -1, !(o.sheetRows && o.sheetRows < x)) {
+					o.nodim || (s.s.r > x - 1 && (s.s.r = x - 1), s.e.r < x - 1 && (s.e.r = x - 1)), o && o.cellStyles && (N = {}, P = !1, b.ht && (P = !0, N.hpt = parseFloat(b.ht), N.hpx = a2(N.hpt)), b.hidden && pu(b.hidden) && (P = !0, N.hidden = !0), b.outlineLevel != null && (P = !0, N.level = +b.outlineLevel), P && (M[x - 1] = N)), p = f.slice(d).split(e);
+					for (var R = 0; R != p.length && p[R].trim().charAt(0) == "<"; ++R);
+					for (p = p.slice(R), d = 0; d != p.length; ++d) if ((f = p[d].trim()).length !== 0) {
 						if (m = f.match(n), h = d, _ = g = 0, f = "<c " + (f.slice(0, 1) == "<" ? ">" : "") + f, m != null && m.length === 2) {
 							for (h = 0, v = m[1], g = 0; g != v.length && !((_ = v.charCodeAt(g) - 64) < 1 || _ > 26); ++g) h = 26 * h + _;
 							--h, S = h;
@@ -13840,21 +12971,21 @@ var fy = /*#__PURE__*/ (function() {
 						if (++g, (b = K(f.slice(0, g), !0)).r || (b.r = Y({
 							r: x - 1,
 							c: S
-						})), v = f.slice(g), y = { t: "" }, (m = is(v, "v")) != null && m[1] !== "" && (y.v = q(m[1])), o.cellFormula) {
-							if ((m = is(v, "f")) != null) {
-								if (m[1] == "") m[0].indexOf("t=\"shared\"") > -1 && (w = K(m[0]), A[w.si] && (y.f = _1(A[w.si][1], A[w.si][2], b.r)));
-								else if (y.f = q(dc(m[1]), !0), o.xlfn || (y.f = v1(y.f)), m[0].indexOf("t=\"array\"") > -1) y.F = (v.match(r) || [])[1], y.F.indexOf(":") > -1 && k.push([yu(y.F), y.F]);
+						})), v = f.slice(g), y = { t: "" }, (m = rl(v, "v")) != null && m[1] !== "" && (y.v = q(m[1])), o.cellFormula) {
+							if ((m = rl(v, "f")) != null) {
+								if (m[1] == "") m[0].indexOf("t=\"shared\"") > -1 && (w = K(m[0]), A[w.si] && (y.f = c4(A[w.si][1], A[w.si][2], b.r)));
+								else if (y.f = q(ed(m[1]), !0), o.xlfn || (y.f = l4(y.f)), m[0].indexOf("t=\"array\"") > -1) y.F = (v.match(r) || [])[1], y.F.indexOf(":") > -1 && k.push([cm(y.F), y.F]);
 								else if (m[0].indexOf("t=\"shared\"") > -1) {
 									w = K(m[0]);
-									var ie = q(dc(m[1]));
-									o.xlfn || (ie = v1(ie)), A[parseInt(w.si, 10)] = [
+									var ie = q(ed(m[1]));
+									o.xlfn || (ie = l4(ie)), A[parseInt(w.si, 10)] = [
 										w,
 										ie,
 										b.r
 									];
 								}
-							} else (m = v.match(/<f[^<>]*\/>/)) && (w = K(m[0]), A[w.si] && (y.f = _1(A[w.si][1], A[w.si][2], b.r)));
-							var ae = _u(b.r);
+							} else (m = v.match(/<f[^<>]*\/>/)) && (w = K(m[0]), A[w.si] && (y.f = c4(A[w.si][1], A[w.si][2], b.r)));
+							var ae = om(b.r);
 							for (g = 0; g < k.length; ++g) ae.r >= k[g][0].s.r && ae.r <= k[g][0].e.r && ae.c >= k[g][0].s.c && ae.c <= k[g][0].e.c && (y.F = k[g][1]);
 						}
 						if (b.t == null && y.v === void 0) {
@@ -13873,43 +13004,43 @@ var fy = /*#__PURE__*/ (function() {
 								if (y.v === void 0) {
 									if (!ee) continue;
 									y.t = "z";
-								} else C = xv[parseInt(y.v, 10)], y.v = C.t, y.r = C.r, o.cellHTML && (y.h = C.h);
+								} else C = d6[parseInt(y.v, 10)], y.v = C.t, y.r = C.r, o.cellHTML && (y.h = C.h);
 								break;
 							case "str":
-								y.t = "s", y.v = y.v == null ? "" : q(dc(y.v), !0), o.cellHTML && (y.h = ic(y.v));
+								y.t = "s", y.v = y.v == null ? "" : q(ed(y.v), !0), o.cellHTML && (y.h = du(y.v));
 								break;
 							case "inlineStr":
-								m = is(v, "is"), y.t = "s", m != null && (C = dh(m[1])) ? (y.v = C.t, o.cellHTML && (y.h = C.h)) : y.v = "";
+								m = rl(v, "is"), y.t = "s", m != null && (C = sv(m[1])) ? (y.v = C.t, o.cellHTML && (y.h = C.h)) : y.v = "";
 								break;
 							case "b":
-								y.v = oc(y.v);
+								y.v = pu(y.v);
 								break;
 							case "d":
-								o.cellDates ? y.v = uo(y.v, F) : (y.v = io(uo(y.v, F), F), y.t = "n");
+								o.cellDates ? y.v = rc(y.v, F) : (y.v = hs(rc(y.v, F), F), y.t = "n");
 								break;
-							case "e": o && o.cellText === !1 || (y.w = y.v), y.v = Td[y.v];
+							case "e": o && o.cellText === !1 || (y.w = y.v), y.v = rg[y.v];
 						}
-						if (T = E = 0, O = null, D && b.s !== void 0 && (O = l.CellXf[b.s]) != null && (O.numFmtId != null && (T = O.numFmtId), o.cellStyles && O.fillId != null && (E = O.fillId)), wv(y, T, E, o, c, l, F), o.cellDates && D && y.t == "n" && ua(U[T]) && (y.v = ao(y.v + (F ? 1462 : 0)), y.t = typeof y.v == "number" ? "n" : "d"), b.cm && o.xlmeta) {
+						if (T = E = 0, O = null, D && b.s !== void 0 && (O = l.CellXf[b.s]) != null && (O.numFmtId != null && (T = O.numFmtId), o.cellStyles && O.fillId != null && (E = O.fillId)), m6(y, T, E, o, c, l, F), o.cellDates && D && y.t == "n" && _o(U[T]) && (y.v = gs(y.v + (F ? 1462 : 0)), y.t = typeof y.v == "number" ? "n" : "d"), b.cm && o.xlmeta) {
 							var z = (o.xlmeta.Cell || [])[b.cm - 1];
 							z && z.type == "XLDAPR" && (y.D = !0);
 						}
 						var oe;
-						o.nodim && (oe = _u(b.r), s.s.r > oe.r && (s.s.r = oe.r), s.e.r < oe.r && (s.e.r = oe.r)), j ? (oe = _u(b.r), a["!data"][oe.r] || (a["!data"][oe.r] = []), a["!data"][oe.r][oe.c] = y) : a[b.r] = y;
+						o.nodim && (oe = om(b.r), s.s.r > oe.r && (s.s.r = oe.r), s.e.r < oe.r && (s.e.r = oe.r)), j ? (oe = om(b.r), a["!data"][oe.r] || (a["!data"][oe.r] = []), a["!data"][oe.r][oe.c] = y) : a[b.r] = y;
 					}
 				}
 			}
 		}
 		M.length > 0 && (a["!rows"] = M);
 	};
-})(), py = ud;
-function my(e) {
+})();
+function sb(e) {
 	return [
-		rd(e),
-		dd(e),
+		eh(e),
+		ch(e),
 		"n"
 	];
 }
-var hy = ud, gy = [
+var cb = [
 	"left",
 	"right",
 	"top",
@@ -13917,242 +13048,7 @@ var hy = ud, gy = [
 	"header",
 	"footer"
 ];
-function _y(e, t, n, r, i, a, o) {
-	if (!e) return e;
-	var s = t || {};
-	r ||= { "!id": {} }, fr != null && s.dense == null && (s.dense = fr);
-	var c = {};
-	s.dense && (c["!data"] = []);
-	var l, u = {
-		s: {
-			r: 2e6,
-			c: 2e6
-		},
-		e: {
-			r: 0,
-			c: 0
-		}
-	}, d = [], f = !1, p = !1, m, h, g, _, v, y, b, x, S, C = [];
-	s.biff = 12, s["!row"] = 0;
-	var w = 0, T = !1, E = [], D = {}, O = s.supbooks || i.supbooks || [[]];
-	if (O.sharedf = D, O.arrayf = E, O.SheetNames = i.SheetNames || i.Sheets.map(function(e) {
-		return e.name;
-	}), !s.supbooks && (s.supbooks = O, i.Names)) for (var k = 0; k < i.Names.length; ++k) O[0][k + 1] = i.Names[k];
-	var A = [], j = [], M = !1;
-	d4[16] = {
-		n: "BrtShortReal",
-		f: my
-	};
-	var N, P, ee = 1462 * !!((i || {}).WBProps || {}).date1904;
-	if (su(e, function(e, t, k) {
-		if (!p) switch (k) {
-			case 148:
-				l = e;
-				break;
-			case 0:
-				m = e, s.sheetRows && s.sheetRows <= m.r && (p = !0), x = mu(_ = m.r), s["!row"] = m.r, (e.hidden || e.hpt || e.level != null) && (e.hpt && (e.hpx = t_(e.hpt)), j[e.r] = e);
-				break;
-			case 2:
-			case 3:
-			case 4:
-			case 5:
-			case 6:
-			case 7:
-			case 8:
-			case 9:
-			case 10:
-			case 11:
-			case 13:
-			case 14:
-			case 15:
-			case 16:
-			case 17:
-			case 18:
-			case 62:
-				switch (h = { t: e[2] }, e[2]) {
-					case "n":
-						h.v = e[1];
-						break;
-					case "s":
-						b = xv[e[1]], h.v = b.t, h.r = b.r;
-						break;
-					case "b":
-						h.v = !!e[1];
-						break;
-					case "e":
-						h.v = e[1], s.cellText !== !1 && (h.w = wd[h.v]);
-						break;
-					case "str":
-						h.t = "s", h.v = e[1];
-						break;
-					case "is": h.t = "s", h.v = e[1].t;
-				}
-				if ((g = o.CellXf[e[0].iStyleRef]) && wv(h, g.numFmtId, null, s, a, o, ee > 0), v = e[0].c == -1 ? v + 1 : e[0].c, s.dense ? (c["!data"][_] || (c["!data"][_] = []), c["!data"][_][v] = h) : c[J(v) + x] = h, s.cellFormula) {
-					for (T = !1, w = 0; w < E.length; ++w) {
-						var F = E[w];
-						m.r >= F[0].s.r && m.r <= F[0].e.r && v >= F[0].s.c && v <= F[0].e.c && (h.F = X(F[0]), T = !0);
-					}
-					!T && e.length > 3 && (h.f = e[3]);
-				}
-				if (u.s.r > m.r && (u.s.r = m.r), u.s.c > v && (u.s.c = v), u.e.r < m.r && (u.e.r = m.r), u.e.c < v && (u.e.c = v), s.cellDates && g && h.t == "n" && ua(U[g.numFmtId])) {
-					var te = hi(h.v + ee);
-					te && (h.t = "d", h.v = new Date(Date.UTC(te.y, te.m - 1, te.d, te.H, te.M, te.S, te.u)));
-				}
-				N &&= (N.type == "XLDAPR" && (h.D = !0), void 0), P &&= void 0;
-				break;
-			case 1:
-			case 12:
-				if (!s.sheetStubs || f) break;
-				h = {
-					t: "z",
-					v: void 0
-				}, v = e[0].c == -1 ? v + 1 : e[0].c, s.dense ? (c["!data"][_] || (c["!data"][_] = []), c["!data"][_][v] = h) : c[J(v) + x] = h, u.s.r > m.r && (u.s.r = m.r), u.s.c > v && (u.s.c = v), u.e.r < m.r && (u.e.r = m.r), u.e.c < v && (u.e.c = v), N &&= (N.type == "XLDAPR" && (h.D = !0), void 0), P &&= void 0;
-				break;
-			case 176:
-				C.push(e);
-				break;
-			case 49:
-				N = ((s.xlmeta || {}).Cell || [])[e - 1];
-				break;
-			case 494:
-				var I = r["!id"][e.relId];
-				for (I ? (e.Target = I.Target, e.loc && (e.Target += "#" + e.loc), e.Rel = I) : e.relId == "" && (e.Target = "#" + e.loc), _ = e.rfx.s.r; _ <= e.rfx.e.r; ++_) for (v = e.rfx.s.c; v <= e.rfx.e.c; ++v) s.dense ? (c["!data"][_] || (c["!data"][_] = []), c["!data"][_][v] || (c["!data"][_][v] = {
-					t: "z",
-					v: void 0
-				}), c["!data"][_][v].l = e) : (y = J(v) + mu(_), c[y] || (c[y] = {
-					t: "z",
-					v: void 0
-				}), c[y].l = e);
-				break;
-			case 426:
-				if (!s.cellFormula) break;
-				E.push(e), S = s.dense ? c["!data"][_][v] : c[J(v) + x], S.f = av(e[1], u, {
-					r: m.r,
-					c: v
-				}, O, s), S.F = X(e[0]);
-				break;
-			case 427:
-				if (!s.cellFormula) break;
-				D[Y(e[0].s)] = e[1], S = s.dense ? c["!data"][_][v] : c[J(v) + x], S.f = av(e[1], u, {
-					r: m.r,
-					c: v
-				}, O, s);
-				break;
-			case 60:
-				if (!s.cellStyles) break;
-				for (; e.e >= e.s;) A[e.e--] = {
-					width: e.w / 256,
-					hidden: !!(e.flags & 1),
-					level: e.level
-				}, M || (M = !0, wg(e.w / 256)), Tg(A[e.e + 1]);
-				break;
-			case 551:
-				e && (c["!legrel"] = e);
-				break;
-			case 161:
-				c["!autofilter"] = { ref: X(e) };
-				break;
-			case 476:
-				c["!margins"] = e;
-				break;
-			case 147:
-				i.Sheets[n] || (i.Sheets[n] = {}), e.name && (i.Sheets[n].CodeName = e.name), (e.above || e.left) && (c["!outline"] = {
-					above: e.above,
-					left: e.left
-				});
-				break;
-			case 137:
-				i.Views ||= [{}], i.Views[0] || (i.Views[0] = {}), e.RTL && (i.Views[0].RTL = !0);
-				break;
-			case 485:
-			case 64:
-			case 1053:
-			case 151:
-			case 152:
-			case 175:
-			case 644:
-			case 625:
-			case 562:
-			case 396:
-			case 1112:
-			case 1146:
-			case 471:
-			case 1050:
-			case 649:
-			case 1105:
-			case 589:
-			case 607:
-			case 564:
-			case 1055:
-			case 168:
-			case 174:
-			case 1180:
-			case 499:
-			case 507:
-			case 550:
-			case 171:
-			case 167:
-			case 1177:
-			case 169:
-			case 1181:
-			case 552:
-			case 661:
-			case 639:
-			case 478:
-			case 537:
-			case 477:
-			case 536:
-			case 1103:
-			case 680:
-			case 1104:
-			case 1024:
-			case 663:
-			case 535:
-			case 678:
-			case 504:
-			case 1043:
-			case 428:
-			case 170:
-			case 3072:
-			case 50:
-			case 2070:
-			case 1045: break;
-			case 35:
-				f = !0;
-				break;
-			case 36:
-				f = !1;
-				break;
-			case 37:
-				d.push(k), f = !0;
-				break;
-			case 38:
-				d.pop(), f = !1;
-				break;
-			default: if (!t.T && (!f || s.WTF)) throw Error("Unexpected record 0x" + k.toString(16));
-		}
-	}, s), delete s.supbooks, delete s["!row"], !c["!ref"] && (u.s.r < 2e6 || l && (l.e.r > 0 || l.e.c > 0 || l.s.r > 0 || l.s.c > 0)) && (c["!ref"] = X(l || u)), s.sheetRows && c["!ref"]) {
-		var F = yu(c["!ref"]);
-		s.sheetRows <= +F.e.r && (F.e.r = s.sheetRows - 1, F.e.r > u.e.r && (F.e.r = u.e.r), F.e.r < F.s.r && (F.s.r = F.e.r), F.e.c > u.e.c && (F.e.c = u.e.c), F.e.c < F.s.c && (F.s.c = F.e.c), c["!fullref"] = c["!ref"], c["!ref"] = X(F));
-	}
-	return C.length > 0 && (c["!merges"] = C), A.length > 0 && (c["!cols"] = A), j.length > 0 && (c["!rows"] = j), r["!id"][c["!legrel"]] && (c["!legdrawel"] = r["!id"][c["!legrel"]]), c;
-}
-function vy(e) {
-	var t = [], n = e.match(/^<c:numCache>/), r;
-	(e.match(/<c:pt idx="(\d*)"[^<>\/]*><c:v>([^<])<\/c:v><\/c:pt>/gm) || []).forEach(function(e) {
-		var r = e.match(/<c:pt idx="(\d*)"[^<>\/]*><c:v>([^<]*)<\/c:v><\/c:pt>/);
-		r && (t[+r[1]] = n ? +r[2] : r[2]);
-	});
-	var i = q((rs(e, "c:formatCode") || ["", "General"])[1]);
-	return (es(e, "<c:f>", "</c:f>") || []).forEach(function(e) {
-		r = e.replace(/<[^<>]*>/g, "");
-	}), [
-		t,
-		i,
-		r
-	];
-}
-function yy(e, t, n, r, i, a) {
+function lb(e, t, n, r, i, a) {
 	var o = a || { "!type": "chart" };
 	if (!e) return a;
 	var s = 0, c = 0, l = "A", u = {
@@ -14165,14 +13061,28 @@ function yy(e, t, n, r, i, a) {
 			c: 0
 		}
 	};
-	return (es(e, "<c:numCache>", "</c:numCache>") || []).forEach(function(e) {
-		var t = vy(e);
+	return (_c(e, "<c:numCache>", "</c:numCache>") || []).forEach(function(e) {
+		var t = function(e) {
+			var t = [], n = e.match(/^<c:numCache>/), r;
+			(e.match(/<c:pt idx="(\d*)"[^<>\/]*><c:v>([^<])<\/c:v><\/c:pt>/gm) || []).forEach(function(e) {
+				var r = e.match(/<c:pt idx="(\d*)"[^<>\/]*><c:v>([^<]*)<\/c:v><\/c:pt>/);
+				r && (t[+r[1]] = n ? +r[2] : r[2]);
+			});
+			var i = q((nl(e, "c:formatCode") || ["", "General"])[1]);
+			return (_c(e, "<c:f>", "</c:f>") || []).forEach(function(e) {
+				r = e.replace(/<[^<>]*>/g, "");
+			}), [
+				t,
+				i,
+				r
+			];
+		}(e);
 		u.s.r = u.s.c = 0, u.e.c = s, l = J(s), t[0].forEach(function(e, n) {
 			o["!data"] ? (o["!data"][n] || (o["!data"][n] = []), o["!data"][n][s] = {
 				t: "n",
 				v: e,
 				z: t[1]
-			}) : o[l + mu(n)] = {
+			}) : o[l + rm(n)] = {
 				t: "n",
 				v: e,
 				z: t[1]
@@ -14180,59 +13090,7 @@ function yy(e, t, n, r, i, a) {
 		}), u.e.r < c && (u.e.r = c), ++s;
 	}), s > 0 && (o["!ref"] = X(u)), o;
 }
-function by(e, t, n, r, i) {
-	if (!e) return e;
-	r ||= { "!id": {} };
-	var a = {
-		"!type": "chart",
-		"!drawel": null,
-		"!rel": ""
-	}, o, s = e.match(ay);
-	return s && sy(s[0], a, i, n), (o = e.match(/drawing r:id="(.*?)"/)) && (a["!rel"] = o[1]), r["!id"][a["!rel"]] && (a["!drawel"] = r["!id"][a["!rel"]]), a;
-}
-function xy(e, t, n, r, i) {
-	if (!e) return e;
-	r ||= { "!id": {} };
-	var a = {
-		"!type": "chart",
-		"!drawel": null,
-		"!rel": ""
-	}, o = [], s = !1;
-	return su(e, function(e, r, c) {
-		switch (c) {
-			case 550:
-				a["!rel"] = e;
-				break;
-			case 651:
-				i.Sheets[n] || (i.Sheets[n] = {}), e.name && (i.Sheets[n].CodeName = e.name);
-				break;
-			case 562:
-			case 652:
-			case 669:
-			case 679:
-			case 551:
-			case 552:
-			case 476:
-			case 3072: break;
-			case 35:
-				s = !0;
-				break;
-			case 36:
-				s = !1;
-				break;
-			case 37:
-				o.push(c);
-				break;
-			case 38:
-				o.pop();
-				break;
-			default: if (r.T > 0) o.push(c);
-			else if (r.T < 0) o.pop();
-			else if (!s || t.WTF) throw Error("Unexpected record 0x" + c.toString(16));
-		}
-	}, t), r["!id"][a["!rel"]] && (a["!drawel"] = r["!id"][a["!rel"]]), a;
-}
-var Sy = [
+var ub = [
 	[
 		"allowRefreshQuery",
 		!1,
@@ -14311,7 +13169,7 @@ var Sy = [
 		"bool"
 	],
 	["updateLinks", "userSet"]
-], Cy = [
+], db = [
 	[
 		"activeTab",
 		0,
@@ -14353,7 +13211,7 @@ var Sy = [
 		"int"
 	],
 	["visibility", "visible"]
-], wy = [], Ty = [
+], fb = [], pb = [
 	["calcCompleted", "true"],
 	["calcMode", "auto"],
 	["calcOnSave", "true"],
@@ -14365,326 +13223,576 @@ var Sy = [
 	["iterateDelta", "0.001"],
 	["refMode", "A1"]
 ];
-function Ey(e, t) {
+function mb(e, t) {
 	for (var n = 0; n != e.length; ++n) for (var r = e[n], i = 0; i != t.length; ++i) {
 		var a = t[i];
 		if (r[a[0]] == null) r[a[0]] = a[1];
 		else switch (a[2]) {
 			case "bool":
-				typeof r[a[0]] == "string" && (r[a[0]] = oc(r[a[0]]));
+				typeof r[a[0]] == "string" && (r[a[0]] = pu(r[a[0]]));
 				break;
 			case "int": typeof r[a[0]] == "string" && (r[a[0]] = parseInt(r[a[0]], 10));
 		}
 	}
 }
-function e2(e, t) {
+function hb(e, t) {
 	for (var n = 0; n != t.length; ++n) {
 		var r = t[n];
 		if (e[r[0]] == null) e[r[0]] = r[1];
 		else switch (r[2]) {
 			case "bool":
-				typeof e[r[0]] == "string" && (e[r[0]] = oc(e[r[0]]));
+				typeof e[r[0]] == "string" && (e[r[0]] = pu(e[r[0]]));
 				break;
 			case "int": typeof e[r[0]] == "string" && (e[r[0]] = parseInt(e[r[0]], 10));
 		}
 	}
 }
-function t2(e) {
-	e2(e.WBProps, Sy), e2(e.CalcPr, Ty), Ey(e.WBView, Cy), Ey(e.Sheets, wy), Sv.date1904 = oc(e.WBProps.date1904);
+function gb(e) {
+	hb(e.WBProps, ub), hb(e.CalcPr, pb), mb(e.WBView, db), mb(e.Sheets, fb), f6.date1904 = pu(e.WBProps.date1904);
 }
-var n2 = /*#__PURE__*/ ":][*?/\\".split("");
-function r2(e, t) {
-	try {
-		if (e == "") throw Error("Sheet name cannot be blank");
-		if (e.length > 31) throw Error("Sheet name cannot exceed 31 chars");
-		if (e.charCodeAt(0) == 39 || e.charCodeAt(e.length - 1) == 39) throw Error("Sheet name cannot start or end with apostrophe (')");
-		if (e.toLowerCase() == "history") throw Error("Sheet name cannot be 'History'");
-		n2.forEach(function(t) {
-			if (e.indexOf(t) != -1) throw Error("Sheet name cannot contain : \\ / ? * [ ]");
-		});
-	} catch (e) {
-		if (t) return !1;
-		throw e;
-	}
-	return !0;
-}
-var i2 = /<\w+:workbook/;
-function a2(e, t) {
-	if (!e) throw Error("Could not find file");
-	var n = {
-		AppVersion: {},
-		WBProps: {},
-		WBView: [],
-		Sheets: [],
-		CalcPr: {},
-		Names: [],
-		xmlns: ""
-	}, r = !1, i = "xmlns", a = {}, o = 0;
-	if (e.replace(Ss, function(s, c) {
-		var l = K(s);
-		switch (Es(l[0])) {
-			case "<?xml": break;
-			case "<workbook":
-				s.match(i2) && (i = "xmlns" + s.match(/<(\w+):/)[1]), n.xmlns = l[i];
-				break;
-			case "</workbook>": break;
-			case "<fileVersion":
-				delete l[0], n.AppVersion = l;
-				break;
-			case "<fileVersion/>":
-			case "</fileVersion>":
-			case "<fileSharing":
-			case "<fileSharing/>": break;
-			case "<workbookPr":
-			case "<workbookPr/>":
-				Sy.forEach(function(e) {
-					if (l[e[0]] != null) switch (e[2]) {
-						case "bool":
-							n.WBProps[e[0]] = oc(l[e[0]]);
-							break;
-						case "int":
-							n.WBProps[e[0]] = parseInt(l[e[0]], 10);
-							break;
-						default: n.WBProps[e[0]] = l[e[0]];
-					}
-				}), l.codeName && (n.WBProps.CodeName = dc(l.codeName));
-				break;
-			case "</workbookPr>":
-			case "<workbookProtection":
-			case "<workbookProtection/>":
-			case "<bookViews":
-			case "<bookViews>":
-			case "</bookViews>": break;
-			case "<workbookView":
-			case "<workbookView/>":
-				delete l[0], n.WBView.push(l);
-				break;
-			case "</workbookView>":
-			case "<sheets":
-			case "<sheets>":
-			case "</sheets>": break;
-			case "<sheet":
-				switch (l.state) {
-					case "hidden":
-						l.Hidden = 1;
-						break;
-					case "veryHidden":
-						l.Hidden = 2;
-						break;
-					default: l.Hidden = 0;
-				}
-				delete l.state, l.name = q(dc(l.name)), delete l[0], n.Sheets.push(l);
-				break;
-			case "</sheet>":
-			case "<functionGroups":
-			case "<functionGroups/>":
-			case "<functionGroup":
-			case "<externalReferences":
-			case "</externalReferences>":
-			case "<externalReferences>":
-			case "<externalReference":
-			case "<definedNames/>": break;
-			case "<definedNames>":
-			case "<definedNames":
-				r = !0;
-				break;
-			case "</definedNames>":
-				r = !1;
-				break;
-			case "<definedName":
-				a = {}, a.Name = dc(l.name), l.comment && (a.Comment = l.comment), l.localSheetId && (a.Sheet = +l.localSheetId), oc(l.hidden || "0") && (a.Hidden = !0), o = c + s.length;
-				break;
-			case "</definedName>":
-				a.Ref = q(dc(e.slice(o, c))), n.Names.push(a);
-				break;
-			case "<definedName/>": break;
-			case "<calcPr":
-			case "<calcPr/>":
-				delete l[0], n.CalcPr = l;
-				break;
-			case "</calcPr>":
-			case "<oleSize":
-			case "<customWorkbookViews>":
-			case "</customWorkbookViews>":
-			case "<customWorkbookViews":
-			case "<customWorkbookView":
-			case "</customWorkbookView>":
-			case "<pivotCaches>":
-			case "</pivotCaches>":
-			case "<pivotCaches":
-			case "<pivotCache":
-			case "<smartTagPr":
-			case "<smartTagPr/>":
-			case "<smartTagTypes":
-			case "<smartTagTypes>":
-			case "</smartTagTypes>":
-			case "<smartTagType":
-			case "<webPublishing":
-			case "<webPublishing/>":
-			case "<fileRecoveryPr":
-			case "<fileRecoveryPr/>":
-			case "<webPublishObjects>":
-			case "<webPublishObjects":
-			case "</webPublishObjects>":
-			case "<webPublishObject":
-			case "<extLst":
-			case "<extLst>":
-			case "</extLst>":
-			case "<extLst/>": break;
-			case "<ext":
-				r = !0;
-				break;
-			case "</ext>":
-				r = !1;
-				break;
-			case "<ArchID": break;
-			case "<AlternateContent":
-			case "<AlternateContent>":
-				r = !0;
-				break;
-			case "</AlternateContent>":
-				r = !1;
-				break;
-			case "<revisionPtr": break;
-			default: if (!r && t.WTF) throw Error("unrecognized " + l[0] + " in workbook");
-		}
-		return s;
-	}), Sc.indexOf(n.xmlns) === -1) throw Error("Unknown Namespace: " + n.xmlns);
-	return t2(n), n;
-}
-function o2(e, t) {
+var _b = /*#__PURE__*/ ":][*?/\\".split(""), e8 = /<\w+:workbook/;
+function t8(e, t) {
 	var n = {};
 	return e.read_shift(4), n.ArchID = e.read_shift(4), e.l += t - 8, n;
 }
-function s2(e, t) {
-	var n = {
-		AppVersion: {},
-		WBProps: {},
-		WBView: [],
-		Sheets: [],
-		CalcPr: {},
-		xmlns: ""
-	}, r = [], i = !1;
-	t ||= {}, t.biff = 12;
-	var a = [], o = [[]];
-	return o.SheetNames = [], o.XTI = [], d4[16] = {
-		n: "BrtFRTArchID$",
-		f: o2
-	}, su(e, function(e, s, c) {
-		switch (c) {
-			case 156:
-				o.SheetNames.push(e.name), n.Sheets.push(e);
-				break;
-			case 153:
-				n.WBProps = e;
-				break;
-			case 39:
-				e.Sheet != null && (t.SID = e.Sheet), e.Ref = e.Ptg ? av(e.Ptg, null, null, o, t) : "#REF!", delete t.SID, delete e.Ptg, a.push(e);
-				break;
-			case 1036: break;
-			case 357:
-			case 358:
-			case 355:
-			case 667:
-				o[0].length ? o.push([c, e]) : o[0] = [c, e], o[o.length - 1].XTI = [];
-				break;
-			case 362:
-				o.length === 0 && (o[0] = [], o[0].XTI = []), o[o.length - 1].XTI = o[o.length - 1].XTI.concat(e), o.XTI = o.XTI.concat(e);
-				break;
-			case 361:
-			case 2071:
-			case 158:
-			case 143:
-			case 664:
-			case 353:
-			case 3072:
-			case 3073:
-			case 534:
-			case 677:
-			case 157:
-			case 610:
-			case 2050:
-			case 155:
-			case 548:
-			case 676:
-			case 128:
-			case 665:
-			case 2128:
-			case 2125:
-			case 549:
-			case 2053:
-			case 596:
-			case 2076:
-			case 2075:
-			case 2082:
-			case 397:
-			case 154:
-			case 1117:
-			case 553:
-			case 2091: break;
-			case 35:
-				r.push(c), i = !0;
-				break;
-			case 36:
-				r.pop(), i = !1;
-				break;
-			case 37:
-				r.push(c), i = !0;
-				break;
-			case 38:
-				r.pop(), i = !1;
-				break;
-			case 16: break;
-			default: if (!s.T && (!i || t.WTF && r[r.length - 1] != 37 && r[r.length - 1] != 35)) throw Error("Unexpected record 0x" + c.toString(16));
+function n8(e, t, n, r, i, a, o, s) {
+	return t.slice(-4) === ".bin" ? function(e, t, n, r, i, a, o) {
+		if (!e) return e;
+		var s = t || {};
+		r ||= { "!id": {} }, ai != null && s.dense == null && (s.dense = ai);
+		var c = {};
+		s.dense && (c["!data"] = []);
+		var l, u = {
+			s: {
+				r: 2e6,
+				c: 2e6
+			},
+			e: {
+				r: 0,
+				c: 0
+			}
+		}, d = [], f = !1, p = !1, m, h, g, _, v, y, b, x, S, C = [];
+		s.biff = 12, s["!row"] = 0;
+		var w = 0, T = !1, E = [], D = {}, O = s.supbooks || i.supbooks || [[]];
+		if (O.sharedf = D, O.arrayf = E, O.SheetNames = i.SheetNames || i.Sheets.map(function(e) {
+			return e.name;
+		}), !s.supbooks && (s.supbooks = O, i.Names)) for (var k = 0; k < i.Names.length; ++k) O[0][k + 1] = i.Names[k];
+		var A = [], j = [], M = !1;
+		ux[16] = {
+			n: "BrtShortReal",
+			f: sb
+		};
+		var N, P, ee = 1462 * !!((i || {}).WBProps || {}).date1904;
+		if (mp(e, function(e, t, k) {
+			if (!p) switch (k) {
+				case 148:
+					l = e;
+					break;
+				case 0:
+					m = e, s.sheetRows && s.sheetRows <= m.r && (p = !0), x = rm(_ = m.r), s["!row"] = m.r, (e.hidden || e.hpt || e.level != null) && (e.hpt && (e.hpx = a2(e.hpt)), j[e.r] = e);
+					break;
+				case 2:
+				case 3:
+				case 4:
+				case 5:
+				case 6:
+				case 7:
+				case 8:
+				case 9:
+				case 10:
+				case 11:
+				case 13:
+				case 14:
+				case 15:
+				case 16:
+				case 17:
+				case 18:
+				case 62:
+					switch (h = { t: e[2] }, e[2]) {
+						case "n":
+							h.v = e[1];
+							break;
+						case "s":
+							b = d6[e[1]], h.v = b.t, h.r = b.r;
+							break;
+						case "b":
+							h.v = !!e[1];
+							break;
+						case "e":
+							h.v = e[1], s.cellText !== !1 && (h.w = ng[h.v]);
+							break;
+						case "str":
+							h.t = "s", h.v = e[1];
+							break;
+						case "is": h.t = "s", h.v = e[1].t;
+					}
+					if ((g = o.CellXf[e[0].iStyleRef]) && m6(h, g.numFmtId, null, s, a, o, ee > 0), v = e[0].c == -1 ? v + 1 : e[0].c, s.dense ? (c["!data"][_] || (c["!data"][_] = []), c["!data"][_][v] = h) : c[J(v) + x] = h, s.cellFormula) {
+						for (T = !1, w = 0; w < E.length; ++w) {
+							var F = E[w];
+							m.r >= F[0].s.r && m.r <= F[0].e.r && v >= F[0].s.c && v <= F[0].e.c && (h.F = X(F[0]), T = !0);
+						}
+						!T && e.length > 3 && (h.f = e[3]);
+					}
+					if (u.s.r > m.r && (u.s.r = m.r), u.s.c > v && (u.s.c = v), u.e.r < m.r && (u.e.r = m.r), u.e.c < v && (u.e.c = v), s.cellDates && g && h.t == "n" && _o(U[g.numFmtId])) {
+						var te = ma(h.v + ee);
+						te && (h.t = "d", h.v = new Date(Date.UTC(te.y, te.m - 1, te.d, te.H, te.M, te.S, te.u)));
+					}
+					N &&= (N.type == "XLDAPR" && (h.D = !0), void 0), P &&= void 0;
+					break;
+				case 1:
+				case 12:
+					if (!s.sheetStubs || f) break;
+					h = {
+						t: "z",
+						v: void 0
+					}, v = e[0].c == -1 ? v + 1 : e[0].c, s.dense ? (c["!data"][_] || (c["!data"][_] = []), c["!data"][_][v] = h) : c[J(v) + x] = h, u.s.r > m.r && (u.s.r = m.r), u.s.c > v && (u.s.c = v), u.e.r < m.r && (u.e.r = m.r), u.e.c < v && (u.e.c = v), N &&= (N.type == "XLDAPR" && (h.D = !0), void 0), P &&= void 0;
+					break;
+				case 176:
+					C.push(e);
+					break;
+				case 49:
+					N = ((s.xlmeta || {}).Cell || [])[e - 1];
+					break;
+				case 494:
+					var ne = r["!id"][e.relId];
+					for (ne ? (e.Target = ne.Target, e.loc && (e.Target += "#" + e.loc), e.Rel = ne) : e.relId == "" && (e.Target = "#" + e.loc), _ = e.rfx.s.r; _ <= e.rfx.e.r; ++_) for (v = e.rfx.s.c; v <= e.rfx.e.c; ++v) s.dense ? (c["!data"][_] || (c["!data"][_] = []), c["!data"][_][v] || (c["!data"][_][v] = {
+						t: "z",
+						v: void 0
+					}), c["!data"][_][v].l = e) : (y = J(v) + rm(_), c[y] || (c[y] = {
+						t: "z",
+						v: void 0
+					}), c[y].l = e);
+					break;
+				case 426:
+					if (!s.cellFormula) break;
+					E.push(e), S = s.dense ? c["!data"][_][v] : c[J(v) + x], S.f = _3(e[1], u, {
+						r: m.r,
+						c: v
+					}, O, s), S.F = X(e[0]);
+					break;
+				case 427:
+					if (!s.cellFormula) break;
+					D[Y(e[0].s)] = e[1], S = s.dense ? c["!data"][_][v] : c[J(v) + x], S.f = _3(e[1], u, {
+						r: m.r,
+						c: v
+					}, O, s);
+					break;
+				case 60:
+					if (!s.cellStyles) break;
+					for (; e.e >= e.s;) A[e.e--] = {
+						width: e.w / 256,
+						hidden: !!(e.flags & 1),
+						level: e.level
+					}, M || (M = !0, t2(e.w / 256)), n2(A[e.e + 1]);
+					break;
+				case 551:
+					e && (c["!legrel"] = e);
+					break;
+				case 161:
+					c["!autofilter"] = { ref: X(e) };
+					break;
+				case 476:
+					c["!margins"] = e;
+					break;
+				case 147:
+					i.Sheets[n] || (i.Sheets[n] = {}), e.name && (i.Sheets[n].CodeName = e.name), (e.above || e.left) && (c["!outline"] = {
+						above: e.above,
+						left: e.left
+					});
+					break;
+				case 137:
+					i.Views ||= [{}], i.Views[0] || (i.Views[0] = {}), e.RTL && (i.Views[0].RTL = !0);
+					break;
+				case 485:
+				case 64:
+				case 1053:
+				case 151:
+				case 152:
+				case 175:
+				case 644:
+				case 625:
+				case 562:
+				case 396:
+				case 1112:
+				case 1146:
+				case 471:
+				case 1050:
+				case 649:
+				case 1105:
+				case 589:
+				case 607:
+				case 564:
+				case 1055:
+				case 168:
+				case 174:
+				case 1180:
+				case 499:
+				case 507:
+				case 550:
+				case 171:
+				case 167:
+				case 1177:
+				case 169:
+				case 1181:
+				case 552:
+				case 661:
+				case 639:
+				case 478:
+				case 537:
+				case 477:
+				case 536:
+				case 1103:
+				case 680:
+				case 1104:
+				case 1024:
+				case 663:
+				case 535:
+				case 678:
+				case 504:
+				case 1043:
+				case 428:
+				case 170:
+				case 3072:
+				case 50:
+				case 2070:
+				case 1045: break;
+				case 35:
+					f = !0;
+					break;
+				case 36:
+					f = !1;
+					break;
+				case 37:
+					d.push(k), f = !0;
+					break;
+				case 38:
+					d.pop(), f = !1;
+					break;
+				default: if (!t.T && (!f || s.WTF)) throw Error("Unexpected record 0x" + k.toString(16));
+			}
+		}, s), delete s.supbooks, delete s["!row"], !c["!ref"] && (u.s.r < 2e6 || l && (l.e.r > 0 || l.e.c > 0 || l.s.r > 0 || l.s.c > 0)) && (c["!ref"] = X(l || u)), s.sheetRows && c["!ref"]) {
+			var F = cm(c["!ref"]);
+			s.sheetRows <= +F.e.r && (F.e.r = s.sheetRows - 1, F.e.r > u.e.r && (F.e.r = u.e.r), F.e.r < F.s.r && (F.s.r = F.e.r), F.e.c > u.e.c && (F.e.c = u.e.c), F.e.c < F.s.c && (F.s.c = F.e.c), c["!fullref"] = c["!ref"], c["!ref"] = X(F));
 		}
-	}, t), t2(n), n.Names = a, n.supbooks = o, n;
+		return C.length > 0 && (c["!merges"] = C), A.length > 0 && (c["!cols"] = A), j.length > 0 && (c["!rows"] = j), r["!id"][c["!legrel"]] && (c["!legdrawel"] = r["!id"][c["!legrel"]]), c;
+	}(e, r, n, i, a, o, s) : function(e, t, n, r, i, a, o) {
+		if (!e) return e;
+		r ||= { "!id": {} }, ai != null && t.dense == null && (t.dense = ai);
+		var s = {};
+		t.dense && (s["!data"] = []);
+		var c = {
+			s: {
+				r: 2e6,
+				c: 2e6
+			},
+			e: {
+				r: 0,
+				c: 0
+			}
+		}, l = "", u = "", d = rl(e, "sheetData");
+		d ? (l = e.slice(0, d.index), u = e.slice(d.index + d[0].length)) : l = u = e;
+		var f = l.match(rb);
+		f ? ib(f[0], s, i, n) : (f = rl(l, "sheetPr")) && function(e, t, n, r, i) {
+			ib(e.slice(0, e.indexOf(">")), n, r, i);
+		}(f[0], f[1] || "", s, i, n, o, a);
+		var p = (l.match(/<(?:\w*:)?dimension/) || { index: -1 }).index;
+		if (p > 0) {
+			var m = l.slice(p, p + 50).match(_6);
+			m && !(t && t.nodim) && function(e, t) {
+				var n = cm(t);
+				n.s.r <= n.e.r && n.s.c <= n.e.c && n.s.r >= 0 && n.s.c >= 0 && (e["!ref"] = X(n));
+			}(s, m[1]);
+		}
+		var h = rl(l, "sheetViews");
+		h && h[1] && function(e, t) {
+			t.Views ||= [{}], (e.match(ab) || []).forEach(function(e, n) {
+				var r = K(e);
+				t.Views[n] || (t.Views[n] = {}), +r.zoomScale && (t.Views[n].zoom = +r.zoomScale), r.rightToLeft && pu(r.rightToLeft) && (t.Views[n].RTL = !0);
+			});
+		}(h[1], i);
+		var g = [];
+		if (t.cellStyles) {
+			var _ = l.match(eb);
+			_ && function(e, t) {
+				for (var n = !1, r = 0; r != t.length; ++r) {
+					var i = K(t[r], !0);
+					i.hidden &&= pu(i.hidden);
+					var a = parseInt(i.min, 10) - 1, o = parseInt(i.max, 10) - 1;
+					for (i.outlineLevel && (i.level = +i.outlineLevel || 0), delete i.min, delete i.max, i.width = +i.width, !n && i.width && (n = !0, t2(i.width)), n2(i); a <= o;) e[a++] = ac(i);
+				}
+			}(g, _);
+		}
+		d && ob(d[1], s, t, c, a, o, i);
+		var v = u.match(tb);
+		v && (s["!autofilter"] = function(e) {
+			return { ref: (e.match(/ref="([^"]*)"/) || [])[1] };
+		}(v[0]));
+		var y = [], b = u.match(h6);
+		if (b) for (p = 0; p != b.length; ++p) y[p] = cm(b[p].slice(b[p].indexOf("=") + 2));
+		var x = u.match(g6);
+		x && function(e, t, n) {
+			for (var r = e["!data"] != null, i = 0; i != t.length; ++i) {
+				var a = K(ed(t[i]), !0);
+				if (!a.ref) return;
+				var o = ((n || {})["!id"] || [])[a.id];
+				o ? (a.Target = o.Target, a.location && (a.Target += "#" + q(a.location))) : (a.Target = "#" + q(a.location), o = {
+					Target: a.Target,
+					TargetMode: "Internal"
+				}), a.Rel = o, a.tooltip && (a.Tooltip = a.tooltip, delete a.tooltip);
+				for (var s = cm(a.ref), c = s.s.r; c <= s.e.r; ++c) for (var l = s.s.c; l <= s.e.c; ++l) {
+					var u = J(l) + rm(c);
+					r ? (e["!data"][c] || (e["!data"][c] = []), e["!data"][c][l] || (e["!data"][c][l] = {
+						t: "z",
+						v: void 0
+					}), e["!data"][c][l].l = a) : (e[u] || (e[u] = {
+						t: "z",
+						v: void 0
+					}), e[u].l = a);
+				}
+			}
+		}(s, x, r);
+		var S = u.match(nb);
+		S && (s["!margins"] = function(e) {
+			var t = {};
+			return [
+				"left",
+				"right",
+				"top",
+				"bottom",
+				"header",
+				"footer"
+			].forEach(function(n) {
+				e[n] && (t[n] = parseFloat(e[n]));
+			}), t;
+		}(K(S[0])));
+		var C;
+		if ((C = u.match(/legacyDrawing r:id="(.*?)"/)) && (s["!legrel"] = C[1]), t && t.nodim && (c.s.c = c.s.r = 0), !s["!ref"] && c.e.c >= c.s.c && c.e.r >= c.s.r && (s["!ref"] = X(c)), t.sheetRows > 0 && s["!ref"]) {
+			var w = cm(s["!ref"]);
+			t.sheetRows <= +w.e.r && (w.e.r = t.sheetRows - 1, w.e.r > c.e.r && (w.e.r = c.e.r), w.e.r < w.s.r && (w.s.r = w.e.r), w.e.c > c.e.c && (w.e.c = c.e.c), w.e.c < w.s.c && (w.s.c = w.e.c), s["!fullref"] = s["!ref"], s["!ref"] = X(w));
+		}
+		return g.length > 0 && (s["!cols"] = g), y.length > 0 && (s["!merges"] = y), r["!id"][s["!legrel"]] && (s["!legdrawel"] = r["!id"][s["!legrel"]]), s;
+	}(e, r, n, i, a, o, s);
 }
-function c2(e, t, n, r, i, a, o, s) {
-	return t.slice(-4) === ".bin" ? _y(e, r, n, i, a, o, s) : oy(e, r, n, i, a, o, s);
+function r8(e, t, n, r, i, a, o, s) {
+	return t.slice(-4) === ".bin" ? function(e, t, n, r, i) {
+		if (!e) return e;
+		r ||= { "!id": {} };
+		var a = {
+			"!type": "chart",
+			"!drawel": null,
+			"!rel": ""
+		}, o = [], s = !1;
+		return mp(e, function(e, r, c) {
+			switch (c) {
+				case 550:
+					a["!rel"] = e;
+					break;
+				case 651:
+					i.Sheets[n] || (i.Sheets[n] = {}), e.name && (i.Sheets[n].CodeName = e.name);
+					break;
+				case 562:
+				case 652:
+				case 669:
+				case 679:
+				case 551:
+				case 552:
+				case 476:
+				case 3072: break;
+				case 35:
+					s = !0;
+					break;
+				case 36:
+					s = !1;
+					break;
+				case 37:
+					o.push(c);
+					break;
+				case 38:
+					o.pop();
+					break;
+				default: if (r.T > 0) o.push(c);
+				else if (r.T < 0) o.pop();
+				else if (!s || t.WTF) throw Error("Unexpected record 0x" + c.toString(16));
+			}
+		}, t), r["!id"][a["!rel"]] && (a["!drawel"] = r["!id"][a["!rel"]]), a;
+	}(e, r, n, i, a, o, s) : function(e, t, n, r, i) {
+		if (!e) return e;
+		r ||= { "!id": {} };
+		var a = {
+			"!type": "chart",
+			"!drawel": null,
+			"!rel": ""
+		}, o, s = e.match(rb);
+		return s && ib(s[0], a, i, n), (o = e.match(/drawing r:id="(.*?)"/)) && (a["!rel"] = o[1]), r["!id"][a["!rel"]] && (a["!drawel"] = r["!id"][a["!rel"]]), a;
+	}(e, r, n, i, a, o, s);
 }
-function l2(e, t, n, r, i, a, o, s) {
-	return t.slice(-4) === ".bin" ? xy(e, r, n, i, a, o, s) : by(e, r, n, i, a, o, s);
-}
-function u2(e, t, n, r, i, a, o, s) {
+function i8(e, t, n, r, i, a, o, s) {
 	return t.slice(-4), { "!type": "macro" };
 }
-function d2(e, t, n, r, i, a, o, s) {
+function a8(e, t, n, r, i, a, o, s) {
 	return t.slice(-4), { "!type": "dialog" };
 }
-function f2(e, t, n) {
-	return t.slice(-4) === ".bin" ? hh(e, n) : mh(e, n);
+function o8(e, t, n) {
+	return t.slice(-4) === ".bin" ? function(e, t) {
+		var n = [], r = !1;
+		return mp(e, function(e, i, a) {
+			switch (a) {
+				case 159:
+					n.Count = e[0], n.Unique = e[1];
+					break;
+				case 19:
+					n.push(e);
+					break;
+				case 160: return !0;
+				case 35:
+					r = !0;
+					break;
+				case 36:
+					r = !1;
+					break;
+				default: if (i.T, !r || t.WTF) throw Error("Unexpected record 0x" + a.toString(16));
+			}
+		}), n;
+	}(e, n) : function(e, t) {
+		var n = [], r = "";
+		if (!e) return n;
+		var i = rl(e, "sst");
+		if (i) {
+			r = i[1].replace(cv, "").split(lv);
+			for (var a = 0; a != r.length; ++a) {
+				var o = sv(r[a].trim(), t);
+				o != null && (n[n.length] = o);
+			}
+			i = K(i[0].slice(0, i[0].indexOf(">"))), n.Count = i.count, n.Unique = i.uniqueCount;
+		}
+		return n;
+	}(e, n);
 }
-function p2(e, t, n) {
-	return t.slice(-4) === ".bin" ? u1(e, n) : o1(e, n);
+function s8(e, t, n) {
+	return t.slice(-4) === ".bin" ? function(e, t) {
+		var n = [], r = [], i = {}, a = !1;
+		return mp(e, function(e, o, s) {
+			switch (s) {
+				case 632:
+					r.push(e);
+					break;
+				case 635:
+					i = e;
+					break;
+				case 637:
+					i.t = e.t, i.h = e.h, i.r = e.r;
+					break;
+				case 636:
+					if (i.author = r[i.iauthor], delete i.iauthor, t.sheetRows && i.rfx && t.sheetRows <= i.rfx.r) break;
+					i.t || (i.t = ""), delete i.rfx, n.push(i);
+					break;
+				case 3072: break;
+				case 35:
+					a = !0;
+					break;
+				case 36:
+					a = !1;
+					break;
+				case 37:
+				case 38: break;
+				default: if (!o.T && (!a || t.WTF)) throw Error("Unexpected record 0x" + s.toString(16));
+			}
+		}), n;
+	}(e, n) : function(e, t) {
+		if (e.match(/<(?:\w+:)?comments *\/>/)) return [];
+		var n = [], r = [], i = rl(e, "authors");
+		i && i[1] && i[1].split(/<\/\w*:?author>/).forEach(function(e) {
+			if (e !== "" && e.trim() !== "") {
+				var t = e.match(/<(?:\w+:)?author[^<>]*>(.*)/);
+				t && n.push(t[1]);
+			}
+		});
+		var a = rl(e, "commentList");
+		return a && a[1] && a[1].split(/<\/\w*:?comment>/).forEach(function(e) {
+			if (e !== "" && e.trim() !== "") {
+				var i = e.match(/<(?:\w+:)?comment[^<>]*>/);
+				if (i) {
+					var a = K(i[0]), o = {
+						author: a.authorId && n[a.authorId] || "sheetjsghost",
+						ref: a.ref,
+						guid: a.guid
+					}, s = om(a.ref);
+					if (!(t.sheetRows && t.sheetRows <= s.r)) {
+						var c = rl(e, "text"), l = !!c && !!c[1] && sv(c[1]) || {
+							r: "",
+							t: "",
+							h: ""
+						};
+						o.r = l.r, l.r == "<t></t>" && (l.t = l.h = ""), o.t = (l.t || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n"), t.cellHTML && (o.h = l.h), r.push(o);
+					}
+				}
+			}
+		}), r;
+	}(e, n);
 }
-function m2(e, t, n, r) {
-	if (n.slice(-4) === ".bin") return n1(e, t, n, r);
+function c8(e, t, n, r) {
+	if (n.slice(-4) === ".bin") return function(e, t, n, r) {
+		if (!e) return e;
+		var i = r || {}, a = !1;
+		mp(e, function(e, t, n) {
+			switch (n) {
+				case 359:
+				case 363:
+				case 364:
+				case 366:
+				case 367:
+				case 368:
+				case 369:
+				case 370:
+				case 371:
+				case 472:
+				case 577:
+				case 578:
+				case 579:
+				case 580:
+				case 581:
+				case 582:
+				case 583:
+				case 584:
+				case 585:
+				case 586:
+				case 587: break;
+				case 35:
+					a = !0;
+					break;
+				case 36:
+					a = !1;
+					break;
+				default: if (!t.T && (!a || i.WTF)) throw Error("Unexpected record 0x" + n.toString(16));
+			}
+		}, i);
+	}(e, t, n, r);
 }
-var h2 = /\b((?:\w+:)?[\w]+)=((?:")([^"]*)(?:")|(?:')([^']*)(?:'))/g, g2 = /\b((?:\w+:)?[\w]+)=((?:")(?:[^"]*)(?:")|(?:')(?:[^']*)(?:'))/;
-function _2(e, t) {
+var l8 = /\b((?:\w+:)?[\w]+)=((?:")([^"]*)(?:")|(?:')([^']*)(?:'))/g, u8 = /\b((?:\w+:)?[\w]+)=((?:")(?:[^"]*)(?:")|(?:')(?:[^']*)(?:'))/;
+function d8(e, t) {
 	var n = e.split(/\s+/), r = [];
 	if (t || (r[0] = n[0]), n.length === 1) return r;
-	var i = e.match(h2), a, o, s, c;
-	if (i) for (c = 0; c != i.length; ++c) a = i[c].match(g2), (o = a[1].indexOf(":")) === -1 ? r[a[1]] = a[2].slice(1, a[2].length - 1) : (s = a[1].slice(0, 6) === "xmlns:" ? "xmlns" + a[1].slice(6) : a[1].slice(o + 1), r[s] = a[2].slice(1, a[2].length - 1));
+	var i = e.match(l8), a, o, s;
+	if (i) for (s = 0; s != i.length; ++s) a = i[s].match(u8), (o = a[1].indexOf(":")) === -1 ? r[a[1]] = a[2].slice(1, a[2].length - 1) : r[a[1].slice(0, 6) === "xmlns:" ? "xmlns" + a[1].slice(6) : a[1].slice(o + 1)] = a[2].slice(1, a[2].length - 1);
 	return r;
 }
-function v2(e) {
+function f8(e) {
 	var t = e.split(/\s+/), n = {};
 	if (t.length === 1) return n;
-	var r = e.match(h2), i, a, o, s;
-	if (r) for (s = 0; s != r.length; ++s) i = r[s].match(g2), (a = i[1].indexOf(":")) === -1 ? n[i[1]] = i[2].slice(1, i[2].length - 1) : (o = i[1].slice(0, 6) === "xmlns:" ? "xmlns" + i[1].slice(6) : i[1].slice(a + 1), n[o] = i[2].slice(1, i[2].length - 1));
+	var r = e.match(l8), i, a, o;
+	if (r) for (o = 0; o != r.length; ++o) i = r[o].match(u8), (a = i[1].indexOf(":")) === -1 ? n[i[1]] = i[2].slice(1, i[2].length - 1) : n[i[1].slice(0, 6) === "xmlns:" ? "xmlns" + i[1].slice(6) : i[1].slice(a + 1)] = i[2].slice(1, i[2].length - 1);
 	return n;
 }
-var y2;
-function b2(e, t, n) {
-	var r = y2[e] || q(e);
-	return r === "General" ? vi(t) : ha(r, t, { date1904: !!n });
+var p8;
+function m8(e, t, n) {
+	var r = p8[e] || q(e);
+	return r === "General" ? _a(t) : ns(r, t, { date1904: !!n });
 }
-function x2(e, t, n, r) {
+function h8(e, t, n, r) {
 	var i = r;
 	switch ((n[0].match(/dt:dt="([\w.]+)"/) || ["", ""])[1]) {
 		case "boolean":
-			i = oc(r);
+			i = pu(r);
 			break;
 		case "i2":
 		case "int":
@@ -14696,7 +13804,7 @@ function x2(e, t, n, r) {
 			break;
 		case "date":
 		case "dateTime.tz":
-			i = uo(r);
+			i = rc(r);
 			break;
 		case "i8":
 		case "string":
@@ -14707,32 +13815,14 @@ function x2(e, t, n, r) {
 	}
 	e[q(t)] = i;
 }
-function S2(e, t, n, r) {
-	if (e.t !== "z") {
-		if (!n || n.cellText !== !1) try {
-			e.w = e.t === "e" ? e.w || wd[e.v] : t === "General" ? e.t === "n" ? (e.v | 0) === e.v ? e.v.toString(10) : _i(e.v) : vi(e.v) : b2(t || "General", e.v, r);
-		} catch (e) {
-			if (n.WTF) throw e;
-		}
-		try {
-			var i = y2[t] || t || "General";
-			if (n.cellNF && (e.z = i), n.cellDates && e.t == "n" && ua(i)) {
-				var a = hi(e.v + (r ? 1462 : 0));
-				a && (e.t = "d", e.v = new Date(Date.UTC(a.y, a.m - 1, a.d, a.H, a.M, a.S, a.u)));
-			}
-		} catch (e) {
-			if (n.WTF) throw e;
-		}
-	}
-}
-function C2(e, t, n) {
+function g8(e, t, n) {
 	if (n.cellStyles && t.Interior) {
 		var r = t.Interior;
-		r.Pattern && (r.patternType = n_[r.Pattern] || r.Pattern);
+		r.Pattern && (r.patternType = o2[r.Pattern] || r.Pattern);
 	}
 	e[t.ID] = t;
 }
-function w2(e, t, n, r, i, a, o, s, c, l, u) {
+function _8(e, t, n, r, i, a, o, s, c, l, u) {
 	var d = "General", f = r.StyleID, p = {};
 	l ||= {};
 	var m = [], h = 0;
@@ -14743,45 +13833,62 @@ function w2(e, t, n, r, i, a, o, s, c, l, u) {
 	}
 	switch (n.Type) {
 		case "Boolean":
-			r.t = "b", r.v = oc(e);
+			r.t = "b", r.v = pu(e);
 			break;
 		case "String":
-			r.t = "s", r.r = ac(q(e)), r.v = e.indexOf("<") > -1 ? q(t || e).replace(/<[^<>]*>/g, "") : r.r;
+			r.t = "s", r.r = fu(q(e)), r.v = e.indexOf("<") > -1 ? q(t || e).replace(/<[^<>]*>/g, "") : r.r;
 			break;
-		case "DateTime": e.slice(-1) != "Z" && (e += "Z"), r.v = io(uo(e, u), u), r.v !== r.v && (r.v = q(e)), d && d != "General" || (d = "yyyy-mm-dd");
+		case "DateTime": e.slice(-1) != "Z" && (e += "Z"), r.v = hs(rc(e, u), u), r.v !== r.v && (r.v = q(e)), d && d != "General" || (d = "yyyy-mm-dd");
 		case "Number":
 			r.v === void 0 && (r.v = +e), r.t ||= "n";
 			break;
 		case "Error":
-			r.t = "e", r.v = Td[e], l.cellText !== !1 && (r.w = e);
+			r.t = "e", r.v = rg[e], l.cellText !== !1 && (r.w = e);
 			break;
-		default: e == "" && t == "" ? r.t = "z" : (r.t = "s", r.v = ac(t || e));
+		default: e == "" && t == "" ? r.t = "z" : (r.t = "s", r.v = fu(t || e));
 	}
-	if (S2(r, d, l, u), l.cellFormula !== !1) {
+	if (function(e, t, n, r) {
+		if (e.t !== "z") {
+			if (!n || n.cellText !== !1) try {
+				e.w = e.t === "e" ? e.w || ng[e.v] : t === "General" ? e.t === "n" ? (e.v | 0) === e.v ? e.v.toString(10) : ga(e.v) : _a(e.v) : m8(t || "General", e.v, r);
+			} catch (e) {
+				if (n.WTF) throw e;
+			}
+			try {
+				var i = p8[t] || t || "General";
+				if (n.cellNF && (e.z = i), n.cellDates && e.t == "n" && _o(i)) {
+					var a = ma(e.v + (r ? 1462 : 0));
+					a && (e.t = "d", e.v = new Date(Date.UTC(a.y, a.m - 1, a.d, a.H, a.M, a.S, a.u)));
+				}
+			} catch (e) {
+				if (n.WTF) throw e;
+			}
+		}
+	}(r, d, l, u), l.cellFormula !== !1) {
 		if (r.Formula) {
 			var _ = q(r.Formula);
-			_.charCodeAt(0) == 61 && (_ = _.slice(1)), r.f = p1(_, i), delete r.Formula, r.ArrayRange == "RC" ? r.F = p1("RC:RC", i) : r.ArrayRange && (r.F = p1(r.ArrayRange, i), c.push([yu(r.F), r.F]));
+			_.charCodeAt(0) == 61 && (_ = _.slice(1)), r.f = i4(_, i), delete r.Formula, r.ArrayRange == "RC" ? r.F = i4("RC:RC", i) : r.ArrayRange && (r.F = i4(r.ArrayRange, i), c.push([cm(r.F), r.F]));
 		} else for (h = 0; h < c.length; ++h) i.r >= c[h][0].s.r && i.r <= c[h][0].e.r && i.c >= c[h][0].s.c && i.c <= c[h][0].e.c && (r.F = c[h][1]);
 	}
 	l.cellStyles && (m.forEach(function(e) {
 		!p.patternType && e.patternType && (p.patternType = e.patternType);
 	}), r.s = p), r.StyleID !== void 0 && (r.ixfe = r.StyleID);
 }
-function T2(e) {
-	return Ed.indexOf("_xlnm." + e) > -1 ? "_xlnm." + e : e;
+function ex(e) {
+	return ig.indexOf("_xlnm." + e) > -1 ? "_xlnm." + e : e;
 }
-function E2(e) {
+function tx(e) {
 	e.t = e.v || "", e.t = e.t.replace(/\r\n/g, "\n").replace(/\r/g, "\n"), e.v = e.w = e.ixfe = void 0;
 }
-function e4(e, t) {
+function nx(e, t) {
 	var n = t || {};
-	_a();
-	var r = lr(yc(e));
-	(n.type == "binary" || n.type == "array" || n.type == "base64") && (r = dc(r));
+	rs();
+	var r = ni(cd(e));
+	(n.type == "binary" || n.type == "array" || n.type == "base64") && (r = ed(r));
 	var i = r.slice(0, 1024).toLowerCase(), a = !1;
 	if (((i = i.replace(/".*?"/g, "")).indexOf(">") & 1023) > Math.min(i.indexOf(",") & 1023, i.indexOf(";") & 1023)) {
-		var o = po(n);
-		return o.type = "string", rh.to_workbook(r, o);
+		var o = ac(n);
+		return o.type = "string", ev.to_workbook(r, o);
 	}
 	if (i.indexOf("<?xml") == -1 && [
 		"html",
@@ -14793,8 +13900,19 @@ function e4(e, t) {
 		"div"
 	].forEach(function(e) {
 		i.indexOf("<" + e) >= 0 && (a = !0);
-	}), a) return v4(r, n);
-	y2 = {
+	}), a) return function(e, t) {
+		var n = ol(e, "table");
+		if (!n || n.length == 0) throw Error("Invalid HTML: could not find <table>");
+		if (n.length == 1) {
+			var r = dm(px(n[0], t), t);
+			return r.bookType = "html", r;
+		}
+		var i = o9();
+		return n.forEach(function(e, n) {
+			s9(i, px(e, t), "Sheet" + (n + 1));
+		}), i.bookType = "html", i;
+	}(r, n);
+	p8 = {
 		"General Number": "General",
 		"General Date": U[22],
 		"Long Date": "dddd, mmmm dd, yyyy",
@@ -14813,10 +13931,10 @@ function e4(e, t) {
 		"On/Off": "\"Yes\";\"Yes\";\"No\";@"
 	};
 	var s, c = [], l;
-	fr != null && n.dense == null && (n.dense = fr);
+	ai != null && n.dense == null && (n.dense = ai);
 	var u = {}, d = [], f = {}, p = "";
 	n.dense && (f["!data"] = []);
-	var m = {}, h = {}, g = _2("<Data ss:Type=\"String\">"), _ = 0, v = 0, y = 0, b = {
+	var m = {}, h = {}, g = d8("<Data ss:Type=\"String\">"), _ = 0, v = 0, y = 0, b = {
 		s: {
 			r: 2e6,
 			c: 2e6
@@ -14825,45 +13943,45 @@ function e4(e, t) {
 			r: 0,
 			c: 0
 		}
-	}, x = {}, S = {}, C = "", w = 0, T = [], E = {}, D = {}, O = 0, k = [], A = [], j = {}, M = [], N, P = !1, ee = [], F = [], te = {}, I = 0, L = 0, R = {
+	}, x = {}, S = {}, C = "", w = 0, T = [], E = {}, D = {}, O = 0, k = [], A = [], j = {}, M = [], N, P = !1, ee = [], F = [], te = {}, ne = 0, I = 0, L = {
 		Sheets: [],
 		WBProps: { date1904: !1 }
-	}, ne = {};
-	bc.lastIndex = 0, r = ts(r, "<!--", "-->");
-	for (var re = ""; s = bc.exec(r);) switch (s[3] = (re = s[3]).toLowerCase()) {
+	}, re = {};
+	ld.lastIndex = 0, r = el(r, "<!--", "-->");
+	for (var R = ""; s = ld.exec(r);) switch (s[3] = (R = s[3]).toLowerCase()) {
 		case "data":
-			if (re == "data") {
+			if (R == "data") {
 				if (s[1] === "/") {
 					if ((l = c.pop())[0] !== s[3]) throw Error("Bad state: " + l.join("|"));
 				} else s[0].charAt(s[0].length - 2) !== "/" && c.push([s[3], !0]);
 				break;
 			}
 			if (c[c.length - 1][1]) break;
-			s[1] === "/" ? w2(r.slice(_, s.index), C, g, c[c.length - 1][0] == "comment" ? j : m, {
+			s[1] === "/" ? _8(r.slice(_, s.index), C, g, c[c.length - 1][0] == "comment" ? j : m, {
 				c: v,
 				r: y
-			}, x, M[v], h, ee, n, R.WBProps.date1904) : (C = "", g = _2(s[0]), _ = s.index + s[0].length);
+			}, x, M[v], h, ee, n, L.WBProps.date1904) : (C = "", g = d8(s[0]), _ = s.index + s[0].length);
 			break;
 		case "cell":
 			if (s[1] === "/") {
-				if (A.length > 0 && (m.c = A), (!n.sheetRows || n.sheetRows > y) && m.v !== void 0 && (n.dense ? (f["!data"][y] || (f["!data"][y] = []), f["!data"][y][v] = m) : f[J(v) + mu(y)] = m), m.HRef && (m.l = { Target: q(m.HRef) }, m.HRefScreenTip && (m.l.Tooltip = m.HRefScreenTip), delete m.HRef, delete m.HRefScreenTip), (m.MergeAcross || m.MergeDown) && (I = v + (parseInt(m.MergeAcross, 10) | 0), L = y + (parseInt(m.MergeDown, 10) | 0), I > v || L > y) && T.push({
+				if (A.length > 0 && (m.c = A), (!n.sheetRows || n.sheetRows > y) && m.v !== void 0 && (n.dense ? (f["!data"][y] || (f["!data"][y] = []), f["!data"][y][v] = m) : f[J(v) + rm(y)] = m), m.HRef && (m.l = { Target: q(m.HRef) }, m.HRefScreenTip && (m.l.Tooltip = m.HRefScreenTip), delete m.HRef, delete m.HRefScreenTip), (m.MergeAcross || m.MergeDown) && (ne = v + (parseInt(m.MergeAcross, 10) | 0), I = y + (parseInt(m.MergeDown, 10) | 0), ne > v || I > y) && T.push({
 					s: {
 						c: v,
 						r: y
 					},
 					e: {
-						c: I,
-						r: L
+						c: ne,
+						r: I
 					}
-				}), !n.sheetStubs) m.MergeAcross ? v = I + 1 : ++v;
+				}), !n.sheetStubs) m.MergeAcross ? v = ne + 1 : ++v;
 				else if (m.MergeAcross || m.MergeDown) {
-					for (var ie = v; ie <= I; ++ie) for (var ae = y; ae <= L; ++ae) (ie > v || ae > y) && (n.dense ? (f["!data"][ae] || (f["!data"][ae] = []), f["!data"][ae][ie] = { t: "z" }) : f[J(ie) + mu(ae)] = { t: "z" });
-					v = I + 1;
+					for (var ie = v; ie <= ne; ++ie) for (var ae = y; ae <= I; ++ae) (ie > v || ae > y) && (n.dense ? (f["!data"][ae] || (f["!data"][ae] = []), f["!data"][ae][ie] = { t: "z" }) : f[J(ie) + rm(ae)] = { t: "z" });
+					v = ne + 1;
 				} else ++v;
-			} else (m = v2(s[0])).Index && (v = m.Index - 1), v < b.s.c && (b.s.c = v), v > b.e.c && (b.e.c = v), s[0].slice(-2) === "/>" && ++v, A = [];
+			} else (m = f8(s[0])).Index && (v = m.Index - 1), v < b.s.c && (b.s.c = v), v > b.e.c && (b.e.c = v), s[0].slice(-2) === "/>" && ++v, A = [];
 			break;
 		case "row":
-			s[1] === "/" || s[0].slice(-2) === "/>" ? (y < b.s.r && (b.s.r = y), y > b.e.r && (b.e.r = y), s[0].slice(-2) === "/>" && (h = _2(s[0])).Index && (y = h.Index - 1), v = 0, ++y) : ((h = _2(s[0])).Index && (y = h.Index - 1), te = {}, (h.AutoFitHeight == "0" || h.Height) && (te.hpx = parseInt(h.Height, 10), te.hpt = e_(te.hpx), F[y] = te), h.Hidden == "1" && (te.hidden = !0, F[y] = te));
+			s[1] === "/" || s[0].slice(-2) === "/>" ? (y < b.s.r && (b.s.r = y), y > b.e.r && (b.e.r = y), s[0].slice(-2) === "/>" && (h = d8(s[0])).Index && (y = h.Index - 1), v = 0, ++y) : ((h = d8(s[0])).Index && (y = h.Index - 1), te = {}, (h.AutoFitHeight == "0" || h.Height) && (te.hpx = parseInt(h.Height, 10), te.hpt = i2(te.hpx), F[y] = te), h.Hidden == "1" && (te.hidden = !0, F[y] = te));
 			break;
 		case "worksheet":
 			if (s[1] === "/") {
@@ -14878,10 +13996,10 @@ function e4(e, t) {
 					r: 0,
 					c: 0
 				}
-			}, y = v = 0, c.push([s[3], !1]), l = _2(s[0]), p = q(l.Name), f = {}, n.dense && (f["!data"] = []), T = [], ee = [], F = [], ne = {
+			}, y = v = 0, c.push([s[3], !1]), l = d8(s[0]), p = q(l.Name), f = {}, n.dense && (f["!data"] = []), T = [], ee = [], F = [], re = {
 				name: p,
 				Hidden: 0
-			}, R.Sheets.push(ne);
+			}, L.Sheets.push(re);
 			break;
 		case "table":
 			if (s[1] === "/") {
@@ -14889,38 +14007,38 @@ function e4(e, t) {
 			} else s[0].slice(-2) == "/>" || (c.push([s[3], !1]), M = [], P = !1);
 			break;
 		case "style":
-			s[1] === "/" ? C2(x, S, n) : S = _2(s[0]);
+			s[1] === "/" ? g8(x, S, n) : S = d8(s[0]);
 			break;
 		case "numberformat":
-			S.nf = q(_2(s[0]).Format || "General"), y2[S.nf] && (S.nf = y2[S.nf]);
+			S.nf = q(d8(s[0]).Format || "General"), p8[S.nf] && (S.nf = p8[S.nf]);
 			for (var z = 0; z != 392 && U[z] != S.nf; ++z);
 			if (z == 392) {
 				for (z = 57; z != 392; ++z) if (U[z] == null) {
-					Sa(S.nf, z);
+					ss(S.nf, z);
 					break;
 				}
 			}
 			break;
 		case "column":
 			if (c[c.length - 1][0] !== "table" || s[1] === "/") break;
-			if ((N = _2(s[0])).Hidden && (N.hidden = !0, delete N.Hidden), N.Width && (N.wpx = parseInt(N.Width, 10)), !P && N.wpx > 10) {
-				P = !0, yg = gg;
-				for (var oe = 0; oe < M.length; ++oe) M[oe] && Tg(M[oe]);
+			if ((N = d8(s[0])).Hidden && (N.hidden = !0, delete N.Hidden), N.Width && (N.wpx = parseInt(N.Width, 10)), !P && N.wpx > 10) {
+				P = !0, my = dy;
+				for (var oe = 0; oe < M.length; ++oe) M[oe] && n2(M[oe]);
 			}
-			P && Tg(N), M[N.Index - 1 || M.length] = N;
-			for (var se = 0; se < +N.Span; ++se) M[M.length] = po(N);
+			P && n2(N), M[N.Index - 1 || M.length] = N;
+			for (var B = 0; B < +N.Span; ++B) M[M.length] = ac(N);
 			break;
 		case "namedrange":
 			if (s[1] === "/") break;
-			R.Names ||= [];
-			var ce = K(s[0]), B = {
-				Name: T2(ce.Name),
-				Ref: p1(ce.RefersTo.slice(1), {
+			L.Names ||= [];
+			var se = K(s[0]), V = {
+				Name: ex(se.Name),
+				Ref: i4(se.RefersTo.slice(1), {
 					r: 0,
 					c: 0
 				})
 			};
-			R.Sheets.length > 0 && (B.Sheet = R.Sheets.length - 1), R.Names.push(B);
+			L.Sheets.length > 0 && (V.Sheet = L.Sheets.length - 1), L.Names.push(V);
 			break;
 		case "namedcell":
 		case "b":
@@ -14942,7 +14060,7 @@ function e4(e, t) {
 			break;
 		case "interior":
 			if (!n.cellStyles) break;
-			S.Interior = _2(s[0]);
+			S.Interior = d8(s[0]);
 			break;
 		case "protection": break;
 		case "author":
@@ -14966,7 +14084,7 @@ function e4(e, t) {
 		case "language":
 		case "appname":
 			if (s[0].slice(-2) === "/>") break;
-			s[1] === "/" ? _f(E, re, r.slice(O, s.index)) : O = s.index + s[0].length;
+			s[1] === "/" ? _g(E, R, r.slice(O, s.index)) : O = s.index + s[0].length;
 			break;
 		case "paragraphs": break;
 		case "styles":
@@ -14978,15 +14096,15 @@ function e4(e, t) {
 		case "comment":
 			if (s[1] === "/") {
 				if ((l = c.pop())[0] !== s[3]) throw Error("Bad state: " + l.join("|"));
-				E2(j), A.push(j);
-			} else c.push([s[3], !1]), l = _2(s[0]), oc(l.ShowAlways || "0") || (A.hidden = !0), j = { a: l.Author };
+				tx(j), A.push(j);
+			} else c.push([s[3], !1]), l = d8(s[0]), pu(l.ShowAlways || "0") || (A.hidden = !0), j = { a: l.Author };
 			break;
 		case "autofilter":
 			if (s[1] === "/") {
 				if ((l = c.pop())[0] !== s[3]) throw Error("Bad state: " + l.join("|"));
 			} else if (s[0].charAt(s[0].length - 2) !== "/") {
-				var le = _2(s[0]);
-				f["!autofilter"] = { ref: p1(le.Range).replace(/\$/g, "") }, c.push([s[3], !0]);
+				var ce = d8(s[0]);
+				f["!autofilter"] = { ref: i4(ce.Range).replace(/\$/g, "") }, c.push([s[3], !0]);
 			}
 			break;
 		case "name": break;
@@ -15020,8 +14138,8 @@ function e4(e, t) {
 			break;
 		case "null": break;
 		default:
-			if (c.length == 0 && s[3] == "document" || c.length == 0 && s[3] == "uof") return E4(r, n);
-			var ue = !0;
+			if (c.length == 0 && s[3] == "document" || c.length == 0 && s[3] == "uof") return r5(r, n);
+			var le = !0;
 			switch (c[c.length - 1][0]) {
 				case "officedocumentsettings":
 					switch (s[3]) {
@@ -15035,7 +14153,7 @@ function e4(e, t) {
 						case "rgb":
 						case "targetscreensize":
 						case "readonlyrecommended": break;
-						default: ue = !1;
+						default: le = !1;
 					}
 					break;
 				case "componentoptions":
@@ -15048,13 +14166,13 @@ function e4(e, t) {
 						case "maxheight":
 						case "maxwidth":
 						case "nextsheetnumber": break;
-						default: ue = !1;
+						default: le = !1;
 					}
 					break;
 				case "excelworkbook":
 					switch (s[3]) {
 						case "date1904":
-							R.WBProps.date1904 = !0;
+							L.WBProps.date1904 = !0;
 							break;
 						case "hidehorizontalscrollbar":
 						case "hideverticalscrollbar":
@@ -15104,7 +14222,7 @@ function e4(e, t) {
 						case "number":
 						case "refmoder1c1":
 						case "embedsavesmarttags": break;
-						default: ue = !1;
+						default: le = !1;
 					}
 					break;
 				case "workbookoptions":
@@ -15112,7 +14230,7 @@ function e4(e, t) {
 						case "owcversion":
 						case "height":
 						case "width": break;
-						default: ue = !1;
+						default: le = !1;
 					}
 					break;
 				case "worksheetoptions":
@@ -15121,25 +14239,25 @@ function e4(e, t) {
 							if (s[0].slice(-2) !== "/>") {
 								if (s[1] === "/") switch (r.slice(O, s.index)) {
 									case "SheetHidden":
-										ne.Hidden = 1;
+										re.Hidden = 1;
 										break;
-									case "SheetVeryHidden": ne.Hidden = 2;
+									case "SheetVeryHidden": re.Hidden = 2;
 								}
 								else O = s.index + s[0].length;
 							}
 							break;
 						case "header":
-							f["!margins"] || Cv(f["!margins"] = {}, "xlml"), isNaN(+K(s[0]).Margin) || (f["!margins"].header = +K(s[0]).Margin);
+							f["!margins"] || p6(f["!margins"] = {}, "xlml"), isNaN(+K(s[0]).Margin) || (f["!margins"].header = +K(s[0]).Margin);
 							break;
 						case "footer":
-							f["!margins"] || Cv(f["!margins"] = {}, "xlml"), isNaN(+K(s[0]).Margin) || (f["!margins"].footer = +K(s[0]).Margin);
+							f["!margins"] || p6(f["!margins"] = {}, "xlml"), isNaN(+K(s[0]).Margin) || (f["!margins"].footer = +K(s[0]).Margin);
 							break;
 						case "pagemargins":
-							var de = K(s[0]);
-							f["!margins"] || Cv(f["!margins"] = {}, "xlml"), isNaN(+de.Top) || (f["!margins"].top = +de.Top), isNaN(+de.Left) || (f["!margins"].left = +de.Left), isNaN(+de.Right) || (f["!margins"].right = +de.Right), isNaN(+de.Bottom) || (f["!margins"].bottom = +de.Bottom);
+							var ue = K(s[0]);
+							f["!margins"] || p6(f["!margins"] = {}, "xlml"), isNaN(+ue.Top) || (f["!margins"].top = +ue.Top), isNaN(+ue.Left) || (f["!margins"].left = +ue.Left), isNaN(+ue.Right) || (f["!margins"].right = +ue.Right), isNaN(+ue.Bottom) || (f["!margins"].bottom = +ue.Bottom);
 							break;
 						case "displayrighttoleft":
-							R.Views ||= [], R.Views[0] || (R.Views[0] = {}), R.Views[0].RTL = !0;
+							L.Views ||= [], L.Views[0] || (L.Views[0] = {}), L.Views[0].RTL = !0;
 							break;
 						case "freezepanes":
 						case "frozennosplit":
@@ -15212,7 +14330,7 @@ function e4(e, t) {
 						case "viewablerange":
 						case "selection":
 						case "protectcontents": break;
-						default: ue = !1;
+						default: le = !1;
 					}
 					break;
 				case "pivottable":
@@ -15263,7 +14381,7 @@ function e4(e, t) {
 						case "versionupdateablemin":
 						case "versionrefreshablemin":
 						case "calculation": break;
-						default: ue = !1;
+						default: le = !1;
 					}
 					break;
 				case "pagebreaks":
@@ -15275,7 +14393,7 @@ function e4(e, t) {
 						case "colstart":
 						case "colend":
 						case "rowend": break;
-						default: ue = !1;
+						default: le = !1;
 					}
 					break;
 				case "autofilter":
@@ -15284,7 +14402,7 @@ function e4(e, t) {
 						case "autofiltercondition":
 						case "autofilterand":
 						case "autofilteror": break;
-						default: ue = !1;
+						default: le = !1;
 					}
 					break;
 				case "querytable":
@@ -15320,7 +14438,7 @@ function e4(e, t) {
 						case "autoformatname":
 						case "versionlastedit":
 						case "versionlastrefresh": break;
-						default: ue = !1;
+						default: le = !1;
 					}
 					break;
 				case "datavalidation":
@@ -15348,7 +14466,7 @@ function e4(e, t) {
 						case "value2":
 						case "format":
 						case "cellrangelist": break;
-						default: ue = !1;
+						default: le = !1;
 					}
 					break;
 				case "sorting":
@@ -15377,7 +14495,7 @@ function e4(e, t) {
 						case "value1":
 						case "value2":
 						case "format": break;
-						default: ue = !1;
+						default: le = !1;
 					}
 					break;
 				case "mapinfo":
@@ -15402,52 +14520,41 @@ function e4(e, t) {
 						case "attribute":
 						case "extends":
 						case "row": break;
-						default: ue = !1;
+						default: le = !1;
 					}
 					break;
 				case "smarttags": break;
-				default: ue = !1;
+				default: le = !1;
 			}
-			if (ue || s[3].match(/!\[CDATA/)) break;
+			if (le || s[3].match(/!\[CDATA/)) break;
 			if (!c[c.length - 1][1]) throw "Unrecognized tag: " + s[3] + "|" + c.join("|");
 			if (c[c.length - 1][0] === "customdocumentproperties") {
 				if (s[0].slice(-2) === "/>") break;
-				s[1] === "/" ? x2(D, re, k, r.slice(O, s.index)) : (k = s, O = s.index + s[0].length);
+				s[1] === "/" ? h8(D, R, k, r.slice(O, s.index)) : (k = s, O = s.index + s[0].length);
 				break;
 			}
 			if (n.WTF) throw "Unrecognized tag: " + s[3] + "|" + c.join("|");
 	}
-	var fe = {};
-	return !n.bookSheets && !n.bookProps && (fe.Sheets = u), fe.SheetNames = d, fe.Workbook = R, fe.SSF = po(U), fe.Props = E, fe.Custprops = D, fe.bookType = "xlml", fe;
+	var de = {};
+	return !n.bookSheets && !n.bookProps && (de.Sheets = u), de.SheetNames = d, de.Workbook = L, de.SSF = ac(U), de.Props = E, de.Custprops = D, de.bookType = "xlml", de;
 }
-function t4(e, t) {
-	switch (E3(t ||= {}), t.type || "base64") {
-		case "base64": return e4(gr(e), t);
+function rx(e, t) {
+	switch (i7(t ||= {}), t.type || "base64") {
+		case "base64": return nx(li(e), t);
 		case "binary":
 		case "buffer":
-		case "file": return e4(e, t);
-		case "array": return e4(Sr(e), t);
+		case "file": return nx(e, t);
+		case "array": return nx(hi(e), t);
 	}
 }
-function n4(e) {
-	var t = {}, n = e.content;
-	if (n.l = 28, t.AnsiUserType = n.read_shift(0, "lpstr-ansi"), t.AnsiClipboardFormat = function(e) {
-		return pd(e, 1);
-	}(n), n.length - n.l <= 4) return t;
-	var r = n.read_shift(4);
-	if (r == 0 || r > 40 || (n.l -= 4, t.Reserved1 = n.read_shift(0, "lpstr-ansi"), n.length - n.l <= 4) || (r = n.read_shift(4)) !== 0x71b239f4 || (t.UnicodeClipboardFormat = function(e) {
-		return pd(e, 2);
-	}(n), (r = n.read_shift(4)) == 0 || r > 40)) return t;
-	n.l -= 4, t.Reserved2 = n.read_shift(0, "lpwstr");
-}
-var r4 = [
+var ix = [
 	60,
 	1084,
 	2066,
 	2165,
 	2175
 ];
-function i4(e, t, n, r, i) {
+function ax(e, t, n, r, i) {
 	var a = r, o = [], s = n.slice(n.l, n.l + a);
 	if (i && i.enc && i.enc.insitu && s.length > 0) switch (e) {
 		case 9:
@@ -15465,16 +14572,16 @@ function i4(e, t, n, r, i) {
 		default: i.enc.insitu(s);
 	}
 	o.push(s), n.l += a;
-	for (var c = bl(n, n.l), l = f4[c], u = 0; l != null && r4.indexOf(c) > -1;) a = bl(n, n.l + 2), u = n.l + 4, c == 2066 ? u += 4 : (c == 2165 || c == 2175) && (u += 12), s = n.slice(u, n.l + 4 + a), o.push(s), n.l += 4 + a, l = f4[c = bl(n, n.l)];
-	var d = wr(o);
-	iu(d, 0);
+	for (var c = ep(n, n.l), l = dx[c], u = 0; l != null && ix.indexOf(c) > -1;) a = ep(n, n.l + 2), u = n.l + 4, c == 2066 ? u += 4 : (c == 2165 || c == 2175) && (u += 12), s = n.slice(u, n.l + 4 + a), o.push(s), n.l += 4 + a, l = dx[c = ep(n, n.l)];
+	var d = _i(o);
+	dp(d, 0);
 	var f = 0;
 	d.lens = [];
 	for (var p = 0; p < o.length; ++p) d.lens.push(f), f += o[p].length;
 	if (d.length < r) throw "XLS Record 0x" + e.toString(16) + " Truncated: " + d.length + " < " + r;
 	return t.f(d, d.length, i);
 }
-function a4(e, t, n) {
+function ox(e, t, n) {
 	if (e.t !== "z" && e.XF) {
 		var r = 0;
 		try {
@@ -15483,524 +14590,33 @@ function a4(e, t, n) {
 			if (t.WTF) throw e;
 		}
 		if (!t || t.cellText !== !1) try {
-			e.w = e.t === "e" ? e.w || wd[e.v] : r === 0 || r == "General" ? e.t === "n" ? (e.v | 0) === e.v ? e.v.toString(10) : _i(e.v) : vi(e.v) : ha(r, e.v, {
+			e.w = e.t === "e" ? e.w || ng[e.v] : r === 0 || r == "General" ? e.t === "n" ? (e.v | 0) === e.v ? e.v.toString(10) : ga(e.v) : _a(e.v) : ns(r, e.v, {
 				date1904: !!n,
 				dateNF: t && t.dateNF
 			});
 		} catch (e) {
 			if (t.WTF) throw e;
 		}
-		if (t.cellDates && r && e.t == "n" && ua(U[r] || String(r))) {
-			var i = hi(e.v + (n ? 1462 : 0));
+		if (t.cellDates && r && e.t == "n" && _o(U[r] || String(r))) {
+			var i = ma(e.v + (n ? 1462 : 0));
 			i && (e.t = "d", e.v = new Date(Date.UTC(i.y, i.m - 1, i.d, i.H, i.M, i.S, i.u)));
 		}
 	}
 }
-function o4(e, t, n) {
+function sx(e, t, n) {
 	return {
 		v: e,
 		ixfe: t,
 		t: n
 	};
 }
-function s4(e, t) {
-	var n = { opts: {} }, r = {};
-	fr != null && t.dense == null && (t.dense = fr);
-	var i = {};
-	t.dense && (i["!data"] = []);
-	var a = {}, o = {}, s = null, c = [], l = "", u = {}, d, f = "", p, m, h, g, _ = {}, v = [], y, b, x = [], S = [], C = {
-		Sheets: [],
-		WBProps: { date1904: !1 },
-		Views: [{}]
-	}, w = {}, T = !1, E = function(e) {
-		return e < 8 ? Cd[e] : e < 64 && S[e - 8] || Cd[e];
-	}, D = function(e, t) {
-		var n = e.XF.data;
-		if (n && n.patternType && t && t.cellStyles) {
-			e.s = {}, e.s.patternType = n.patternType;
-			var r;
-			(r = fg(E(n.icvFore))) && (e.s.fgColor = { rgb: r }), (r = fg(E(n.icvBack))) && (e.s.bgColor = { rgb: r });
-		}
-	}, O = function(e, t, n) {
-		if (!(!T && I > 1) && !(n.sheetRows && e.r >= n.sheetRows)) {
-			if (n.cellStyles && t.XF && t.XF.data && D(t, n), delete t.ixfe, delete t.XF, d = e, f = Y(e), o && o.s && o.e || (o = {
-				s: {
-					r: 0,
-					c: 0
-				},
-				e: {
-					r: 0,
-					c: 0
-				}
-			}), e.r < o.s.r && (o.s.r = e.r), e.c < o.s.c && (o.s.c = e.c), e.r + 1 > o.e.r && (o.e.r = e.r + 1), e.c + 1 > o.e.c && (o.e.c = e.c + 1), n.cellFormula && t.f) {
-				for (var r = 0; r < v.length; ++r) if (!(v[r][0].s.c > e.c || v[r][0].s.r > e.r) && !(v[r][0].e.c < e.c || v[r][0].e.r < e.r)) {
-					t.F = X(v[r][0]), (v[r][0].s.c != e.c || v[r][0].s.r != e.r) && delete t.f, t.f &&= "" + av(v[r][1], o, e, F, k);
-					break;
-				}
-			}
-			n.dense ? (i["!data"][e.r] || (i["!data"][e.r] = []), i["!data"][e.r][e.c] = t) : i[f] = t;
-		}
-	}, k = {
-		enc: !1,
-		sbcch: 0,
-		snames: [],
-		sharedf: _,
-		arrayf: v,
-		rrtabid: [],
-		lastuser: "",
-		biff: 8,
-		codepage: 0,
-		winlocked: 0,
-		cellStyles: !!t && !!t.cellStyles,
-		WTF: !!t && !!t.wtf
-	};
-	t.password && (k.password = t.password);
-	var A, j = [], M = [], N = [], P = [], ee = !1, F = [];
-	F.SheetNames = k.snames, F.sharedf = k.sharedf, F.arrayf = k.arrayf, F.names = [], F.XTI = [];
-	var te = 0, I = 0, L = 0, R = [], ne = [], re;
-	k.codepage = 1200, ir(1200);
-	for (var ie = !1; e.l < e.length - 1;) {
-		var ae = e.l, z = e.read_shift(2);
-		if (z === 0 && te === 10) break;
-		var oe = e.l === e.length ? 0 : e.read_shift(2), se = f4[z];
-		if (I == 0 && [
-			9,
-			521,
-			1033,
-			2057
-		].indexOf(z) == -1) break;
-		if (se && se.f) {
-			if (t.bookSheets && te === 133 && z !== 133) break;
-			if (te = z, se.r === 2 || se.r == 12) {
-				var ce = e.read_shift(2);
-				if (oe -= 2, !k.enc && ce !== z && ((ce & 255) << 8 | ce >> 8) !== z) throw Error("rt mismatch: " + ce + "!=" + z);
-				se.r == 12 && (e.l += 10, oe -= 10);
-			}
-			var B = {};
-			if (B = z === 10 ? se.f(e, oe, k) : i4(z, se, e, oe, k), I == 0 && [
-				9,
-				521,
-				1033,
-				2057
-			].indexOf(te) === -1) continue;
-			switch (z) {
-				case 34:
-					n.opts.Date1904 = C.WBProps.date1904 = B;
-					break;
-				case 134:
-					n.opts.WriteProtect = !0;
-					break;
-				case 47:
-					if (k.enc || (e.l = 0), k.enc = B, !t.password) throw Error("File is password-protected");
-					if (B.valid == null) throw Error("Encryption scheme unsupported");
-					if (!B.valid) throw Error("Password is incorrect");
-					break;
-				case 92:
-					k.lastuser = B;
-					break;
-				case 66:
-					var le = Number(B);
-					switch (le) {
-						case 21010:
-							le = 1200;
-							break;
-						case 32768:
-							le = 1e4;
-							break;
-						case 32769: le = 1252;
-					}
-					ir(k.codepage = le), ie = !0;
-					break;
-				case 317:
-					k.rrtabid = B;
-					break;
-				case 25:
-					k.winlocked = B;
-					break;
-				case 439:
-					n.opts.RefreshAll = B;
-					break;
-				case 12:
-					n.opts.CalcCount = B;
-					break;
-				case 16:
-					n.opts.CalcDelta = B;
-					break;
-				case 17:
-					n.opts.CalcIter = B;
-					break;
-				case 13:
-					n.opts.CalcMode = B;
-					break;
-				case 14:
-					n.opts.CalcPrecision = B;
-					break;
-				case 95:
-					n.opts.CalcSaveRecalc = B;
-					break;
-				case 15:
-					k.CalcRefMode = B;
-					break;
-				case 2211:
-					n.opts.FullCalc = B;
-					break;
-				case 129:
-					B.fDialog && (i["!type"] = "dialog"), B.fBelow || ((i["!outline"] || (i["!outline"] = {})).above = !0), B.fRight || ((i["!outline"] || (i["!outline"] = {})).left = !0);
-					break;
-				case 67:
-				case 579:
-				case 1091:
-				case 224:
-					x.push(B);
-					break;
-				case 430:
-					F.push([B]), F[F.length - 1].XTI = [];
-					break;
-				case 35:
-				case 547:
-					F[F.length - 1].push(B);
-					break;
-				case 24:
-				case 536:
-					re = {
-						Name: B.Name,
-						Ref: av(B.rgce, o, null, F, k)
-					}, B.itab > 0 && (re.Sheet = B.itab - 1), F.names.push(re), F[0] || (F[0] = [], F[0].XTI = []), F[F.length - 1].push(B), B.Name == "_xlnm._FilterDatabase" && B.itab > 0 && B.rgce && B.rgce[0] && B.rgce[0][0] && B.rgce[0][0][0] == "PtgArea3d" && (ne[B.itab - 1] = { ref: X(B.rgce[0][0][1][2]) });
-					break;
-				case 22:
-					k.ExternCount = B;
-					break;
-				case 23:
-					F.length == 0 && (F[0] = [], F[0].XTI = []), F[F.length - 1].XTI = F[F.length - 1].XTI.concat(B), F.XTI = F.XTI.concat(B);
-					break;
-				case 2196:
-					if (k.biff < 8) break;
-					re != null && (re.Comment = B[1]);
-					break;
-				case 18:
-					i["!protect"] = B;
-					break;
-				case 19:
-					B !== 0 && k.WTF && console.error("Password verifier: " + B);
-					break;
-				case 133:
-					a[k.biff == 4 ? k.snames.length : B.pos] = B, k.snames.push(B.name);
-					break;
-				case 10:
-					if (--I ? !T : T) break;
-					if (o.e) {
-						if (o.e.r > 0 && o.e.c > 0) {
-							if (o.e.r--, o.e.c--, i["!ref"] = X(o), t.sheetRows && t.sheetRows <= o.e.r) {
-								var ue = o.e.r;
-								o.e.r = t.sheetRows - 1, i["!fullref"] = i["!ref"], i["!ref"] = X(o), o.e.r = ue;
-							}
-							o.e.r++, o.e.c++;
-						}
-						j.length > 0 && (i["!merges"] = j), M.length > 0 && (i["!objects"] = M), N.length > 0 && (i["!cols"] = N), P.length > 0 && (i["!rows"] = P), C.Sheets.push(w);
-					}
-					l === "" ? u = i : r[l] = i, i = {}, t.dense && (i["!data"] = []);
-					break;
-				case 9:
-				case 521:
-				case 1033:
-				case 2057:
-					if (k.biff === 8 && (k.biff = {
-						9: 2,
-						521: 3,
-						1033: 4
-					}[z] || {
-						512: 2,
-						768: 3,
-						1024: 4,
-						1280: 5,
-						1536: 8,
-						2: 2,
-						7: 2
-					}[B.BIFFVer] || 8), k.biffguess = B.BIFFVer == 0, B.BIFFVer == 0 && B.dt == 4096 && (k.biff = 5, ie = !0, ir(k.codepage = 28591)), k.biff == 4 && B.dt & 256 && (T = !0), k.biff == 8 && B.BIFFVer == 0 && B.dt == 16 && (k.biff = 2), I++ && !T) break;
-					if (i = {}, t.dense && (i["!data"] = []), k.biff < 8 && !ie && (ie = !0, ir(k.codepage = t.codepage || 1252)), k.biff == 4 && T) l = (a[k.snames.indexOf(l) + 1] || { name: "" }).name;
-					else if (k.biff < 5 || B.BIFFVer == 0 && B.dt == 4096) {
-						l === "" && (l = "Sheet1"), o = {
-							s: {
-								r: 0,
-								c: 0
-							},
-							e: {
-								r: 0,
-								c: 0
-							}
-						};
-						var de = {
-							pos: e.l - oe,
-							name: l
-						};
-						a[de.pos] = de, k.snames.push(l);
-					} else l = (a[ae] || { name: "" }).name;
-					B.dt == 32 && (i["!type"] = "chart"), B.dt == 64 && (i["!type"] = "macro"), j = [], M = [], k.arrayf = v = [], N = [], P = [], ee = !1, w = {
-						Hidden: (a[ae] || { hs: 0 }).hs,
-						name: l
-					};
-					break;
-				case 515:
-				case 3:
-				case 2:
-					i["!type"] == "chart" && (t.dense ? (i["!data"][B.r] || [])[B.c] : i[J(B.c) + mu(B.r)]) && ++B.c, y = {
-						ixfe: B.ixfe,
-						XF: x[B.ixfe] || {},
-						v: B.val,
-						t: "n"
-					}, L > 0 && (y.z = y.XF && y.XF.numFmtId && R[y.XF.numFmtId] || R[y.ixfe >> 8 & 63]), a4(y, t, n.opts.Date1904), O({
-						c: B.c,
-						r: B.r
-					}, y, t);
-					break;
-				case 5:
-				case 517:
-					y = {
-						ixfe: B.ixfe,
-						XF: x[B.ixfe],
-						v: B.val,
-						t: B.t
-					}, L > 0 && (y.z = y.XF && y.XF.numFmtId && R[y.XF.numFmtId] || R[y.ixfe >> 8 & 63]), a4(y, t, n.opts.Date1904), O({
-						c: B.c,
-						r: B.r
-					}, y, t);
-					break;
-				case 638:
-					y = {
-						ixfe: B.ixfe,
-						XF: x[B.ixfe],
-						v: B.rknum,
-						t: "n"
-					}, L > 0 && (y.z = y.XF && y.XF.numFmtId && R[y.XF.numFmtId] || R[y.ixfe >> 8 & 63]), a4(y, t, n.opts.Date1904), O({
-						c: B.c,
-						r: B.r
-					}, y, t);
-					break;
-				case 189:
-					for (var fe = B.c; fe <= B.C; ++fe) {
-						var pe = B.rkrec[fe - B.c][0];
-						y = {
-							ixfe: pe,
-							XF: x[pe],
-							v: B.rkrec[fe - B.c][1],
-							t: "n"
-						}, L > 0 && (y.z = y.XF && y.XF.numFmtId && R[y.XF.numFmtId] || R[y.ixfe >> 8 & 63]), a4(y, t, n.opts.Date1904), O({
-							c: fe,
-							r: B.r
-						}, y, t);
-					}
-					break;
-				case 6:
-				case 518:
-				case 1030:
-					if (B.val == "String") {
-						s = B;
-						break;
-					}
-					if (y = o4(B.val, B.cell.ixfe, B.tt), y.XF = x[y.ixfe], t.cellFormula) {
-						var me = B.formula;
-						if (me && me[0] && me[0][0] && me[0][0][0] == "PtgExp") {
-							var V = me[0][0][1][0], he = me[0][0][1][1], ge = Y({
-								r: V,
-								c: he
-							});
-							_[ge] ? y.f = "" + av(B.formula, o, B.cell, F, k) : y.F = ((t.dense ? (i["!data"][V] || [])[he] : i[ge]) || {}).F;
-						} else y.f = "" + av(B.formula, o, B.cell, F, k);
-					}
-					L > 0 && (y.z = y.XF && y.XF.numFmtId && R[y.XF.numFmtId] || R[y.ixfe >> 8 & 63]), a4(y, t, n.opts.Date1904), O(B.cell, y, t), s = B;
-					break;
-				case 7:
-				case 519:
-					if (s) s.val = B, y = o4(B, s.cell.ixfe, "s"), y.XF = x[y.ixfe], t.cellFormula && (y.f = "" + av(s.formula, o, s.cell, F, k)), L > 0 && (y.z = y.XF && y.XF.numFmtId && R[y.XF.numFmtId] || R[y.ixfe >> 8 & 63]), a4(y, t, n.opts.Date1904), O(s.cell, y, t), s = null;
-					else throw Error("String record expects Formula");
-					break;
-				case 33:
-				case 545:
-					v.push(B);
-					var _e = Y(B[0].s);
-					if (p = t.dense ? (i["!data"][B[0].s.r] || [])[B[0].s.c] : i[_e], t.cellFormula && p) {
-						if (!s || !_e || !p) break;
-						p.f = "" + av(B[1], o, B[0], F, k), p.F = X(B[0]);
-					}
-					break;
-				case 1212:
-					if (!t.cellFormula) break;
-					if (f) {
-						if (!s) break;
-						_[Y(s.cell)] = B[0], p = t.dense ? (i["!data"][s.cell.r] || [])[s.cell.c] : i[Y(s.cell)], (p || {}).f = "" + av(B[0], o, d, F, k);
-					}
-					break;
-				case 253:
-					y = o4(c[B.isst].t, B.ixfe, "s"), c[B.isst].h && (y.h = c[B.isst].h), y.XF = x[y.ixfe], L > 0 && (y.z = y.XF && y.XF.numFmtId && R[y.XF.numFmtId] || R[y.ixfe >> 8 & 63]), a4(y, t, n.opts.Date1904), O({
-						c: B.c,
-						r: B.r
-					}, y, t);
-					break;
-				case 513:
-					t.sheetStubs && (y = {
-						ixfe: B.ixfe,
-						XF: x[B.ixfe],
-						t: "z"
-					}, L > 0 && (y.z = y.XF && y.XF.numFmtId && R[y.XF.numFmtId] || R[y.ixfe >> 8 & 63]), a4(y, t, n.opts.Date1904), O({
-						c: B.c,
-						r: B.r
-					}, y, t));
-					break;
-				case 190:
-					if (t.sheetStubs) for (var ve = B.c; ve <= B.C; ++ve) {
-						var ye = B.ixfe[ve - B.c];
-						y = {
-							ixfe: ye,
-							XF: x[ye],
-							t: "z"
-						}, L > 0 && (y.z = y.XF && y.XF.numFmtId && R[y.XF.numFmtId] || R[y.ixfe >> 8 & 63]), a4(y, t, n.opts.Date1904), O({
-							c: ve,
-							r: B.r
-						}, y, t);
-					}
-					break;
-				case 214:
-				case 516:
-				case 4:
-					y = o4(B.val, B.ixfe, "s"), y.XF = x[y.ixfe], L > 0 && (y.z = y.XF && y.XF.numFmtId && R[y.XF.numFmtId] || R[y.ixfe >> 8 & 63]), a4(y, t, n.opts.Date1904), O({
-						c: B.c,
-						r: B.r
-					}, y, t);
-					break;
-				case 0:
-				case 512:
-					I === 1 && (o = B);
-					break;
-				case 252:
-					c = B;
-					break;
-				case 1054:
-					if (k.biff >= 3 && k.biff <= 4) {
-						R[L++] = B[1];
-						for (var be = 0; be < L + 163 && U[be] != B[1]; ++be);
-						be >= 163 && Sa(B[1], L + 163);
-					} else Sa(B[1], B[0]);
-					break;
-				case 30:
-					R[L++] = B;
-					for (var xe = 0; xe < L + 163 && U[xe] != B; ++xe);
-					xe >= 163 && Sa(B, L + 163);
-					break;
-				case 229:
-					j = j.concat(B);
-					break;
-				case 93:
-					M[B.cmo[0]] = k.lastobj = B;
-					break;
-				case 438:
-					k.lastobj.TxO = B;
-					break;
-				case 127:
-					k.lastobj.ImData = B;
-					break;
-				case 440:
-					for (g = B[0].s.r; g <= B[0].e.r; ++g) for (h = B[0].s.c; h <= B[0].e.c; ++h) (p = t.dense ? (i["!data"][g] || [])[h] : i[Y({
-						c: h,
-						r: g
-					})]) && (p.l = B[1]);
-					break;
-				case 2048:
-					for (g = B[0].s.r; g <= B[0].e.r; ++g) for (h = B[0].s.c; h <= B[0].e.c; ++h) (p = t.dense ? (i["!data"][g] || [])[h] : i[Y({
-						c: h,
-						r: g
-					})]) && p.l && (p.l.Tooltip = B[1]);
-					break;
-				case 28:
-					if ((p = t.dense ? (i["!data"][B[0].r] || [])[B[0].c] : i[Y(B[0])]) || (t.dense ? (i["!data"][B[0].r] || (i["!data"][B[0].r] = []), p = i["!data"][B[0].r][B[0].c] = { t: "z" }) : p = i[Y(B[0])] = { t: "z" }, o.e.r = Math.max(o.e.r, B[0].r), o.s.r = Math.min(o.s.r, B[0].r), o.e.c = Math.max(o.e.c, B[0].c), o.s.c = Math.min(o.s.c, B[0].c)), p.c || (p.c = []), k.biff <= 5 && k.biff >= 2) m = {
-						a: "SheetJ5",
-						t: B[1]
-					};
-					else {
-						var Se = M[B[2]];
-						m = {
-							a: B[1],
-							t: Se.TxO.t
-						}, B[3] != null && !(B[3] & 2) && (p.c.hidden = !0);
-					}
-					p.c.push(m);
-					break;
-				case 2173:
-					w_(x[B.ixfe], B.ext);
-					break;
-				case 125:
-					if (!k.cellStyles) break;
-					for (; B.e >= B.s;) N[B.e--] = {
-						width: B.w / 256,
-						level: B.level || 0,
-						hidden: !!(B.flags & 1)
-					}, ee || (ee = !0, wg(B.w / 256)), Tg(N[B.e + 1]);
-					break;
-				case 520:
-					var Ce = {};
-					B.level != null && (P[B.r] = Ce, Ce.level = B.level), B.hidden && (P[B.r] = Ce, Ce.hidden = !0), B.hpt && (P[B.r] = Ce, Ce.hpt = B.hpt, Ce.hpx = t_(B.hpt));
-					break;
-				case 38:
-				case 39:
-				case 40:
-				case 41:
-					i["!margins"] || Cv(i["!margins"] = {}), i["!margins"][{
-						38: "left",
-						39: "right",
-						40: "top",
-						41: "bottom"
-					}[z]] = B;
-					break;
-				case 161:
-					i["!margins"] || Cv(i["!margins"] = {}), i["!margins"].header = B.header, i["!margins"].footer = B.footer;
-					break;
-				case 574:
-					B.RTL && (C.Views[0].RTL = !0);
-					break;
-				case 146:
-					S = B;
-					break;
-				case 2198:
-					A = B;
-					break;
-				case 140:
-					b = B;
-					break;
-				case 442: l ? w.CodeName = B || w.name : C.WBProps.CodeName = B || "ThisWorkbook";
-			}
-		} else se || console.error("Missing Info for XLS Record 0x" + z.toString(16)), e.l += oe;
-	}
-	return n.SheetNames = Ea(a).sort(function(e, t) {
-		return Number(e) - Number(t);
-	}).map(function(e) {
-		return a[e].name;
-	}), t.bookSheets || (n.Sheets = r), !n.SheetNames.length && u["!ref"] ? (n.SheetNames.push("Sheet1"), n.Sheets && (n.Sheets.Sheet1 = u)) : n.Preamble = u, n.Sheets && ne.forEach(function(e, t) {
-		n.Sheets[n.SheetNames[t]]["!autofilter"] = e;
-	}), n.Strings = c, n.SSF = po(U), k.enc && (n.Encryption = k.enc), A && (n.Themes = A), n.Metadata = {}, b !== void 0 && (n.Metadata.Country = b), F.names.length > 0 && (C.Names = F.names), n.Workbook = C, n;
-}
-var c4 = {
+var cx = {
 	SI: "e0859ff2f94f6810ab9108002b27b3d9",
 	DSI: "02d5cdd59c2e1b10939708002b2cf9ae",
 	UDI: "05d5cdd59c2e1b10939708002b2cf9ae"
 };
-function l4(e, t, n) {
-	var r = W.find(e, "/!DocumentSummaryInformation");
-	if (r && r.size > 0) try {
-		var i = ap(r, yd, c4.DSI);
-		for (var a in i) t[a] = i[a];
-	} catch (e) {
-		if (n.WTF) throw e;
-	}
-	var o = W.find(e, "/!SummaryInformation");
-	if (o && o.size > 0) try {
-		var s = ap(o, bd, c4.SI);
-		for (var c in s) t[c] ?? (t[c] = s[c]);
-	} catch (e) {
-		if (n.WTF) throw e;
-	}
-	t.HeadingPairs && t.TitlesOfParts && (df(t.HeadingPairs, t.TitlesOfParts, t, n), delete t.HeadingPairs, delete t.TitlesOfParts);
-}
-function u4(e, t) {
-	t ||= {}, E3(t), ar(), t.codepage && rr(t.codepage);
+function lx(e, t) {
+	t ||= {}, i7(t), gr(), t.codepage && mr(t.codepage);
 	var n, r;
 	if (e.FullPaths) {
 		if (W.find(e, "/encryption")) throw Error("File is password-protected");
@@ -16008,31 +14624,537 @@ function u4(e, t) {
 	} else {
 		switch (t.type) {
 			case "base64":
-				e = xr(gr(e));
+				e = mi(li(e));
 				break;
 			case "binary":
-				e = xr(e);
+				e = mi(e);
 				break;
-			case "buffer": break;
 			case "array": Array.isArray(e) || (e = Array.prototype.slice.call(e));
 		}
-		iu(e, 0), r = { content: e };
+		dp(e, 0), r = { content: e };
 	}
 	var i, a;
-	if (n && n4(n), t.bookProps && !t.bookSheets) i = {};
+	if (n && function(e) {
+		var t = {}, n = e.content;
+		if (n.l = 28, t.AnsiUserType = n.read_shift(0, "lpstr-ansi"), t.AnsiClipboardFormat = function(e) {
+			return lh(e, 1);
+		}(n), n.length - n.l <= 4) return t;
+		var r = n.read_shift(4);
+		if (r == 0 || r > 40 || (n.l -= 4, t.Reserved1 = n.read_shift(0, "lpstr-ansi"), n.length - n.l <= 4) || (r = n.read_shift(4)) !== 0x71b239f4 || (t.UnicodeClipboardFormat = function(e) {
+			return lh(e, 2);
+		}(n), (r = n.read_shift(4)) == 0 || r > 40)) return t;
+		n.l -= 4, t.Reserved2 = n.read_shift(0, "lpwstr");
+	}(n), t.bookProps && !t.bookSheets) i = {};
 	else {
 		var o = H ? "buffer" : "array";
-		if (r && r.content) i = s4(r.content, t);
-		else if ((a = W.find(e, "PerfectOffice_MAIN")) && a.content) i = ah.to_workbook(a.content, (t.type = o, t));
-		else if ((a = W.find(e, "NativeContent_MAIN")) && a.content) i = ah.to_workbook(a.content, (t.type = o, t));
+		if (r && r.content) i = function(e, t) {
+			var n = { opts: {} }, r = {};
+			ai != null && t.dense == null && (t.dense = ai);
+			var i = {};
+			t.dense && (i["!data"] = []);
+			var a = {}, o = {}, s = null, c = [], l = "", u = {}, d, f = "", p, m, h, g, _ = {}, v = [], y, b, x = [], S = [], C = {
+				Sheets: [],
+				WBProps: { date1904: !1 },
+				Views: [{}]
+			}, w = {}, T = !1, E = function(e) {
+				return e < 8 ? tg[e] : e < 64 && S[e - 8] || tg[e];
+			}, D = function(e, t) {
+				var n = e.XF.data;
+				if (n && n.patternType && t && t.cellStyles) {
+					e.s = {}, e.s.patternType = n.patternType;
+					var r;
+					(r = ly(E(n.icvFore))) && (e.s.fgColor = { rgb: r }), (r = ly(E(n.icvBack))) && (e.s.bgColor = { rgb: r });
+				}
+			}, O = function(e, t, n) {
+				if (!(!T && ne > 1) && !(n.sheetRows && e.r >= n.sheetRows)) {
+					if (n.cellStyles && t.XF && t.XF.data && D(t, n), delete t.ixfe, delete t.XF, d = e, f = Y(e), o && o.s && o.e || (o = {
+						s: {
+							r: 0,
+							c: 0
+						},
+						e: {
+							r: 0,
+							c: 0
+						}
+					}), e.r < o.s.r && (o.s.r = e.r), e.c < o.s.c && (o.s.c = e.c), e.r + 1 > o.e.r && (o.e.r = e.r + 1), e.c + 1 > o.e.c && (o.e.c = e.c + 1), n.cellFormula && t.f) {
+						for (var r = 0; r < v.length; ++r) if (!(v[r][0].s.c > e.c || v[r][0].s.r > e.r) && !(v[r][0].e.c < e.c || v[r][0].e.r < e.r)) {
+							t.F = X(v[r][0]), (v[r][0].s.c != e.c || v[r][0].s.r != e.r) && delete t.f, t.f &&= "" + _3(v[r][1], o, e, F, k);
+							break;
+						}
+					}
+					n.dense ? (i["!data"][e.r] || (i["!data"][e.r] = []), i["!data"][e.r][e.c] = t) : i[f] = t;
+				}
+			}, k = {
+				enc: !1,
+				sbcch: 0,
+				snames: [],
+				sharedf: _,
+				arrayf: v,
+				rrtabid: [],
+				lastuser: "",
+				biff: 8,
+				codepage: 0,
+				winlocked: 0,
+				cellStyles: !!t && !!t.cellStyles,
+				WTF: !!t && !!t.wtf
+			};
+			t.password && (k.password = t.password);
+			var A, j = [], M = [], N = [], P = [], ee = !1, F = [];
+			F.SheetNames = k.snames, F.sharedf = k.sharedf, F.arrayf = k.arrayf, F.names = [], F.XTI = [];
+			var te = 0, ne = 0, I = 0, L = [], re = [], R;
+			k.codepage = 1200, hr(1200);
+			for (var ie = !1; e.l < e.length - 1;) {
+				var ae = e.l, z = e.read_shift(2);
+				if (z === 0 && te === 10) break;
+				var oe = e.l === e.length ? 0 : e.read_shift(2), B = dx[z];
+				if (ne == 0 && [
+					9,
+					521,
+					1033,
+					2057
+				].indexOf(z) == -1) break;
+				if (B && B.f) {
+					if (t.bookSheets && te === 133 && z !== 133) break;
+					if (te = z, B.r === 2 || B.r == 12) {
+						var se = e.read_shift(2);
+						if (oe -= 2, !k.enc && se !== z && ((se & 255) << 8 | se >> 8) !== z) throw Error("rt mismatch: " + se + "!=" + z);
+						B.r == 12 && (e.l += 10, oe -= 10);
+					}
+					var V = {};
+					if (V = z === 10 ? B.f(e, oe, k) : ax(z, B, e, oe, k), ne == 0 && [
+						9,
+						521,
+						1033,
+						2057
+					].indexOf(te) === -1) continue;
+					switch (z) {
+						case 34:
+							n.opts.Date1904 = C.WBProps.date1904 = V;
+							break;
+						case 134:
+							n.opts.WriteProtect = !0;
+							break;
+						case 47:
+							if (k.enc || (e.l = 0), k.enc = V, !t.password) throw Error("File is password-protected");
+							if (V.valid == null) throw Error("Encryption scheme unsupported");
+							if (!V.valid) throw Error("Password is incorrect");
+							break;
+						case 92:
+							k.lastuser = V;
+							break;
+						case 66:
+							var ce = Number(V);
+							switch (ce) {
+								case 21010:
+									ce = 1200;
+									break;
+								case 32768:
+									ce = 1e4;
+									break;
+								case 32769: ce = 1252;
+							}
+							hr(k.codepage = ce), ie = !0;
+							break;
+						case 317:
+							k.rrtabid = V;
+							break;
+						case 25:
+							k.winlocked = V;
+							break;
+						case 439:
+							n.opts.RefreshAll = V;
+							break;
+						case 12:
+							n.opts.CalcCount = V;
+							break;
+						case 16:
+							n.opts.CalcDelta = V;
+							break;
+						case 17:
+							n.opts.CalcIter = V;
+							break;
+						case 13:
+							n.opts.CalcMode = V;
+							break;
+						case 14:
+							n.opts.CalcPrecision = V;
+							break;
+						case 95:
+							n.opts.CalcSaveRecalc = V;
+							break;
+						case 15:
+							k.CalcRefMode = V;
+							break;
+						case 2211:
+							n.opts.FullCalc = V;
+							break;
+						case 129:
+							V.fDialog && (i["!type"] = "dialog"), V.fBelow || ((i["!outline"] || (i["!outline"] = {})).above = !0), V.fRight || ((i["!outline"] || (i["!outline"] = {})).left = !0);
+							break;
+						case 67:
+						case 579:
+						case 1091:
+						case 224:
+							x.push(V);
+							break;
+						case 430:
+							F.push([V]), F[F.length - 1].XTI = [];
+							break;
+						case 35:
+						case 547:
+							F[F.length - 1].push(V);
+							break;
+						case 24:
+						case 536:
+							R = {
+								Name: V.Name,
+								Ref: _3(V.rgce, o, null, F, k)
+							}, V.itab > 0 && (R.Sheet = V.itab - 1), F.names.push(R), F[0] || (F[0] = [], F[0].XTI = []), F[F.length - 1].push(V), V.Name == "_xlnm._FilterDatabase" && V.itab > 0 && V.rgce && V.rgce[0] && V.rgce[0][0] && V.rgce[0][0][0] == "PtgArea3d" && (re[V.itab - 1] = { ref: X(V.rgce[0][0][1][2]) });
+							break;
+						case 22:
+							k.ExternCount = V;
+							break;
+						case 23:
+							F.length == 0 && (F[0] = [], F[0].XTI = []), F[F.length - 1].XTI = F[F.length - 1].XTI.concat(V), F.XTI = F.XTI.concat(V);
+							break;
+						case 2196:
+							if (k.biff < 8) break;
+							R != null && (R.Comment = V[1]);
+							break;
+						case 18:
+							i["!protect"] = V;
+							break;
+						case 19:
+							V !== 0 && k.WTF && console.error("Password verifier: " + V);
+							break;
+						case 133:
+							a[k.biff == 4 ? k.snames.length : V.pos] = V, k.snames.push(V.name);
+							break;
+						case 10:
+							if (--ne ? !T : T) break;
+							if (o.e) {
+								if (o.e.r > 0 && o.e.c > 0) {
+									if (o.e.r--, o.e.c--, i["!ref"] = X(o), t.sheetRows && t.sheetRows <= o.e.r) {
+										var le = o.e.r;
+										o.e.r = t.sheetRows - 1, i["!fullref"] = i["!ref"], i["!ref"] = X(o), o.e.r = le;
+									}
+									o.e.r++, o.e.c++;
+								}
+								j.length > 0 && (i["!merges"] = j), M.length > 0 && (i["!objects"] = M), N.length > 0 && (i["!cols"] = N), P.length > 0 && (i["!rows"] = P), C.Sheets.push(w);
+							}
+							l === "" ? u = i : r[l] = i, i = {}, t.dense && (i["!data"] = []);
+							break;
+						case 9:
+						case 521:
+						case 1033:
+						case 2057:
+							if (k.biff === 8 && (k.biff = {
+								9: 2,
+								521: 3,
+								1033: 4
+							}[z] || {
+								512: 2,
+								768: 3,
+								1024: 4,
+								1280: 5,
+								1536: 8,
+								2: 2,
+								7: 2
+							}[V.BIFFVer] || 8), k.biffguess = V.BIFFVer == 0, V.BIFFVer == 0 && V.dt == 4096 && (k.biff = 5, ie = !0, hr(k.codepage = 28591)), k.biff == 4 && V.dt & 256 && (T = !0), k.biff == 8 && V.BIFFVer == 0 && V.dt == 16 && (k.biff = 2), ne++ && !T) break;
+							if (i = {}, t.dense && (i["!data"] = []), k.biff < 8 && !ie && (ie = !0, hr(k.codepage = t.codepage || 1252)), k.biff == 4 && T) l = (a[k.snames.indexOf(l) + 1] || { name: "" }).name;
+							else if (k.biff < 5 || V.BIFFVer == 0 && V.dt == 4096) {
+								l === "" && (l = "Sheet1"), o = {
+									s: {
+										r: 0,
+										c: 0
+									},
+									e: {
+										r: 0,
+										c: 0
+									}
+								};
+								var ue = {
+									pos: e.l - oe,
+									name: l
+								};
+								a[ue.pos] = ue, k.snames.push(l);
+							} else l = (a[ae] || { name: "" }).name;
+							V.dt == 32 && (i["!type"] = "chart"), V.dt == 64 && (i["!type"] = "macro"), j = [], M = [], k.arrayf = v = [], N = [], P = [], ee = !1, w = {
+								Hidden: (a[ae] || { hs: 0 }).hs,
+								name: l
+							};
+							break;
+						case 515:
+						case 3:
+						case 2:
+							i["!type"] == "chart" && (t.dense ? (i["!data"][V.r] || [])[V.c] : i[J(V.c) + rm(V.r)]) && ++V.c, y = {
+								ixfe: V.ixfe,
+								XF: x[V.ixfe] || {},
+								v: V.val,
+								t: "n"
+							}, I > 0 && (y.z = y.XF && y.XF.numFmtId && L[y.XF.numFmtId] || L[y.ixfe >> 8 & 63]), ox(y, t, n.opts.Date1904), O({
+								c: V.c,
+								r: V.r
+							}, y, t);
+							break;
+						case 5:
+						case 517:
+							y = {
+								ixfe: V.ixfe,
+								XF: x[V.ixfe],
+								v: V.val,
+								t: V.t
+							}, I > 0 && (y.z = y.XF && y.XF.numFmtId && L[y.XF.numFmtId] || L[y.ixfe >> 8 & 63]), ox(y, t, n.opts.Date1904), O({
+								c: V.c,
+								r: V.r
+							}, y, t);
+							break;
+						case 638:
+							y = {
+								ixfe: V.ixfe,
+								XF: x[V.ixfe],
+								v: V.rknum,
+								t: "n"
+							}, I > 0 && (y.z = y.XF && y.XF.numFmtId && L[y.XF.numFmtId] || L[y.ixfe >> 8 & 63]), ox(y, t, n.opts.Date1904), O({
+								c: V.c,
+								r: V.r
+							}, y, t);
+							break;
+						case 189:
+							for (var de = V.c; de <= V.C; ++de) {
+								var fe = V.rkrec[de - V.c][0];
+								y = {
+									ixfe: fe,
+									XF: x[fe],
+									v: V.rkrec[de - V.c][1],
+									t: "n"
+								}, I > 0 && (y.z = y.XF && y.XF.numFmtId && L[y.XF.numFmtId] || L[y.ixfe >> 8 & 63]), ox(y, t, n.opts.Date1904), O({
+									c: de,
+									r: V.r
+								}, y, t);
+							}
+							break;
+						case 6:
+						case 518:
+						case 1030:
+							if (V.val == "String") {
+								s = V;
+								break;
+							}
+							if (y = sx(V.val, V.cell.ixfe, V.tt), y.XF = x[y.ixfe], t.cellFormula) {
+								var pe = V.formula;
+								if (pe && pe[0] && pe[0][0] && pe[0][0][0] == "PtgExp") {
+									var me = pe[0][0][1][0], he = pe[0][0][1][1], ge = Y({
+										r: me,
+										c: he
+									});
+									_[ge] ? y.f = "" + _3(V.formula, o, V.cell, F, k) : y.F = ((t.dense ? (i["!data"][me] || [])[he] : i[ge]) || {}).F;
+								} else y.f = "" + _3(V.formula, o, V.cell, F, k);
+							}
+							I > 0 && (y.z = y.XF && y.XF.numFmtId && L[y.XF.numFmtId] || L[y.ixfe >> 8 & 63]), ox(y, t, n.opts.Date1904), O(V.cell, y, t), s = V;
+							break;
+						case 7:
+						case 519:
+							if (s) s.val = V, y = sx(V, s.cell.ixfe, "s"), y.XF = x[y.ixfe], t.cellFormula && (y.f = "" + _3(s.formula, o, s.cell, F, k)), I > 0 && (y.z = y.XF && y.XF.numFmtId && L[y.XF.numFmtId] || L[y.ixfe >> 8 & 63]), ox(y, t, n.opts.Date1904), O(s.cell, y, t), s = null;
+							else throw Error("String record expects Formula");
+							break;
+						case 33:
+						case 545:
+							v.push(V);
+							var _e = Y(V[0].s);
+							if (p = t.dense ? (i["!data"][V[0].s.r] || [])[V[0].s.c] : i[_e], t.cellFormula && p) {
+								if (!s || !_e || !p) break;
+								p.f = "" + _3(V[1], o, V[0], F, k), p.F = X(V[0]);
+							}
+							break;
+						case 1212:
+							if (!t.cellFormula) break;
+							if (f) {
+								if (!s) break;
+								_[Y(s.cell)] = V[0], p = t.dense ? (i["!data"][s.cell.r] || [])[s.cell.c] : i[Y(s.cell)], (p || {}).f = "" + _3(V[0], o, d, F, k);
+							}
+							break;
+						case 253:
+							y = sx(c[V.isst].t, V.ixfe, "s"), c[V.isst].h && (y.h = c[V.isst].h), y.XF = x[y.ixfe], I > 0 && (y.z = y.XF && y.XF.numFmtId && L[y.XF.numFmtId] || L[y.ixfe >> 8 & 63]), ox(y, t, n.opts.Date1904), O({
+								c: V.c,
+								r: V.r
+							}, y, t);
+							break;
+						case 513:
+							t.sheetStubs && (y = {
+								ixfe: V.ixfe,
+								XF: x[V.ixfe],
+								t: "z"
+							}, I > 0 && (y.z = y.XF && y.XF.numFmtId && L[y.XF.numFmtId] || L[y.ixfe >> 8 & 63]), ox(y, t, n.opts.Date1904), O({
+								c: V.c,
+								r: V.r
+							}, y, t));
+							break;
+						case 190:
+							if (t.sheetStubs) for (var et = V.c; et <= V.C; ++et) {
+								var tt = V.ixfe[et - V.c];
+								y = {
+									ixfe: tt,
+									XF: x[tt],
+									t: "z"
+								}, I > 0 && (y.z = y.XF && y.XF.numFmtId && L[y.XF.numFmtId] || L[y.ixfe >> 8 & 63]), ox(y, t, n.opts.Date1904), O({
+									c: et,
+									r: V.r
+								}, y, t);
+							}
+							break;
+						case 214:
+						case 516:
+						case 4:
+							y = sx(V.val, V.ixfe, "s"), y.XF = x[y.ixfe], I > 0 && (y.z = y.XF && y.XF.numFmtId && L[y.XF.numFmtId] || L[y.ixfe >> 8 & 63]), ox(y, t, n.opts.Date1904), O({
+								c: V.c,
+								r: V.r
+							}, y, t);
+							break;
+						case 0:
+						case 512:
+							ne === 1 && (o = V);
+							break;
+						case 252:
+							c = V;
+							break;
+						case 1054:
+							if (k.biff >= 3 && k.biff <= 4) {
+								L[I++] = V[1];
+								for (var nt = 0; nt < I + 163 && U[nt] != V[1]; ++nt);
+								nt >= 163 && ss(V[1], I + 163);
+							} else ss(V[1], V[0]);
+							break;
+						case 30:
+							L[I++] = V;
+							for (var rt = 0; rt < I + 163 && U[rt] != V; ++rt);
+							rt >= 163 && ss(V, I + 163);
+							break;
+						case 229:
+							j = j.concat(V);
+							break;
+						case 93:
+							M[V.cmo[0]] = k.lastobj = V;
+							break;
+						case 438:
+							k.lastobj.TxO = V;
+							break;
+						case 127:
+							k.lastobj.ImData = V;
+							break;
+						case 440:
+							for (g = V[0].s.r; g <= V[0].e.r; ++g) for (h = V[0].s.c; h <= V[0].e.c; ++h) (p = t.dense ? (i["!data"][g] || [])[h] : i[Y({
+								c: h,
+								r: g
+							})]) && (p.l = V[1]);
+							break;
+						case 2048:
+							for (g = V[0].s.r; g <= V[0].e.r; ++g) for (h = V[0].s.c; h <= V[0].e.c; ++h) (p = t.dense ? (i["!data"][g] || [])[h] : i[Y({
+								c: h,
+								r: g
+							})]) && p.l && (p.l.Tooltip = V[1]);
+							break;
+						case 28:
+							if ((p = t.dense ? (i["!data"][V[0].r] || [])[V[0].c] : i[Y(V[0])]) || (t.dense ? (i["!data"][V[0].r] || (i["!data"][V[0].r] = []), p = i["!data"][V[0].r][V[0].c] = { t: "z" }) : p = i[Y(V[0])] = { t: "z" }, o.e.r = Math.max(o.e.r, V[0].r), o.s.r = Math.min(o.s.r, V[0].r), o.e.c = Math.max(o.e.c, V[0].c), o.s.c = Math.min(o.s.c, V[0].c)), p.c || (p.c = []), k.biff <= 5 && k.biff >= 2) m = {
+								a: "SheetJ5",
+								t: V[1]
+							};
+							else {
+								var it = M[V[2]];
+								m = {
+									a: V[1],
+									t: it.TxO.t
+								}, V[3] != null && !(V[3] & 2) && (p.c.hidden = !0);
+							}
+							p.c.push(m);
+							break;
+						case 2173:
+							_2(x[V.ixfe], V.ext);
+							break;
+						case 125:
+							if (!k.cellStyles) break;
+							for (; V.e >= V.s;) N[V.e--] = {
+								width: V.w / 256,
+								level: V.level || 0,
+								hidden: !!(V.flags & 1)
+							}, ee || (ee = !0, t2(V.w / 256)), n2(N[V.e + 1]);
+							break;
+						case 520:
+							var at = {};
+							V.level != null && (P[V.r] = at, at.level = V.level), V.hidden && (P[V.r] = at, at.hidden = !0), V.hpt && (P[V.r] = at, at.hpt = V.hpt, at.hpx = a2(V.hpt));
+							break;
+						case 38:
+						case 39:
+						case 40:
+						case 41:
+							i["!margins"] || p6(i["!margins"] = {}), i["!margins"][{
+								38: "left",
+								39: "right",
+								40: "top",
+								41: "bottom"
+							}[z]] = V;
+							break;
+						case 161:
+							i["!margins"] || p6(i["!margins"] = {}), i["!margins"].header = V.header, i["!margins"].footer = V.footer;
+							break;
+						case 574:
+							V.RTL && (C.Views[0].RTL = !0);
+							break;
+						case 146:
+							S = V;
+							break;
+						case 2198:
+							A = V;
+							break;
+						case 140:
+							b = V;
+							break;
+						case 442: l ? w.CodeName = V || w.name : C.WBProps.CodeName = V || "ThisWorkbook";
+					}
+				} else B || console.error("Missing Info for XLS Record 0x" + z.toString(16)), e.l += oe;
+			}
+			return n.SheetNames = us(a).sort(function(e, t) {
+				return Number(e) - Number(t);
+			}).map(function(e) {
+				return a[e].name;
+			}), t.bookSheets || (n.Sheets = r), !n.SheetNames.length && u["!ref"] ? (n.SheetNames.push("Sheet1"), n.Sheets && (n.Sheets.Sheet1 = u)) : n.Preamble = u, n.Sheets && re.forEach(function(e, t) {
+				n.Sheets[n.SheetNames[t]]["!autofilter"] = e;
+			}), n.Strings = c, n.SSF = ac(U), k.enc && (n.Encryption = k.enc), A && (n.Themes = A), n.Metadata = {}, b !== void 0 && (n.Metadata.Country = b), F.names.length > 0 && (C.Names = F.names), n.Workbook = C, n;
+		}(r.content, t);
+		else if ((a = W.find(e, "PerfectOffice_MAIN")) && a.content) i = nv.to_workbook(a.content, (t.type = o, t));
+		else if ((a = W.find(e, "NativeContent_MAIN")) && a.content) i = nv.to_workbook(a.content, (t.type = o, t));
 		else if ((a = W.find(e, "MN0")) && a.content) throw Error("Unsupported Works 4 for Mac file");
 		else throw Error("Cannot find Workbook stream");
-		t.bookVBA && e.FullPaths && W.find(e, "/_VBA_PROJECT_CUR/VBA/dir") && (i.vbaraw = f1(e));
+		t.bookVBA && e.FullPaths && W.find(e, "/_VBA_PROJECT_CUR/VBA/dir") && (i.vbaraw = function(e) {
+			var t = W.utils.cfb_new({ root: "R" });
+			return e.FullPaths.forEach(function(n, r) {
+				if (n.slice(-1) !== "/" && n.match(/_VBA_PROJECT_CUR/)) {
+					var i = n.replace(/^[^\/]*/, "R").replace(/\/_VBA_PROJECT_CUR\u0000*/, "");
+					W.utils.cfb_add(t, i, e.FileIndex[r].content);
+				}
+			}), W.write(t);
+		}(e));
 	}
 	var s = {};
-	return e.FullPaths && l4(e, s, t), i.Props = i.Custprops = s, t.bookFiles && (i.cfb = e), i;
+	return e.FullPaths && function(e, t, n) {
+		var r = W.find(e, "/!DocumentSummaryInformation");
+		if (r && r.size > 0) try {
+			var i = p_(r, hh, cx.DSI);
+			for (var a in i) t[a] = i[a];
+		} catch (e) {
+			if (n.WTF) throw e;
+		}
+		var o = W.find(e, "/!SummaryInformation");
+		if (o && o.size > 0) try {
+			var s = p_(o, gh, cx.SI);
+			for (var c in s) t[c] ?? (t[c] = s[c]);
+		} catch (e) {
+			if (n.WTF) throw e;
+		}
+		t.HeadingPairs && t.TitlesOfParts && (pg(t.HeadingPairs, t.TitlesOfParts, t, n), delete t.HeadingPairs, delete t.TitlesOfParts);
+	}(e, s, t), i.Props = i.Custprops = s, t.bookFiles && (i.cfb = e), i;
 }
-var d4 = {
+var ux = {
 	0: { f: function(e, t) {
 		var n = {}, r = e.l + t;
 		n.r = e.read_shift(4), e.l += 4;
@@ -16042,130 +15164,130 @@ var d4 = {
 		return e.l = r, a & 7 && (n.level = a & 7), a & 16 && (n.hidden = !0), a & 32 && (n.hpt = i / 20), n;
 	} },
 	1: { f: function(e) {
-		return [nd(e)];
+		return [_m(e)];
 	} },
 	2: { f: function(e) {
 		return [
-			nd(e),
-			cd(e),
+			_m(e),
+			ah(e),
 			"n"
 		];
 	} },
 	3: { f: function(e) {
 		return [
-			nd(e),
+			_m(e),
 			e.read_shift(1),
 			"e"
 		];
 	} },
 	4: { f: function(e) {
 		return [
-			nd(e),
+			_m(e),
 			e.read_shift(1),
 			"b"
 		];
 	} },
 	5: { f: function(e) {
 		return [
-			nd(e),
-			dd(e),
+			_m(e),
+			ch(e),
 			"n"
 		];
 	} },
 	6: { f: function(e) {
 		return [
-			nd(e),
-			Tu(e),
+			_m(e),
+			mm(e),
 			"str"
 		];
 	} },
 	7: { f: function(e) {
 		return [
-			nd(e),
+			_m(e),
 			e.read_shift(4),
 			"s"
 		];
 	} },
 	8: { f: function(e, t, n) {
-		var r = e.l + t, i = nd(e);
+		var r = e.l + t, i = _m(e);
 		i.r = n["!row"];
 		var a = [
 			i,
-			Tu(e),
+			mm(e),
 			"str"
 		];
-		return n.cellFormula ? (e.l += 2, a[3] = av(pv(e, r - e.l, n), null, i, n.supbooks, n)) : e.l = r, a;
+		return n.cellFormula ? (e.l += 2, a[3] = _3(r6(e, r - e.l, n), null, i, n.supbooks, n)) : e.l = r, a;
 	} },
 	9: { f: function(e, t, n) {
-		var r = e.l + t, i = nd(e);
+		var r = e.l + t, i = _m(e);
 		i.r = n["!row"];
 		var a = [
 			i,
-			dd(e),
+			ch(e),
 			"n"
 		];
-		return n.cellFormula ? (e.l += 2, a[3] = av(pv(e, r - e.l, n), null, i, n.supbooks, n)) : e.l = r, a;
+		return n.cellFormula ? (e.l += 2, a[3] = _3(r6(e, r - e.l, n), null, i, n.supbooks, n)) : e.l = r, a;
 	} },
 	10: { f: function(e, t, n) {
-		var r = e.l + t, i = nd(e);
+		var r = e.l + t, i = _m(e);
 		i.r = n["!row"];
 		var a = [
 			i,
 			e.read_shift(1),
 			"b"
 		];
-		return n.cellFormula ? (e.l += 2, a[3] = av(pv(e, r - e.l, n), null, i, n.supbooks, n)) : e.l = r, a;
+		return n.cellFormula ? (e.l += 2, a[3] = _3(r6(e, r - e.l, n), null, i, n.supbooks, n)) : e.l = r, a;
 	} },
 	11: { f: function(e, t, n) {
-		var r = e.l + t, i = nd(e);
+		var r = e.l + t, i = _m(e);
 		i.r = n["!row"];
 		var a = [
 			i,
 			e.read_shift(1),
 			"e"
 		];
-		return n.cellFormula ? (e.l += 2, a[3] = av(pv(e, r - e.l, n), null, i, n.supbooks, n)) : e.l = r, a;
+		return n.cellFormula ? (e.l += 2, a[3] = _3(r6(e, r - e.l, n), null, i, n.supbooks, n)) : e.l = r, a;
 	} },
 	12: { f: function(e) {
-		return [rd(e)];
+		return [eh(e)];
 	} },
 	13: { f: function(e) {
 		return [
-			rd(e),
-			cd(e),
+			eh(e),
+			ah(e),
 			"n"
 		];
 	} },
 	14: { f: function(e) {
 		return [
-			rd(e),
+			eh(e),
 			e.read_shift(1),
 			"e"
 		];
 	} },
 	15: { f: function(e) {
 		return [
-			rd(e),
+			eh(e),
 			e.read_shift(1),
 			"b"
 		];
 	} },
-	16: { f: my },
+	16: { f: sb },
 	17: { f: function(e) {
 		return [
-			rd(e),
-			Tu(e),
+			eh(e),
+			mm(e),
 			"str"
 		];
 	} },
 	18: { f: function(e) {
 		return [
-			rd(e),
+			eh(e),
 			e.read_shift(4),
 			"s"
 		];
 	} },
-	19: { f: ed },
+	19: { f: gm },
 	20: {},
 	21: {},
 	22: {},
@@ -16188,11 +15310,11 @@ var d4 = {
 	39: { f: function(e, t, n) {
 		var r = e.l + t, i = e.read_shift(4);
 		e.l += 1;
-		var a = e.read_shift(4), o = od(e), s, c = "";
+		var a = e.read_shift(4), o = rh(e), s, c = "";
 		try {
-			s = mv(e, 0, n);
+			s = i6(e, 0, n);
 			try {
-				c = ad(e);
+				c = nh(e);
 			} catch {}
 		} catch {
 			console.error("Could not parse defined name " + o);
@@ -16234,19 +15356,40 @@ var d4 = {
 		var o = e.read_shift(1);
 		o > 0 && (r.family = o);
 		var s = e.read_shift(1);
-		switch (s > 0 && (r.charset = s), e.l++, r.color = fd(e, 8), e.read_shift(1)) {
+		switch (s > 0 && (r.charset = s), e.l++, r.color = function(e) {
+			var t = {}, n = e.read_shift(1) >>> 1, r = e.read_shift(1), i = e.read_shift(2, "i"), a = e.read_shift(1), o = e.read_shift(1), s = e.read_shift(1);
+			switch (e.l++, n) {
+				case 0:
+					t.auto = 1;
+					break;
+				case 1:
+					t.index = r;
+					var c = tg[r];
+					c && (t.rgb = ly(c));
+					break;
+				case 2:
+					t.rgb = ly([
+						a,
+						o,
+						s
+					]);
+					break;
+				case 3: t.theme = r;
+			}
+			return i != 0 && (t.tint = i > 0 ? i / 32767 : i / 32768), t;
+		}(e, 8), e.read_shift(1)) {
 			case 1:
 				r.scheme = "major";
 				break;
 			case 2: r.scheme = "minor";
 		}
-		return r.name = Tu(e, t - 21), r;
+		return r.name = mm(e, t - 21), r;
 	} },
 	44: { f: function(e, t) {
-		return [e.read_shift(2), Tu(e, t - 2)];
+		return [e.read_shift(2), mm(e, t - 2)];
 	} },
-	45: { f: d_ },
-	46: { f: f_ },
+	45: { f: fp },
+	46: { f: fp },
 	47: { f: function(e, t) {
 		var n = e.l + t, r = e.read_shift(2), i = e.read_shift(2);
 		return e.l = n, {
@@ -16271,11 +15414,11 @@ var d4 = {
 	57: { T: -1 },
 	58: {},
 	59: {},
-	60: { f: xm },
+	60: { f: f0 },
 	62: { f: function(e) {
 		return [
-			nd(e),
-			ed(e),
+			_m(e),
+			gm(e),
 			"is"
 		];
 	} },
@@ -16299,7 +15442,7 @@ var d4 = {
 	130: { T: -1 },
 	131: {
 		T: 1,
-		f: au,
+		f: fp,
 		p: 0
 	},
 	132: { T: -1 },
@@ -16325,10 +15468,10 @@ var d4 = {
 	146: { T: -1 },
 	147: { f: function(e, t) {
 		var n = {}, r = e[e.l];
-		return ++e.l, n.above = !(r & 64), n.left = !(r & 128), e.l += 18, n.name = id(e, t - 19), n;
+		return ++e.l, n.above = !(r & 64), n.left = !(r & 128), e.l += 18, n.name = th(e, t - 19), n;
 	} },
 	148: {
-		f: py,
+		f: sh,
 		p: 16
 	},
 	151: { f: function() {} },
@@ -16336,7 +15479,7 @@ var d4 = {
 	153: { f: function(e, t) {
 		var n = {}, r = e.read_shift(4);
 		n.defaultThemeVersion = e.read_shift(4);
-		var i = t > 8 ? Tu(e) : "";
+		var i = t > 8 ? mm(e) : "";
 		return i.length > 0 && (n.CodeName = i), n.autoCompressPictures = !!(r & 65536), n.backupFile = !!(r & 64), n.checkCompatibility = !!(r & 4096), n.date1904 = !!(r & 1), n.filterPrivacy = !!(r & 8), n.hidePivotFieldList = !!(r & 1024), n.promptedSolutions = !!(r & 16), n.publishItems = !!(r & 2048), n.refreshAllConnections = !!(r & 262144), n.saveExternalLinkValues = !!(r & 128), n.showBorderUnselectedTables = !!(r & 4), n.showInkAnnotation = !!(r & 32), n.showObjects = [
 			"all",
 			"placeholders",
@@ -16351,7 +15494,7 @@ var d4 = {
 	155: {},
 	156: { f: function(e, t) {
 		var n = {};
-		return n.Hidden = e.read_shift(4), n.iTabID = e.read_shift(4), n.strRelID = sd(e, t - 8), n.name = Tu(e), n;
+		return n.Hidden = e.read_shift(4), n.iTabID = e.read_shift(4), n.strRelID = ih(e, t - 8), n.name = mm(e), n;
 	} },
 	157: {},
 	158: {},
@@ -16364,7 +15507,7 @@ var d4 = {
 	160: { T: -1 },
 	161: {
 		T: 1,
-		f: ud
+		f: sh
 	},
 	162: { T: -1 },
 	163: { T: 1 },
@@ -16380,7 +15523,7 @@ var d4 = {
 	173: { T: -1 },
 	174: {},
 	175: {},
-	176: { f: hy },
+	176: { f: sh },
 	177: { T: 1 },
 	178: { T: -1 },
 	179: { T: 1 },
@@ -16543,7 +15686,7 @@ var d4 = {
 		return {
 			flags: e.read_shift(4),
 			version: e.read_shift(4),
-			name: Tu(e, t - 8)
+			name: mm(e, t - 8)
 		};
 	} },
 	336: { T: -1 },
@@ -16570,13 +15713,13 @@ var d4 = {
 	352: {},
 	353: { T: 1 },
 	354: { T: -1 },
-	355: { f: sd },
+	355: { f: ih },
 	357: {},
 	358: {},
 	359: {},
 	360: { T: 1 },
 	361: {},
-	362: { f: _m },
+	362: { f: l0 },
 	363: {},
 	364: {},
 	366: {},
@@ -16639,12 +15782,12 @@ var d4 = {
 	424: { T: -1 },
 	425: { T: -1 },
 	426: { f: function(e, t, n) {
-		var r = e.l + t, i = ld(e, 16), a = e.read_shift(1), o = [i];
-		return o[2] = a, n.cellFormula ? o[1] = fv(e, r - e.l, n) : e.l = r, o;
+		var r = e.l + t, i = oh(e, 16), a = e.read_shift(1), o = [i];
+		return o[2] = a, n.cellFormula ? o[1] = n6(e, r - e.l, n) : e.l = r, o;
 	} },
 	427: { f: function(e, t, n) {
-		var r = e.l + t, i = [ud(e, 16)];
-		return n.cellFormula && (i[1] = hv(e, r - e.l, n)), e.l = r, i;
+		var r = e.l + t, i = [sh(e, 16)];
+		return n.cellFormula && (i[1] = a6(e, r - e.l, n)), e.l = r, i;
 	} },
 	428: {},
 	429: { T: 1 },
@@ -16696,8 +15839,8 @@ var d4 = {
 	475: {},
 	476: { f: function(e) {
 		var t = {};
-		return gy.forEach(function(n) {
-			t[n] = dd(e, 8);
+		return cb.forEach(function(n) {
+			t[n] = ch(e, 8);
 		}), t;
 	} },
 	477: {},
@@ -16718,7 +15861,7 @@ var d4 = {
 	492: { T: 1 },
 	493: { T: -1 },
 	494: { f: function(e, t) {
-		var n = e.l + t, r = ud(e, 16), i = ad(e), a = Tu(e), o = Tu(e), s = Tu(e);
+		var n = e.l + t, r = sh(e, 16), i = nh(e), a = mm(e), o = mm(e), s = mm(e);
 		e.l = n;
 		var c = {
 			rfx: r,
@@ -16778,8 +15921,8 @@ var d4 = {
 	542: { T: 1 },
 	548: {},
 	549: {},
-	550: { f: sd },
-	551: { f: ad },
+	550: { f: ih },
+	551: { f: nh },
 	552: {},
 	553: {},
 	554: { T: 1 },
@@ -16850,7 +15993,7 @@ var d4 = {
 	629: { T: -1 },
 	630: { T: 1 },
 	631: { T: -1 },
-	632: { f: l1 },
+	632: { f: mm },
 	633: { T: 1 },
 	634: { T: -1 },
 	635: {
@@ -16858,12 +16001,12 @@ var d4 = {
 		f: function(e) {
 			var t = {};
 			t.iauthor = e.read_shift(4);
-			var n = ud(e, 16);
+			var n = sh(e, 16);
 			return t.rfx = n.s, t.ref = Y(n.s), e.l += 16, t;
 		}
 	},
 	636: { T: -1 },
-	637: { f: td },
+	637: { f: gm },
 	638: { T: 1 },
 	639: {},
 	640: { T: -1 },
@@ -16877,7 +16020,7 @@ var d4 = {
 	649: {},
 	650: { T: -1 },
 	651: { f: function(e, t) {
-		return e.l += 10, { name: Tu(e, t - 10) };
+		return e.l += 10, { name: mm(e, t - 10) };
 	} },
 	652: {},
 	653: { T: 1 },
@@ -17164,22 +16307,22 @@ var d4 = {
 	5097: {},
 	5099: {},
 	65535: { n: "" }
-}, f4 = {
-	6: { f: uv },
-	10: { f: op },
-	12: { f: lp },
-	13: { f: lp },
-	14: { f: cp },
-	15: { f: cp },
-	16: { f: dd },
-	17: { f: cp },
-	18: { f: cp },
-	19: { f: lp },
-	20: { f: mm },
-	21: { f: mm },
-	23: { f: _m },
-	24: { f: gm },
-	25: { f: cp },
+}, dx = {
+	6: { f: e6 },
+	10: { f: m_ },
+	12: { f: g_ },
+	13: { f: g_ },
+	14: { f: h_ },
+	15: { f: h_ },
+	16: { f: ch },
+	17: { f: h_ },
+	18: { f: h_ },
+	19: { f: g_ },
+	20: { f: p1 },
+	21: { f: p1 },
+	23: { f: l0 },
+	24: { f: c0 },
+	25: { f: h_ },
 	26: {},
 	27: {},
 	28: { f: function(e, t, n) {
@@ -17193,7 +16336,7 @@ var d4 = {
 			}, o];
 		}
 		return function(e, t, n) {
-			var r = e.read_shift(2), i = e.read_shift(2), a = e.read_shift(2), o = e.read_shift(2), s = gp(e, 0, n);
+			var r = e.read_shift(2), i = e.read_shift(2), a = e.read_shift(2), o = e.read_shift(2), s = a1(e, 0, n);
 			return [
 				{
 					r,
@@ -17206,25 +16349,41 @@ var d4 = {
 		}(e, t, n);
 	} },
 	29: {},
-	34: { f: cp },
-	35: { f: hm },
-	38: { f: dd },
-	39: { f: dd },
-	40: { f: dd },
-	41: { f: dd },
-	42: { f: cp },
-	43: { f: cp },
+	34: { f: h_ },
+	35: { f: s0 },
+	38: { f: ch },
+	39: { f: ch },
+	40: { f: ch },
+	41: { f: ch },
+	42: { f: h_ },
+	43: { f: h_ },
 	47: { f: function(e, t, n) {
 		var r = { Type: n.biff >= 8 ? e.read_shift(2) : 0 };
 		return r.Type ? function(e, t, n) {
 			var r = n || {};
-			return r.Info = e.read_shift(2), e.l -= 2, r.Data = r.Info === 1 ? ig(e, t) : rg(e, t), r;
+			return r.Info = e.read_shift(2), e.l -= 2, r.Data = r.Info === 1 ? function(e) {
+				var t = {}, n = t.EncryptionVersionInfo = dv(e, 4);
+				if (n.Major != 1 || n.Minor != 1) throw "unrecognized version code " + n.Major + " : " + n.Minor;
+				return t.Salt = e.read_shift(16), t.EncryptedVerifier = e.read_shift(16), t.EncryptedVerifierHash = e.read_shift(16), t;
+			}(e, t) : function(e, t) {
+				var n = {}, r = n.EncryptionVersionInfo = dv(e, 4);
+				if (t -= 4, r.Minor != 2) throw Error("unrecognized minor version code: " + r.Minor);
+				if (r.Major > 4 || r.Major < 2) throw Error("unrecognized major version code: " + r.Major);
+				n.Flags = e.read_shift(4), t -= 4;
+				var i = e.read_shift(4);
+				return t -= 4, n.EncryptionHeader = _v(e, i), t -= i, n.EncryptionVerifier = ey(e, t), n;
+			}(e, t), r;
 		}(e, t - 2, r) : function(e, t, n, r) {
 			var i = {
-				key: lp(e),
-				verificationBytes: lp(e)
+				key: g_(e),
+				verificationBytes: g_(e)
 			};
-			return n.password && (i.verifier = ag(n.password)), r.valid = i.verificationBytes === i.verifier, r.valid && (r.insitu = cg(n.password)), i;
+			return n.password && (i.verifier = function(e) {
+				var t = 0, n, r = uv(e), i = r.length + 1, a, o, s, c, l;
+				for (n = fi(i), n[0] = r.length, a = 1; a != i; ++a) n[a] = r[a - 1];
+				for (a = i - 1; a >= 0; --a) o = n[a], s = t & 16384 ? 1 : 0, c = t << 1 & 32767, l = s | c, t = l ^ o;
+				return t ^ 52811;
+			}(n.password)), r.valid = i.verificationBytes === i.verifier, r.valid && (r.insitu = oy(n.password)), i;
 		}(e, n.biff >= 8 ? t : t - 2, n, r), r;
 	} },
 	49: { f: function(e, t, n) {
@@ -17240,9 +16399,9 @@ var d4 = {
 				break;
 			default: e.l += 10;
 		}
-		return r.name = fp(e, 0, n), r;
+		return r.name = t1(e, 0, n), r;
 	} },
-	51: { f: lp },
+	51: { f: g_ },
 	60: {},
 	61: { f: function(e) {
 		var t = e.read_shift(2), n = e.read_shift(2), r = e.read_shift(2), i = e.read_shift(2), a = e.read_shift(2), o = e.read_shift(2), s = e.read_shift(2), c = e.read_shift(2), l = e.read_shift(2);
@@ -17256,36 +16415,60 @@ var d4 = {
 			TabRatio: l
 		};
 	} },
-	64: { f: cp },
+	64: { f: h_ },
 	65: { f: function() {} },
-	66: { f: lp },
+	66: { f: g_ },
 	77: {},
 	80: {},
 	81: {},
 	82: {},
-	85: { f: lp },
+	85: { f: g_ },
 	89: {},
 	90: {},
 	91: {},
 	92: { f: function(e, t, n) {
 		if (n.enc) return e.l += t, "";
-		var r = e.l, i = gp(e, 0, n);
+		var r = e.l, i = a1(e, 0, n);
 		return e.read_shift(t + r - e.l), i;
 	} },
 	93: { f: function(e, t, n) {
-		if (n && n.biff < 8) return bm(e, t, n);
-		var r = am(e, 22);
+		if (n && n.biff < 8) return function(e, t, n) {
+			e.l += 4;
+			var r = e.read_shift(2), i = e.read_shift(2), a = e.read_shift(2);
+			e.l += 2, e.l += 2, e.l += 2, e.l += 2, e.l += 2, e.l += 2, e.l += 2, e.l += 2, e.l += 2, e.l += 6, t -= 36;
+			var o = [];
+			return o.push((d0[r] || fp)(e, t, n)), {
+				cmo: [
+					i,
+					r,
+					a
+				],
+				ft: o
+			};
+		}(e, t, n);
+		var r = t0(e, 22);
 		return {
 			cmo: r,
-			ft: cm(e, t - 22, r[1])
+			ft: function(e, t) {
+				for (var n = e.l + t, r = []; e.l < n;) {
+					var i = e.read_shift(2);
+					e.l -= 2;
+					try {
+						r[i] = r0[i](e, n - e.l);
+					} catch {
+						return e.l = n, r;
+					}
+				}
+				return e.l != n && (e.l = n), r;
+			}(e, t - 22, r[1])
 		};
 	} },
 	94: {},
-	95: { f: cp },
+	95: { f: h_ },
 	96: {},
 	97: {},
-	99: { f: cp },
-	125: { f: xm },
+	99: { f: h_ },
+	125: { f: f0 },
 	128: { f: function(e) {
 		e.l += 4;
 		var t = [e.read_shift(2), e.read_shift(2)];
@@ -17300,12 +16483,12 @@ var d4 = {
 			fRight: r & 128
 		};
 	} },
-	130: { f: lp },
-	131: { f: cp },
-	132: { f: cp },
+	130: { f: g_ },
+	131: { f: h_ },
+	132: { f: h_ },
 	133: { f: function(e, t, n) {
 		var r = "";
-		if (n.biff == 4) return (r = fp(e, 0, n)).length === 0 && (r = "Sheet1"), { name: r };
+		if (n.biff == 4) return (r = t1(e, 0, n)).length === 0 && (r = "Sheet1"), { name: r };
 		var i = e.read_shift(4), a = e.read_shift(1) & 3, o = e.read_shift(1);
 		switch (o) {
 			case 0:
@@ -17319,7 +16502,7 @@ var d4 = {
 				break;
 			case 6: o = "VBAModule";
 		}
-		return (r = fp(e, 0, n)).length === 0 && (r = "Sheet1"), {
+		return (r = t1(e, 0, n)).length === 0 && (r = "Sheet1"), {
 			pos: i,
 			hs: a,
 			dt: o,
@@ -17329,12 +16512,12 @@ var d4 = {
 	134: {},
 	140: { f: function(e) {
 		var t = [0, 0], n = e.read_shift(2);
-		return t[0] = xd[n] || n, n = e.read_shift(2), t[1] = xd[n] || n, t;
+		return t[0] = _h[n] || n, n = e.read_shift(2), t[1] = _h[n] || n, t;
 	} },
-	141: { f: lp },
+	141: { f: g_ },
 	144: {},
 	146: { f: function(e) {
-		for (var t = e.read_shift(2), n = []; t-- > 0;) n.push(wp(e, 8));
+		for (var t = e.read_shift(2), n = []; t-- > 0;) n.push(d1(e, 8));
 		return n;
 	} },
 	151: {},
@@ -17342,13 +16525,13 @@ var d4 = {
 	153: {},
 	154: {},
 	155: {},
-	156: { f: lp },
+	156: { f: g_ },
 	157: {},
 	158: {},
-	160: { f: Cm },
+	160: { f: __ },
 	161: { f: function(e, t) {
 		var n = {};
-		return t < 32 || (e.l += 16, n.header = dd(e, 8), n.footer = dd(e, 8), e.l += 2), n;
+		return t < 32 || (e.l += 16, n.header = ch(e, 8), n.footer = ch(e, 8), e.l += 2), n;
 	} },
 	174: {},
 	175: {},
@@ -17361,7 +16544,7 @@ var d4 = {
 	184: {},
 	185: {},
 	189: { f: function(e, t) {
-		for (var n = e.l + t - 2, r = e.read_shift(2), i = e.read_shift(2), a = []; e.l < n;) a.push(em(e));
+		for (var n = e.l + t - 2, r = e.read_shift(2), i = e.read_shift(2), a = []; e.l < n;) a.push(h1(e));
 		if (e.l !== n) throw Error("MulRK read error");
 		var o = e.read_shift(2);
 		if (a.length != o - i + 1) throw Error("MulRK length mismatch");
@@ -17384,13 +16567,13 @@ var d4 = {
 			ixfe: a
 		};
 	} },
-	193: { f: op },
+	193: { f: m_ },
 	197: {},
 	198: {},
 	199: {},
 	200: {},
 	201: {},
-	202: { f: cp },
+	202: { f: h_ },
 	203: {},
 	204: {},
 	205: {},
@@ -17404,21 +16587,24 @@ var d4 = {
 	215: {},
 	216: {},
 	217: {},
-	218: { f: lp },
+	218: { f: g_ },
 	220: {},
-	221: { f: cp },
+	221: { f: h_ },
 	222: {},
 	224: { f: function(e, t, n) {
 		var r = {};
-		return r.ifnt = e.read_shift(2), r.numFmtId = e.read_shift(2), r.flags = e.read_shift(2), r.fStyle = r.flags >> 2 & 1, t -= 6, r.data = pm(e, t, r.fStyle, n), r;
+		return r.ifnt = e.read_shift(2), r.numFmtId = e.read_shift(2), r.flags = e.read_shift(2), r.fStyle = r.flags >> 2 & 1, t -= 6, r.data = function(e, t, n, r) {
+			var i = {}, a = e.read_shift(4), o = e.read_shift(4), s = e.read_shift(4), c = e.read_shift(2);
+			return i.patternType = eg[s >> 26], r.cellStyles && (i.alc = a & 7, i.fWrap = a >> 3 & 1, i.alcV = a >> 4 & 7, i.fJustLast = a >> 7 & 1, i.trot = a >> 8 & 255, i.cIndent = a >> 16 & 15, i.fShrinkToFit = a >> 20 & 1, i.iReadOrder = a >> 22 & 2, i.fAtrNum = a >> 26 & 1, i.fAtrFnt = a >> 27 & 1, i.fAtrAlc = a >> 28 & 1, i.fAtrBdr = a >> 29 & 1, i.fAtrPat = a >> 30 & 1, i.fAtrProt = a >> 31 & 1, i.dgLeft = o & 15, i.dgRight = o >> 4 & 15, i.dgTop = o >> 8 & 15, i.dgBottom = o >> 12 & 15, i.icvLeft = o >> 16 & 127, i.icvRight = o >> 23 & 127, i.grbitDiag = o >> 30 & 3, i.icvTop = s & 127, i.icvBottom = s >> 7 & 127, i.icvDiag = s >> 14 & 127, i.dgDiag = s >> 21 & 15, i.icvFore = c & 127, i.icvBack = c >> 7 & 127, i.fsxButton = c >> 14 & 1), i;
+		}(e, t, r.fStyle, n), r;
 	} },
 	225: { f: function(e, t) {
 		return t === 0 || e.read_shift(2), 1200;
 	} },
-	226: { f: op },
+	226: { f: m_ },
 	227: {},
 	229: { f: function(e, t) {
-		for (var n = [], r = e.read_shift(2); r--;) n.push(nm(e, t));
+		for (var n = [], r = e.read_shift(2); r--;) n.push(g1(e, t));
 		return n;
 	} },
 	233: {},
@@ -17437,11 +16623,11 @@ var d4 = {
 	249: {},
 	251: {},
 	252: { f: function(e, t) {
-		for (var n = e.l + t, r = e.read_shift(4), i = e.read_shift(4), a = [], o = 0; o != i && e.l < n; ++o) a.push(pp(e));
+		for (var n = e.l + t, r = e.read_shift(4), i = e.read_shift(4), a = [], o = 0; o != i && e.l < n; ++o) a.push(n1(e));
 		return a.Count = r, a.Unique = i, a;
 	} },
 	253: { f: function(e, t, n) {
-		var r = Tp(e, t, n);
+		var r = f1(e, t, n);
 		return r.isst = e.read_shift(4), r;
 	} },
 	255: { f: function(e, t) {
@@ -17454,7 +16640,7 @@ var d4 = {
 	311: {},
 	312: {},
 	315: {},
-	317: { f: up },
+	317: { f: __ },
 	318: {},
 	319: {},
 	320: {},
@@ -17469,8 +16655,8 @@ var d4 = {
 	339: {},
 	340: {},
 	351: {},
-	352: { f: cp },
-	353: { f: op },
+	352: { f: h_ },
+	353: { f: m_ },
 	401: {},
 	402: {},
 	403: {},
@@ -17488,7 +16674,7 @@ var d4 = {
 		var r = e.l + t, i = e.read_shift(2), a = e.read_shift(2);
 		if (n.sbcch = a, a == 1025 || a == 14849) return [a, i];
 		if (a < 1 || a > 255) throw Error("Unexpected SupBook type: " + a);
-		for (var o = mp(e, a), s = []; r > e.l;) s.push(hp(e));
+		for (var o = r1(e, a), s = []; r > e.l;) s.push(i1(e));
 		return [
 			a,
 			i,
@@ -17496,7 +16682,7 @@ var d4 = {
 			s
 		];
 	} },
-	431: { f: cp },
+	431: { f: h_ },
 	432: {},
 	433: {},
 	434: {},
@@ -17513,14 +16699,14 @@ var d4 = {
 				11,
 				12,
 				14
-			].indexOf(a) == -1 ? e.l += 6 : _p(e, 6, n);
+			].indexOf(a) == -1 ? e.l += 6 : o1(e, 6, n);
 			var o = e.read_shift(2);
-			e.read_shift(2), lp(e, 2);
+			e.read_shift(2), g_(e, 2);
 			var s = e.read_shift(2);
 			e.l += s;
 			for (var c = 1; c < e.lens.length - 1; ++c) {
 				if (e.l - r != e.lens[c]) throw Error("TxO: bad continue record");
-				var l = e[e.l], u = mp(e, e.lens[c + 1] - e.lens[c] - 1);
+				var l = e[e.l], u = r1(e, e.lens[c + 1] - e.lens[c] - 1);
 				if ((i += u).length >= (l ? o : 2 * o)) break;
 			}
 			if (i.length !== o && i.length !== o * 2) throw Error("cchText: " + o + " != " + i.length);
@@ -17529,42 +16715,60 @@ var d4 = {
 			return e.l = r + t, { t: i };
 		}
 	} },
-	439: { f: cp },
+	439: { f: h_ },
 	440: { f: function(e, t) {
-		var n = nm(e, 8);
-		return e.l += 16, [n, Sp(e, t - 24)];
+		var n = g1(e, 8);
+		return e.l += 16, [n, function(e, t) {
+			var n = e.l + t, r = e.read_shift(4);
+			if (r !== 2) throw Error("Unrecognized streamVersion: " + r);
+			var i = e.read_shift(2);
+			e.l += 2;
+			var a, o, s, c, l = "", u, d;
+			i & 16 && (a = l1(e, n - e.l)), i & 128 && (o = l1(e, n - e.l)), (i & 257) == 257 && (s = l1(e, n - e.l)), (i & 257) == 1 && (c = function(e, t) {
+				var n = e.read_shift(16);
+				switch (t -= 16, n) {
+					case "e0c9ea79f9bace118c8200aa004ba90b": return s1(e, t);
+					case "0303000000000000c000000000000046": return c1(e, t);
+					default: throw Error("Unsupported Moniker " + n);
+				}
+			}(e, n - e.l)), i & 8 && (l = l1(e, n - e.l)), i & 32 && (u = e.read_shift(16)), i & 64 && (d = e_(e)), e.l = n;
+			var f = o || s || c || "";
+			f && l && (f += "#" + l), f ||= "#" + l, i & 2 && f.charAt(0) == "/" && f.charAt(1) != "/" && (f = "file://" + f);
+			var p = { Target: f };
+			return u && (p.guid = u), d && (p.time = d), a && (p.Tooltip = a), p;
+		}(e, t - 24)];
 	} },
 	441: {},
-	442: { f: hp },
+	442: { f: i1 },
 	443: {},
-	444: { f: lp },
+	444: { f: g_ },
 	445: {},
 	446: {},
-	448: { f: op },
+	448: { f: m_ },
 	449: {
 		f: function(e) {
 			return e.read_shift(2), e.read_shift(4);
 		},
 		r: 2
 	},
-	450: { f: op },
-	512: { f: fm },
-	513: { f: Sm },
+	450: { f: m_ },
+	512: { f: o0 },
+	513: { f: f1 },
 	515: { f: function(e, t, n) {
 		n.biffguess && n.biff == 2 && (n.biff = 5);
-		var r = Tp(e, 6, n);
-		return r.val = dd(e, 8), r;
+		var r = f1(e, 6, n);
+		return r.val = ch(e, 8), r;
 	} },
 	516: { f: function(e, t, n) {
 		n.biffguess && n.biff == 2 && (n.biff = 5);
-		var r = e.l + t, i = Tp(e, t, n);
-		return i.val = hp(e, r - e.l, n), i;
+		var r = e.l + t, i = f1(e, t, n);
+		return i.val = i1(e, r - e.l, n), i;
 	} },
 	517: { f: function(e, t, n) {
-		var r = Tp(e, 6, n), i = dp(e, 2);
+		var r = f1(e, 6, n), i = e1(e, 2);
 		return r.val = i, r.t = i === !0 || i === !1 ? "b" : "e", r;
 	} },
-	519: { f: wm },
+	519: { f: i1 },
 	520: { f: function(e) {
 		var t = {};
 		t.r = e.read_shift(2), t.c = e.read_shift(2), t.cnt = e.read_shift(2) - t.c;
@@ -17574,14 +16778,14 @@ var d4 = {
 		return e.l += 3, r & 7 && (t.level = r & 7), r & 32 && (t.hidden = !0), r & 64 && (t.hpt = n / 20), t;
 	} },
 	523: {},
-	545: { f: vm },
-	549: { f: um },
+	545: { f: u0 },
+	549: { f: a0 },
 	566: {},
 	574: { f: function(e, t, n) {
 		return n && n.biff >= 2 && n.biff < 5 ? {} : { RTL: e.read_shift(2) & 64 };
 	} },
 	638: { f: function(e) {
-		var t = e.read_shift(2), n = e.read_shift(2), r = em(e);
+		var t = e.read_shift(2), n = e.read_shift(2), r = h1(e);
 		return {
 			r: t,
 			c: n,
@@ -17592,23 +16796,26 @@ var d4 = {
 	659: {},
 	1048: {},
 	1054: { f: function(e, t, n) {
-		return [e.read_shift(2), gp(e, 0, n)];
+		return [e.read_shift(2), a1(e, 0, n)];
 	} },
 	1084: {},
 	1212: { f: function(e, t, n) {
-		var r = rm(e, 6);
+		var r = _1(e, 6);
 		e.l++;
 		var i = e.read_shift(1);
 		return t -= 8, [
-			cv(e, t, n),
+			function(e, t, n) {
+				var r = e.l + t, i, a = e.read_shift(2), o = d3(e, a, n);
+				return a == 65535 ? [[], fp(e, t - 2)] : (t !== a + 2 && (i = u3(e, r - a - 2, o, n)), [o, i]);
+			}(e, t, n),
 			i,
 			r
 		];
 	} },
 	2048: { f: function(e, t) {
 		e.read_shift(2);
-		var n = nm(e, 8), r = e.read_shift((t - 10) / 2, "dbcs-cont");
-		return r = r.replace(Er, ""), [n, r];
+		var n = g1(e, 8), r = e.read_shift((t - 10) / 2, "dbcs-cont");
+		return r = r.replace(ea, ""), [n, r];
 	} },
 	2049: {},
 	2050: {},
@@ -17618,7 +16825,7 @@ var d4 = {
 	2054: {},
 	2055: {},
 	2056: {},
-	2057: { f: lm },
+	2057: { f: i0 },
 	2058: {},
 	2059: {},
 	2060: {},
@@ -17644,7 +16851,7 @@ var d4 = {
 	2148: {},
 	2149: {},
 	2150: {},
-	2151: { f: op },
+	2151: { f: m_ },
 	2152: {},
 	2154: {},
 	2155: {},
@@ -17676,7 +16883,7 @@ var d4 = {
 			e.l += 2;
 			var r = e.read_shift(2);
 			e.l += 2;
-			for (var i = e.read_shift(2), a = []; i-- > 0;) a.push(C_(e, n - e.l));
+			for (var i = e.read_shift(2), a = []; i-- > 0;) a.push(g2(e, n - e.l));
 			return {
 				ixfe: r,
 				ext: a
@@ -17695,7 +16902,7 @@ var d4 = {
 	2186: {},
 	2187: {},
 	2188: {
-		f: cp,
+		f: h_,
 		r: 12
 	},
 	2189: {},
@@ -17709,7 +16916,7 @@ var d4 = {
 			if (n.biff < 8) e.l += t;
 			else {
 				var r = e.read_shift(2), i = e.read_shift(2);
-				return [mp(e, r, n), mp(e, i, n)];
+				return [r1(e, r, n), r1(e, i, n)];
 			}
 		},
 		r: 12
@@ -17725,12 +16932,12 @@ var d4 = {
 					e.l = r;
 					var a;
 					try {
-						a = _s(i, { type: "array" });
+						a = hl(i, { type: "array" });
 					} catch {
 						return;
 					}
-					var o = ps(a, "theme/theme/theme1.xml", !0);
-					if (o) return __(o, n);
+					var o = fl(a, "theme/theme/theme1.xml", !0);
+					if (o) return d2(o, n);
 				}
 			}
 		},
@@ -17749,7 +16956,7 @@ var d4 = {
 		},
 		r: 12
 	},
-	2203: { f: op },
+	2203: { f: m_ },
 	2204: {},
 	2205: {},
 	2206: {},
@@ -17796,7 +17003,7 @@ var d4 = {
 	4130: {},
 	4132: {},
 	4133: {},
-	4134: { f: lp },
+	4134: { f: g_ },
 	4135: {},
 	4146: {},
 	4147: {},
@@ -17827,7 +17034,7 @@ var d4 = {
 	4177: {},
 	4187: {},
 	4188: { f: function(e) {
-		for (var t = e.read_shift(2), n = []; t-- > 0;) n.push(wp(e, 8));
+		for (var t = e.read_shift(2), n = []; t-- > 0;) n.push(d1(e, 8));
 		return n;
 	} },
 	4189: {},
@@ -17841,25 +17048,25 @@ var d4 = {
 	4198: {},
 	4199: {},
 	4200: {},
-	0: { f: fm },
+	0: { f: o0 },
 	1: {},
 	2: { f: function(e, t, n) {
-		var r = Tp(e, 7, n), i = e.read_shift(2);
+		var r = f1(e, 7, n), i = e.read_shift(2);
 		return r.t = "n", r.val = i, r;
 	} },
 	3: { f: function(e, t, n) {
-		var r = Tp(e, 7, n), i = dd(e, 8);
+		var r = f1(e, 7, n), i = ch(e, 8);
 		return r.t = "n", r.val = i, r;
 	} },
 	4: { f: function(e, t, n) {
 		n.biffguess && n.biff == 5 && (n.biff = 2);
-		var r = Tp(e, 7, n), i = gp(e, t - 7, n);
+		var r = f1(e, 7, n), i = a1(e, t - 7, n);
 		return r.t = "str", r.val = i, r;
 	} },
 	5: { f: function(e, t, n) {
-		var r = e.l + 7, i = Tp(e, 6, n);
+		var r = e.l + 7, i = f1(e, 6, n);
 		e.l = r;
-		var a = dp(e, 2);
+		var a = e1(e, 2);
 		return i.val = a, i.t = a === !0 || a === !1 ? "b" : "e", i;
 	} },
 	7: { f: function(e) {
@@ -17867,15 +17074,15 @@ var d4 = {
 		return t === 0 ? (e.l++, "") : e.read_shift(t, "sbcs-cont");
 	} },
 	8: {},
-	9: { f: lm },
+	9: { f: i0 },
 	11: {},
-	22: { f: lp },
-	30: { f: dm },
+	22: { f: g_ },
+	30: { f: a1 },
 	31: {},
 	32: {},
-	33: { f: vm },
+	33: { f: u0 },
 	36: {},
-	37: { f: um },
+	37: { f: a0 },
 	50: { f: function(e, t) {
 		e.l += 6, e.l += 2, e.l += 1, e.l += 3, e.l += 1, e.l += t - 13;
 	} },
@@ -17885,7 +17092,7 @@ var d4 = {
 		var t = {};
 		return t.ifnt = e.read_shift(1), e.l++, t.flags = e.read_shift(1), t.numFmtId = t.flags & 63, t.flags >>= 6, t.fStyle = 0, t.data = {}, t;
 	} },
-	68: { f: lp },
+	68: { f: g_ },
 	69: {},
 	86: {},
 	126: {},
@@ -17920,24 +17127,24 @@ var d4 = {
 	194: {},
 	195: {},
 	214: { f: function(e, t, n) {
-		var r = e.l + t, i = Tp(e, 6, n), a = mp(e, e.read_shift(2), n);
+		var r = e.l + t, i = f1(e, 6, n), a = r1(e, e.read_shift(2), n);
 		return e.l = r, i.t = "str", i.val = a, i;
 	} },
 	223: {},
 	234: {},
 	354: {},
 	421: {},
-	518: { f: uv },
-	521: { f: lm },
-	536: { f: gm },
-	547: { f: hm },
+	518: { f: e6 },
+	521: { f: i0 },
+	536: { f: c0 },
+	547: { f: s0 },
 	561: {},
 	579: { f: function(e) {
 		var t = {};
 		return t.ifnt = e.read_shift(1), t.numFmtId = e.read_shift(1), t.flags = e.read_shift(2), t.fStyle = t.flags >> 2 & 1, t.data = {}, t;
 	} },
-	1030: { f: uv },
-	1033: { f: lm },
+	1030: { f: e6 },
+	1033: { f: i0 },
 	1091: { f: function(e) {
 		var t = {};
 		return t.ifnt = e.read_shift(1), t.numFmtId = e.read_shift(1), t.flags = e.read_shift(2), t.fStyle = t.flags >> 2 & 1, t.data = {}, t;
@@ -17968,19 +17175,18 @@ var d4 = {
 	114: {},
 	29282: {}
 };
-function p4(e, t, n, r) {
-	var i = t;
-	if (!isNaN(i)) {
-		var a = r || (n || []).length || 0, o = e.next(4);
-		o.write_shift(2, i), o.write_shift(2, a), a > 0 && vl(n) && e.push(n);
+function fx(e, t, n, r) {
+	if (!isNaN(t)) {
+		var i = r || (n || []).length || 0, a = e.next(4);
+		a.write_shift(2, t), a.write_shift(2, i), i > 0 && gf(n) && e.push(n);
 	}
 }
-function m4(e, t) {
-	var n = t || {}, r = n.dense == null ? fr : n.dense, i = {};
-	r && (i["!data"] = []), e = ts(e, "<!--", "-->");
+function px(e, t) {
+	var n = t || {}, r = n.dense == null ? ai : n.dense, i = {};
+	r && (i["!data"] = []), e = el(e, "<!--", "-->");
 	var a = e.match(/<table/i);
 	if (!a) throw Error("Invalid HTML: could not find <table>");
-	var o = e.match(/<\/table/i), s = a.index, c = o && o.index || e.length, l = Co(e.slice(s, c), /(:?<tr[^<>]*>)/i, "<tr>"), u = -1, d = 0, f = 0, p = 0, m = {
+	var o = e.match(/<\/table/i), s = a.index, c = o && o.index || e.length, l = pc(e.slice(s, c), /(:?<tr[^<>]*>)/i, "<tr>"), u = -1, d = 0, f = 0, p = 0, m = {
 		s: {
 			r: 1e7,
 			c: 1e7
@@ -18021,7 +17227,7 @@ function m4(e, t) {
 					});
 					var T = w.t || w["data-t"] || "";
 					if (!b.length) d += p;
-					else if (b = pc(b), m.s.r > u && (m.s.r = u), m.e.r < u && (m.e.r = u), m.s.c > d && (m.s.c = d), m.e.c < d && (m.e.c = d), !b.length) d += p;
+					else if (b = nd(b), m.s.r > u && (m.s.r = u), m.e.r < u && (m.e.r = u), m.s.c > d && (m.s.c = d), m.e.c < d && (m.e.c = d), !b.length) d += p;
 					else {
 						var E = {
 							t: "s",
@@ -18033,15 +17239,15 @@ function m4(e, t) {
 						} : b === "FALSE" ? E = {
 							t: "b",
 							v: !1
-						} : isNaN(mo(b)) ? isNaN(So(b).getDate()) ? b.charCodeAt(0) == 35 && Td[b] != null && (E.t = "e", E.w = b, E.v = Td[b]) : (E = {
+						} : isNaN(oc(b)) ? isNaN(fc(b).getDate()) ? b.charCodeAt(0) == 35 && rg[b] != null && (E.t = "e", E.w = b, E.v = rg[b]) : (E = {
 							t: "d",
-							v: uo(b)
-						}, n.UTC === !1 && (E.v = wo(E.v)), n.cellDates || (E = {
+							v: rc(b)
+						}, n.UTC === !1 && (E.v = mc(E.v)), n.cellDates || (E = {
 							t: "n",
-							v: io(E.v)
+							v: hs(E.v)
 						}), E.z = n.dateNF || U[14]) : E = {
 							t: "n",
-							v: mo(b)
+							v: oc(b)
 						}), E.cellText !== !1 && (E.w = b), r ? (i["!data"][u] || (i["!data"][u] = []), i["!data"][u][d] = E) : i[Y({
 							r: u,
 							c: d
@@ -18053,7 +17259,7 @@ function m4(e, t) {
 	}
 	return i["!ref"] = X(m), h.length && (i["!merges"] = h), i;
 }
-function h4(e, t, n, r) {
+function mx(e, t, n, r) {
 	for (var i = e["!merges"] || [], a = [], o = {}, s = e["!data"] != null, c = t.s.c; c <= t.e.c; ++c) {
 		for (var l = 0, u = 0, d = 0; d < i.length; ++d) if (!(i[d].s.r > n || i[d].s.c > c) && !(i[d].e.r < n || i[d].e.c < c)) {
 			if (i[d].s.r < n || i[d].s.c < c) {
@@ -18064,43 +17270,30 @@ function h4(e, t, n, r) {
 			break;
 		}
 		if (!(l < 0)) {
-			var f = J(c) + mu(n), p = s ? (e["!data"][n] || [])[c] : e[f];
+			var f = J(c) + rm(n), p = s ? (e["!data"][n] || [])[c] : e[f];
 			p && p.t == "n" && p.v != null && !isFinite(p.v) && (p = isNaN(p.v) ? {
 				t: "e",
 				v: 36,
-				w: wd[36]
+				w: ng[36]
 			} : {
 				t: "e",
 				v: 7,
-				w: wd[7]
+				w: ng[7]
 			});
-			var m = p && p.v != null && (p.h || ic(p.w || (xu(p), p.w) || "")) || "";
-			o = {}, l > 1 && (o.rowspan = l), u > 1 && (o.colspan = u), r.editable ? m = "<span contenteditable=\"true\">" + m + "</span>" : p && (o["data-t"] = p && p.t || "z", p.v != null && (o["data-v"] = ic(p.v instanceof Date ? p.v.toISOString() : p.v)), p.z != null && (o["data-z"] = p.z), p.l && (p.l.Target || "#").charAt(0) != "#" && (m = "<a href=\"" + ic(p.l.Target) + "\">" + m + "</a>")), o.id = (r.id || "sjs") + "-" + f, a.push(vc("td", m, o));
+			var m = p && p.v != null && (p.h || du(p.w || (um(p), p.w) || "")) || "";
+			o = {}, l > 1 && (o.rowspan = l), u > 1 && (o.colspan = u), r.editable ? m = "<span contenteditable=\"true\">" + m + "</span>" : p && (o["data-t"] = p && p.t || "z", p.v != null && (o["data-v"] = du(p.v instanceof Date ? p.v.toISOString() : p.v)), p.z != null && (o["data-z"] = p.z), p.l && (p.l.Target || "#").charAt(0) != "#" && (m = "<a href=\"" + du(p.l.Target) + "\">" + m + "</a>")), o.id = (r.id || "sjs") + "-" + f, a.push(sd("td", m, o));
 		}
 	}
 	return "<tr>" + a.join("") + "</tr>";
 }
-var g4 = "<html><head><meta charset=\"utf-8\"/><title>SheetJS Table Export</title></head><body>", _4 = "</body></html>";
-function v4(e, t) {
-	var n = ss(e, "table");
-	if (!n || n.length == 0) throw Error("Invalid HTML: could not find <table>");
-	if (n.length == 1) {
-		var r = Su(m4(n[0], t), t);
-		return r.bookType = "html", r;
-	}
-	var i = C6();
-	return n.forEach(function(e, n) {
-		w6(i, m4(e, t), "Sheet" + (n + 1));
-	}), i.bookType = "html", i;
-}
-function y4(e, t, n) {
+function hx(e, t, n) {
 	var r = t.rows;
 	if (!r) throw "Unsupported origin when " + t.tagName + " is not a TABLE";
 	var i = n || {}, a = e["!data"] != null, o = 0, s = 0;
 	if (i.origin != null) {
 		if (typeof i.origin == "number") o = i.origin;
 		else {
-			var c = typeof i.origin == "string" ? _u(i.origin) : i.origin;
+			var c = typeof i.origin == "string" ? om(i.origin) : i.origin;
 			o = c.r, s = c.c;
 		}
 	}
@@ -18115,21 +17308,21 @@ function y4(e, t, n) {
 		}
 	};
 	if (e["!ref"]) {
-		var d = vu(e["!ref"]);
+		var d = sm(e["!ref"]);
 		u.s.r = Math.min(u.s.r, d.s.r), u.s.c = Math.min(u.s.c, d.s.c), u.e.r = Math.max(u.e.r, d.e.r), u.e.c = Math.max(u.e.c, d.e.c), o == -1 && (u.e.r = o = d.e.r + 1);
 	}
 	var f = [], p = 0, m = e["!rows"] ||= [], h = 0, g = 0, _ = 0, v = 0, y = 0, b = 0;
 	for (e["!cols"] ||= []; h < r.length && g < l; ++h) {
 		var x = r[h];
-		if (x4(x)) {
+		if (_x(x)) {
 			if (i.display) continue;
 			m[g] = { hidden: !0 };
 		}
 		var S = x.cells;
 		for (_ = v = 0; _ < S.length; ++_) {
 			var C = S[_];
-			if (!(i.display && x4(C))) {
-				var w = C.hasAttribute("data-v") ? C.getAttribute("data-v") : C.hasAttribute("v") ? C.getAttribute("v") : pc(C.innerHTML), T = C.getAttribute("data-z") || C.getAttribute("z");
+			if (!(i.display && _x(C))) {
+				var w = C.hasAttribute("data-v") ? C.getAttribute("data-v") : C.hasAttribute("v") ? C.getAttribute("v") : nd(C.innerHTML), T = C.getAttribute("data-z") || C.getAttribute("z");
 				for (p = 0; p < f.length; ++p) {
 					var E = f[p];
 					E.s.c == v + s && E.s.r < g + o && g + o <= E.e.r && (v = E.e.c + 1 - s, p = -1);
@@ -18148,29 +17341,29 @@ function y4(e, t, n) {
 					t: "s",
 					v: w
 				}, O = C.getAttribute("data-t") || C.getAttribute("t") || "";
-				w != null && (w.length == 0 ? D.t = O || "z" : i.raw || w.trim().length == 0 || O == "s" || (O == "e" && wd[+w] ? D = {
+				w != null && (w.length == 0 ? D.t = O || "z" : i.raw || w.trim().length == 0 || O == "s" || (O == "e" && ng[+w] ? D = {
 					t: "e",
 					v: +w,
-					w: wd[+w]
+					w: ng[+w]
 				} : w === "TRUE" ? D = {
 					t: "b",
 					v: !0
 				} : w === "FALSE" ? D = {
 					t: "b",
 					v: !1
-				} : isNaN(mo(w)) ? isNaN(So(w).getDate()) ? w.charCodeAt(0) == 35 && Td[w] != null && (D = {
+				} : isNaN(oc(w)) ? isNaN(fc(w).getDate()) ? w.charCodeAt(0) == 35 && rg[w] != null && (D = {
 					t: "e",
-					v: Td[w],
+					v: rg[w],
 					w
 				}) : (D = {
 					t: "d",
-					v: uo(w)
-				}, i.UTC && (D.v = To(D.v)), i.cellDates || (D = {
+					v: rc(w)
+				}, i.UTC && (D.v = hc(D.v)), i.cellDates || (D = {
 					t: "n",
-					v: io(D.v)
+					v: hs(D.v)
 				}), D.z = i.dateNF || U[14]) : D = {
 					t: "n",
-					v: mo(w)
+					v: oc(w)
 				})), D.z === void 0 && T != null && (D.z = T);
 				var k = "", A = C.getElementsByTagName("A");
 				if (A && A.length) for (var j = 0; j < A.length && !(A[j].hasAttribute("href") && (k = A[j].getAttribute("href")).charAt(0) != "#"); ++j);
@@ -18184,23 +17377,23 @@ function y4(e, t, n) {
 	}
 	return f.length && (e["!merges"] = (e["!merges"] || []).concat(f)), u.e.r = Math.max(u.e.r, g - 1 + o), e["!ref"] = X(u), g >= l && (e["!fullref"] = X((u.e.r = r.length - h + g - 1 + o, u))), e;
 }
-function b4(e, t) {
+function gx(e, t) {
 	var n = t || {}, r = {};
-	return n.dense && (r["!data"] = []), y4(r, e, t);
+	return n.dense && (r["!data"] = []), hx(r, e, t);
 }
-function x4(e) {
+function _x(e) {
 	var t = "", n = e.ownerDocument.defaultView && typeof e.ownerDocument.defaultView.getComputedStyle == "function" ? e.ownerDocument.defaultView.getComputedStyle : typeof getComputedStyle == "function" ? getComputedStyle : null;
 	return n && (t = n(e).getPropertyValue("display")), (t ||= e.style && e.style.display) === "none";
 }
-function S4(e) {
+function e5(e) {
 	return [q(e.replace(/[\t\r\n]/g, " ").trim().replace(/ +/g, " ").replace(/<text:s\/>/g, " ").replace(/<text:s text:c="(\d+)"\/>/g, function(e, t) {
 		return Array(parseInt(t, 10) + 1).join(" ");
 	}).replace(/<text:tab[^<>]*\/>/g, "	").replace(/<text:line-break\/>/g, "\n").replace(/<[^<>]*>/g, ""))];
 }
-function C4(e, t, n) {
-	var r = n || {}, i = yc(e);
-	bc.lastIndex = 0, i = Eo(ts(i, "<!--", "-->"));
-	for (var a, o, s = "", c = "", l, u = 0, d = -1, f = ""; a = bc.exec(i);) switch (a[3] = a[3].replace(/_[\s\S]*$/, "")) {
+function t5(e, t, n) {
+	var r = n || {}, i = cd(e);
+	ld.lastIndex = 0, i = gc(el(i, "<!--", "-->"));
+	for (var a, o, s = "", c = "", l, u = 0, d = -1, f = ""; a = ld.exec(i);) switch (a[3] = a[3].replace(/_[\s\S]*$/, "")) {
 		case "number-style":
 		case "currency-style":
 		case "percentage-style":
@@ -18216,7 +17409,7 @@ function C4(e, t, n) {
 			s += "General";
 			break;
 		case "text":
-			a[1] === "/" ? (f = i.slice(d, bc.lastIndex - a[0].length)) == "%" && o[0] == "<number:percentage-style" ? s += "%" : s += "\"" + f.replace(/"/g, "\"\"") + "\"" : a[0].charAt(a[0].length - 2) !== "/" && (d = bc.lastIndex);
+			a[1] === "/" ? (f = i.slice(d, ld.lastIndex - a[0].length)) == "%" && o[0] == "<number:percentage-style" ? s += "%" : s += "\"" + f.replace(/"/g, "\"\"") + "\"" : a[0].charAt(a[0].length - 2) !== "/" && (d = ld.lastIndex);
 			break;
 		case "day":
 			(l = K(a[0], !1)).style === "short" ? s += "d" : s += "dd";
@@ -18274,16 +17467,16 @@ function C4(e, t, n) {
 			console.error("Excel does not support ODS format token " + a[3]);
 			break;
 		case "fill-character":
-			a[1] === "/" ? (f = i.slice(d, bc.lastIndex - a[0].length), s += "\"" + f.replace(/"/g, "\"\"") + "\"*") : a[0].charAt(a[0].length - 2) !== "/" && (d = bc.lastIndex);
+			a[1] === "/" ? (f = i.slice(d, ld.lastIndex - a[0].length), s += "\"" + f.replace(/"/g, "\"\"") + "\"*") : a[0].charAt(a[0].length - 2) !== "/" && (d = ld.lastIndex);
 			break;
 		case "scientific-number":
-			l = K(a[0], !1), s += "0." + G("0", +l["min-decimal-places"] || +l["decimal-places"] || 2) + G("?", +l["decimal-places"] - l["min-decimal-places"] || 0) + "E" + (oc(l["forced-exponent-sign"]) ? "+" : "") + G("0", +l["min-exponent-digits"] || 2);
+			l = K(a[0], !1), s += "0." + G("0", +l["min-decimal-places"] || +l["decimal-places"] || 2) + G("?", +l["decimal-places"] - l["min-decimal-places"] || 0) + "E" + (pu(l["forced-exponent-sign"]) ? "+" : "") + G("0", +l["min-exponent-digits"] || 2);
 			break;
 		case "fraction":
 			+(l = K(a[0], !1))["min-integer-digits"] ? s += G("0", +l["min-integer-digits"]) : s += "#", s += " ", s += G("?", +l["min-numerator-digits"] || 1), s += "/", +l["denominator-value"] ? s += l["denominator-value"] : s += G("?", +l["min-denominator-digits"] || 1);
 			break;
 		case "currency-symbol":
-			a[1] === "/" ? s += "\"" + i.slice(d, bc.lastIndex - a[0].length).replace(/"/g, "\"\"") + "\"" : a[0].charAt(a[0].length - 2) === "/" ? s += "$" : d = bc.lastIndex;
+			a[1] === "/" ? s += "\"" + i.slice(d, ld.lastIndex - a[0].length).replace(/"/g, "\"\"") + "\"" : a[0].charAt(a[0].length - 2) === "/" ? s += "$" : d = ld.lastIndex;
 			break;
 		case "text-properties":
 			switch (((l = K(a[0], !1)).color || "").toLowerCase().replace("#", "")) {
@@ -18299,16 +17492,16 @@ function C4(e, t, n) {
 			break;
 		case "number":
 			if (a[1] === "/") break;
-			l = K(a[0], !1), c = "", c += G("0", +l["min-integer-digits"] || 1), oc(l.grouping) && (c = bi(G("#", Math.max(0, 4 - c.length)) + c)), (+l["min-decimal-places"] || +l["decimal-places"]) && (c += "."), +l["min-decimal-places"] && (c += G("0", +l["min-decimal-places"] || 1)), +l["decimal-places"] - (+l["min-decimal-places"] || 0) && (c += G("0", +l["decimal-places"] - (+l["min-decimal-places"] || 0))), s += c;
+			l = K(a[0], !1), c = "", c += G("0", +l["min-integer-digits"] || 1), pu(l.grouping) && (c = to(G("#", Math.max(0, 4 - c.length)) + c)), (+l["min-decimal-places"] || +l["decimal-places"]) && (c += "."), +l["min-decimal-places"] && (c += G("0", +l["min-decimal-places"] || 1)), +l["decimal-places"] - (+l["min-decimal-places"] || 0) && (c += G("0", +l["decimal-places"] - (+l["min-decimal-places"] || 0))), s += c;
 			break;
-		case "embedded-text": a[1] === "/" ? u == 0 ? s += "\"" + i.slice(d, bc.lastIndex - a[0].length).replace(/"/g, "\"\"") + "\"" : s = s.slice(0, u) + "\"" + i.slice(d, bc.lastIndex - a[0].length).replace(/"/g, "\"\"") + "\"" + s.slice(u) : a[0].charAt(a[0].length - 2) !== "/" && (d = bc.lastIndex, u = -+K(a[0], !1).position || 0);
+		case "embedded-text": a[1] === "/" ? u == 0 ? s += "\"" + i.slice(d, ld.lastIndex - a[0].length).replace(/"/g, "\"\"") + "\"" : s = s.slice(0, u) + "\"" + i.slice(d, ld.lastIndex - a[0].length).replace(/"/g, "\"\"") + "\"" + s.slice(u) : a[0].charAt(a[0].length - 2) !== "/" && (d = ld.lastIndex, u = -+K(a[0], !1).position || 0);
 	}
 	return r;
 }
-function w4(e, t, n) {
+function n5(e, t, n) {
 	var r = t || {};
-	fr != null && r.dense == null && (r.dense = fr);
-	var i = yc(e), a = [], o, s, c, l = "", u = 0, d, f, p = {}, m = [], h = {};
+	ai != null && r.dense == null && (r.dense = ai);
+	var i = cd(e), a = [], o, s, c, l = "", u = 0, d, f, p = {}, m = [], h = {};
 	r.dense && (h["!data"] = []);
 	var g, _, v = { value: "" }, y = {}, b = "", x = 0, S, C = "", w = 0, T = [], E = [], D = -1, O = -1, k = {
 		s: {
@@ -18319,14 +17512,14 @@ function w4(e, t, n) {
 			r: 0,
 			c: 0
 		}
-	}, A = 0, j = n || {}, M = {}, N = [], P = {}, ee = 0, F = 0, te = [], I = 1, L = 1, R = [], ne = {
+	}, A = 0, j = n || {}, M = {}, N = [], P = {}, ee = 0, F = 0, te = [], ne = 1, I = 1, L = [], re = {
 		Names: [],
 		WBProps: {}
-	}, re = {}, ie = ["", ""], ae = [], z = {}, oe = "", se = 0, ce = !1, B = !1, le = 0;
-	for (bc.lastIndex = 0, i = Eo(ts(i, "<!--", "-->")); g = bc.exec(i);) switch (g[3] = g[3].replace(/_[\s\S]*$/, "")) {
+	}, R = {}, ie = ["", ""], ae = [], z = {}, oe = "", B = 0, se = !1, V = !1, ce = 0;
+	for (ld.lastIndex = 0, i = gc(el(i, "<!--", "-->")); g = ld.exec(i);) switch (g[3] = g[3].replace(/_[\s\S]*$/, "")) {
 		case "table":
 		case "工作表":
-			g[1] === "/" ? (k.e.c >= k.s.c && k.e.r >= k.s.r ? h["!ref"] = X(k) : h["!ref"] = "A1:A1", r.sheetRows > 0 && r.sheetRows <= k.e.r && (h["!fullref"] = h["!ref"], k.e.r = r.sheetRows - 1, h["!ref"] = X(k)), N.length && (h["!merges"] = N), te.length && (h["!rows"] = te), d.name = d.名称 || d.name, typeof JSON < "u" && JSON.stringify(d), m.push(d.name), p[d.name] = h, B = !1) : g[0].charAt(g[0].length - 2) !== "/" && (d = K(g[0], !1), D = O = -1, k.s.r = k.s.c = 1e7, k.e.r = k.e.c = 0, h = {}, r.dense && (h["!data"] = []), N = [], te = [], B = !0);
+			g[1] === "/" ? (k.e.c >= k.s.c && k.e.r >= k.s.r ? h["!ref"] = X(k) : h["!ref"] = "A1:A1", r.sheetRows > 0 && r.sheetRows <= k.e.r && (h["!fullref"] = h["!ref"], k.e.r = r.sheetRows - 1, h["!ref"] = X(k)), N.length && (h["!merges"] = N), te.length && (h["!rows"] = te), d.name = d.名称 || d.name, typeof JSON < "u" && JSON.stringify(d), m.push(d.name), p[d.name] = h, V = !1) : g[0].charAt(g[0].length - 2) !== "/" && (d = K(g[0], !1), D = O = -1, k.s.r = k.s.c = 1e7, k.e.r = k.e.c = 0, h = {}, r.dense && (h["!data"] = []), N = [], te = [], V = !0);
 			break;
 		case "table-row-group":
 			g[1] === "/" ? --A : ++A;
@@ -18334,34 +17527,34 @@ function w4(e, t, n) {
 		case "table-row":
 		case "行":
 			if (g[1] === "/") {
-				D += I, I = 1;
+				D += ne, ne = 1;
 				break;
 			}
-			if ((f = K(g[0], !1)).行号 ? D = f.行号 - 1 : D == -1 && (D = 0), (I = +f["number-rows-repeated"] || 1) < 10) for (le = 0; le < I; ++le) A > 0 && (te[D + le] = { level: A });
+			if ((f = K(g[0], !1)).行号 ? D = f.行号 - 1 : D == -1 && (D = 0), (ne = +f["number-rows-repeated"] || 1) < 10) for (ce = 0; ce < ne; ++ce) A > 0 && (te[D + ce] = { level: A });
 			O = -1;
 			break;
 		case "covered-table-cell":
 			if (g[1] !== "/") {
-				if (++O, v = K(g[0], !1), L = parseInt(v["number-columns-repeated"] || "1", 10) || 1, r.sheetStubs) {
-					for (; L-- > 0;) r.dense ? (h["!data"][D] || (h["!data"][D] = []), h["!data"][D][O] = { t: "z" }) : h[Y({
+				if (++O, v = K(g[0], !1), I = parseInt(v["number-columns-repeated"] || "1", 10) || 1, r.sheetStubs) {
+					for (; I-- > 0;) r.dense ? (h["!data"][D] || (h["!data"][D] = []), h["!data"][D][O] = { t: "z" }) : h[Y({
 						r: D,
 						c: O
 					})] = { t: "z" }, ++O;
 					--O;
-				} else O += L - 1;
+				} else O += I - 1;
 			}
 			b = "", T = [];
 			break;
 		case "table-cell":
 		case "数据":
-			if (g[0].charAt(g[0].length - 2) === "/") ++O, v = K(g[0], !1), L = parseInt(v["number-columns-repeated"] || "1", 10) || 1, _ = {
+			if (g[0].charAt(g[0].length - 2) === "/") ++O, v = K(g[0], !1), I = parseInt(v["number-columns-repeated"] || "1", 10) || 1, _ = {
 				t: "z",
 				v: null
-			}, v.formula && r.cellFormula != 0 && (_.f = yv(q(v.formula))), v["style-name"] && M[v["style-name"]] && (_.z = M[v["style-name"]]), (v.数据类型 || v["value-type"]) == "string" && (_.t = "s", _.v = q(v["string-value"] || ""), r.dense ? (h["!data"][D] || (h["!data"][D] = []), h["!data"][D][O] = _) : h[J(O) + mu(D)] = _), O += L - 1;
+			}, v.formula && r.cellFormula != 0 && (_.f = l6(q(v.formula))), v["style-name"] && M[v["style-name"]] && (_.z = M[v["style-name"]]), (v.数据类型 || v["value-type"]) == "string" && (_.t = "s", _.v = q(v["string-value"] || ""), r.dense ? (h["!data"][D] || (h["!data"][D] = []), h["!data"][D][O] = _) : h[J(O) + rm(D)] = _), O += I - 1;
 			else if (g[1] !== "/") {
-				++O, b = C = "", x = w = 0, T = [], E = [], L = 1;
-				var ue = I ? D + I - 1 : D;
-				if (O > k.e.c && (k.e.c = O), O < k.s.c && (k.s.c = O), D < k.s.r && (k.s.r = D), ue > k.e.r && (k.e.r = ue), v = K(g[0], !1), y = Ts(g[0], !0), ae = [], z = {}, _ = {
+				++O, b = C = "", x = w = 0, T = [], E = [], I = 1;
+				var le = ne ? D + ne - 1 : D;
+				if (O > k.e.c && (k.e.c = O), O < k.s.c && (k.s.c = O), D < k.s.r && (k.s.r = D), le > k.e.r && (k.e.r = le), v = K(g[0], !1), y = au(g[0], !0), ae = [], z = {}, _ = {
 					t: v.数据类型 || v["value-type"],
 					v: null
 				}, v["style-name"] && M[v["style-name"]] && (_.z = M[v["style-name"]]), r.cellFormula) {
@@ -18374,8 +17567,8 @@ function w4(e, t, n) {
 							r: D + ee - 1,
 							c: O + F - 1
 						}
-					}, _.F = X(P), R.push([P, _.F])), v.formula) _.f = yv(v.formula);
-					else for (le = 0; le < R.length; ++le) D >= R[le][0].s.r && D <= R[le][0].e.r && O >= R[le][0].s.c && O <= R[le][0].e.c && (_.F = R[le][1]);
+					}, _.F = X(P), L.push([P, _.F])), v.formula) _.f = l6(v.formula);
+					else for (ce = 0; ce < L.length; ++ce) D >= L[ce][0].s.r && D <= L[ce][0].e.r && O >= L[ce][0].s.c && O <= L[ce][0].e.c && (_.F = L[ce][1]);
 				}
 				switch ((v["number-columns-spanned"] || v["number-rows-spanned"]) && (ee = parseInt(v["number-rows-spanned"] || "1", 10) || 1, F = parseInt(v["number-columns-spanned"] || "1", 10) || 1, ee * F > 1 && (P = {
 					s: {
@@ -18386,22 +17579,22 @@ function w4(e, t, n) {
 						r: D + ee - 1,
 						c: O + F - 1
 					}
-				}, N.push(P))), v["number-columns-repeated"] && (L = parseInt(v["number-columns-repeated"], 10)), _.t) {
+				}, N.push(P))), v["number-columns-repeated"] && (I = parseInt(v["number-columns-repeated"], 10)), _.t) {
 					case "boolean":
-						_.t = "b", _.v = oc(v["boolean-value"]) || +v["boolean-value"] >= 1;
+						_.t = "b", _.v = pu(v["boolean-value"]) || +v["boolean-value"] >= 1;
 						break;
 					case "float":
-						_.t = "n", _.v = parseFloat(v.value), r.cellDates && _.z && ua(_.z) && (_.v = ao(_.v + (ne.WBProps.date1904 ? 1462 : 0)), _.t = typeof _.v == "number" ? "n" : "d");
+						_.t = "n", _.v = parseFloat(v.value), r.cellDates && _.z && _o(_.z) && (_.v = gs(_.v + (re.WBProps.date1904 ? 1462 : 0)), _.t = typeof _.v == "number" ? "n" : "d");
 						break;
 					case "percentage":
 					case "currency":
 						_.t = "n", _.v = parseFloat(v.value);
 						break;
 					case "date":
-						_.t = "d", _.v = uo(v["date-value"], ne.WBProps.date1904), r.cellDates || (_.t = "n", _.v = io(_.v, ne.WBProps.date1904)), _.z || (_.z = "m/d/yy");
+						_.t = "d", _.v = rc(v["date-value"], re.WBProps.date1904), r.cellDates || (_.t = "n", _.v = hs(_.v, re.WBProps.date1904)), _.z || (_.z = "m/d/yy");
 						break;
 					case "time":
-						_.t = "n", _.v = oo(v["time-value"]) / 86400, r.cellDates && (_.v = ao(_.v), _.t = typeof _.v == "number" ? "n" : "d"), _.z || (_.z = "HH:MM:SS");
+						_.t = "n", _.v = _s(v["time-value"]) / 86400, r.cellDates && (_.v = gs(_.v), _.t = typeof _.v == "number" ? "n" : "d"), _.z || (_.z = "HH:MM:SS");
 						break;
 					case "number":
 						_.t = "n", _.v = parseFloat(v.数据数值);
@@ -18410,20 +17603,20 @@ function w4(e, t, n) {
 					else throw Error("Unsupported value type " + _.t);
 				}
 			} else {
-				if (ce = !1, y["calcext:value-type"] == "error" && Td[b] != null && (_.t = "e", _.w = b, _.v = Td[b]), _.t === "s" && (_.v = b || "", T.length && (_.R = T), ce = x == 0), re.Target && (_.l = re), ae.length > 0 && (_.c = ae, ae = []), b && r.cellText !== !1 && (_.w = b), ce && (_.t = "z", delete _.v), (!ce || r.sheetStubs) && !(r.sheetRows && r.sheetRows <= D)) for (var de = 0; de < I; ++de) {
-					if (L = parseInt(v["number-columns-repeated"] || "1", 10), r.dense) for (h["!data"][D + de] || (h["!data"][D + de] = []), h["!data"][D + de][O] = de == 0 ? _ : po(_); --L > 0;) h["!data"][D + de][O + L] = po(_);
+				if (se = !1, y["calcext:value-type"] == "error" && rg[b] != null && (_.t = "e", _.w = b, _.v = rg[b]), _.t === "s" && (_.v = b || "", T.length && (_.R = T), se = x == 0), R.Target && (_.l = R), ae.length > 0 && (_.c = ae, ae = []), b && r.cellText !== !1 && (_.w = b), se && (_.t = "z", delete _.v), (!se || r.sheetStubs) && !(r.sheetRows && r.sheetRows <= D)) for (var ue = 0; ue < ne; ++ue) {
+					if (I = parseInt(v["number-columns-repeated"] || "1", 10), r.dense) for (h["!data"][D + ue] || (h["!data"][D + ue] = []), h["!data"][D + ue][O] = ue == 0 ? _ : ac(_); --I > 0;) h["!data"][D + ue][O + I] = ac(_);
 					else for (h[Y({
-						r: D + de,
+						r: D + ue,
 						c: O
-					})] = _; --L > 0;) h[Y({
-						r: D + de,
-						c: O + L
-					})] = po(_);
+					})] = _; --I > 0;) h[Y({
+						r: D + ue,
+						c: O + I
+					})] = ac(_);
 					k.e.c <= O && (k.e.c = O);
 				}
-				L = parseInt(v["number-columns-repeated"] || "1", 10), O += L - 1, L = 0, _ = {}, b = "", T = [];
+				I = parseInt(v["number-columns-repeated"] || "1", 10), O += I - 1, I = 0, _ = {}, b = "", T = [];
 			}
-			re = {};
+			R = {};
 			break;
 		case "document":
 		case "document-content":
@@ -18444,13 +17637,13 @@ function w4(e, t, n) {
 				z.t = b, T.length && (z.R = T), z.a = oe, ae.push(z), b = C, x = w, T = E;
 			} else if (g[0].charAt(g[0].length - 2) !== "/") {
 				a.push([g[3], !1]);
-				var fe = K(g[0], !0);
-				fe.display && oc(fe.display) || (ae.hidden = !0), C = b, w = x, E = T, b = "", x = 0, T = [];
+				var de = K(g[0], !0);
+				de.display && pu(de.display) || (ae.hidden = !0), C = b, w = x, E = T, b = "", x = 0, T = [];
 			}
-			oe = "", se = 0;
+			oe = "", B = 0;
 			break;
 		case "creator":
-			g[1] === "/" ? oe = i.slice(se, g.index) : se = g.index + g[0].length;
+			g[1] === "/" ? oe = i.slice(B, g.index) : B = g.index + g[0].length;
 			break;
 		case "meta":
 		case "元数据":
@@ -18485,9 +17678,9 @@ function w4(e, t, n) {
 		case "date-style":
 		case "time-style":
 			if (g[1] === "/") {
-				var pe = bc.lastIndex;
-				C4(i.slice(c, bc.lastIndex), t, j), bc.lastIndex = pe;
-			} else g[0].charAt(g[0].length - 2) !== "/" && (c = bc.lastIndex - g[0].length);
+				var fe = ld.lastIndex;
+				t5(i.slice(c, ld.lastIndex), t, j), ld.lastIndex = fe;
+			} else g[0].charAt(g[0].length - 2) !== "/" && (c = ld.lastIndex - g[0].length);
 			break;
 		case "script":
 		case "libraries":
@@ -18495,8 +17688,8 @@ function w4(e, t, n) {
 		case "default-style":
 		case "page-layout": break;
 		case "style":
-			var me = K(g[0], !1);
-			me.family == "table-cell" && j[me["data-style-name"]] && (M[me.name] = j[me["data-style-name"]]);
+			var pe = K(g[0], !1);
+			pe.family == "table-cell" && j[pe["data-style-name"]] && (M[pe.name] = j[pe["data-style-name"]]);
 			break;
 		case "map":
 		case "font-face":
@@ -18529,12 +17722,12 @@ function w4(e, t, n) {
 			else u = g.index + g[0].length;
 			break;
 		case "named-range":
-			s = K(g[0], !1), ie = bv(s["cell-range-address"]);
-			var V = {
+			s = K(g[0], !1), ie = u6(s["cell-range-address"]);
+			var me = {
 				Name: s.name,
 				Ref: ie[0] + "!" + ie[1]
 			};
-			B && (V.Sheet = m.length), ne.Names.push(V);
+			V && (me.Sheet = m.length), re.Names.push(me);
 			break;
 		case "text-content":
 		case "text-properties":
@@ -18549,7 +17742,7 @@ function w4(e, t, n) {
 		case "table-header-columns":
 		case "table-columns": break;
 		case "null-date":
-			(s = K(g[0], !1))["date-value"] === "1904-01-01" && (ne.WBProps.date1904 = !0);
+			(s = K(g[0], !1))["date-value"] === "1904-01-01" && (re.WBProps.date1904 = !0);
 			break;
 		case "graphic-properties":
 		case "calculation-settings":
@@ -18567,7 +17760,7 @@ function w4(e, t, n) {
 		case "文本串":
 			if (["master-styles"].indexOf(a[a.length - 1][0]) > -1) break;
 			if (g[1] === "/" && (!v || !v["string-value"])) {
-				var he = S4(i.slice(x, g.index), S);
+				var he = e5(i.slice(x, g.index), S);
 				b = (b.length > 0 ? b + "\n" : "") + he[0];
 			} else g[0].slice(-2) == "/>" ? b += "\n" : (S = K(g[0], !1), x = g.index + g[0].length);
 			break;
@@ -18575,7 +17768,7 @@ function w4(e, t, n) {
 		case "database-range":
 			if (g[1] === "/") break;
 			try {
-				ie = bv(K(g[0])["target-range-address"]), p[ie[0]]["!autofilter"] = { ref: ie[1] };
+				ie = u6(K(g[0])["target-range-address"]), p[ie[0]]["!autofilter"] = { ref: ie[1] };
 			} catch {}
 			break;
 		case "date":
@@ -18663,8 +17856,8 @@ function w4(e, t, n) {
 		case "property": break;
 		case "a":
 			if (g[1] !== "/") {
-				if (!(re = K(g[0], !1)).href) break;
-				re.Target = q(re.href), delete re.href, re.Target.charAt(0) == "#" && re.Target.indexOf(".") > -1 ? (ie = bv(re.Target.slice(1)), re.Target = "#" + ie[0] + "!" + ie[1]) : re.Target.match(/^\.\.[\\\/]/) && (re.Target = re.Target.slice(3));
+				if (!(R = K(g[0], !1)).href) break;
+				R.Target = q(R.href), delete R.href, R.Target.charAt(0) == "#" && R.Target.indexOf(".") > -1 ? (ie = u6(R.Target.slice(1)), R.Target = "#" + ie[0] + "!" + ie[1]) : R.Target.match(/^\.\.[\\\/]/) && (R.Target = R.Target.slice(3));
 			}
 			break;
 		case "table-protection":
@@ -18689,35 +17882,28 @@ function w4(e, t, n) {
 	var ge = {
 		Sheets: p,
 		SheetNames: m,
-		Workbook: ne
+		Workbook: re
 	};
 	return r.bookSheets && delete ge.Sheets, ge;
 }
-function T4(e, t) {
-	t ||= {}, us(e, "META-INF/manifest.xml") && sf(fs(e, "META-INF/manifest.xml"), t);
-	var n = ps(e, "styles.xml"), r = n && C4(dc(n), t), i = ps(e, "content.xml");
-	if (!i) throw Error("Missing content.xml in ODS / UOF file");
-	var a = w4(dc(i), t, r);
-	return us(e, "meta.xml") && (a.Props = lf(fs(e, "meta.xml"))), a.bookType = "ods", a;
-}
-function E4(e, t) {
-	var n = w4(e, t);
+function r5(e, t) {
+	var n = n5(e, t);
 	return n.bookType = "fods", n;
 }
-var e3 = function() {
+var i5 = function() {
 	try {
 		return typeof Uint8Array > "u" || Uint8Array.prototype.subarray === void 0 ? "slice" : typeof Buffer < "u" ? Buffer.prototype.subarray === void 0 ? "slice" : (typeof Buffer.from == "function" ? Buffer.from([72, 62]) : new Buffer([72, 62])) instanceof Uint8Array ? "subarray" : "slice" : "subarray";
 	} catch {
 		return "slice";
 	}
 }();
-function t3(e) {
+function a5(e) {
 	return new DataView(e.buffer, e.byteOffset, e.byteLength);
 }
-function n3(e) {
-	return typeof TextDecoder < "u" ? new TextDecoder().decode(e) : dc(Sr(e));
+function o5(e) {
+	return typeof TextDecoder < "u" ? new TextDecoder().decode(e) : ed(hi(e));
 }
-function r3(e) {
+function s5(e) {
 	for (var t = 0, n = 0; n < e.length; ++n) t += e[n].length;
 	var r = new Uint8Array(t), i = 0;
 	for (n = 0; n < e.length; ++n) {
@@ -18727,10 +17913,10 @@ function r3(e) {
 	}
 	return r;
 }
-function i3(e) {
+function c5(e) {
 	return e -= e >> 1 & 0x55555555, ((e = (e & 858993459) + (e >> 2 & 858993459)) + (e >> 4) & 0xf0f0f0f) * 16843009 >>> 24;
 }
-function a3(e, t) {
+function l5(e, t) {
 	var n = t.l, r = e[n] & 127;
 	e: if (e[n++] >= 128 && (r |= (e[n] & 127) << 7, e[n++] < 128 || (r |= (e[n] & 127) << 14, e[n++] < 128) || (r |= (e[n] & 127) << 21, e[n++] < 128) || (r += (e[n] & 127) * 2 ** 28, ++n, e[n++] < 128) || (r += (e[n] & 127) * 2 ** 35, ++n, e[n++] < 128) || (r += (e[n] & 127) * 2 ** 42, ++n, e[n++] < 128))) break e;
 	return t.l = n, r;
@@ -18741,23 +17927,23 @@ function Z(e) {
 }
 function Q(e) {
 	for (var t = [], n = { l: 0 }; n.l < e.length;) {
-		var r = n.l, i = a3(e, n), a = i & 7;
+		var r = n.l, i = l5(e, n), a = i & 7;
 		i = i / 8 | 0;
 		var o, s = n.l;
 		switch (a) {
 			case 0:
 				for (; e[s++] >= 128;);
-				o = e[e3](n.l, s), n.l = s;
+				o = e[i5](n.l, s), n.l = s;
 				break;
 			case 1:
-				o = e[e3](s, s + 8), n.l = s + 8;
+				o = e[i5](s, s + 8), n.l = s + 8;
 				break;
 			case 2:
-				var c = a3(e, n);
-				o = e[e3](n.l, n.l + c), n.l += c;
+				var c = l5(e, n);
+				o = e[i5](n.l, n.l + c), n.l += c;
 				break;
 			case 5:
-				o = e[e3](s, s + 4), n.l = s + 4;
+				o = e[i5](s, s + 4), n.l = s + 4;
 				break;
 			default: throw Error(`PB Type ${a} for Field ${i} at offset ${r}`);
 		}
@@ -18769,14 +17955,14 @@ function Q(e) {
 	}
 	return t;
 }
-function o3(e, t) {
+function u5(e, t) {
 	return e?.map(function(e) {
 		return t(e.data);
 	}) || [];
 }
-function s3(e) {
+function d5(e) {
 	for (var t = [], n = { l: 0 }; n.l < e.length;) {
-		var r = a3(e, n), i = Q(e[e3](n.l, n.l + r));
+		var r = l5(e, n), i = Q(e[i5](n.l, n.l + r));
 		n.l += r;
 		var a = {
 			id: Z(i[1][0].data),
@@ -18786,15 +17972,15 @@ function s3(e) {
 			var r = Q(t.data), i = Z(r[3][0].data);
 			a.messages.push({
 				meta: r,
-				data: e[e3](n.l, n.l + i)
+				data: e[i5](n.l, n.l + i)
 			}), n.l += i;
 		}), i[3]?.[0] && (a.merge = Z(i[3][0].data) >>> 0 > 0), t.push(a);
 	}
 	return t;
 }
-function c3(e, t) {
+function f5(e, t) {
 	if (e != 0) throw Error(`Unexpected Snappy chunk type ${e}`);
-	for (var n = { l: 0 }, r = a3(t, n), i = [], a = n.l; a < t.length;) {
+	for (var n = { l: 0 }, r = l5(t, n), i = [], a = n.l; a < t.length;) {
 		var o = t[a] & 3;
 		if (o == 0) {
 			var s = t[a++] >> 2;
@@ -18803,7 +17989,7 @@ function c3(e, t) {
 				var c = s - 59;
 				s = t[a], c > 1 && (s |= t[a + 1] << 8), c > 2 && (s |= t[a + 2] << 16), c > 3 && (s |= t[a + 3] << 24), s >>>= 0, s++, a += c;
 			}
-			i.push(t[e3](a, a + s)), a += s;
+			i.push(t[i5](a, a + s)), a += s;
 		} else {
 			var l = 0, u = 0;
 			if (o == 1 ? (u = (t[a] >> 2 & 7) + 4, l = (t[a++] & 224) << 3, l |= t[a++]) : (u = (t[a++] >> 2) + 1, o == 2 ? (l = t[a] | t[a + 1] << 8, a += 2) : (l = (t[a] | t[a + 1] << 8 | t[a + 2] << 16 | t[a + 3] << 24) >>> 0, a += 4)), l == 0) throw Error("Invalid offset 0");
@@ -18812,28 +17998,28 @@ function c3(e, t) {
 				if (f == 0) f = i[d = 0].length;
 				else throw Error("Invalid offset beyond length");
 			}
-			if (u < f) i.push(i[d][e3](i[d].length - f, i[d].length - f + u));
+			if (u < f) i.push(i[d][i5](i[d].length - f, i[d].length - f + u));
 			else {
-				for (f > 0 && (i.push(i[d][e3](i[d].length - f)), u -= f), ++d; u >= i[d].length;) i.push(i[d]), u -= i[d].length, ++d;
-				u && i.push(i[d][e3](0, u));
+				for (f > 0 && (i.push(i[d][i5](i[d].length - f)), u -= f), ++d; u >= i[d].length;) i.push(i[d]), u -= i[d].length, ++d;
+				u && i.push(i[d][i5](0, u));
 			}
-			i.length > 25 && (i = [r3(i)]);
+			i.length > 25 && (i = [s5(i)]);
 		}
 	}
 	for (var p = 0, m = 0; m < i.length; ++m) p += i[m].length;
 	if (p != r) throw Error(`Unexpected length: ${p} != ${r}`);
 	return i;
 }
-function l3(e) {
+function p5(e) {
 	Array.isArray(e) && (e = new Uint8Array(e));
 	for (var t = [], n = 0; n < e.length;) {
 		var r = e[n++], i = e[n] | e[n + 1] << 8 | e[n + 2] << 16;
-		n += 3, t.push.apply(t, c3(r, e[e3](n, n + i))), n += i;
+		n += 3, t.push.apply(t, f5(r, e[i5](n, n + i))), n += i;
 	}
 	if (n !== e.length) throw Error("data is not a valid framed stream!");
-	return t.length == 1 ? t[0] : r3(t);
+	return t.length == 1 ? t[0] : s5(t);
 }
-var u3 = function() {
+var m5 = function() {
 	return {
 		sst: [],
 		rsst: [],
@@ -18844,7 +18030,7 @@ var u3 = function() {
 		cmnt: []
 	};
 };
-function d3(e, t, n, r, i) {
+function h5(e, t, n, r, i) {
 	var a = t & 255, o = t >> 8, s = o >= 5 ? i : r;
 	e: if (n & (o > 4 ? 8 : 4) && e.t == "n" && a == 7) {
 		var c = s[7]?.[0] ? Z(s[7][0].data) : -1;
@@ -18862,9 +18048,9 @@ function d3(e, t, n, r, i) {
 		l == 1 && (p = f / 604800, u == 1 ? h.push("d\"d\"") : (p |= 0, f -= 604800 * p), m.push(p + (c == 2 ? " week" + (p == 1 ? "" : "s") : c == 1 ? "w" : ""))), l <= 2 && u >= 2 && (p = f / 86400, u > 2 && (p |= 0, f -= 86400 * p), h.push("d\"d\""), m.push(p + (c == 2 ? " day" + (p == 1 ? "" : "s") : c == 1 ? "d" : ""))), l <= 4 && u >= 4 && (p = f / 3600, u > 4 && (p |= 0, f -= 3600 * p), h.push((l >= 4 ? "[h]" : "h") + "\"h\""), m.push(p + (c == 2 ? " hour" + (p == 1 ? "" : "s") : c == 1 ? "h" : ""))), l <= 8 && u >= 8 && (p = f / 60, u > 8 && (p |= 0, f -= 60 * p), h.push((l >= 8 ? "[m]" : "m") + "\"m\""), c == 0 ? m.push((l == 8 && u == 8 || p >= 10 ? "" : "0") + p) : m.push(p + (c == 2 ? " minute" + (p == 1 ? "" : "s") : c == 1 ? "m" : ""))), l <= 16 && u >= 16 && (p = f, u > 16 && (p |= 0, f -= p), h.push((l >= 16 ? "[s]" : "s") + "\"s\""), c == 0 ? m.push((u == 16 && l == 16 || p >= 10 ? "" : "0") + p) : m.push(p + (c == 2 ? " second" + (p == 1 ? "" : "s") : c == 1 ? "s" : ""))), u >= 32 && (p = Math.round(1e3 * f), l < 32 && h.push(".000\"ms\""), c == 0 ? m.push((p >= 100 ? "" : p >= 10 ? "0" : "00") + p) : m.push(p + (c == 2 ? " millisecond" + (p == 1 ? "" : "s") : c == 1 ? "ms" : ""))), e.w = m.join(c == 0 ? ":" : " "), e.z = h.join(c == 0 ? "\":\"" : " "), c == 0 && (e.w = e.w.replace(/:(\d\d\d)$/, ".$1"));
 	}
 }
-function f3(e, t, n, r) {
-	var i = t3(e), a = i.getUint32(4, !0), o = -1, s = -1, c = -1, l = NaN, u = 0, d = new Date(Date.UTC(2001, 0, 1)), f = n > 1 ? 12 : 8;
-	a & 2 && (c = i.getUint32(f, !0), f += 4), f += i3(a & (n > 1 ? 3468 : 396)) * 4, a & 512 && (o = i.getUint32(f, !0), f += 4), f += i3(a & (n > 1 ? 12288 : 4096)) * 4, a & 16 && (s = i.getUint32(f, !0), f += 4), a & 32 && (l = i.getFloat64(f, !0), f += 8), a & 64 && (d.setTime(d.getTime() + (u = i.getFloat64(f, !0)) * 1e3), f += 8), n > 1 && (a = i.getUint32(8, !0) >>> 16) & 255 && (c == -1 && (c = i.getUint32(f, !0)), f += 4);
+function g5(e, t, n, r) {
+	var i = a5(e), a = i.getUint32(4, !0), o = -1, s = -1, c = -1, l = NaN, u = 0, d = new Date(Date.UTC(2001, 0, 1)), f = n > 1 ? 12 : 8;
+	a & 2 && (c = i.getUint32(f, !0), f += 4), f += c5(a & (n > 1 ? 3468 : 396)) * 4, a & 512 && (o = i.getUint32(f, !0), f += 4), f += c5(a & (n > 1 ? 12288 : 4096)) * 4, a & 16 && (s = i.getUint32(f, !0), f += 4), a & 32 && (l = i.getFloat64(f, !0), f += 8), a & 64 && (d.setTime(d.getTime() + (u = i.getFloat64(f, !0)) * 1e3), f += 8), n > 1 && (a = i.getUint32(8, !0) >>> 16) & 255 && (c == -1 && (c = i.getUint32(f, !0)), f += 4);
 	var p, m = e[n >= 4 ? 1 : 2];
 	switch (m) {
 		case 0: return;
@@ -18915,20 +18101,20 @@ function f3(e, t, n, r) {
 					t: "s",
 					v: h.v
 				}, h.l && (p.l = { Target: h.l });
-			} else throw Error(`Unsupported cell type ${e[e3](0, 4)}`);
+			} else throw Error(`Unsupported cell type ${e[i5](0, 4)}`);
 			break;
-		default: throw Error(`Unsupported cell type ${e[e3](0, 4)}`);
+		default: throw Error(`Unsupported cell type ${e[i5](0, 4)}`);
 	}
-	return c > -1 && d3(p, m | n << 8, a, t.ofmt[c], t.nfmt[c]), m == 7 && (p.v /= 86400), p;
+	return c > -1 && h5(p, m | n << 8, a, t.ofmt[c], t.nfmt[c]), m == 7 && (p.v /= 86400), p;
 }
-function p3(e, t, n) {
-	var r = t3(e);
+function _5(e, t, n) {
+	var r = a5(e);
 	r.getUint32(4, !0);
 	var i = r.getUint32(8, !0), a = 12, o = -1, s = -1, c = -1, l = NaN, u = NaN, d = 0, f = new Date(Date.UTC(2001, 0, 1));
 	i & 1 && (l = function(e, t) {
 		for (var n = (e[t + 15] & 127) << 7 | e[t + 14] >> 1, r = e[t + 14] & 1, i = t + 13; i >= t; --i) r = r * 256 + e[i];
 		return (e[t + 15] & 128 ? -r : r) * 10 ** (n - 6176);
-	}(e, a), a += 16), i & 2 && (u = r.getFloat64(a, !0), a += 8), i & 4 && (f.setTime(f.getTime() + (d = r.getFloat64(a, !0)) * 1e3), a += 8), i & 8 && (s = r.getUint32(a, !0), a += 4), i & 16 && (o = r.getUint32(a, !0), a += 4), a += i3(i & 480) * 4, i & 512 && (r.getUint32(a, !0), a += 4), a += i3(i & 1024) * 4, i & 2048 && (r.getUint32(a, !0), a += 4);
+	}(e, a), a += 16), i & 2 && (u = r.getFloat64(a, !0), a += 8), i & 4 && (f.setTime(f.getTime() + (d = r.getFloat64(a, !0)) * 1e3), a += 8), i & 8 && (s = r.getUint32(a, !0), a += 4), i & 16 && (o = r.getUint32(a, !0), a += 4), a += c5(i & 480) * 4, i & 512 && (r.getUint32(a, !0), a += 4), a += c5(i & 1024) * 4, i & 2048 && (r.getUint32(a, !0), a += 4);
 	var p, m = e[1];
 	switch (m) {
 		case 0:
@@ -18981,7 +18167,7 @@ function p3(e, t, n) {
 					t: "s",
 					v: h.v
 				}, h.l && (p.l = { Target: h.l });
-			} else throw Error(`Unsupported cell type ${e[1]} : ${i & 31} : ${e[e3](0, 4)}`);
+			} else throw Error(`Unsupported cell type ${e[1]} : ${i & 31} : ${e[i5](0, 4)}`);
 			break;
 		case 10:
 			p = {
@@ -18989,9 +18175,9 @@ function p3(e, t, n) {
 				v: l
 			};
 			break;
-		default: throw Error(`Unsupported cell type ${e[1]} : ${i & 31} : ${e[e3](0, 4)}`);
+		default: throw Error(`Unsupported cell type ${e[1]} : ${i & 31} : ${e[i5](0, 4)}`);
 	}
-	if (a += i3(i & 4096) * 4, i & 516096 && (c == -1 && (c = r.getUint32(a, !0)), a += 4), i & 524288) {
+	if (a += c5(i & 4096) * 4, i & 516096 && (c == -1 && (c = r.getUint32(a, !0)), a += 4), i & 524288) {
 		var g = r.getUint32(a, !0);
 		a += 4, t.cmnt[g] && (p.c = function(e) {
 			var t = [];
@@ -19008,23 +18194,12 @@ function p3(e, t, n) {
 			}), t;
 		}(t.cmnt[g]));
 	}
-	return c > -1 && d3(p, m | 1280, i >> 13, t.ofmt[c], t.nfmt[c]), m == 7 && (p.v /= 86400), p;
+	return c > -1 && h5(p, m | 1280, i >> 13, t.ofmt[c], t.nfmt[c]), m == 7 && (p.v /= 86400), p;
 }
-function m3(e, t, n) {
-	switch (e[0]) {
-		case 0:
-		case 1:
-		case 2:
-		case 3:
-		case 4: return f3(e, t, e[0], n);
-		case 5: return p3(e, t, n);
-		default: throw Error(`Unsupported payload version ${e[0]}`);
-	}
-}
-function h3(e) {
+function e7(e) {
 	return Z(Q(e)[1][0].data);
 }
-function g3(e, t) {
+function t7(e, t) {
 	var n = Q(t.data), r = Z(n[1][0].data), i = n[3], a = [];
 	return (i || []).forEach(function(t) {
 		var n = Q(t.data);
@@ -19032,13 +18207,13 @@ function g3(e, t) {
 			var i = Z(n[1][0].data) >>> 0;
 			switch (r) {
 				case 1:
-					a[i] = n3(n[3][0].data);
+					a[i] = o5(n[3][0].data);
 					break;
 				case 8:
-					var o = e[h3(Q(e[h3(n[9][0].data)][0].data)[1][0].data)][0], s = Z(o.meta[1][0].data);
+					var o = e[e7(Q(e[e7(n[9][0].data)][0].data)[1][0].data)][0], s = Z(o.meta[1][0].data);
 					if (s != 2001) throw Error(`2000 unexpected reference to ${s}`);
 					var c = Q(o.data), l = { v: c[3].map(function(e) {
-						return n3(e.data);
+						return o5(e.data);
 					}).join("") };
 					a[i] = l;
 					e: if (c?.[11]?.[0]) {
@@ -19047,11 +18222,11 @@ function g3(e, t) {
 						u.forEach(function(t) {
 							var n = Q(t.data);
 							if (n[2]?.[0]) {
-								var r = e[h3(n[2]?.[0].data)][0], i = Z(r.meta[1][0].data);
+								var r = e[e7(n[2]?.[0].data)][0], i = Z(r.meta[1][0].data);
 								switch (i) {
 									case 2032:
 										var a = Q(r.data);
-										a?.[2]?.[0] && !l.l && (l.l = n3(a[2][0].data));
+										a?.[2]?.[0] && !l.l && (l.l = o5(a[2][0].data));
 										break;
 									case 2039: break;
 									default: console.log(`unrecognized ObjectAttribute type ${i}`);
@@ -19067,177 +18242,28 @@ function g3(e, t) {
 					a[i] = Q(n[5][0].data);
 					break;
 				case 10:
-					a[i] = y3(e, e[h3(n[10][0].data)][0].data);
+					a[i] = n7(e, e[e7(n[10][0].data)][0].data);
 					break;
 				default: throw r;
 			}
 		}
 	}), a;
 }
-function _3(e, t) {
-	var n = Q(e), r = Z(n[1][0].data) >>> 0, i = Z(n[2][0].data) >>> 0, a = n[8]?.[0]?.data && Z(n[8][0].data) > 0 || !1, o, s;
-	if (n[7]?.[0]?.data && t != 0) o = n[7]?.[0]?.data, s = n[6]?.[0]?.data;
-	else if (n[4]?.[0]?.data && t != 1) o = n[4]?.[0]?.data, s = n[3]?.[0]?.data;
-	else throw `NUMBERS Tile missing ${t} cell storage`;
-	for (var c = a ? 4 : 1, l = t3(o), u = [], d = 0; d < o.length / 2; ++d) {
-		var f = l.getUint16(d * 2, !0);
-		f < 65535 && u.push([d, f]);
-	}
-	if (u.length != i) throw `Expected ${i} cells, found ${u.length}`;
-	var p = [];
-	for (d = 0; d < u.length - 1; ++d) p[u[d][0]] = s[e3](u[d][1] * c, u[d + 1][1] * c);
-	return u.length >= 1 && (p[u[u.length - 1][0]] = s[e3](u[u.length - 1][1] * c)), {
-		R: r,
-		cells: p
-	};
-}
-function v3(e, t) {
-	var n = Q(t.data), r = -1;
-	n?.[7]?.[0] && (r = Z(n[7][0].data) >>> 0 ? 1 : 0);
-	var i = o3(n[5], function(e) {
-		return _3(e, r);
-	});
-	return {
-		nrows: Z(n[4][0].data) >>> 0,
-		data: i.reduce(function(e, t) {
-			return e[t.R] || (e[t.R] = []), t.cells.forEach(function(n, r) {
-				if (e[t.R][r]) throw Error(`Duplicate cell r=${t.R} c=${r}`);
-				e[t.R][r] = n;
-			}), e;
-		}, [])
-	};
-}
-function y3(e, t) {
+function n7(e, t) {
 	var n = {
 		t: "",
 		a: ""
 	}, r = Q(t);
-	if (r?.[1]?.[0]?.data && (n.t = n3(r?.[1]?.[0]?.data) || ""), r?.[3]?.[0]?.data) {
-		var i = Q(e[h3(r?.[3]?.[0]?.data)][0].data);
-		i[1]?.[0]?.data && (n.a = n3(i[1][0].data));
+	if (r?.[1]?.[0]?.data && (n.t = o5(r?.[1]?.[0]?.data) || ""), r?.[3]?.[0]?.data) {
+		var i = Q(e[e7(r?.[3]?.[0]?.data)][0].data);
+		i[1]?.[0]?.data && (n.a = o5(i[1][0].data));
 	}
 	return r?.[4] && (n.replies = [], r[4].forEach(function(t) {
-		var r = e[h3(t.data)][0];
-		n.replies.push(y3(e, r.data));
+		var r = e[e7(t.data)][0];
+		n.replies.push(n7(e, r.data));
 	})), n;
 }
-function b3(e, t, n, r) {
-	var i = Q(t.data), a = {
-		s: {
-			r: 0,
-			c: 0
-		},
-		e: {
-			r: 0,
-			c: 0
-		}
-	};
-	if (a.e.r = (Z(i[6][0].data) >>> 0) - 1, a.e.r < 0) throw Error(`Invalid row varint ${i[6][0].data}`);
-	if (a.e.c = (Z(i[7][0].data) >>> 0) - 1, a.e.c < 0) throw Error(`Invalid col varint ${i[7][0].data}`);
-	n["!ref"] = X(a);
-	var o = n["!data"] != null, s = n, c = Q(i[4][0].data), l = u3();
-	c[4]?.[0] && (l.sst = g3(e, e[h3(c[4][0].data)][0])), c[6]?.[0] && (l.fmla = g3(e, e[h3(c[6][0].data)][0])), c[11]?.[0] && (l.ofmt = g3(e, e[h3(c[11][0].data)][0])), c[12]?.[0] && (l.ferr = g3(e, e[h3(c[12][0].data)][0])), c[17]?.[0] && (l.rsst = g3(e, e[h3(c[17][0].data)][0])), c[19]?.[0] && (l.cmnt = g3(e, e[h3(c[19][0].data)][0])), c[22]?.[0] && (l.nfmt = g3(e, e[h3(c[22][0].data)][0]));
-	var u = Q(c[3][0].data), d = 0;
-	if (!c[9]?.[0]) throw "NUMBERS file missing row tree";
-	if (Q(c[9][0].data)[1].map(function(e) {
-		return Q(e.data);
-	}).forEach(function(t) {
-		d = Z(t[1][0].data);
-		var i = Z(t[2][0].data), a = u[1][i];
-		if (!a) throw "NUMBERS missing tile " + i;
-		var c = e[h3(Q(a.data)[2][0].data)][0], f = Z(c.meta[1][0].data);
-		if (f != 6002) throw Error(`6001 unexpected reference to ${f}`);
-		var p = v3(e, c);
-		p.data.forEach(function(e, t) {
-			e.forEach(function(e, i) {
-				var a = m3(e, l, r);
-				a && (o ? (s["!data"][d + t] || (s["!data"][d + t] = []), s["!data"][d + t][i] = a) : n[J(i) + mu(d + t)] = a);
-			});
-		}), d += p.nrows;
-	}), c[13]?.[0]) {
-		var f = e[h3(c[13][0].data)][0], p = Z(f.meta[1][0].data);
-		if (p != 6144) throw Error(`Expected merge type 6144, found ${p}`);
-		n["!merges"] = Q(f.data)?.[1].map(function(e) {
-			var t = Q(e.data), n = t3(Q(t[1][0].data)[1][0].data), r = t3(Q(t[2][0].data)[1][0].data);
-			return {
-				s: {
-					r: n.getUint16(0, !0),
-					c: n.getUint16(2, !0)
-				},
-				e: {
-					r: n.getUint16(0, !0) + r.getUint16(0, !0) - 1,
-					c: n.getUint16(2, !0) + r.getUint16(2, !0) - 1
-				}
-			};
-		});
-	}
-	if (!n["!merges"]?.length && i[47]?.[0]) {
-		var m = Q(i[47][0].data);
-		if (m[2]?.[0]) {
-			var h = Q(m[2][0].data);
-			h[3]?.[0] && (n["!merges"] = o3(h[3], function(e) {
-				var t = Q(Q(Q(e)[2][0].data)[1][0].data);
-				if (t[1]?.[0]) {
-					var n = Q(t[1][0].data);
-					if (Z(n[1][0].data) == 67) {
-						var r = Q(n[40][0].data);
-						if (r[3]?.[0] && r[4]?.[0]) {
-							var i = Q(r[3][0].data), a = Q(r[4][0].data), o = Z(i[1][0].data), s = i[2]?.[0] ? Z(i[2][0].data) : o, c = Z(a[1][0].data), l = a[2]?.[0] ? Z(a[2][0].data) : c;
-							return {
-								s: {
-									r: c,
-									c: o
-								},
-								e: {
-									r: l,
-									c: s
-								}
-							};
-						}
-					}
-				}
-			}).filter(function(e) {
-				return e != null;
-			}));
-		}
-	}
-}
-function x3(e, t, n) {
-	var r = Q(t.data), i = { "!ref": "A1" };
-	n?.dense && (i["!data"] = []);
-	var a = e[h3(r[2][0].data)], o = Z(a[0].meta[1][0].data);
-	if (o != 6001) throw Error(`6000 unexpected reference to ${o}`);
-	return b3(e, a[0], i, n), i;
-}
-function S3(e, t, n) {
-	var r = Q(t.data), i = {
-		name: r[1]?.[0] ? n3(r[1][0].data) : "",
-		sheets: []
-	};
-	return o3(r[2], h3).forEach(function(t) {
-		e[t].forEach(function(t) {
-			Z(t.meta[1][0].data) == 6e3 && i.sheets.push(x3(e, t, n));
-		});
-	}), i;
-}
-function C3(e, t, n) {
-	var r = C6();
-	r.Workbook = { WBProps: { date1904: !0 } };
-	var i = Q(t.data);
-	if (i[2]?.[0]) throw Error("Keynote presentations are not supported");
-	if (o3(i[1], h3).forEach(function(t) {
-		e[t].forEach(function(t) {
-			if (Z(t.meta[1][0].data) == 2) {
-				var i = S3(e, t, n);
-				i.sheets.forEach(function(e, t) {
-					w6(r, e, t == 0 ? i.name : i.name + "_" + t, !0);
-				});
-			}
-		});
-	}), r.SheetNames.length == 0) throw Error("Empty NUMBERS file");
-	return r.bookType = "numbers", r;
-}
-function w3(e, t) {
+function r7(e, t) {
 	var n = {}, r = [];
 	if (e.FullPaths.forEach(function(e) {
 		if (e.match(/\.iwpv2/)) throw Error("Unsupported password protection");
@@ -19245,13 +18271,13 @@ function w3(e, t) {
 		if (e.name.match(/\.iwa$/) && e.content[0] == 0) {
 			var t;
 			try {
-				t = l3(e.content);
+				t = p5(e.content);
 			} catch (t) {
 				return console.log("?? " + e.content.length + " " + (t.message || t));
 			}
 			var i;
 			try {
-				i = s3(t);
+				i = d5(t);
 			} catch (e) {
 				return console.log("## " + (e.message || e));
 			}
@@ -19270,18 +18296,170 @@ function w3(e, t) {
 			}
 		});
 	}), !i) throw Error("Cannot find Document root");
-	return C3(n, i, t);
+	return function(e, t, n) {
+		var r = o9();
+		r.Workbook = { WBProps: { date1904: !0 } };
+		var i = Q(t.data);
+		if (i[2]?.[0]) throw Error("Keynote presentations are not supported");
+		if (u5(i[1], e7).forEach(function(t) {
+			e[t].forEach(function(t) {
+				if (Z(t.meta[1][0].data) == 2) {
+					var i = function(e, t, n) {
+						var r = Q(t.data), i = {
+							name: r[1]?.[0] ? o5(r[1][0].data) : "",
+							sheets: []
+						};
+						return u5(r[2], e7).forEach(function(t) {
+							e[t].forEach(function(t) {
+								Z(t.meta[1][0].data) == 6e3 && i.sheets.push(function(e, t, n) {
+									var r = Q(t.data), i = { "!ref": "A1" };
+									n?.dense && (i["!data"] = []);
+									var a = e[e7(r[2][0].data)], o = Z(a[0].meta[1][0].data);
+									if (o != 6001) throw Error(`6000 unexpected reference to ${o}`);
+									return function(e, t, n, r) {
+										var i = Q(t.data), a = {
+											s: {
+												r: 0,
+												c: 0
+											},
+											e: {
+												r: 0,
+												c: 0
+											}
+										};
+										if (a.e.r = (Z(i[6][0].data) >>> 0) - 1, a.e.r < 0) throw Error(`Invalid row varint ${i[6][0].data}`);
+										if (a.e.c = (Z(i[7][0].data) >>> 0) - 1, a.e.c < 0) throw Error(`Invalid col varint ${i[7][0].data}`);
+										n["!ref"] = X(a);
+										var o = n["!data"] != null, s = n, c = Q(i[4][0].data), l = m5();
+										c[4]?.[0] && (l.sst = t7(e, e[e7(c[4][0].data)][0])), c[6]?.[0] && (l.fmla = t7(e, e[e7(c[6][0].data)][0])), c[11]?.[0] && (l.ofmt = t7(e, e[e7(c[11][0].data)][0])), c[12]?.[0] && (l.ferr = t7(e, e[e7(c[12][0].data)][0])), c[17]?.[0] && (l.rsst = t7(e, e[e7(c[17][0].data)][0])), c[19]?.[0] && (l.cmnt = t7(e, e[e7(c[19][0].data)][0])), c[22]?.[0] && (l.nfmt = t7(e, e[e7(c[22][0].data)][0]));
+										var u = Q(c[3][0].data), d = 0;
+										if (!c[9]?.[0]) throw "NUMBERS file missing row tree";
+										if (Q(c[9][0].data)[1].map(function(e) {
+											return Q(e.data);
+										}).forEach(function(t) {
+											d = Z(t[1][0].data);
+											var i = Z(t[2][0].data), a = u[1][i];
+											if (!a) throw "NUMBERS missing tile " + i;
+											var c = e[e7(Q(a.data)[2][0].data)][0], f = Z(c.meta[1][0].data);
+											if (f != 6002) throw Error(`6001 unexpected reference to ${f}`);
+											var p = function(e, t) {
+												var n = Q(t.data), r = -1;
+												n?.[7]?.[0] && (r = Z(n[7][0].data) >>> 0 ? 1 : 0);
+												var i = u5(n[5], function(e) {
+													return function(e, t) {
+														var n = Q(e), r = Z(n[1][0].data) >>> 0, i = Z(n[2][0].data) >>> 0, a = n[8]?.[0]?.data && Z(n[8][0].data) > 0 || !1, o, s;
+														if (n[7]?.[0]?.data && t != 0) o = n[7]?.[0]?.data, s = n[6]?.[0]?.data;
+														else if (n[4]?.[0]?.data && t != 1) o = n[4]?.[0]?.data, s = n[3]?.[0]?.data;
+														else throw `NUMBERS Tile missing ${t} cell storage`;
+														for (var c = a ? 4 : 1, l = a5(o), u = [], d = 0; d < o.length / 2; ++d) {
+															var f = l.getUint16(d * 2, !0);
+															f < 65535 && u.push([d, f]);
+														}
+														if (u.length != i) throw `Expected ${i} cells, found ${u.length}`;
+														var p = [];
+														for (d = 0; d < u.length - 1; ++d) p[u[d][0]] = s[i5](u[d][1] * c, u[d + 1][1] * c);
+														return u.length >= 1 && (p[u[u.length - 1][0]] = s[i5](u[u.length - 1][1] * c)), {
+															R: r,
+															cells: p
+														};
+													}(e, r);
+												});
+												return {
+													nrows: Z(n[4][0].data) >>> 0,
+													data: i.reduce(function(e, t) {
+														return e[t.R] || (e[t.R] = []), t.cells.forEach(function(n, r) {
+															if (e[t.R][r]) throw Error(`Duplicate cell r=${t.R} c=${r}`);
+															e[t.R][r] = n;
+														}), e;
+													}, [])
+												};
+											}(e, c);
+											p.data.forEach(function(e, t) {
+												e.forEach(function(e, i) {
+													var a = function(e, t, n) {
+														switch (e[0]) {
+															case 0:
+															case 1:
+															case 2:
+															case 3:
+															case 4: return g5(e, t, e[0], n);
+															case 5: return _5(e, t, n);
+															default: throw Error(`Unsupported payload version ${e[0]}`);
+														}
+													}(e, l, r);
+													a && (o ? (s["!data"][d + t] || (s["!data"][d + t] = []), s["!data"][d + t][i] = a) : n[J(i) + rm(d + t)] = a);
+												});
+											}), d += p.nrows;
+										}), c[13]?.[0]) {
+											var f = e[e7(c[13][0].data)][0], p = Z(f.meta[1][0].data);
+											if (p != 6144) throw Error(`Expected merge type 6144, found ${p}`);
+											n["!merges"] = Q(f.data)?.[1].map(function(e) {
+												var t = Q(e.data), n = a5(Q(t[1][0].data)[1][0].data), r = a5(Q(t[2][0].data)[1][0].data);
+												return {
+													s: {
+														r: n.getUint16(0, !0),
+														c: n.getUint16(2, !0)
+													},
+													e: {
+														r: n.getUint16(0, !0) + r.getUint16(0, !0) - 1,
+														c: n.getUint16(2, !0) + r.getUint16(2, !0) - 1
+													}
+												};
+											});
+										}
+										if (!n["!merges"]?.length && i[47]?.[0]) {
+											var m = Q(i[47][0].data);
+											if (m[2]?.[0]) {
+												var h = Q(m[2][0].data);
+												h[3]?.[0] && (n["!merges"] = u5(h[3], function(e) {
+													var t = Q(Q(Q(e)[2][0].data)[1][0].data);
+													if (t[1]?.[0]) {
+														var n = Q(t[1][0].data);
+														if (Z(n[1][0].data) == 67) {
+															var r = Q(n[40][0].data);
+															if (r[3]?.[0] && r[4]?.[0]) {
+																var i = Q(r[3][0].data), a = Q(r[4][0].data), o = Z(i[1][0].data), s = i[2]?.[0] ? Z(i[2][0].data) : o, c = Z(a[1][0].data), l = a[2]?.[0] ? Z(a[2][0].data) : c;
+																return {
+																	s: {
+																		r: c,
+																		c: o
+																	},
+																	e: {
+																		r: l,
+																		c: s
+																	}
+																};
+															}
+														}
+													}
+												}).filter(function(e) {
+													return e != null;
+												}));
+											}
+										}
+									}(e, a[0], i, n), i;
+								}(e, t, n));
+							});
+						}), i;
+					}(e, t, n);
+					i.sheets.forEach(function(e, t) {
+						s9(r, e, t == 0 ? i.name : i.name + "_" + t, !0);
+					});
+				}
+			});
+		}), r.SheetNames.length == 0) throw Error("Empty NUMBERS file");
+		return r.bookType = "numbers", r;
+	}(n, i, t);
 }
-function T3(e) {
-	return function(t) {
-		for (var n = 0; n != e.length; ++n) {
-			var r = e[n];
-			t[r[0]] === void 0 && (t[r[0]] = r[1]), r[2] === "n" && (t[r[0]] = Number(t[r[0]]));
-		}
-	};
-}
-function E3(e) {
-	T3([
+function i7(e) {
+	(function(e) {
+		return function(t) {
+			for (var n = 0; n != e.length; ++n) {
+				var r = e[n];
+				t[r[0]] === void 0 && (t[r[0]] = r[1]), r[2] === "n" && (t[r[0]] = Number(t[r[0]]));
+			}
+		};
+	})([
 		["cellNF", !1],
 		["cellHTML", !0],
 		["cellFormula", !0],
@@ -19303,188 +18481,90 @@ function E3(e) {
 		["WTF", !1]
 	])(e);
 }
-function e6(e) {
-	return nf.WS.indexOf(e) > -1 ? "sheet" : nf.CS && e == nf.CS ? "chart" : nf.DS && e == nf.DS ? "dialog" : nf.MS && e == nf.MS ? "macro" : e && e.length ? e : "sheet";
+function a7(e) {
+	return og.WS.indexOf(e) > -1 ? "sheet" : og.CS && e == og.CS ? "chart" : og.DS && e == og.DS ? "dialog" : og.MS && e == og.MS ? "macro" : e && e.length ? e : "sheet";
 }
-function t6(e, t) {
-	if (!e) return 0;
-	try {
-		e = t.map(function(t) {
-			return t.id ||= t.strRelID, [
-				t.name,
-				e["!id"][t.id].Target,
-				e6(e["!id"][t.id].Type)
-			];
-		});
-	} catch {
-		return null;
-	}
-	return !e || e.length === 0 ? null : e;
-}
-function n6(e, t, n, r, i, a, o, s) {
+function o7(e, t, n, r, i, a, o, s) {
 	if (e && e["!legdrawel"]) {
-		var c = ps(n, vs(e["!legdrawel"].Target, r), !0);
-		c && i1(dc(c), e, s || []);
+		var c = fl(n, gl(e["!legdrawel"].Target, r), !0);
+		c && function(e, t, n) {
+			var r = 0;
+			(il(e, "shape") || []).forEach(function(e) {
+				var i = "", a = !0, o = -1, s = -1, c = -1;
+				if (e.replace(nu, function(t, n) {
+					var r = K(t);
+					switch (ou(r[0])) {
+						case "<ClientData":
+							r.ObjectType && (i = r.ObjectType);
+							break;
+						case "<Visible":
+						case "<Visible/>":
+							a = !1;
+							break;
+						case "<Row":
+						case "<Row>":
+							o = n + t.length;
+							break;
+						case "</Row>":
+							s = +e.slice(o, n).trim();
+							break;
+						case "<Column":
+						case "<Column>":
+							o = n + t.length;
+							break;
+						case "</Column>": c = +e.slice(o, n).trim();
+					}
+					return "";
+				}), i === "Note") {
+					var l = a9(t, s >= 0 && c >= 0 ? Y({
+						r: s,
+						c
+					}) : n[r].ref);
+					l.c && (l.c.hidden = a), ++r;
+				}
+			});
+		}(ed(c), e, s || []);
 	}
 }
-function r6(e, t, n, r, i, a, o, s, c, l, u, d) {
+function s7(e, t, n, r, i, a, o, s, c, l, u, d) {
 	try {
-		a[r] = af(ps(e, n, !0), t);
-		var f = fs(e, t), p;
+		a[r] = cg(fl(e, n, !0), t);
+		var f = dl(e, t), p;
 		switch (s) {
 			case "sheet":
-				p = c2(f, t, i, c, a[r], l, u, d);
+				p = n8(f, t, i, c, a[r], l, u, d);
 				break;
 			case "chart":
-				if (!(p = l2(f, t, i, c, a[r], l, u, d)) || !p["!drawel"]) break;
-				var m = vs(p["!drawel"].Target, t), h = rf(m), g = vs(r1(ps(e, m, !0), af(ps(e, h, !0), m)), m), _ = rf(g);
-				p = yy(ps(e, g, !0), g, c, af(ps(e, _, !0), g), l, p);
+				if (!(p = r8(f, t, i, c, a[r], l, u, d)) || !p["!drawel"]) break;
+				var m = gl(p["!drawel"].Target, t), h = sg(m), g = gl(e4(fl(e, m, !0), cg(fl(e, h, !0), m)), m), _ = sg(g);
+				p = lb(fl(e, g, !0), g, c, cg(fl(e, _, !0), g), l, p);
 				break;
 			case "macro":
-				p = u2(f, t, i, c, a[r], l, u, d);
+				p = i8(f, t, i, c, a[r], l, u, d);
 				break;
 			case "dialog":
-				p = d2(f, t, i, c, a[r], l, u, d);
+				p = a8(f, t, i, c, a[r], l, u, d);
 				break;
 			default: throw Error("Unrecognized sheet type " + s);
 		}
 		o[r] = p;
 		var v = [], y = [];
-		a && a[r] && Ea(a[r]).forEach(function(n) {
+		a && a[r] && us(a[r]).forEach(function(n) {
 			var i = "";
-			if (a[r][n].Type == nf.CMNT) {
-				if (i = vs(a[r][n].Target, t), !(v = p2(fs(e, i, !0), i, c)) || !v.length) return;
-				a1(p, v, !1);
+			if (a[r][n].Type == og.CMNT) {
+				if (i = gl(a[r][n].Target, t), !(v = s8(dl(e, i, !0), i, c)) || !v.length) return;
+				t4(p, v, !1);
 			}
-			a[r][n].Type == nf.TCMNT && (i = vs(a[r][n].Target, t), y = y.concat(s1(fs(e, i, !0), c)));
-		}), y && y.length && a1(p, y, !0, c.people || []), n6(p, s, e, t, i, c, l, v);
+			a[r][n].Type == og.TCMNT && (i = gl(a[r][n].Target, t), y = y.concat(n4(dl(e, i, !0), c)));
+		}), y && y.length && t4(p, y, !0, c.people || []), o7(p, s, e, t, i, c, l, v);
 	} catch (e) {
 		if (c.WTF) throw e;
 	}
 }
-function i6(e) {
+function c7(e) {
 	return e.charAt(0) == "/" ? e.slice(1) : e;
 }
-function a6(e, t) {
-	if (_a(), t ||= {}, E3(t), us(e, "META-INF/manifest.xml") || us(e, "objectdata.xml")) return T4(e, t);
-	if (us(e, "Index/Document.iwa")) {
-		if (typeof Uint8Array > "u") throw Error("NUMBERS file parsing requires Uint8Array support");
-		if (w3 !== void 0) {
-			if (e.FileIndex) return w3(e, t);
-			var n = W.utils.cfb_new();
-			return hs(e).forEach(function(t) {
-				gs(n, t, ms(e, t));
-			}), w3(n, t);
-		}
-		throw Error("Unsupported NUMBERS file");
-	}
-	if (!us(e, "[Content_Types].xml")) {
-		if (us(e, "index.xml.gz")) throw Error("Unsupported NUMBERS 08 file");
-		if (us(e, "index.xml")) throw Error("Unsupported NUMBERS 09 file");
-		var r = W.find(e, "Index.zip");
-		if (r) return t = po(t), delete t.type, typeof r.content == "string" && (t.type = "binary"), typeof Bun < "u" && Buffer.isBuffer(r.content) ? m6(new Uint8Array(r.content), t) : m6(r.content, t);
-		throw Error("Unsupported ZIP file");
-	}
-	var i = hs(e), a = tf(ps(e, "[Content_Types].xml")), o = !1, s, c;
-	if (a.workbooks.length === 0 && (c = "xl/workbook.xml", fs(e, c, !0) && a.workbooks.push(c)), a.workbooks.length === 0) {
-		if (c = "xl/workbook.bin", !fs(e, c, !0)) throw Error("Could not find workbook");
-		a.workbooks.push(c), o = !0;
-	}
-	a.workbooks[0].slice(-3) == "bin" && (o = !0);
-	var l = {}, u = {};
-	if (!t.bookSheets && !t.bookProps) {
-		if (xv = [], a.sst) try {
-			xv = f2(fs(e, i6(a.sst)), a.sst, t);
-		} catch (e) {
-			if (t.WTF) throw e;
-		}
-		t.cellStyles && a.themes.length && (l = __(ps(e, a.themes[0].replace(/^\//, ""), !0) || "", t)), a.style && (u = function(e, t, n, r) {
-			return t.slice(-4) === ".bin" ? p_(e, n, r) : u_(e, n, r);
-		}(fs(e, i6(a.style)), a.style, l, t));
-	}
-	a.links.map(function(n) {
-		try {
-			var r = af(ps(e, rf(i6(n))), n);
-			return m2(fs(e, i6(n)), r, n, t);
-		} catch {}
-	});
-	var d = function(e, t, n) {
-		return t.slice(-4) === ".bin" ? s2(e, n) : a2(e, n);
-	}(fs(e, i6(a.workbooks[0])), a.workbooks[0], t), f = {}, p = "";
-	a.coreprops.length && ((p = fs(e, i6(a.coreprops[0]), !0)) && (f = lf(p)), a.extprops.length !== 0 && (p = fs(e, i6(a.extprops[0]), !0)) && ff(p, f, t));
-	var m = {};
-	(!t.bookSheets || t.bookProps) && a.custprops.length !== 0 && (p = ps(e, i6(a.custprops[0]), !0)) && (m = mf(p, t));
-	var h = {};
-	if ((t.bookSheets || t.bookProps) && (d.Sheets ? s = d.Sheets.map(function(e) {
-		return e.name;
-	}) : f.Worksheets && f.SheetNames.length > 0 && (s = f.SheetNames), t.bookProps && (h.Props = f, h.Custprops = m), t.bookSheets && s !== void 0 && (h.SheetNames = s), t.bookSheets ? h.SheetNames : t.bookProps)) return h;
-	s = {};
-	var g = {};
-	t.bookDeps && a.calcchain && (g = function(e, t, n) {
-		return t.slice(-4) === ".bin" ? t1(e, t, n) : e1(e, t, n);
-	}(fs(e, i6(a.calcchain)), a.calcchain, t));
-	var _ = 0, v = {}, y, b, x = d.Sheets;
-	f.Worksheets = x.length, f.SheetNames = [];
-	for (var S = 0; S != x.length; ++S) f.SheetNames[S] = x[S].name;
-	var C = o ? "bin" : "xml", w = a.workbooks[0].lastIndexOf("/"), T = (a.workbooks[0].slice(0, w + 1) + "_rels/" + a.workbooks[0].slice(w + 1) + ".rels").replace(/^\//, "");
-	us(e, T) || (T = "xl/_rels/workbook." + C + ".rels");
-	var E = af(ps(e, T, !0), T.replace(/_rels.*/, "s5s"));
-	(a.metadata || []).length >= 1 && (t.xlmeta = function(e, t, n) {
-		return t.slice(-4) === ".bin" ? T_(e, t, n) : E_(e, t, n);
-	}(fs(e, i6(a.metadata[0])), a.metadata[0], t)), (a.people || []).length >= 1 && (t.people = c1(fs(e, i6(a.people[0])), t)), E &&= t6(E, d.Sheets);
-	var D = +!!fs(e, "xl/worksheets/sheet.xml", !0);
-	for (_ = 0; _ != f.Worksheets; ++_) {
-		var O = "sheet";
-		if (E && E[_] ? (y = "xl/" + E[_][1].replace(/[\/]?xl\//, ""), us(e, y) || (y = E[_][1]), us(e, y) || (y = T.replace(/_rels\/[\S\s]*$/, "") + E[_][1]), O = E[_][2]) : (y = "xl/worksheets/sheet" + (_ + 1 - D) + "." + C, y = y.replace(/sheet0\./, "sheet.")), b = y.replace(/^(.*)(\/)([^\/]*)$/, "$1/_rels/$3.rels"), t && t.sheets != null) switch (typeof t.sheets) {
-			case "number":
-				if (_ != t.sheets) continue;
-				break;
-			case "string":
-				if (f.SheetNames[_].toLowerCase() != t.sheets.toLowerCase()) continue;
-				break;
-			default: if (Array.isArray && Array.isArray(t.sheets)) {
-				for (var k = !1, A = 0; A != t.sheets.length; ++A) typeof t.sheets[A] == "number" && t.sheets[A] == _ && (k = 1), typeof t.sheets[A] == "string" && t.sheets[A].toLowerCase() == f.SheetNames[_].toLowerCase() && (k = 1);
-				if (!k) continue;
-			}
-		}
-		r6(e, y, b, f.SheetNames[_], _, v, s, O, t, d, l, u);
-	}
-	return h = {
-		Directory: a,
-		Workbook: d,
-		Props: f,
-		Custprops: m,
-		Deps: g,
-		Sheets: s,
-		SheetNames: f.SheetNames,
-		Strings: xv,
-		Styles: u,
-		Themes: l,
-		SSF: po(U)
-	}, t && t.bookFiles && (e.files ? (h.keys = i, h.files = e.files) : (h.keys = [], h.files = {}, e.FullPaths.forEach(function(t, n) {
-		t = t.replace(/^Root Entry[\/]/, ""), h.keys.push(t), h.files[t] = e.FileIndex[n];
-	}))), t && t.bookVBA && (a.vba.length > 0 ? h.vbaraw = fs(e, i6(a.vba[0]), !0) : a.defaults && a.defaults.bin === d1 && (h.vbaraw = fs(e, "xl/vbaProject.bin", !0))), h.bookType = o ? "xlsb" : "xlsx", h;
-}
-function o6(e, t) {
-	var n = t || {}, r = "Workbook", i = W.find(e, r);
-	try {
-		if (r = "/!DataSpaces/Version", !(i = W.find(e, r)) || !i.content || (vh(i.content), r = "/!DataSpaces/DataSpaceMap", !(i = W.find(e, r)) || !i.content)) throw Error("ECMA-376 Encrypted file missing " + r);
-		var a = bh(i.content);
-		if (a.length !== 1 || a[0].comps.length !== 1 || a[0].comps[0].t !== 0 || a[0].name !== "StrongEncryptionDataSpace" || a[0].comps[0].v !== "EncryptedPackage") throw Error("ECMA-376 Encrypted file bad " + r);
-		if (r = "/!DataSpaces/DataSpaceInfo/StrongEncryptionDataSpace", !(i = W.find(e, r)) || !i.content) throw Error("ECMA-376 Encrypted file missing " + r);
-		var o = xh(i.content);
-		if (o.length != 1 || o[0] != "StrongEncryptionTransform") throw Error("ECMA-376 Encrypted file bad " + r);
-		if (r = "/!DataSpaces/TransformInfo/StrongEncryptionTransform/!Primary", !(i = W.find(e, r)) || !i.content) throw Error("ECMA-376 Encrypted file missing " + r);
-		Ch(i.content);
-	} catch {}
-	if (r = "/EncryptionInfo", !(i = W.find(e, r)) || !i.content) throw Error("ECMA-376 Encrypted file missing " + r);
-	var s = Eh(i.content);
-	if (r = "/EncryptedPackage", !(i = W.find(e, r)) || !i.content) throw Error("ECMA-376 Encrypted file missing " + r);
-	if (s[0] == 4 && typeof decrypt_agile < "u") return decrypt_agile(s[1], i.content, n.password || "", n);
-	if (s[0] == 2 && typeof decrypt_std76 < "u") return decrypt_std76(s[1], i.content, n.password || "", n);
-	throw Error("File is password-protected");
-}
-function s6(e, t) {
+function l7(e, t) {
 	var n = "";
 	switch ((t || {}).type || "base64") {
 		case "buffer": return [
@@ -19498,7 +18578,7 @@ function s6(e, t) {
 			e[7]
 		];
 		case "base64":
-			n = gr(e.slice(0, 12));
+			n = li(e.slice(0, 12));
 			break;
 		case "binary":
 			n = e;
@@ -19526,14 +18606,717 @@ function s6(e, t) {
 		n.charCodeAt(7)
 	];
 }
-function c6(e, t) {
-	return W.find(e, "EncryptedPackage") ? o6(e, t) : u4(e, t);
+function u7(e, t) {
+	return W.find(e, "EncryptedPackage") ? function(e, t) {
+		var n = t || {}, r = "Workbook", i = W.find(e, r);
+		try {
+			if (r = "/!DataSpaces/Version", !(i = W.find(e, r)) || !i.content || (fv(i.content), r = "/!DataSpaces/DataSpaceMap", !(i = W.find(e, r)) || !i.content)) throw Error("ECMA-376 Encrypted file missing " + r);
+			var a = mv(i.content);
+			if (a.length !== 1 || a[0].comps.length !== 1 || a[0].comps[0].t !== 0 || a[0].name !== "StrongEncryptionDataSpace" || a[0].comps[0].v !== "EncryptedPackage") throw Error("ECMA-376 Encrypted file bad " + r);
+			if (r = "/!DataSpaces/DataSpaceInfo/StrongEncryptionDataSpace", !(i = W.find(e, r)) || !i.content) throw Error("ECMA-376 Encrypted file missing " + r);
+			var o = hv(i.content);
+			if (o.length != 1 || o[0] != "StrongEncryptionTransform") throw Error("ECMA-376 Encrypted file bad " + r);
+			if (r = "/!DataSpaces/TransformInfo/StrongEncryptionTransform/!Primary", !(i = W.find(e, r)) || !i.content) throw Error("ECMA-376 Encrypted file missing " + r);
+			gv(i.content);
+		} catch {}
+		if (r = "/EncryptionInfo", !(i = W.find(e, r)) || !i.content) throw Error("ECMA-376 Encrypted file missing " + r);
+		var s = function(e) {
+			var t = dv(e);
+			switch (t.Minor) {
+				case 2: return [t.Minor, ty(e, t)];
+				case 3: return [t.Minor, ny(e, t)];
+				case 4: return [t.Minor, ry(e, t)];
+			}
+			throw Error("ECMA-376 Encrypted file unrecognized Version: " + t.Minor);
+		}(i.content);
+		if (r = "/EncryptedPackage", !(i = W.find(e, r)) || !i.content) throw Error("ECMA-376 Encrypted file missing " + r);
+		if (s[0] == 4 && typeof decrypt_agile < "u") return decrypt_agile(s[1], i.content, n.password || "", n);
+		if (s[0] == 2 && typeof decrypt_std76 < "u") return decrypt_std76(s[1], i.content, n.password || "", n);
+		throw Error("File is password-protected");
+	}(e, t) : lx(e, t);
 }
-function l6(e, t) {
-	var n, r = e, i = t || {};
-	return i.type ||= H && Buffer.isBuffer(e) ? "buffer" : "base64", n = _s(r, i), a6(n, i);
+function d7(e, t) {
+	var n, r = t || {};
+	return r.type ||= H && Buffer.isBuffer(e) ? "buffer" : "base64", n = hl(e, r), function(e, t) {
+		if (rs(), t ||= {}, i7(t), ll(e, "META-INF/manifest.xml") || ll(e, "objectdata.xml")) return function(e, t) {
+			t ||= {}, ll(e, "META-INF/manifest.xml") && function(e, t) {
+				for (var n = cd(e), r, i; r = ld.exec(n);) switch (r[3]) {
+					case "manifest": break;
+					case "file-entry":
+						if ((i = K(r[0], !1)).path == "/" && i.type !== lg) throw Error("This OpenDocument is not a spreadsheet");
+						break;
+					case "encryption-data":
+					case "algorithm":
+					case "start-key-generation":
+					case "key-derivation": throw Error("Unsupported ODS Encryption");
+					default: if (t && t.WTF) throw r;
+				}
+			}(dl(e, "META-INF/manifest.xml"), t);
+			var n = fl(e, "styles.xml"), r = n && t5(ed(n), t), i = fl(e, "content.xml");
+			if (!i) throw Error("Missing content.xml in ODS / UOF file");
+			var a = n5(ed(i), t, r);
+			return ll(e, "meta.xml") && (a.Props = dg(dl(e, "meta.xml"))), a.bookType = "ods", a;
+		}(e, t);
+		if (ll(e, "Index/Document.iwa")) {
+			if (typeof Uint8Array > "u") throw Error("NUMBERS file parsing requires Uint8Array support");
+			if (r7 !== void 0) {
+				if (e.FileIndex) return r7(e, t);
+				var n = W.utils.cfb_new();
+				return ml(e).forEach(function(t) {
+					(function(e, t, n) {
+						if (e.FullPaths) {
+							if (Array.isArray(n) && typeof n[0] == "string" && (n = n.join("")), typeof n == "string") {
+								var r = H ? ui(n) : function(e) {
+									for (var t = [], n = 0, r = e.length + 250, i = fi(e.length + 255), a = 0; a < e.length; ++a) {
+										var o = e.charCodeAt(a);
+										if (o < 128) i[n++] = o;
+										else if (o < 2048) i[n++] = 192 | o >> 6 & 31, i[n++] = 128 | o & 63;
+										else if (o >= 55296 && o < 57344) {
+											o = (o & 1023) + 64;
+											var s = e.charCodeAt(++a) & 1023;
+											i[n++] = 240 | o >> 8 & 7, i[n++] = 128 | o >> 2 & 63, i[n++] = 128 | s >> 6 & 15 | (o & 3) << 4, i[n++] = 128 | s & 63;
+										} else i[n++] = 224 | o >> 12 & 15, i[n++] = 128 | o >> 6 & 63, i[n++] = 128 | o & 63;
+										n > r && (t.push(i.slice(0, n)), n = 0, i = fi(65535), r = 65530);
+									}
+									return t.push(i.slice(0, n)), _i(t);
+								}(n);
+								return W.utils.cfb_add(e, t, r);
+							}
+							W.utils.cfb_add(e, t, n);
+						} else e.file(t, n);
+					})(n, t, pl(e, t));
+				}), r7(n, t);
+			}
+			throw Error("Unsupported NUMBERS file");
+		}
+		if (!ll(e, "[Content_Types].xml")) {
+			if (ll(e, "index.xml.gz")) throw Error("Unsupported NUMBERS 08 file");
+			if (ll(e, "index.xml")) throw Error("Unsupported NUMBERS 09 file");
+			var r = W.find(e, "Index.zip");
+			if (r) return t = ac(t), delete t.type, typeof r.content == "string" && (t.type = "binary"), typeof Bun < "u" && Buffer.isBuffer(r.content) ? g7(new Uint8Array(r.content), t) : g7(r.content, t);
+			throw Error("Unsupported ZIP file");
+		}
+		var i = ml(e), a = function(e) {
+			var t = {
+				workbooks: [],
+				sheets: [],
+				charts: [],
+				dialogs: [],
+				macros: [],
+				rels: [],
+				strs: [],
+				comments: [],
+				threadedcomments: [],
+				links: [],
+				coreprops: [],
+				extprops: [],
+				custprops: [],
+				themes: [],
+				styles: [],
+				calcchains: [],
+				vba: [],
+				drawings: [],
+				metadata: [],
+				people: [],
+				TODO: [],
+				xmlns: ""
+			};
+			if (!e || !e.match) return t;
+			var n = {};
+			if ((e.match(nu) || []).forEach(function(e) {
+				var r = K(e);
+				switch (r[0].replace(ru, "<")) {
+					case "<Types":
+						t.xmlns = r["xmlns" + (r[0].match(/<(\w+):/) || ["", ""])[1]];
+						break;
+					case "<Default":
+						n[r.Extension.toLowerCase()] = r.ContentType;
+						break;
+					case "<Override": t[ag[r.ContentType]] !== void 0 && t[ag[r.ContentType]].push(r.PartName);
+				}
+			}), t.xmlns !== ud.CT) throw Error("Unknown Namespace: " + t.xmlns);
+			return t.calcchain = t.calcchains.length > 0 ? t.calcchains[0] : "", t.sst = t.strs.length > 0 ? t.strs[0] : "", t.style = t.styles.length > 0 ? t.styles[0] : "", t.defaults = n, delete t.calcchains, t;
+		}(fl(e, "[Content_Types].xml")), o = !1, s, c;
+		if (a.workbooks.length === 0 && (c = "xl/workbook.xml", dl(e, c, !0) && a.workbooks.push(c)), a.workbooks.length === 0) {
+			if (c = "xl/workbook.bin", !dl(e, c, !0)) throw Error("Could not find workbook");
+			a.workbooks.push(c), o = !0;
+		}
+		a.workbooks[0].slice(-3) == "bin" && (o = !0);
+		var l = {}, u = {};
+		if (!t.bookSheets && !t.bookProps) {
+			if (d6 = [], a.sst) try {
+				d6 = o8(dl(e, c7(a.sst)), a.sst, t);
+			} catch (e) {
+				if (t.WTF) throw e;
+			}
+			t.cellStyles && a.themes.length && (l = d2(fl(e, a.themes[0].replace(/^\//, ""), !0) || "", t)), a.style && (u = function(e, t, n, r) {
+				return t.slice(-4) === ".bin" ? function(e, t, n) {
+					var r = {};
+					for (var i in r.NumberFmt = [], U) r.NumberFmt[i] = U[i];
+					r.CellXf = [], r.Fonts = [];
+					var a = [], o = !1;
+					return mp(e, function(e, i, s) {
+						switch (s) {
+							case 44:
+								r.NumberFmt[e[0]] = e[1], ss(e[1], e[0]);
+								break;
+							case 43:
+								r.Fonts.push(e), e.color.theme != null && t && t.themeElements && t.themeElements.clrScheme && (e.color.rgb = uy(t.themeElements.clrScheme[e.color.theme].rgb, e.color.tint || 0));
+								break;
+							case 1025:
+							case 45:
+							case 46: break;
+							case 47:
+								a[a.length - 1] == 617 && r.CellXf.push(e);
+								break;
+							case 48:
+							case 507:
+							case 572:
+							case 475:
+							case 1171:
+							case 2102:
+							case 1130:
+							case 512:
+							case 2095:
+							case 3072: break;
+							case 35:
+								o = !0;
+								break;
+							case 36:
+								o = !1;
+								break;
+							case 37:
+								a.push(s), o = !0;
+								break;
+							case 38:
+								a.pop(), o = !1;
+								break;
+							default: if (i.T > 0) a.push(s);
+							else if (i.T < 0) a.pop();
+							else if (!o || n.WTF && a[a.length - 1] != 37) throw Error("Unexpected record 0x" + s.toString(16));
+						}
+					}), r;
+				}(e, n, r) : l2(e, n, r);
+			}(dl(e, c7(a.style)), a.style, l, t));
+		}
+		a.links.map(function(n) {
+			try {
+				var r = cg(fl(e, sg(c7(n))), n);
+				return c8(dl(e, c7(n)), r, n, t);
+			} catch {}
+		});
+		var d = function(e, t, n) {
+			return t.slice(-4) === ".bin" ? function(e, t) {
+				var n = {
+					AppVersion: {},
+					WBProps: {},
+					WBView: [],
+					Sheets: [],
+					CalcPr: {},
+					xmlns: ""
+				}, r = [], i = !1;
+				t ||= {}, t.biff = 12;
+				var a = [], o = [[]];
+				return o.SheetNames = [], o.XTI = [], ux[16] = {
+					n: "BrtFRTArchID$",
+					f: t8
+				}, mp(e, function(e, s, c) {
+					switch (c) {
+						case 156:
+							o.SheetNames.push(e.name), n.Sheets.push(e);
+							break;
+						case 153:
+							n.WBProps = e;
+							break;
+						case 39:
+							e.Sheet != null && (t.SID = e.Sheet), e.Ref = e.Ptg ? _3(e.Ptg, null, null, o, t) : "#REF!", delete t.SID, delete e.Ptg, a.push(e);
+							break;
+						case 1036: break;
+						case 357:
+						case 358:
+						case 355:
+						case 667:
+							o[0].length ? o.push([c, e]) : o[0] = [c, e], o[o.length - 1].XTI = [];
+							break;
+						case 362:
+							o.length === 0 && (o[0] = [], o[0].XTI = []), o[o.length - 1].XTI = o[o.length - 1].XTI.concat(e), o.XTI = o.XTI.concat(e);
+							break;
+						case 361:
+						case 2071:
+						case 158:
+						case 143:
+						case 664:
+						case 353:
+						case 3072:
+						case 3073:
+						case 534:
+						case 677:
+						case 157:
+						case 610:
+						case 2050:
+						case 155:
+						case 548:
+						case 676:
+						case 128:
+						case 665:
+						case 2128:
+						case 2125:
+						case 549:
+						case 2053:
+						case 596:
+						case 2076:
+						case 2075:
+						case 2082:
+						case 397:
+						case 154:
+						case 1117:
+						case 553:
+						case 2091: break;
+						case 35:
+							r.push(c), i = !0;
+							break;
+						case 36:
+							r.pop(), i = !1;
+							break;
+						case 37:
+							r.push(c), i = !0;
+							break;
+						case 38:
+							r.pop(), i = !1;
+							break;
+						case 16: break;
+						default: if (!s.T && (!i || t.WTF && r[r.length - 1] != 37 && r[r.length - 1] != 35)) throw Error("Unexpected record 0x" + c.toString(16));
+					}
+				}, t), gb(n), n.Names = a, n.supbooks = o, n;
+			}(e, n) : function(e, t) {
+				if (!e) throw Error("Could not find file");
+				var n = {
+					AppVersion: {},
+					WBProps: {},
+					WBView: [],
+					Sheets: [],
+					CalcPr: {},
+					Names: [],
+					xmlns: ""
+				}, r = !1, i = "xmlns", a = {}, o = 0;
+				if (e.replace(nu, function(s, c) {
+					var l = K(s);
+					switch (ou(l[0])) {
+						case "<?xml": break;
+						case "<workbook":
+							s.match(e8) && (i = "xmlns" + s.match(/<(\w+):/)[1]), n.xmlns = l[i];
+							break;
+						case "</workbook>": break;
+						case "<fileVersion":
+							delete l[0], n.AppVersion = l;
+							break;
+						case "<fileVersion/>":
+						case "</fileVersion>":
+						case "<fileSharing":
+						case "<fileSharing/>": break;
+						case "<workbookPr":
+						case "<workbookPr/>":
+							ub.forEach(function(e) {
+								if (l[e[0]] != null) switch (e[2]) {
+									case "bool":
+										n.WBProps[e[0]] = pu(l[e[0]]);
+										break;
+									case "int":
+										n.WBProps[e[0]] = parseInt(l[e[0]], 10);
+										break;
+									default: n.WBProps[e[0]] = l[e[0]];
+								}
+							}), l.codeName && (n.WBProps.CodeName = ed(l.codeName));
+							break;
+						case "</workbookPr>":
+						case "<workbookProtection":
+						case "<workbookProtection/>":
+						case "<bookViews":
+						case "<bookViews>":
+						case "</bookViews>": break;
+						case "<workbookView":
+						case "<workbookView/>":
+							delete l[0], n.WBView.push(l);
+							break;
+						case "</workbookView>":
+						case "<sheets":
+						case "<sheets>":
+						case "</sheets>": break;
+						case "<sheet":
+							switch (l.state) {
+								case "hidden":
+									l.Hidden = 1;
+									break;
+								case "veryHidden":
+									l.Hidden = 2;
+									break;
+								default: l.Hidden = 0;
+							}
+							delete l.state, l.name = q(ed(l.name)), delete l[0], n.Sheets.push(l);
+							break;
+						case "</sheet>":
+						case "<functionGroups":
+						case "<functionGroups/>":
+						case "<functionGroup":
+						case "<externalReferences":
+						case "</externalReferences>":
+						case "<externalReferences>":
+						case "<externalReference":
+						case "<definedNames/>": break;
+						case "<definedNames>":
+						case "<definedNames":
+							r = !0;
+							break;
+						case "</definedNames>":
+							r = !1;
+							break;
+						case "<definedName":
+							a = {}, a.Name = ed(l.name), l.comment && (a.Comment = l.comment), l.localSheetId && (a.Sheet = +l.localSheetId), pu(l.hidden || "0") && (a.Hidden = !0), o = c + s.length;
+							break;
+						case "</definedName>":
+							a.Ref = q(ed(e.slice(o, c))), n.Names.push(a);
+							break;
+						case "<definedName/>": break;
+						case "<calcPr":
+						case "<calcPr/>":
+							delete l[0], n.CalcPr = l;
+							break;
+						case "</calcPr>":
+						case "<oleSize":
+						case "<customWorkbookViews>":
+						case "</customWorkbookViews>":
+						case "<customWorkbookViews":
+						case "<customWorkbookView":
+						case "</customWorkbookView>":
+						case "<pivotCaches>":
+						case "</pivotCaches>":
+						case "<pivotCaches":
+						case "<pivotCache":
+						case "<smartTagPr":
+						case "<smartTagPr/>":
+						case "<smartTagTypes":
+						case "<smartTagTypes>":
+						case "</smartTagTypes>":
+						case "<smartTagType":
+						case "<webPublishing":
+						case "<webPublishing/>":
+						case "<fileRecoveryPr":
+						case "<fileRecoveryPr/>":
+						case "<webPublishObjects>":
+						case "<webPublishObjects":
+						case "</webPublishObjects>":
+						case "<webPublishObject":
+						case "<extLst":
+						case "<extLst>":
+						case "</extLst>":
+						case "<extLst/>": break;
+						case "<ext":
+							r = !0;
+							break;
+						case "</ext>":
+							r = !1;
+							break;
+						case "<ArchID": break;
+						case "<AlternateContent":
+						case "<AlternateContent>":
+							r = !0;
+							break;
+						case "</AlternateContent>":
+							r = !1;
+							break;
+						case "<revisionPtr": break;
+						default: if (!r && t.WTF) throw Error("unrecognized " + l[0] + " in workbook");
+					}
+					return s;
+				}), dd.indexOf(n.xmlns) === -1) throw Error("Unknown Namespace: " + n.xmlns);
+				return gb(n), n;
+			}(e, n);
+		}(dl(e, c7(a.workbooks[0])), a.workbooks[0], t), f = {}, p = "";
+		a.coreprops.length && ((p = dl(e, c7(a.coreprops[0]), !0)) && (f = dg(p)), a.extprops.length !== 0 && (p = dl(e, c7(a.extprops[0]), !0)) && function(e, t, n) {
+			var r = {};
+			return t ||= {}, e = ed(e), fg.forEach(function(n) {
+				var i = (rl(e, n[0]) || [])[1];
+				switch (n[2]) {
+					case "string":
+						i && (t[n[1]] = q(i));
+						break;
+					case "bool":
+						t[n[1]] = i === "true";
+						break;
+					case "raw":
+						var a = nl(e, n[0]);
+						a && a.length > 0 && (r[n[1]] = a[1]);
+				}
+			}), r.HeadingPairs && r.TitlesOfParts && pg(r.HeadingPairs, r.TitlesOfParts, t, n), t;
+		}(p, f, t));
+		var m = {};
+		(!t.bookSheets || t.bookProps) && a.custprops.length !== 0 && (p = fl(e, c7(a.custprops[0]), !0)) && (m = function(e, t) {
+			var n = {}, r = "", i = e.match(mg);
+			if (i) for (var a = 0; a != i.length; ++a) {
+				var o = i[a], s = K(o);
+				switch (ou(s[0])) {
+					case "<?xml":
+					case "<Properties": break;
+					case "<property":
+						r = q(s.name);
+						break;
+					case "</property>":
+						r = null;
+						break;
+					default: if (o.indexOf("<vt:") === 0) {
+						var c = o.split(">"), l = c[0].slice(4), u = c[1];
+						switch (l) {
+							case "lpstr":
+							case "bstr":
+							case "lpwstr":
+								n[r] = q(u);
+								break;
+							case "bool":
+								n[r] = pu(u);
+								break;
+							case "i1":
+							case "i2":
+							case "i4":
+							case "i8":
+							case "int":
+							case "uint":
+								n[r] = parseInt(u, 10);
+								break;
+							case "r4":
+							case "r8":
+							case "decimal":
+								n[r] = parseFloat(u);
+								break;
+							case "filetime":
+							case "date":
+								n[r] = rc(u);
+								break;
+							case "cy":
+							case "error":
+								n[r] = q(u);
+								break;
+							default:
+								if (l.slice(-1) == "/") break;
+								t.WTF && typeof console < "u" && console.warn("Unexpected", o, l, c);
+						}
+					} else if (o.slice(0, 2) !== "</" && t.WTF) throw Error(o);
+				}
+			}
+			return n;
+		}(p, t));
+		var h = {};
+		if ((t.bookSheets || t.bookProps) && (d.Sheets ? s = d.Sheets.map(function(e) {
+			return e.name;
+		}) : f.Worksheets && f.SheetNames.length > 0 && (s = f.SheetNames), t.bookProps && (h.Props = f, h.Custprops = m), t.bookSheets && s !== void 0 && (h.SheetNames = s), t.bookSheets ? h.SheetNames : t.bookProps)) return h;
+		s = {};
+		var g = {};
+		t.bookDeps && a.calcchain && (g = function(e, t, n) {
+			return t.slice(-4) === ".bin" ? function(e, t, n) {
+				var r = [];
+				return mp(e, function(e, t, n) {
+					if (n === 63) r.push(e);
+					else if (!t.T) throw Error("Unexpected record 0x" + n.toString(16));
+				}), r;
+			}(e, t, n) : function(e) {
+				var t = [];
+				if (!e) return t;
+				var n = 1;
+				return (e.match(nu) || []).forEach(function(e) {
+					var r = K(e);
+					r[0] === "<c" && (delete r[0], r.i ? n = r.i : r.i = n, t.push(r));
+				}), t;
+			}(e, t, n);
+		}(dl(e, c7(a.calcchain)), a.calcchain, t));
+		var _ = 0, v = {}, y, b, x = d.Sheets;
+		f.Worksheets = x.length, f.SheetNames = [];
+		for (var S = 0; S != x.length; ++S) f.SheetNames[S] = x[S].name;
+		var C = o ? "bin" : "xml", w = a.workbooks[0].lastIndexOf("/"), T = (a.workbooks[0].slice(0, w + 1) + "_rels/" + a.workbooks[0].slice(w + 1) + ".rels").replace(/^\//, "");
+		ll(e, T) || (T = "xl/_rels/workbook." + C + ".rels");
+		var E = cg(fl(e, T, !0), T.replace(/_rels.*/, "s5s"));
+		(a.metadata || []).length >= 1 && (t.xlmeta = function(e, t, n) {
+			return t.slice(-4) === ".bin" ? function(e, t, n) {
+				var r = {
+					Types: [],
+					Cell: [],
+					Value: []
+				}, i = n || {}, a = [], o = !1, s = 2;
+				return mp(e, function(e, t, n) {
+					switch (n) {
+						case 335:
+							r.Types.push({ name: e.name });
+							break;
+						case 51:
+							e.forEach(function(e) {
+								s == 1 ? r.Cell.push({
+									type: r.Types[e[0] - 1].name,
+									index: e[1]
+								}) : s == 0 && r.Value.push({
+									type: r.Types[e[0] - 1].name,
+									index: e[1]
+								});
+							});
+							break;
+						case 337:
+							s = +!!e;
+							break;
+						case 338:
+							s = 2;
+							break;
+						case 35:
+							a.push(n), o = !0;
+							break;
+						case 36:
+							a.pop(), o = !1;
+							break;
+						default: if (!t.T && (!o || i.WTF && a[a.length - 1] != 35)) throw Error("Unexpected record 0x" + n.toString(16));
+					}
+				}), r;
+			}(e, t, n) : function(e, t, n) {
+				var r = {
+					Types: [],
+					Cell: [],
+					Value: []
+				};
+				if (!e) return r;
+				var i = !1, a = 2, o;
+				return e.replace(nu, function(e) {
+					var t = K(e);
+					switch (ou(t[0])) {
+						case "<?xml":
+						case "<metadata":
+						case "</metadata>":
+						case "<metadataTypes":
+						case "</metadataTypes>": break;
+						case "<metadataType":
+							r.Types.push({ name: t.name });
+							break;
+						case "</metadataType>": break;
+						case "<futureMetadata":
+							for (var s = 0; s < r.Types.length; ++s) r.Types[s].name == t.name && (o = r.Types[s]);
+							break;
+						case "</futureMetadata>":
+						case "<bk>":
+						case "</bk>": break;
+						case "<rc":
+							a == 1 ? r.Cell.push({
+								type: r.Types[t.t - 1].name,
+								index: +t.v
+							}) : a == 0 && r.Value.push({
+								type: r.Types[t.t - 1].name,
+								index: +t.v
+							});
+							break;
+						case "</rc>": break;
+						case "<cellMetadata":
+							a = 1;
+							break;
+						case "</cellMetadata>":
+							a = 2;
+							break;
+						case "<valueMetadata":
+							a = 0;
+							break;
+						case "</valueMetadata>":
+							a = 2;
+							break;
+						case "<extLst":
+						case "<extLst>":
+						case "</extLst>":
+						case "<extLst/>": break;
+						case "<ext":
+							i = !0;
+							break;
+						case "</ext>":
+							i = !1;
+							break;
+						case "<rvb":
+							if (!o) break;
+							o.offsets || (o.offsets = []), o.offsets.push(+t.i);
+							break;
+						default: if (!i && n?.WTF) throw Error("unrecognized " + t[0] + " in metadata");
+					}
+					return e;
+				}), r;
+			}(e, t, n);
+		}(dl(e, c7(a.metadata[0])), a.metadata[0], t)), (a.people || []).length >= 1 && (t.people = function(e, t) {
+			var n = [], r = !1;
+			return e.replace(nu, function(e) {
+				var i = K(e);
+				switch (ou(i[0])) {
+					case "<?xml":
+					case "<personList":
+					case "</personList>": break;
+					case "<person":
+						n.push({
+							name: i.displayname,
+							id: i.id
+						});
+						break;
+					case "</person>":
+					case "<extLst":
+					case "<extLst>":
+					case "</extLst>":
+					case "<extLst/>": break;
+					case "<ext":
+						r = !0;
+						break;
+					case "</ext>":
+						r = !1;
+						break;
+					default: if (!r && t.WTF) throw Error("unrecognized " + i[0] + " in threaded comments");
+				}
+				return e;
+			}), n;
+		}(dl(e, c7(a.people[0])), t)), E &&= function(e, t) {
+			if (!e) return 0;
+			try {
+				e = t.map(function(t) {
+					return t.id ||= t.strRelID, [
+						t.name,
+						e["!id"][t.id].Target,
+						a7(e["!id"][t.id].Type)
+					];
+				});
+			} catch {
+				return null;
+			}
+			return !e || e.length === 0 ? null : e;
+		}(E, d.Sheets);
+		var D = +!!dl(e, "xl/worksheets/sheet.xml", !0);
+		for (_ = 0; _ != f.Worksheets; ++_) {
+			var O = "sheet";
+			if (E && E[_] ? (y = "xl/" + E[_][1].replace(/[\/]?xl\//, ""), ll(e, y) || (y = E[_][1]), ll(e, y) || (y = T.replace(/_rels\/[\S\s]*$/, "") + E[_][1]), O = E[_][2]) : (y = "xl/worksheets/sheet" + (_ + 1 - D) + "." + C, y = y.replace(/sheet0\./, "sheet.")), b = y.replace(/^(.*)(\/)([^\/]*)$/, "$1/_rels/$3.rels"), t && t.sheets != null) switch (typeof t.sheets) {
+				case "number":
+					if (_ != t.sheets) continue;
+					break;
+				case "string":
+					if (f.SheetNames[_].toLowerCase() != t.sheets.toLowerCase()) continue;
+					break;
+				default: if (Array.isArray && Array.isArray(t.sheets)) {
+					for (var k = !1, A = 0; A != t.sheets.length; ++A) typeof t.sheets[A] == "number" && t.sheets[A] == _ && (k = 1), typeof t.sheets[A] == "string" && t.sheets[A].toLowerCase() == f.SheetNames[_].toLowerCase() && (k = 1);
+					if (!k) continue;
+				}
+			}
+			s7(e, y, b, f.SheetNames[_], _, v, s, O, t, d, l, u);
+		}
+		return h = {
+			Directory: a,
+			Workbook: d,
+			Props: f,
+			Custprops: m,
+			Deps: g,
+			Sheets: s,
+			SheetNames: f.SheetNames,
+			Strings: d6,
+			Styles: u,
+			Themes: l,
+			SSF: ac(U)
+		}, t && t.bookFiles && (e.files ? (h.keys = i, h.files = e.files) : (h.keys = [], h.files = {}, e.FullPaths.forEach(function(t, n) {
+			t = t.replace(/^Root Entry[\/]/, ""), h.keys.push(t), h.files[t] = e.FileIndex[n];
+		}))), t && t.bookVBA && (a.vba.length > 0 ? h.vbaraw = dl(e, c7(a.vba[0]), !0) : a.defaults && a.defaults.bin === r4 && (h.vbaraw = dl(e, "xl/vbaProject.bin", !0))), h.bookType = o ? "xlsb" : "xlsx", h;
+	}(n, r);
 }
-function u6(e, t) {
+function f7(e, t) {
 	var n = 0;
 	e: for (; n < e.length;) switch (e.charCodeAt(n)) {
 		case 10:
@@ -19541,16 +19324,16 @@ function u6(e, t) {
 		case 32:
 			++n;
 			break;
-		case 60: return t4(e.slice(n), t);
+		case 60: return rx(e.slice(n), t);
 		default: break e;
 	}
-	return rh.to_workbook(e, t);
+	return ev.to_workbook(e, t);
 }
-function d6(e, t) {
-	var n = "", r = s6(e, t);
+function p7(e, t) {
+	var n = "", r = l7(e, t);
 	switch (t.type) {
 		case "base64":
-			n = gr(e);
+			n = li(e);
 			break;
 		case "binary":
 			n = e;
@@ -19559,27 +19342,27 @@ function d6(e, t) {
 			n = e.toString("binary");
 			break;
 		case "array":
-			n = fo(e);
+			n = ic(e);
 			break;
 		default: throw Error("Unrecognized type " + t.type);
 	}
-	return r[0] == 239 && r[1] == 187 && r[2] == 191 && (n = dc(n)), t.type = "binary", u6(n, t);
+	return r[0] == 239 && r[1] == 187 && r[2] == 191 && (n = ed(n)), t.type = "binary", f7(n, t);
 }
-function f6(e, t) {
+function m7(e, t) {
 	var n = e;
-	return t.type == "base64" && (n = gr(n)), typeof ArrayBuffer < "u" && e instanceof ArrayBuffer && (n = new Uint8Array(e)), n = H && Buffer.isBuffer(e) ? e.slice(2).toString("utf16le") : typeof Uint8Array < "u" && n instanceof Uint8Array ? typeof TextDecoder < "u" ? new TextDecoder("utf-16le").decode(n.slice(2)) : function(e) {
+	return t.type == "base64" && (n = li(n)), typeof ArrayBuffer < "u" && e instanceof ArrayBuffer && (n = new Uint8Array(e)), n = H && Buffer.isBuffer(e) ? e.slice(2).toString("utf16le") : typeof Uint8Array < "u" && n instanceof Uint8Array ? typeof TextDecoder < "u" ? new TextDecoder("utf-16le").decode(n.slice(2)) : function(e) {
 		for (var t = [], n = 0; n < e.length >> 1; ++n) t[n] = String.fromCharCode(e[2 * n] + (e[2 * n + 1] << 8));
 		return t.join("");
-	}(n.slice(2)) : sr(n.slice(2)), t.type = "binary", u6(n, t);
+	}(n.slice(2)) : ei(n.slice(2)), t.type = "binary", f7(n, t);
 }
-function p6(e, t, n, r) {
-	return r ? (n.type = "string", rh.to_workbook(e, n)) : rh.to_workbook(t, n);
+function h7(e, t, n, r) {
+	return r ? (n.type = "string", ev.to_workbook(e, n)) : ev.to_workbook(t, n);
 }
-function m6(e, t) {
-	ar();
+function g7(e, t) {
+	gr();
 	var n = t || {};
-	if (n.codepage && console.error("Codepage tables are not loaded.  Non-ASCII characters may not give expected results"), typeof ArrayBuffer < "u" && e instanceof ArrayBuffer) return m6(new Uint8Array(e), (n = po(n), n.type = "array", n));
-	if (typeof Int8Array < "u" && e instanceof Int8Array) return m6(new Uint8Array(e.buffer, e.byteOffset, e.length), n);
+	if (n.codepage && console.error("Codepage tables are not loaded.  Non-ASCII characters may not give expected results"), typeof ArrayBuffer < "u" && e instanceof ArrayBuffer) return g7(new Uint8Array(e), (n = ac(n), n.type = "array", n));
+	if (typeof Int8Array < "u" && e instanceof Int8Array) return g7(new Uint8Array(e.buffer, e.byteOffset, e.length), n);
 	typeof Uint8Array < "u" && e instanceof Uint8Array && !n.type && (n.type = typeof Deno < "u" ? "buffer" : "array");
 	var r = e, i = [
 		0,
@@ -19587,44 +19370,55 @@ function m6(e, t) {
 		0,
 		0
 	], a = !1;
-	if (n.cellStyles && (n.cellNF = !0, n.sheetStubs = !0), Sv = {}, n.dateNF && (Sv.dateNF = n.dateNF), n.type || (n.type = H && Buffer.isBuffer(e) ? "buffer" : "base64"), n.type == "file" && (n.type = H ? "buffer" : "binary", r = Ta(e), typeof Uint8Array < "u" && !H && (n.type = "array")), n.type == "string" && (a = !0, n.type = "binary", n.codepage = 65001, r = e.match(/[^\x00-\x7F]/) ? fc(e) : e), n.type == "array" && typeof Uint8Array < "u" && e instanceof Uint8Array && typeof ArrayBuffer < "u") {
+	if (n.cellStyles && (n.cellNF = !0, n.sheetStubs = !0), f6 = {}, n.dateNF && (f6.dateNF = n.dateNF), n.type || (n.type = H && Buffer.isBuffer(e) ? "buffer" : "base64"), n.type == "file" && (n.type = H ? "buffer" : "binary", r = function(e) {
+		if (typeof Deno < "u") return Deno.readFileSync(e);
+		if (typeof $ < "u" && typeof File < "u" && typeof Folder < "u") try {
+			var t = File(e);
+			t.open("r"), t.encoding = "binary";
+			var n = t.read();
+			return t.close(), n;
+		} catch (e) {
+			if (!e.message || e.message.indexOf("onstruct") == -1) throw e;
+		}
+		throw Error("Cannot access file " + e);
+	}(e), typeof Uint8Array < "u" && !H && (n.type = "array")), n.type == "string" && (a = !0, n.type = "binary", n.codepage = 65001, r = e.match(/[^\x00-\x7F]/) ? td(e) : e), n.type == "array" && typeof Uint8Array < "u" && e instanceof Uint8Array && typeof ArrayBuffer < "u") {
 		var o = new Uint8Array(/* @__PURE__ */ new ArrayBuffer(3));
-		if (o.foo = "bar", !o.foo) return n = po(n), n.type = "array", m6(Cr(r), n);
+		if (o.foo = "bar", !o.foo) return n = ac(n), n.type = "array", g7(gi(r), n);
 	}
-	switch ((i = s6(r, n))[0]) {
+	switch ((i = l7(r, n))[0]) {
 		case 208:
-			if (i[1] === 207 && i[2] === 17 && i[3] === 224 && i[4] === 161 && i[5] === 177 && i[6] === 26 && i[7] === 225) return c6(W.read(r, n), n);
+			if (i[1] === 207 && i[2] === 17 && i[3] === 224 && i[4] === 161 && i[5] === 177 && i[6] === 26 && i[7] === 225) return u7(W.read(r, n), n);
 			break;
 		case 9:
-			if (i[1] <= 8) return u4(r, n);
+			if (i[1] <= 8) return lx(r, n);
 			break;
-		case 60: return t4(r, n);
+		case 60: return rx(r, n);
 		case 73:
 			if (i[1] === 73 && i[2] === 42 && i[3] === 0) throw Error("TIFF Image File is not a spreadsheet");
-			if (i[1] === 68) return ih(r, n);
+			if (i[1] === 68) return tv(r, n);
 			break;
 		case 84:
-			if (i[1] === 65 && i[2] === 66 && i[3] === 76) return th.to_workbook(r, n);
+			if (i[1] === 65 && i[2] === 66 && i[3] === 76) return g0.to_workbook(r, n);
 			break;
-		case 80: return i[1] === 75 && i[2] < 9 && i[3] < 9 ? l6(r, n) : p6(e, r, n, a);
-		case 239: return i[3] === 60 ? t4(r, n) : p6(e, r, n, a);
+		case 80: return i[1] === 75 && i[2] < 9 && i[3] < 9 ? d7(r, n) : h7(e, r, n, a);
+		case 239: return i[3] === 60 ? rx(r, n) : h7(e, r, n, a);
 		case 255:
-			if (i[1] === 254) return f6(r, n);
-			if (i[1] === 0 && i[2] === 2 && i[3] === 0) return ah.to_workbook(r, n);
+			if (i[1] === 254) return m7(r, n);
+			if (i[1] === 0 && i[2] === 2 && i[3] === 0) return nv.to_workbook(r, n);
 			break;
 		case 0:
-			if (i[1] === 0 && (i[2] >= 2 && i[3] === 0 || i[2] === 0 && (i[3] === 8 || i[3] === 9))) return ah.to_workbook(r, n);
+			if (i[1] === 0 && (i[2] >= 2 && i[3] === 0 || i[2] === 0 && (i[3] === 8 || i[3] === 9))) return nv.to_workbook(r, n);
 			break;
 		case 3:
 		case 131:
 		case 139:
-		case 140: return Em.to_workbook(r, n);
+		case 140: return m0.to_workbook(r, n);
 		case 123:
-			if (i[1] === 92 && i[2] === 114 && i[3] === 116) return dg(r, n);
+			if (i[1] === 92 && i[2] === 114 && i[3] === 116) return cy(r, n);
 			break;
 		case 10:
 		case 13:
-		case 32: return d6(r, n);
+		case 32: return p7(r, n);
 		case 137:
 			if (i[1] === 80 && i[2] === 78 && i[3] === 71) throw Error("PNG Image File is not a spreadsheet");
 			break;
@@ -19635,10 +19429,10 @@ function m6(e, t) {
 			if (i[1] === 236) throw Error("Unsupported Multiplan 2.x file!");
 			if (i[1] === 237) throw Error("Unsupported Multiplan 3.x file!");
 	}
-	return Tm.indexOf(i[0]) > -1 && i[2] <= 12 && i[3] <= 31 ? Em.to_workbook(r, n) : p6(e, r, n, a);
+	return p0.indexOf(i[0]) > -1 && i[2] <= 12 && i[3] <= 31 ? m0.to_workbook(r, n) : h7(e, r, n, a);
 }
-function h6(e, t, n, r, i, a, o) {
-	var s = mu(n), c = o.defval, l = o.raw || !Object.prototype.hasOwnProperty.call(o, "raw"), u = !0, d = e["!data"] != null, f = i === 1 ? [] : {};
+function _7(e, t, n, r, i, a, o) {
+	var s = rm(n), c = o.defval, l = o.raw || !Object.prototype.hasOwnProperty.call(o, "raw"), u = !0, d = e["!data"] != null, f = i === 1 ? [] : {};
 	if (i !== 1) {
 		if (Object.defineProperty) try {
 			Object.defineProperty(f, "__rowNum__", {
@@ -19666,9 +19460,9 @@ function h6(e, t, n, r, i, a, o) {
 					break;
 				case "s":
 				case "b":
-				case "n": if (!m.z || !ua(m.z) || typeof (h = ao(h)) == "number") break;
+				case "n": if (!m.z || !_o(m.z) || typeof (h = gs(h)) == "number") break;
 				case "d":
-					(!o || !o.UTC && o.raw !== !1) && (h = wo(new Date(h)));
+					(!o || !o.UTC && o.raw !== !1) && (h = mc(new Date(h)));
 					break;
 				default: throw Error("unrecognized type " + m.t);
 			}
@@ -19678,7 +19472,7 @@ function h6(e, t, n, r, i, a, o) {
 					else if (c !== void 0) f[a[p]] = c;
 					else if (l && h === null) f[a[p]] = null;
 					else continue;
-				} else f[a[p]] = (m.t === "n" && typeof o.rawNumbers == "boolean" ? o.rawNumbers : l) ? h : xu(m, h, o);
+				} else f[a[p]] = (m.t === "n" && typeof o.rawNumbers == "boolean" ? o.rawNumbers : l) ? h : um(m, h, o);
 				h != null && (u = !1);
 			}
 		}
@@ -19688,7 +19482,7 @@ function h6(e, t, n, r, i, a, o) {
 		isempty: u
 	};
 }
-function g6(e, t) {
+function e9(e, t) {
 	if (e == null || e["!ref"] == null) return [];
 	var n = {
 		t: "n",
@@ -19705,15 +19499,15 @@ function g6(e, t) {
 	}, l = t || {}, u = l.range == null ? e["!ref"] : l.range;
 	switch (l.header === 1 ? r = 1 : l.header === "A" ? r = 2 : Array.isArray(l.header) ? r = 3 : l.header ?? (r = 0), typeof u) {
 		case "string":
-			c = yu(u);
+			c = cm(u);
 			break;
 		case "number":
-			c = yu(e["!ref"]), c.s.r = u;
+			c = cm(e["!ref"]), c.s.r = u;
 			break;
 		default: c = u;
 	}
 	r > 0 && (i = 0);
-	var d = mu(c.s.r), f = [], p = [], m = 0, h = 0, g = e["!data"] != null, _ = c.s.r, v = 0, y = {};
+	var d = rm(c.s.r), f = [], p = [], m = 0, h = 0, g = e["!data"] != null, _ = c.s.r, v = 0, y = {};
 	g && !e["!data"][_] && (e["!data"][_] = []);
 	var b = l.skipHidden && e["!cols"] || [], x = l.skipHidden && e["!rows"] || [];
 	for (v = c.s.c; v <= c.e.c; ++v) if (!(b[v] || {}).hidden) switch (f[v] = J(v), n = g ? e["!data"][_][v] : e[f[v] + d], r) {
@@ -19730,7 +19524,7 @@ function g6(e, t) {
 			if (n ??= {
 				w: "__EMPTY",
 				t: "s"
-			}, s = o = xu(n, null, l), !(h = y[o] || 0)) y[o] = 1;
+			}, s = o = um(n, null, l), !(h = y[o] || 0)) y[o] = 1;
 			else {
 				do
 					s = o + "_" + h++;
@@ -19740,46 +19534,46 @@ function g6(e, t) {
 			a[v] = s;
 	}
 	for (_ = c.s.r + i; _ <= c.e.r; ++_) if (!(x[_] || {}).hidden) {
-		var S = h6(e, c, _, f, r, a, l);
+		var S = _7(e, c, _, f, r, a, l);
 		(S.isempty === !1 || (r === 1 ? l.blankrows !== !1 : l.blankrows)) && (p[m++] = S.row);
 	}
 	return p.length = m, p;
 }
-var _6 = /"/g;
-function v6(e, t, n, r, i, a, o, s, c) {
-	for (var l = !0, u = [], d = "", f = mu(n), p = e["!data"] != null, m = p && e["!data"][n] || [], h = t.s.c; h <= t.e.c; ++h) if (r[h]) {
+var t9 = /"/g;
+function n9(e, t, n, r, i, a, o, s, c) {
+	for (var l = !0, u = [], d = "", f = rm(n), p = e["!data"] != null, m = p && e["!data"][n] || [], h = t.s.c; h <= t.e.c; ++h) if (r[h]) {
 		var g = p ? m[h] : e[r[h] + f];
 		if (g == null) d = "";
 		else if (g.v != null) {
-			l = !1, d = "" + (c.rawNumbers && g.t == "n" ? g.v : xu(g, null, c));
+			l = !1, d = "" + (c.rawNumbers && g.t == "n" ? g.v : um(g, null, c));
 			for (var _ = 0, v = 0; _ !== d.length; ++_) if ((v = d.charCodeAt(_)) === i || v === a || v === 34 || c.forceQuotes) {
-				d = "\"" + d.replace(_6, "\"\"") + "\"";
+				d = "\"" + d.replace(t9, "\"\"") + "\"";
 				break;
 			}
 			d == "ID" && s == 0 && u.length == 0 && (d = "\"ID\"");
-		} else g.f != null && !g.F ? (l = !1, (d = "=" + g.f).indexOf(",") >= 0 && (d = "\"" + d.replace(_6, "\"\"") + "\"")) : d = "";
+		} else g.f != null && !g.F ? (l = !1, (d = "=" + g.f).indexOf(",") >= 0 && (d = "\"" + d.replace(t9, "\"\"") + "\"")) : d = "";
 		u.push(d);
 	}
 	if (c.strip) for (; u[u.length - 1] === "";) --u.length;
 	return c.blankrows === !1 && l ? null : u.join(o);
 }
-function y6(e, t) {
+function r9(e, t) {
 	var n = [], r = t ?? {};
 	if (e == null || e["!ref"] == null) return "";
-	for (var i = yu(e["!ref"]), a = r.FS === void 0 ? "," : r.FS, o = a.charCodeAt(0), s = r.RS === void 0 ? "\n" : r.RS, c = s.charCodeAt(0), l = "", u = [], d = r.skipHidden && e["!cols"] || [], f = r.skipHidden && e["!rows"] || [], p = i.s.c; p <= i.e.c; ++p) (d[p] || {}).hidden || (u[p] = J(p));
-	for (var m = 0, h = i.s.r; h <= i.e.r; ++h) (f[h] || {}).hidden || (l = v6(e, i, h, u, o, c, a, m, r)) != null && (l || r.blankrows !== !1) && n.push((m++ ? s : "") + l);
+	for (var i = cm(e["!ref"]), a = r.FS === void 0 ? "," : r.FS, o = a.charCodeAt(0), s = r.RS === void 0 ? "\n" : r.RS, c = s.charCodeAt(0), l = "", u = [], d = r.skipHidden && e["!cols"] || [], f = r.skipHidden && e["!rows"] || [], p = i.s.c; p <= i.e.c; ++p) (d[p] || {}).hidden || (u[p] = J(p));
+	for (var m = 0, h = i.s.r; h <= i.e.r; ++h) (f[h] || {}).hidden || (l = n9(e, i, h, u, o, c, a, m, r)) != null && (l || r.blankrows !== !1) && n.push((m++ ? s : "") + l);
 	return n.join("");
 }
-function b6(e, t, n) {
+function i9(e, t, n) {
 	var r = n || {}, i = e ? e["!data"] != null : r.dense;
-	fr != null && i == null && (i = fr);
+	ai != null && i == null && (i = ai);
 	var a = +!r.skipHeader, o = e || {};
 	!e && i && (o["!data"] = []);
 	var s = 0, c = 0;
 	if (o && r.origin != null) {
 		if (typeof r.origin == "number") s = r.origin;
 		else {
-			var l = typeof r.origin == "string" ? _u(r.origin) : r.origin;
+			var l = typeof r.origin == "string" ? om(r.origin) : r.origin;
 			s = l.r, c = l.c;
 		}
 	}
@@ -19794,15 +19588,15 @@ function b6(e, t, n) {
 		}
 	};
 	if (o["!ref"]) {
-		var d = yu(o["!ref"]);
+		var d = cm(o["!ref"]);
 		u.e.c = Math.max(u.e.c, d.e.c), u.e.r = Math.max(u.e.r, d.e.r), s == -1 && (s = d.e.r + 1, u.e.r = s + t.length - 1 + a);
 	} else s == -1 && (s = 0, u.e.r = t.length - 1 + a);
 	var f = r.header || [], p = 0, m = [];
 	t.forEach(function(e, t) {
-		i && !o["!data"][s + t + a] && (o["!data"][s + t + a] = []), i && (m = o["!data"][s + t + a]), Ea(e).forEach(function(n) {
+		i && !o["!data"][s + t + a] && (o["!data"][s + t + a] = []), i && (m = o["!data"][s + t + a]), us(e).forEach(function(n) {
 			(p = f.indexOf(n)) == -1 && (f[p = f.length] = n);
-			var l = e[n], u = "z", d = "", h = i ? "" : J(c + p) + mu(s + t + a), g = i ? m[c + p] : o[h];
-			l && typeof l == "object" && !(l instanceof Date) ? i ? m[c + p] = l : o[h] = l : (typeof l == "number" ? u = "n" : typeof l == "boolean" ? u = "b" : typeof l == "string" ? u = "s" : l instanceof Date ? (u = "d", r.UTC || (l = To(l)), r.cellDates || (u = "n", l = io(l)), d = g != null && g.z && ua(g.z) ? g.z : r.dateNF || U[14]) : l === null && r.nullError && (u = "e", l = 0), g ? (g.t = u, g.v = l, delete g.w, delete g.R, d && (g.z = d)) : i ? m[c + p] = g = {
+			var l = e[n], u = "z", d = "", h = i ? "" : J(c + p) + rm(s + t + a), g = i ? m[c + p] : o[h];
+			l && typeof l == "object" && !(l instanceof Date) ? i ? m[c + p] = l : o[h] = l : (typeof l == "number" ? u = "n" : typeof l == "boolean" ? u = "b" : typeof l == "string" ? u = "s" : l instanceof Date ? (u = "d", r.UTC || (l = hc(l)), r.cellDates || (u = "n", l = hs(l)), d = g != null && g.z && _o(g.z) ? g.z : r.dateNF || U[14]) : l === null && r.nullError && (u = "e", l = 0), g ? (g.t = u, g.v = l, delete g.w, delete g.R, d && (g.z = d)) : i ? m[c + p] = g = {
 				t: u,
 				v: l
 			} : o[h] = g = {
@@ -19811,7 +19605,7 @@ function b6(e, t, n) {
 			}, d && (g.z = d));
 		});
 	}), u.e.c = Math.max(u.e.c, c + f.length - 1);
-	var h = mu(s);
+	var h = rm(s);
 	if (i && !o["!data"][s] && (o["!data"][s] = []), a) for (p = 0; p < f.length; ++p) i ? o["!data"][s][p + c] = {
 		t: "s",
 		v: f[p]
@@ -19821,36 +19615,24 @@ function b6(e, t, n) {
 	};
 	return o["!ref"] = X(u), o;
 }
-function x6(e, t, n) {
+function a9(e, t, n) {
 	if (typeof t == "string") {
 		if (e["!data"] != null) {
-			var r = _u(t);
+			var r = om(t);
 			return e["!data"][r.r] || (e["!data"][r.r] = []), e["!data"][r.r][r.c] || (e["!data"][r.r][r.c] = { t: "z" });
 		}
 		return e[t] || (e[t] = { t: "z" });
 	}
-	return typeof t == "number" ? x6(e, J(n || 0) + mu(t)) : x6(e, Y(t));
+	return typeof t == "number" ? a9(e, J(n || 0) + rm(t)) : a9(e, Y(t));
 }
-function S6(e, t) {
-	if (typeof t == "number") {
-		if (t >= 0 && e.SheetNames.length > t) return t;
-		throw Error("Cannot find sheet # " + t);
-	}
-	if (typeof t == "string") {
-		var n = e.SheetNames.indexOf(t);
-		if (n > -1) return n;
-		throw Error("Cannot find sheet name |" + t + "|");
-	}
-	throw Error("Cannot find sheet |" + t + "|");
-}
-function C6(e, t) {
+function o9(e, t) {
 	var n = {
 		SheetNames: [],
 		Sheets: {}
 	};
-	return e && w6(n, e, t || "Sheet1"), n;
+	return e && s9(n, e, t || "Sheet1"), n;
 }
-function w6(e, t, n, r) {
+function s9(e, t, n, r) {
 	var i = 1;
 	if (!n) for (; i <= 65535 && e.SheetNames.indexOf(n = "Sheet" + i) != -1; ++i, n = void 0);
 	if (!n || e.SheetNames.length >= 65535) throw Error("Too many worksheets");
@@ -19860,58 +19642,69 @@ function w6(e, t, n, r) {
 		var o = a && n.slice(0, a.index) || n;
 		for (++i; i <= 65535 && e.SheetNames.indexOf(n = o + i) != -1; ++i);
 	}
-	if (r2(n), e.SheetNames.indexOf(n) >= 0) throw Error("Worksheet with name |" + n + "| already exists!");
+	if (function(e, t) {
+		try {
+			if (e == "") throw Error("Sheet name cannot be blank");
+			if (e.length > 31) throw Error("Sheet name cannot exceed 31 chars");
+			if (e.charCodeAt(0) == 39 || e.charCodeAt(e.length - 1) == 39) throw Error("Sheet name cannot start or end with apostrophe (')");
+			if (e.toLowerCase() == "history") throw Error("Sheet name cannot be 'History'");
+			_b.forEach(function(t) {
+				if (e.indexOf(t) != -1) throw Error("Sheet name cannot contain : \\ / ? * [ ]");
+			});
+		} catch (e) {
+			throw e;
+		}
+		return !0;
+	}(n), e.SheetNames.indexOf(n) >= 0) throw Error("Worksheet with name |" + n + "| already exists!");
 	return e.SheetNames.push(n), e.Sheets[n] = t, n;
 }
-function T6(e, t, n) {
+function c9(e, t, n) {
 	return t ? (e.l = { Target: t }, n && (e.l.Tooltip = n)) : delete e.l, e;
 }
-var E6 = {
+var l9 = {
 	encode_col: J,
-	encode_row: mu,
+	encode_row: rm,
 	encode_cell: Y,
 	encode_range: X,
-	decode_col: hu,
-	decode_row: pu,
+	decode_col: im,
+	decode_row: nm,
 	split_cell: function(e) {
 		return e.replace(/(\$?[A-Z]*)(\$?\d*)/, "$1,$2").split(",");
 	},
-	decode_cell: _u,
-	decode_range: vu,
-	format_cell: xu,
+	decode_cell: om,
+	decode_range: sm,
+	format_cell: um,
 	sheet_new: function(e) {
 		var t = {};
 		return (e || {}).dense && (t["!data"] = []), t;
 	},
-	sheet_add_aoa: Cu,
-	sheet_add_json: b6,
-	sheet_add_dom: y4,
-	aoa_to_sheet: wu,
+	sheet_add_aoa: fm,
+	sheet_add_json: i9,
+	sheet_add_dom: hx,
+	aoa_to_sheet: pm,
 	json_to_sheet: function(e, t) {
-		return b6(null, e, t);
+		return i9(null, e, t);
 	},
-	table_to_sheet: b4,
+	table_to_sheet: gx,
 	table_to_book: function(e, t) {
-		return Su(b4(e, t), t);
+		return dm(gx(e, t), t);
 	},
-	sheet_to_csv: y6,
+	sheet_to_csv: r9,
 	sheet_to_txt: function(e, t) {
-		return t ||= {}, t.FS = "	", t.RS = "\n", y6(e, t);
+		return t ||= {}, t.FS = "	", t.RS = "\n", r9(e, t);
 	},
-	sheet_to_json: g6,
+	sheet_to_json: e9,
 	sheet_to_html: function(e, t) {
-		var n = t || {}, r = n.header == null ? g4 : n.header, i = n.footer == null ? _4 : n.footer, a = [r], o = vu(e["!ref"] || "A1");
-		if (a.push(function(e, t, n) {
-			return "<table" + (n && n.id ? " id=\"" + n.id + "\"" : "") + ">";
-		}(e, o, n)), e["!ref"]) for (var s = o.s.r; s <= o.e.r; ++s) a.push(h4(e, o, s, n));
+		var n = t || {}, r = n.header == null ? "<html><head><meta charset=\"utf-8\"/><title>SheetJS Table Export</title></head><body>" : n.header, i = n.footer == null ? "</body></html>" : n.footer, a = [r], o = sm(e["!ref"] || "A1");
+		if (a.push("<table" + (n && n.id ? " id=\"" + n.id + "\"" : "") + ">"), e["!ref"]) for (var s = o.s.r; s <= o.e.r; ++s) a.push(mx(e, o, s, n));
 		return a.push("</table>" + i), a.join("");
 	},
 	sheet_to_formulae: function(e, t) {
 		var n = "", r, i = "";
 		if (e == null || e["!ref"] == null) return [];
-		var a = yu(e["!ref"]), o = "", s = [], c, l = [], u = e["!data"] != null;
+		var a = cm(e["!ref"]), o = "", s = [], c, l = [], u = e["!data"] != null;
 		for (c = a.s.c; c <= a.e.c; ++c) s[c] = J(c);
-		for (var d = a.s.r; d <= a.e.r; ++d) for (o = mu(d), c = a.s.c; c <= a.e.c; ++c) if (n = s[c] + o, r = u ? (e["!data"][d] || [])[c] : e[n], i = "", r !== void 0) {
+		for (var d = a.s.r; d <= a.e.r; ++d) for (o = rm(d), c = a.s.c; c <= a.e.c; ++c) if (n = s[c] + o, r = u ? (e["!data"][d] || [])[c] : e[n], i = "", r !== void 0) {
 			if (r.F != null) {
 				if (n = r.F, !r.f) continue;
 				i = r.f, n.indexOf(":") == -1 && (n = n + ":" + n);
@@ -19928,13 +19721,24 @@ var E6 = {
 		}
 		return l;
 	},
-	sheet_to_row_object_array: g6,
-	sheet_get_cell: x6,
-	book_new: C6,
-	book_append_sheet: w6,
+	sheet_to_row_object_array: e9,
+	sheet_get_cell: a9,
+	book_new: o9,
+	book_append_sheet: s9,
 	book_set_sheet_visibility: function(e, t, n) {
 		e.Workbook ||= {}, e.Workbook.Sheets || (e.Workbook.Sheets = []);
-		var r = S6(e, t);
+		var r = function(e, t) {
+			if (typeof t == "number") {
+				if (t >= 0 && e.SheetNames.length > t) return t;
+				throw Error("Cannot find sheet # " + t);
+			}
+			if (typeof t == "string") {
+				var n = e.SheetNames.indexOf(t);
+				if (n > -1) return n;
+				throw Error("Cannot find sheet name |" + t + "|");
+			}
+			throw Error("Cannot find sheet |" + t + "|");
+		}(e, t);
 		switch (e.Workbook.Sheets[r] || (e.Workbook.Sheets[r] = {}), n) {
 			case 0:
 			case 1:
@@ -19946,9 +19750,9 @@ var E6 = {
 	cell_set_number_format: function(e, t) {
 		return e.z = t, e;
 	},
-	cell_set_hyperlink: T6,
+	cell_set_hyperlink: c9,
 	cell_set_internal_link: function(e, t, n) {
-		return T6(e, "#" + t, n);
+		return c9(e, "#" + t, n);
 	},
 	cell_add_comment: function(e, t, n) {
 		e.c ||= [], e.c.push({
@@ -19957,11 +19761,11 @@ var E6 = {
 		});
 	},
 	sheet_set_array_formula: function(e, t, n, r) {
-		for (var i = typeof t == "string" ? yu(t) : t, a = typeof t == "string" ? t : X(t), o = i.s.r; o <= i.e.r; ++o) for (var s = i.s.c; s <= i.e.c; ++s) {
-			var c = x6(e, o, s);
+		for (var i = typeof t == "string" ? cm(t) : t, a = typeof t == "string" ? t : X(t), o = i.s.r; o <= i.e.r; ++o) for (var s = i.s.c; s <= i.e.c; ++s) {
+			var c = a9(e, o, s);
 			c.t = "n", c.F = a, delete c.v, o == i.s.r && s == i.s.c && (c.f = n, r && (c.D = !0));
 		}
-		var l = vu(e["!ref"]);
+		var l = sm(e["!ref"]);
 		return l.s.r > i.s.r && (l.s.r = i.s.r), l.s.c > i.s.c && (l.s.c = i.s.c), l.e.r < i.e.r && (l.e.r = i.e.r), l.e.c < i.e.c && (l.e.c = i.e.c), e["!ref"] = X(l), e;
 	},
 	consts: {
@@ -19970,5 +19774,5 @@ var E6 = {
 		SHEET_VERY_HIDDEN: 2
 	}
 };
-En.version;
-export { E6 as n, Tn as r, m6 as t };
+r.version;
+export { l9 as n, n as r, g7 as t };

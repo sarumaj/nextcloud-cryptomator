@@ -1,4 +1,3 @@
-// src/sandbox.js
 function e(e, t) {
 	return "<!doctype html><html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'\"><meta name=\"referrer\" content=\"no-referrer\">" + e + "</head><body>" + t + "</body></html>";
 }

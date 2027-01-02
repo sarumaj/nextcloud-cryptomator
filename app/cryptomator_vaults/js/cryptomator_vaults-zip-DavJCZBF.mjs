@@ -825,42 +825,7 @@ var n = /* @__PURE__ */ t(((t, n) => {
 				if (s.nodestream) try {
 					l = e("../nodejs/NodejsStreamOutputAdapter");
 				} catch {}
-				function u(e, t) {
-					return new c.Promise(function(n, i) {
-						var a = [], s = e._internalType, c = e._outputType, l = e._mimeType;
-						e.on("data", function(e, n) {
-							a.push(e), t && t(n);
-						}).on("error", function(e) {
-							a = [], i(e);
-						}).on("end", function() {
-							try {
-								n(function(e, t, n) {
-									switch (e) {
-										case "blob": return r.newBlob(r.transformTo("arraybuffer", t), n);
-										case "base64": return o.encode(t);
-										default: return r.transformTo(e, t);
-									}
-								}(c, function(e, t) {
-									var n, r = 0, i = null, a = 0;
-									for (n = 0; n < t.length; n++) a += t[n].length;
-									switch (e) {
-										case "string": return t.join("");
-										case "array": return Array.prototype.concat.apply([], t);
-										case "uint8array":
-											for (i = new Uint8Array(a), n = 0; n < t.length; n++) i.set(t[n], r), r += t[n].length;
-											return i;
-										case "nodebuffer": return Buffer.concat(t);
-										default: throw Error("concat : unsupported type '" + e + "'");
-									}
-								}(s, a), l));
-							} catch (e) {
-								i(e);
-							}
-							a = [];
-						}).resume();
-					});
-				}
-				function d(e, t, n) {
+				function u(e, t, n) {
 					var o = t;
 					switch (t) {
 						case "blob":
@@ -875,9 +840,43 @@ var n = /* @__PURE__ */ t(((t, n) => {
 						this._worker = new a("error"), this._worker.error(e);
 					}
 				}
-				d.prototype = {
+				u.prototype = {
 					accumulate: function(e) {
-						return u(this, e);
+						return function(e, t) {
+							return new c.Promise(function(n, i) {
+								var a = [], s = e._internalType, c = e._outputType, l = e._mimeType;
+								e.on("data", function(e, n) {
+									a.push(e), t && t(n);
+								}).on("error", function(e) {
+									a = [], i(e);
+								}).on("end", function() {
+									try {
+										n(function(e, t, n) {
+											switch (e) {
+												case "blob": return r.newBlob(r.transformTo("arraybuffer", t), n);
+												case "base64": return o.encode(t);
+												default: return r.transformTo(e, t);
+											}
+										}(c, function(e, t) {
+											var n, r = 0, i = null, a = 0;
+											for (n = 0; n < t.length; n++) a += t[n].length;
+											switch (e) {
+												case "string": return t.join("");
+												case "array": return Array.prototype.concat.apply([], t);
+												case "uint8array":
+													for (i = new Uint8Array(a), n = 0; n < t.length; n++) i.set(t[n], r), r += t[n].length;
+													return i;
+												case "nodebuffer": return Buffer.concat(t);
+												default: throw Error("concat : unsupported type '" + e + "'");
+											}
+										}(s, a), l));
+									} catch (e) {
+										i(e);
+									}
+									a = [];
+								}).resume();
+							});
+						}(this, e);
 					},
 					on: function(e, t) {
 						var n = this;
@@ -897,7 +896,7 @@ var n = /* @__PURE__ */ t(((t, n) => {
 						if (r.checkSupport("nodestream"), this._outputType !== "nodebuffer") throw Error(this._outputType + " is not supported by this method");
 						return new l(this, { objectMode: this._outputType !== "nodebuffer" }, e);
 					}
-				}, t.exports = d;
+				}, t.exports = u;
 			}, {
 				"../base64": 1,
 				"../external": 6,
@@ -930,14 +929,13 @@ var n = /* @__PURE__ */ t(((t, n) => {
 			}, { "readable-stream": 16 }],
 			31: [function(e, t, n) {
 				for (var r = e("./utils"), i = e("./support"), a = e("./nodejsUtils"), o = e("./stream/GenericWorker"), s = Array(256), c = 0; c < 256; c++) s[c] = 252 <= c ? 6 : 248 <= c ? 5 : 240 <= c ? 4 : 224 <= c ? 3 : 192 <= c ? 2 : 1;
-				s[254] = s[254] = 1;
 				function l() {
 					o.call(this, "utf-8 decode"), this.leftOver = null;
 				}
 				function u() {
 					o.call(this, "utf-8 encode");
 				}
-				n.utf8encode = function(e) {
+				s[254] = s[254] = 1, n.utf8encode = function(e) {
 					return i.nodebuffer ? a.newBufferFrom(e, "utf-8") : function(e) {
 						var t, n, r, a, o, s = e.length, c = 0;
 						for (a = 0; a < s; a++) (64512 & (n = e.charCodeAt(a))) == 55296 && a + 1 < s && (64512 & (r = e.charCodeAt(a + 1))) == 56320 && (n = 65536 + (n - 55296 << 10) + (r - 56320), a++), c += n < 128 ? 1 : n < 2048 ? 2 : n < 65536 ? 3 : 4;
